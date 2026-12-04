@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/config/site";
 
 export const metadata = {
@@ -8,12 +9,12 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-10">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Contact Us</h1>
         <p className="text-muted-foreground">
           Need help with enrollment, course materials, or account access? Reach
-          out to your institution administrator.
+          out to our support team.
         </p>
       </div>
 
@@ -48,6 +49,8 @@ export default function ContactPage() {
           </CardContent>
         </Card>
       </div>
+
+      <ContactForm />
     </div>
   );
 }

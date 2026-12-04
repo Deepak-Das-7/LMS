@@ -64,6 +64,7 @@ interface NoteItem {
   fileName?: string;
   fileSize?: number;
   mimeType?: string;
+  thumbnail?: string;
   classId: RefDoc | string;
   subjectId: RefDoc | string;
   chapterId: RefDoc | string;
@@ -97,6 +98,9 @@ export function NotesManager() {
   const [htmlContent, setHtmlContent] = useState("");
   const [chapterId, setChapterId] = useState("");
   const [pdfFile, setPdfFile] = useState<UploadedFileValue | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<UploadedFileValue | null>(
+    null
+  );
   const [isPublished, setIsPublished] = useState(true);
   const [allowDownload, setAllowDownload] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -155,6 +159,7 @@ export function NotesManager() {
     setType(NOTE_TYPES.PDF);
     setHtmlContent("");
     setPdfFile(null);
+    setThumbnailFile(null);
     setChapterId(chapters[0]?._id || "");
     setIsPublished(true);
     setAllowDownload(true);
@@ -174,6 +179,16 @@ export function NotesManager() {
             fileName: item.fileName || "note.pdf",
             fileSize: item.fileSize || 0,
             mimeType: item.mimeType || "application/pdf",
+          }
+        : null
+    );
+    setThumbnailFile(
+      item.thumbnail
+        ? {
+            fileKey: item.thumbnail,
+            fileName: "note-thumbnail",
+            fileSize: 0,
+            mimeType: "image/jpeg",
           }
         : null
     );
@@ -209,6 +224,7 @@ export function NotesManager() {
           description: description.trim(),
           type,
           chapterId,
+          thumbnail: thumbnailFile?.fileKey || "",
           isPublished,
           allowDownload,
           ...(type === NOTE_TYPES.PDF && pdfFile ? pdfFile : { htmlContent }),
@@ -519,6 +535,14 @@ export function NotesManager() {
                 onChange={(e) => setDescription(e.target.value)}
               />
             </div>
+
+            <FileUploadField
+              label="Optional Thumbnail Image"
+              category="thumbnails"
+              accept="image/jpeg,image/png,image/webp"
+              value={thumbnailFile}
+              onUploaded={setThumbnailFile}
+            />
 
             {type === "PDF" ? (
               <FileUploadField

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Eye } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { type ColumnDef } from "@tanstack/react-table";
+import { Award, BarChart3, CheckCircle2, Eye, Users } from "lucide-react";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,17 +14,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
+import { DataTable } from "@/components/tables/data-table";
+import { StatCard } from "@/components/common/stat-card";
 import type { PaginationMeta } from "@/types";
 
 interface TestOption {
@@ -118,7 +113,7 @@ export function TeacherResultsViewer() {
     return () => clearTimeout(timer);
   }, [fetchResults]);
 
-  async function openReview(row: AttemptRow) {
+  const openReview = useCallback(async (row: AttemptRow) => {
     setDetailAttempt(row);
     setLoadingDetail(true);
     try {
@@ -130,7 +125,108 @@ export function TeacherResultsViewer() {
     } finally {
       setLoadingDetail(false);
     }
-  }
+  }, []);
+
+  const columns = useMemo<ColumnDef<AttemptRow>[]>(
+    () => [
+      {
+        accessorFn: (row) => row.studentId?.name || "Student",
+        id: "student",
+        header: "Student",
+        cell: ({ row }) => (
+          <div>
+            <p className="font-medium">
+              {row.original.studentId?.name || "Student"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {row.original.studentId?.email}
+            </p>
+          </div>
+        ),
+      },
+      {
+        accessorFn: (row) => row.testId?.title || "Test",
+        id: "test",
+        header: "Test",
+        cell: ({ row }) => (
+          <div>
+            <p className="font-medium">
+              {row.original.testId?.title || "Test"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Attempt #{row.original.attemptNumber}
+            </p>
+          </div>
+        ),
+      },
+      {
+        accessorKey: "percentage",
+        header: "Score",
+        cell: ({ row }) => (
+          <span className="font-medium">
+            {row.original.obtainedMarks}/{row.original.totalMarks} (
+            {row.original.percentage.toFixed(1)}%)
+          </span>
+        ),
+      },
+      {
+        id: "accuracy",
+        header: "Breakdown",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <span className="text-xs text-muted-foreground">
+            {row.original.correctCount}✓ · {row.original.incorrectCount}✗ ·{" "}
+            {row.original.unansweredCount} skipped
+          </span>
+        ),
+      },
+      {
+        accessorKey: "isPassed",
+        header: "Status",
+        cell: ({ row }) => (
+          <Badge variant={row.original.isPassed ? "success" : "destructive"}>
+            {row.original.isPassed ? "Passed" : "Failed"}
+          </Badge>
+        ),
+      },
+      {
+        accessorKey: "submittedAt",
+        header: "Submitted",
+        cell: ({ row }) => (
+          <span className="text-xs text-muted-foreground">
+            {row.original.submittedAt
+              ? format(new Date(row.original.submittedAt), "MMM d, HH:mm")
+              : "—"}
+          </span>
+        ),
+      },
+      {
+        id: "actions",
+        header: "Review",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => void openReview(row.original)}
+            aria-label="Review submission"
+          >
+            <Eye className="h-4 w-4" />
+          </Button>
+        ),
+      },
+    ],
+    [openReview]
+  );
+
+  const avgPct =
+    items.length > 0
+      ? items.reduce((s, r) => s + r.percentage, 0) / items.length
+      : 0;
+  const passRate =
+    items.length > 0
+      ? (items.filter((r) => r.isPassed).length / items.length) * 100
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -139,8 +235,29 @@ export function TeacherResultsViewer() {
           Test Results &amp; Submissions
         </h1>
         <p className="text-sm text-muted-foreground">
-          Monitor student scores, pass/fail outcomes, and review individual answer sheets.
+          Monitor student scores, sort submissions, and inspect individual answer sheets.
         </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard
+          title="Total Submissions"
+          value={meta.total}
+          icon={Users}
+          tone="primary"
+        />
+        <StatCard
+          title="Average Score (Page)"
+          value={`${avgPct.toFixed(1)}%`}
+          icon={Award}
+          tone="violet"
+        />
+        <StatCard
+          title="Pass Rate (Page)"
+          value={`${passRate.toFixed(0)}%`}
+          icon={CheckCircle2}
+          tone="emerald"
+        />
       </div>
 
       <Card>
@@ -175,68 +292,7 @@ export function TeacherResultsViewer() {
           description="Submitted student attempts will appear here with scores and detailed answer breakdowns."
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Student</TableHead>
-                <TableHead>Test</TableHead>
-                <TableHead>Score</TableHead>
-                <TableHead>Accuracy</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Submitted</TableHead>
-                <TableHead className="text-right">Review</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((row) => (
-                <TableRow key={row._id}>
-                  <TableCell>
-                    <p className="font-medium">
-                      {row.studentId?.name || "Student"}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {row.studentId?.email}
-                    </p>
-                  </TableCell>
-                  <TableCell>
-                    <p className="font-medium">{row.testId?.title || "Test"}</p>
-                    <p className="text-xs text-muted-foreground">
-                      Attempt #{row.attemptNumber}
-                    </p>
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {row.obtainedMarks}/{row.totalMarks} (
-                    {row.percentage.toFixed(1)}%)
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
-                    {row.correctCount}✓ · {row.incorrectCount}✗ ·{" "}
-                    {row.unansweredCount} skipped
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={row.isPassed ? "success" : "destructive"}>
-                      {row.isPassed ? "Passed" : "Failed"}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
-                    {row.submittedAt
-                      ? format(new Date(row.submittedAt), "MMM d, HH:mm")
-                      : "—"}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => void openReview(row)}
-                    >
-                      <Eye className="h-4 w-4" />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+        <DataTable columns={columns} data={items} />
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />

@@ -19,6 +19,7 @@ import {
   Menu,
   PlayCircle,
   Settings,
+  TrendingUp,
   User,
   Users,
   type LucideIcon,
@@ -53,6 +54,7 @@ const iconMap: Record<string, LucideIcon> = {
   ClipboardCheck,
   BarChart3,
   Settings,
+  TrendingUp,
   User,
 };
 
@@ -74,33 +76,51 @@ function SidebarNav({
   pathname: string;
   onNavigate?: () => void;
 }) {
-  return (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-      {navItems.map((item) => {
-        const Icon = iconMap[item.icon] || LayoutDashboard;
-        const active =
-          pathname === item.href ||
-          (item.href !== "/teacher/dashboard" &&
-            item.href !== "/student/dashboard" &&
-            pathname.startsWith(`${item.href}/`));
+  const groups: Array<{ name: string; items: NavItem[] }> = [];
+  for (const item of navItems) {
+    const groupName = item.group || "Menu";
+    let group = groups.find((g) => g.name === groupName);
+    if (!group) {
+      group = { name: groupName, items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-              active
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            <span className="truncate">{item.title}</span>
-          </Link>
-        );
-      })}
+  return (
+    <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+      {groups.map((group) => (
+        <div key={group.name} className="space-y-1">
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+            {group.name}
+          </p>
+          {group.items.map((item) => {
+            const Icon = iconMap[item.icon] || LayoutDashboard;
+            const active =
+              pathname === item.href ||
+              (item.href !== "/teacher/dashboard" &&
+                item.href !== "/student/dashboard" &&
+                pathname.startsWith(`${item.href}/`));
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onNavigate}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all",
+                  active
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="truncate">{item.title}</span>
+              </Link>
+            );
+          })}
+        </div>
+      ))}
     </nav>
   );
 }
@@ -119,25 +139,50 @@ export function DashboardShell({
   const profileHref =
     user.role === "STUDENT" ? "/student/profile" : "/teacher/settings";
 
+  const activeTitle =
+    navItems.find(
+      (item) =>
+        pathname === item.href ||
+        (item.href !== "/teacher/dashboard" &&
+          item.href !== "/student/dashboard" &&
+          pathname.startsWith(`${item.href}/`))
+    )?.title || portalLabel;
+
   return (
     <div className="flex min-h-screen bg-background">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold">{siteConfig.shortName}</p>
-            <p className="truncate text-xs text-muted-foreground">
-              {portalLabel}
-            </p>
-          </div>
+          <Link href="/" className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-700 text-primary-foreground shadow-sm">
+              <GraduationCap className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold tracking-tight">
+                {siteConfig.shortName}
+              </p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {portalLabel}
+              </p>
+            </div>
+          </Link>
         </div>
+
         <SidebarNav navItems={navItems} pathname={pathname} />
-        <div className="border-t border-border p-3">
+
+        <div className="border-t border-border p-3 space-y-2">
+          <div className="flex items-center gap-2.5 rounded-lg bg-muted/50 px-2.5 py-2">
+            <Avatar src={user.image} name={user.name} className="h-8 w-8" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold">{user.name}</p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {user.email}
+              </p>
+            </div>
+          </div>
           <Button
             variant="ghost"
+            size="sm"
             className="w-full justify-start text-muted-foreground hover:text-destructive"
             onClick={() => signOut({ callbackUrl: "/login" })}
           >
@@ -150,7 +195,7 @@ export function DashboardShell({
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card/90 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -187,8 +232,14 @@ export function DashboardShell({
               </SheetContent>
             </Sheet>
 
-            <div className="hidden sm:flex items-center gap-2">
-              <Badge variant="outline">{portalLabel}</Badge>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Badge variant="outline" className="hidden sm:inline-flex">
+                {portalLabel}
+              </Badge>
+              <span className="hidden md:inline text-muted-foreground">/</span>
+              <span className="truncate text-sm font-semibold">
+                {activeTitle}
+              </span>
             </div>
           </div>
 
@@ -251,7 +302,9 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-7xl">
+          {children}
+        </main>
       </div>
     </div>
   );

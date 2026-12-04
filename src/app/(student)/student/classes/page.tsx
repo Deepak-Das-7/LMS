@@ -34,6 +34,7 @@ export default async function StudentClassesPage() {
       _id: { toString(): string };
       name: string;
       description: string;
+      thumbnail?: string;
       status: string;
     } | null)
     .filter((c): c is NonNullable<typeof c> => Boolean(c && c.status === ENTITY_STATUS.ACTIVE));
@@ -67,7 +68,18 @@ export default async function StudentClassesPage() {
           {activeClasses.map((cls) => {
             const subCount = countMap.get(cls._id.toString()) ?? 0;
             return (
-              <Card key={cls._id.toString()} className="flex flex-col justify-between">
+              <Card
+                key={cls._id.toString()}
+                className="flex flex-col justify-between overflow-hidden transition-all hover:shadow-md"
+              >
+                {cls.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/api/uploads?key=${encodeURIComponent(cls.thumbnail)}`}
+                    alt={cls.name}
+                    className="h-36 w-full object-cover border-b border-border"
+                  />
+                ) : null}
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">

@@ -114,18 +114,22 @@ export default async function TeacherDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
+      <div className="rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/40 to-card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <Badge variant="secondary">Teacher Control Center</Badge>
+          <h1 className="text-2xl font-bold tracking-tight pt-1">
             Welcome back, {user.name}
           </h1>
           <p className="text-sm text-muted-foreground">
             Manage your classes, curriculum content, students, and online tests.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 shrink-0">
           <Button variant="outline" asChild>
             <Link href="/teacher/classes">Manage Classes</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link href="/teacher/notes">Upload Notes</Link>
           </Button>
           <Button asChild>
             <Link href="/teacher/tests">Create Test</Link>

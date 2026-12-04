@@ -48,6 +48,7 @@ interface RefDoc {
   name?: string;
   title?: string;
   classId?: RefDoc | string;
+  subjectId?: RefDoc | string;
 }
 
 interface QuestionSummary {
@@ -57,6 +58,7 @@ interface QuestionSummary {
   marks: number;
   difficulty: string;
   subjectId: RefDoc | string;
+  chapterId?: RefDoc | string;
 }
 
 interface TestItem {
@@ -66,6 +68,7 @@ interface TestItem {
   instructions: string;
   classId: RefDoc | string;
   subjectId: RefDoc | string;
+  chapterIds?: Array<RefDoc | string>;
   questionIds: string[];
   questionCount: number;
   totalMarks: number;
@@ -91,6 +94,7 @@ function toLocalDateTimeInput(date: Date): string {
 export function TestsManager() {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
+  const [chapters, setChapters] = useState<RefDoc[]>([]);
   const [questionsPool, setQuestionsPool] = useState<QuestionSummary[]>([]);
 
   const [items, setItems] = useState<TestItem[]>([]);
@@ -114,6 +118,8 @@ export function TestsManager() {
   );
   const [classId, setClassId] = useState("");
   const [subjectId, setSubjectId] = useState("");
+  const [selectedChapterIds, setSelectedChapterIds] = useState<string[]>([]);
+  const [questionChapterFilter, setQuestionChapterFilter] = useState("");
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
   const [passingMarks, setPassingMarks] = useState("0");
   const [durationMinutes, setDurationMinutes] = useState("30");
@@ -147,11 +153,13 @@ export function TestsManager() {
     Promise.all([
       fetch("/api/classes?limit=100").then((r) => r.json()),
       fetch("/api/subjects?limit=100").then((r) => r.json()),
+      fetch("/api/chapters?limit=200").then((r) => r.json()),
       fetch("/api/questions?limit=100").then((r) => r.json()),
     ])
-      .then(([c, s, q]) => {
+      .then(([c, s, ch, q]) => {
         if (c.success) setClasses(c.data);
         if (s.success) setSubjects(s.data);
+        if (ch.success) setChapters(ch.data);
         if (q.success) setQuestionsPool(q.data);
       })
       .catch(() => {});
@@ -202,6 +210,8 @@ export function TestsManager() {
         return cid === firstClass;
       })?._id || "";
     setSubjectId(firstSub);
+    setSelectedChapterIds([]);
+    setQuestionChapterFilter("");
     setSelectedQuestionIds([]);
     setPassingMarks("0");
     setDurationMinutes("30");
@@ -227,6 +237,10 @@ export function TestsManager() {
     setSubjectId(
       typeof item.subjectId === "object" ? item.subjectId._id : item.subjectId
     );
+    setSelectedChapterIds(
+      (item.chapterIds || []).map((c) => (typeof c === "object" ? c._id : c))
+    );
+    setQuestionChapterFilter("");
     setSelectedQuestionIds(item.questionIds || []);
     setPassingMarks(String(item.passingMarks));
     setDurationMinutes(String(item.durationMinutes));
@@ -260,9 +274,29 @@ export function TestsManager() {
     );
   }
 
+  function toggleChapterTag(chId: string) {
+    setSelectedChapterIds((prev) =>
+      prev.includes(chId) ? prev.filter((id) => id !== chId) : [...prev, chId]
+    );
+  }
+
+  const subjectChapters = chapters.filter((ch) => {
+    const sid =
+      typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+    return subjectId && sid === subjectId;
+  });
+
   const subjectQuestions = questionsPool.filter((q) => {
     const sid = typeof q.subjectId === "object" ? q.subjectId._id : q.subjectId;
-    return !subjectId || sid === subjectId;
+    if (subjectId && sid !== subjectId) return false;
+    if (questionChapterFilter) {
+      const chid =
+        q.chapterId && typeof q.chapterId === "object"
+          ? q.chapterId._id
+          : q.chapterId;
+      return chid === questionChapterFilter;
+    }
+    return true;
   });
 
   const computedTotalMarks = questionsPool
@@ -290,6 +324,7 @@ export function TestsManager() {
           instructions: instructions.trim(),
           classId,
           subjectId,
+          chapterIds: selectedChapterIds,
           questionIds: selectedQuestionIds,
           passingMarks: Number(passingMarks) || 0,
           durationMinutes: Number(durationMinutes) || 30,
@@ -711,12 +746,51 @@ export function TestsManager() {
               </div>
             </div>
 
+            {subjectChapters.length > 0 ? (
+              <div className="space-y-2">
+                <Label>Chapters Covered (optional)</Label>
+                <div className="flex flex-wrap gap-2">
+                  {subjectChapters.map((ch) => {
+                    const checked = selectedChapterIds.includes(ch._id);
+                    return (
+                      <button
+                        key={ch._id}
+                        type="button"
+                        onClick={() => toggleChapterTag(ch._id)}
+                        className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                          checked
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-background hover:bg-secondary"
+                        }`}
+                      >
+                        {ch.title}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label>
                   Select Questions ({selectedQuestionIds.length} selected · Total{" "}
                   {computedTotalMarks} marks)
                 </Label>
+                {subjectChapters.length > 0 ? (
+                  <select
+                    value={questionChapterFilter}
+                    onChange={(e) => setQuestionChapterFilter(e.target.value)}
+                    className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+                  >
+                    <option value="">Filter by chapter (All)</option>
+                    {subjectChapters.map((ch) => (
+                      <option key={ch._id} value={ch._id}>
+                        {ch.title}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
               </div>
               <div className="max-h-52 overflow-y-auto rounded-lg border border-border p-2 space-y-1.5">
                 {subjectQuestions.length === 0 ? (

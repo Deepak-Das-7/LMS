@@ -40,6 +40,7 @@ interface StudentNote {
   description: string;
   type: "PDF" | "HTML";
   htmlContent?: string;
+  thumbnail?: string;
   allowDownload: boolean;
   isCompleted?: boolean;
   classId: RefDoc | string;
@@ -235,7 +236,18 @@ export function StudentNotesBrowser() {
             const chName =
               typeof note.chapterId === "object" ? note.chapterId?.title : "";
             return (
-              <Card key={note._id} className="flex flex-col justify-between">
+              <Card
+                key={note._id}
+                className="flex flex-col justify-between overflow-hidden transition-all hover:shadow-md"
+              >
+                {note.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/api/uploads?key=${encodeURIComponent(note.thumbnail)}`}
+                    alt={note.title}
+                    className="h-32 w-full object-cover border-b border-border"
+                  />
+                ) : null}
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="outline">{note.type}</Badge>

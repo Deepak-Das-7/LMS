@@ -36,6 +36,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { PaginationControls } from "@/components/common/pagination-controls";
+import {
+  FileUploadField,
+  type UploadedFileValue,
+} from "@/components/common/file-upload-field";
 import { ENTITY_STATUS } from "@/constants/roles";
 import type { PaginationMeta } from "@/types";
 
@@ -44,6 +48,7 @@ interface ClassItem {
   name: string;
   slug: string;
   description: string;
+  thumbnail?: string;
   status: "ACTIVE" | "INACTIVE";
   order: number;
   subjectCount: number;
@@ -69,6 +74,9 @@ export function ClassesManager() {
   const [description, setDescription] = useState("");
   const [order, setOrder] = useState("1");
   const [status, setStatus] = useState<"ACTIVE" | "INACTIVE">("ACTIVE");
+  const [thumbnailFile, setThumbnailFile] = useState<UploadedFileValue | null>(
+    null
+  );
   const [saving, setSaving] = useState(false);
 
   const [deleteTarget, setDeleteTarget] = useState<ClassItem | null>(null);
@@ -112,6 +120,7 @@ export function ClassesManager() {
     setDescription("");
     setOrder(String(meta.total + 1));
     setStatus(ENTITY_STATUS.ACTIVE);
+    setThumbnailFile(null);
     setDialogOpen(true);
   }
 
@@ -121,6 +130,16 @@ export function ClassesManager() {
     setDescription(item.description || "");
     setOrder(String(item.order ?? 0));
     setStatus(item.status);
+    setThumbnailFile(
+      item.thumbnail
+        ? {
+            fileKey: item.thumbnail,
+            fileName: "class-thumbnail",
+            fileSize: 0,
+            mimeType: "image/jpeg",
+          }
+        : null
+    );
     setDialogOpen(true);
   }
 
@@ -142,6 +161,7 @@ export function ClassesManager() {
         body: JSON.stringify({
           name: name.trim(),
           description: description.trim(),
+          thumbnail: thumbnailFile?.fileKey || "",
           order: Number(order) || 0,
           status,
         }),
@@ -366,6 +386,13 @@ export function ClassesManager() {
                 onChange={(e) => setDescription(e.target.value)}
               />
             </div>
+            <FileUploadField
+              label="Class Thumbnail (optional)"
+              category="thumbnails"
+              accept="image/jpeg,image/png,image/webp"
+              value={thumbnailFile}
+              onUploaded={setThumbnailFile}
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="cls-order">Display Order</Label>

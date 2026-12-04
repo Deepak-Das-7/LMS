@@ -84,7 +84,18 @@ export default async function StudentClassDetailPage(props: {
           {subjects.map((sub) => {
             const chCount = chMap.get(sub._id.toString()) ?? 0;
             return (
-              <Card key={sub._id.toString()} className="flex flex-col justify-between">
+              <Card
+                key={sub._id.toString()}
+                className="flex flex-col justify-between overflow-hidden transition-all hover:shadow-md"
+              >
+                {sub.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/api/uploads?key=${encodeURIComponent(sub.thumbnail)}`}
+                    alt={sub.name}
+                    className="h-32 w-full object-cover border-b border-border"
+                  />
+                ) : null}
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">

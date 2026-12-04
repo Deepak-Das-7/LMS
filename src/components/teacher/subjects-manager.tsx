@@ -29,6 +29,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { PaginationControls } from "@/components/common/pagination-controls";
+import {
+  FileUploadField,
+  type UploadedFileValue,
+} from "@/components/common/file-upload-field";
 import { ENTITY_STATUS } from "@/constants/roles";
 import type { PaginationMeta } from "@/types";
 
@@ -41,6 +45,7 @@ interface SubjectItem {
   _id: string;
   name: string;
   description: string;
+  thumbnail?: string;
   status: "ACTIVE" | "INACTIVE";
   order: number;
   classId: ClassRef | string;
@@ -68,6 +73,9 @@ export function SubjectsManager() {
   const [classId, setClassId] = useState("");
   const [order, setOrder] = useState("1");
   const [status, setStatus] = useState<"ACTIVE" | "INACTIVE">("ACTIVE");
+  const [thumbnailFile, setThumbnailFile] = useState<UploadedFileValue | null>(
+    null
+  );
   const [saving, setSaving] = useState(false);
 
   const [deleteTarget, setDeleteTarget] = useState<SubjectItem | null>(null);
@@ -121,6 +129,7 @@ export function SubjectsManager() {
     setClassId(classFilter || classes[0]?._id || "");
     setOrder("1");
     setStatus(ENTITY_STATUS.ACTIVE);
+    setThumbnailFile(null);
     setDialogOpen(true);
   }
 
@@ -133,6 +142,16 @@ export function SubjectsManager() {
     setClassId(cid);
     setOrder(String(item.order ?? 1));
     setStatus(item.status);
+    setThumbnailFile(
+      item.thumbnail
+        ? {
+            fileKey: item.thumbnail,
+            fileName: "subject-thumbnail",
+            fileSize: 0,
+            mimeType: "image/jpeg",
+          }
+        : null
+    );
     setDialogOpen(true);
   }
 
@@ -153,6 +172,7 @@ export function SubjectsManager() {
         body: JSON.stringify({
           name: name.trim(),
           description: description.trim(),
+          thumbnail: thumbnailFile?.fileKey || "",
           classId,
           order: Number(order) || 0,
           status,
@@ -408,6 +428,13 @@ export function SubjectsManager() {
                 onChange={(e) => setDescription(e.target.value)}
               />
             </div>
+            <FileUploadField
+              label="Subject Thumbnail (optional)"
+              category="thumbnails"
+              accept="image/jpeg,image/png,image/webp"
+              value={thumbnailFile}
+              onUploaded={setThumbnailFile}
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="sub-order">Order</Label>

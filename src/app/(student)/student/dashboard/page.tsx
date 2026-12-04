@@ -130,21 +130,26 @@ export default async function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Welcome, {user.name}
+      <div className="rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/40 to-card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          {user.enrollmentNumber ? (
+            <Badge variant="secondary" className="font-mono">
+              Enrollment #{user.enrollmentNumber}
+            </Badge>
+          ) : null}
+          <h1 className="text-2xl font-bold tracking-tight pt-1">
+            Welcome back, {user.name}
           </h1>
           <p className="text-sm text-muted-foreground">
-            {user.enrollmentNumber
-              ? `Enrollment #${user.enrollmentNumber} · `
-              : ""}
-            Track your classes, materials, and upcoming online tests.
+            Track your enrolled classes, study materials, and upcoming online tests.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 shrink-0">
           <Button variant="outline" asChild>
-            <Link href="/student/classes">My Classes</Link>
+            <Link href="/student/subjects">My Subjects</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link href="/student/progress">Learning Progress</Link>
           </Button>
           <Button asChild>
             <Link href="/student/tests">Attempt Tests</Link>
