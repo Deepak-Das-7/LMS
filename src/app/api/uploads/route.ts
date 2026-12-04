@@ -1,7 +1,6 @@
-import { NextResponse } from "next/server";
-import { requireAuth, requireRole } from "@/lib/auth/rbac";
+import { requireRole } from "@/lib/auth/rbac";
 import {
-  storageProvider,
+  saveUploadedFile,
   validateUploadedFile,
   type UploadCategory,
 } from "@/lib/storage";
@@ -39,58 +38,13 @@ export async function POST(request: Request) {
       category === "notes" || category === "books" ? "pdf" : "image";
     validateUploadedFile(file, buffer, kind);
 
-    const stored = await storageProvider.saveFile(buffer, {
+    const stored = await saveUploadedFile(buffer, {
       category,
       originalName: file.name,
       mimeType: file.type,
     });
 
     return created(stored, "File uploaded successfully");
-  } catch (error) {
-    return handleApiError(error);
-  }
-}
-
-/**
- * Serves safe non-sensitive uploaded images (thumbnails, book covers, question images)
- * to authenticated users.
- */
-export async function GET(request: Request) {
-  try {
-    await requireAuth();
-    const { searchParams } = new URL(request.url);
-    const key = searchParams.get("key") || "";
-
-    if (
-      !key.startsWith("thumbnails/") &&
-      !key.startsWith("questions/")
-    ) {
-      return fail("Invalid image key", 403);
-    }
-
-    const exists = await storageProvider.exists(key);
-    if (!exists) {
-      return fail("File not found", 404);
-    }
-
-    const buffer = await storageProvider.readFile(key);
-    const ext = key.split(".").pop()?.toLowerCase();
-    const mime =
-      ext === "png"
-        ? "image/png"
-        : ext === "webp"
-          ? "image/webp"
-          : "image/jpeg";
-
-    return new NextResponse(new Uint8Array(buffer), {
-      status: 200,
-      headers: {
-        "Content-Type": mime,
-        "Content-Disposition": "inline",
-        "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "private, max-age=3600",
-      },
-    });
   } catch (error) {
     return handleApiError(error);
   }

@@ -1,3 +1,16 @@
+import { User } from "./User";
+import { ClassModel } from "./Class";
+import { Subject } from "./Subject";
+import { Chapter } from "./Chapter";
+import { Enrollment } from "./Enrollment";
+import { Note } from "./Note";
+import { Video } from "./Video";
+import { Book } from "./Book";
+import { Question } from "./Question";
+import { Test } from "./Test";
+import { TestAttempt } from "./TestAttempt";
+import { Notification } from "./Notification";
+
 export { User, type IUser } from "./User";
 export { ClassModel, type IClass } from "./Class";
 export { Subject, type ISubject } from "./Subject";
@@ -10,3 +23,21 @@ export { Question, type IQuestion, type IQuestionOption } from "./Question";
 export { Test, type ITest } from "./Test";
 export { TestAttempt, type ITestAttempt, type IAttemptAnswer } from "./TestAttempt";
 export { Notification, type INotification } from "./Notification";
+
+/** Ensures all Mongoose schemas are registered in the current server bundle before .populate() runs. */
+export function ensureModelsRegistered() {
+  return {
+    User,
+    ClassModel,
+    Subject,
+    Chapter,
+    Enrollment,
+    Note,
+    Video,
+    Book,
+    Question,
+    Test,
+    TestAttempt,
+    Notification,
+  };
+}

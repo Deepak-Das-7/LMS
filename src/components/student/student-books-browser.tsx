@@ -198,7 +198,7 @@ export function StudentBooksBrowser() {
                   {book.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`/api/uploads?key=${encodeURIComponent(book.coverImage)}`}
+                      src={book.coverImage}
                       alt={book.title}
                       className="h-40 w-full rounded-lg object-cover border border-border"
                     />

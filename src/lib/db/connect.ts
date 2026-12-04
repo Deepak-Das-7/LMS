@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { env } from "@/config/env";
+import { ensureModelsRegistered } from "@/models";
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -18,6 +19,8 @@ const cached: MongooseCache = globalForMongoose.__mongooseCache ?? {
 globalForMongoose.__mongooseCache = cached;
 
 export async function connectDB(): Promise<typeof mongoose> {
+  ensureModelsRegistered();
+
   if (cached.conn) {
     return cached.conn;
   }

@@ -114,7 +114,7 @@ export default async function TeacherDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/40 to-card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-border bg-linear-to-r from-primary/10 via-accent/40 to-card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <Badge variant="secondary">Teacher Control Center</Badge>
           <h1 className="text-2xl font-bold tracking-tight pt-1">

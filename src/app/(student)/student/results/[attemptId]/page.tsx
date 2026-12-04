@@ -147,27 +147,27 @@ export default async function StudentResultDetailPage(props: {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-5">
-            <div className="rounded-lg border border-border p-3 text-center">
+            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
               <p className="text-xs text-muted-foreground">Total Qs</p>
               <p className="text-lg font-bold">{attempt.totalQuestions}</p>
             </div>
-            <div className="rounded-lg border border-border p-3 text-center">
+            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
               <p className="text-xs text-muted-foreground">Attempted</p>
               <p className="text-lg font-bold">{attempt.attemptedCount}</p>
             </div>
-            <div className="rounded-lg border border-border p-3 text-center">
+            <div className="rounded-2xl bg-emerald-500/10 p-3.5 text-center">
               <p className="text-xs text-emerald-600">Correct</p>
               <p className="text-lg font-bold text-emerald-600">
                 {attempt.correctCount}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-3 text-center">
+            <div className="rounded-2xl bg-destructive/10 p-3.5 text-center">
               <p className="text-xs text-destructive">Incorrect</p>
               <p className="text-lg font-bold text-destructive">
                 {attempt.incorrectCount}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-3 text-center">
+            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
               <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
                 <Clock className="h-3 w-3" />
                 Time

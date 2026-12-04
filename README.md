@@ -16,7 +16,7 @@ A full-stack, responsive Learning Management System built with **Next.js 16 (App
 - **Subject Management (`/teacher/subjects`)**: Assign subjects to classes and manage active status
 - **Chapter Management (`/teacher/chapters`)**: Create chapters, reorder sequence, and toggle publish status
 - **Student Management (`/teacher/students`)**: Search/filter students, activate/deactivate accounts, assign/remove class enrollments, and view detailed student profiles & test history
-- **Notes Management (`/teacher/notes`)**: Upload PDF notes (stored via configurable `StorageProvider` outside `public/`) or author sanitized HTML notes, preview PDFs, and toggle download permissions
+- **Notes Management (`/teacher/notes`)**: Upload PDF notes (stored securely in Filebase S3) or author sanitized HTML notes, preview PDFs, and toggle download permissions
 - **Video Lecture Management (`/teacher/videos`)**: Add YouTube links with automatic video ID validation, thumbnails, sequence ordering, and embed preview
 - **Books Management (`/teacher/books`)**: Upload textbook PDFs and covers with copyright restriction (`Read Only` vs `Downloadable`)
 - **Question Bank (`/teacher/questions`)**: Create MCQs, True/False, and Multiple Select questions with optional images, marks, negative marks, and explanations
@@ -57,8 +57,15 @@ AUTH_SECRET=replace-with-a-secure-random-32-char-secret
 AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 
-STORAGE_PROVIDER=local
-UPLOAD_DIR=./storage/uploads
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+FILEBASE_BUCKET=your_filebase_bucket
+FILEBASE_ACCESS_KEY=your_filebase_access_key
+FILEBASE_SECRET_KEY=your_filebase_secret_key
+FILEBASE_ENDPOINT=https://s3.filebase.io
+
 MAX_PDF_SIZE_MB=25
 MAX_IMAGE_SIZE_MB=5
 ```
@@ -105,5 +112,5 @@ MAX_IMAGE_SIZE_MB=5
 ## Deployment Notes
 
 - Set `MONGODB_URI`, `AUTH_SECRET` (generated via `npx auth secret` or `openssl rand -base64 32`), `AUTH_URL`, and `NEXT_PUBLIC_APP_URL` in your hosting environment.
-- Ensure persistent volume storage for `UPLOAD_DIR` or implement a cloud `StorageProvider` adapter (S3/R2/GCS) in `src/lib/storage/index.ts`.
+- Set `MONGODB_URI`, `AUTH_SECRET` (generated via `npx auth secret` or `openssl rand -base64 32`), `AUTH_URL`, `NEXT_PUBLIC_APP_URL`, Cloudinary (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`), and Filebase (`FILEBASE_BUCKET`, `FILEBASE_ACCESS_KEY`, `FILEBASE_SECRET_KEY`, `FILEBASE_ENDPOINT`) in your hosting environment.
 - Ensure Node.js 20.9+ runtime (Next.js 16 `proxy.ts` runs on the Node.js runtime).

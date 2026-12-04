@@ -368,9 +368,7 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                   {currentQuestion.questionImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`/api/uploads?key=${encodeURIComponent(
-                        currentQuestion.questionImage
-                      )}`}
+                      src={currentQuestion.questionImage}
                       alt="Question visual"
                       className="max-h-64 rounded-lg border border-border"
                     />

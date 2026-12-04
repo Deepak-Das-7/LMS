@@ -12,7 +12,7 @@ import { Question } from "@/models/Question";
 import { Test } from "@/models/Test";
 import { TestAttempt } from "@/models/TestAttempt";
 import { Notification } from "@/models/Notification";
-import { storageProvider } from "@/lib/storage";
+import { pdfFileExists, saveUploadedFile } from "@/lib/storage";
 import { slugify } from "@/lib/utils/slug";
 import {
   ATTEMPT_STATUS,
@@ -75,11 +75,26 @@ async function ensurePdfFile(
   lines: string[]
 ) {
   const buffer = buildSamplePdf(title, lines);
-  return storageProvider.saveFile(buffer, {
-    category,
-    originalName: fileName,
-    mimeType: "application/pdf",
-  });
+  try {
+    const meta = await saveUploadedFile(buffer, {
+      category,
+      originalName: fileName,
+      mimeType: "application/pdf",
+    });
+    return { ...meta, uploaded: true };
+  } catch (error) {
+    console.warn(
+      `[seed] Could not upload ${fileName} to Filebase (check FILEBASE_* env vars); recording fallback metadata.`,
+      error instanceof Error ? error.message : error
+    );
+    return {
+      fileKey: `${category}/${fileName}`,
+      fileName,
+      mimeType: "application/pdf",
+      fileSize: buffer.length,
+      uploaded: false,
+    };
+  }
 }
 
 interface CurriculumSeedSpec {
@@ -1165,7 +1180,13 @@ async function seed() {
     if (!ch) continue;
     const existing = await Note.findOne({ chapterId: ch._id, title: pn.title });
     if (!existing) {
-      const stored = await ensurePdfFile("notes", pn.fileName, pn.title, pn.lines);
+      const { uploaded: _uploaded, ...stored } = await ensurePdfFile(
+        "notes",
+        pn.fileName,
+        pn.title,
+        pn.lines
+      );
+      void _uploaded;
       const doc = await Note.create({
         title: pn.title,
         description: pn.description,
@@ -1180,6 +1201,18 @@ async function seed() {
       });
       createdNoteIds.push(doc._id);
     } else {
+      if (!existing.fileKey || !(await pdfFileExists(existing.fileKey))) {
+        const { uploaded, ...stored } = await ensurePdfFile(
+          "notes",
+          pn.fileName,
+          pn.title,
+          pn.lines
+        );
+        if (uploaded) {
+          existing.set(stored);
+          await existing.save();
+        }
+      }
       createdNoteIds.push(existing._id);
     }
   }
@@ -1393,7 +1426,13 @@ async function seed() {
     if (!sub) continue;
     const exists = await Book.findOne({ classId: sub.classId, title: b.title });
     if (!exists) {
-      const stored = await ensurePdfFile("books", b.fileName, b.title, b.lines);
+      const { uploaded: _uploaded, ...stored } = await ensurePdfFile(
+        "books",
+        b.fileName,
+        b.title,
+        b.lines
+      );
+      void _uploaded;
       await Book.create({
         title: b.title,
         author: b.author,
@@ -1408,6 +1447,17 @@ async function seed() {
         isPublished: true,
         createdBy: teacher._id,
       });
+    } else if (!exists.fileKey || !(await pdfFileExists(exists.fileKey))) {
+      const { uploaded, ...stored } = await ensurePdfFile(
+        "books",
+        b.fileName,
+        b.title,
+        b.lines
+      );
+      if (uploaded) {
+        exists.set(stored);
+        await exists.save();
+      }
     }
   }
 

@@ -1,6 +1,4 @@
-import { Suspense } from "react";
 import { RegisterForm } from "@/components/forms/register-form";
-import { Skeleton } from "@/components/ui/skeleton";
 import { connectDB } from "@/lib/db/connect";
 import { ClassModel } from "@/models/Class";
 import { ENTITY_STATUS } from "@/constants/roles";
@@ -11,7 +9,12 @@ export const metadata = {
   title: "Student Registration",
 };
 
-export default async function RegisterPage() {
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ classId?: string }>;
+}) {
+  const { classId } = await searchParams;
   let classes: Array<{ _id: string; name: string }> = [];
 
   try {
@@ -25,9 +28,5 @@ export default async function RegisterPage() {
     classes = [];
   }
 
-  return (
-    <Suspense fallback={<Skeleton className="h-[520px] w-full max-w-md rounded-xl" />}>
-      <RegisterForm classes={classes} />
-    </Suspense>
-  );
+  return <RegisterForm classes={classes} initialClassId={classId || ""} />;
 }

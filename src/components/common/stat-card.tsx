@@ -11,13 +11,10 @@ interface StatCardProps {
 }
 
 const toneClasses: Record<NonNullable<StatCardProps["tone"]>, string> = {
-  primary: "bg-primary/10 text-primary ring-1 ring-primary/20",
-  emerald:
-    "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/20",
-  amber:
-    "bg-amber-500/10 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/20",
-  violet:
-    "bg-violet-500/10 text-violet-600 dark:text-violet-400 ring-1 ring-violet-500/20",
+  primary: "bg-primary/10 text-primary",
+  emerald: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+  amber: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+  violet: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
 };
 
 export function StatCard({
@@ -28,7 +25,7 @@ export function StatCard({
   tone = "primary",
 }: StatCardProps) {
   return (
-    <Card className="transition-all hover:shadow-md hover:border-primary/30">
+    <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <CardContent className="flex items-center justify-between p-5">
         <div className="space-y-1">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -41,7 +38,7 @@ export function StatCard({
         </div>
         <div
           className={cn(
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
+            "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
             toneClasses[tone]
           )}
         >

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: lms-mvp
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: AUTH_URL
+        sync: false
+    # Optional: Uncomment if you want a persistent disk on a paid Render plan
+    # for ./storage/uploads (note: Render disks typically require a single instance
+    # and plan tier support; S3/R2 is recommended for multi-instance scale).
+    # disk:
+    #   name: lms-storage
+    #   mountPath: /opt/render/project/src/storage/uploads
+    #   sizeGB: 10

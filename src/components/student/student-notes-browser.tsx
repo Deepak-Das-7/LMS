@@ -232,7 +232,7 @@ export function StudentNotesBrowser() {
                 {note.thumbnail ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={`/api/uploads?key=${encodeURIComponent(note.thumbnail)}`}
+                    src={note.thumbnail}
                     alt={note.title}
                     className="h-32 w-full object-cover border-b border-border"
                   />

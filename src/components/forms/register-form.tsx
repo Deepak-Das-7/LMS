@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
@@ -26,10 +26,14 @@ interface ClassOption {
   name: string;
 }
 
-export function RegisterForm({ classes }: { classes: ClassOption[] }) {
+export function RegisterForm({
+  classes,
+  initialClassId = "",
+}: {
+  classes: ClassOption[];
+  initialClassId?: string;
+}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const initialClassId = searchParams.get("classId") || "";
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
