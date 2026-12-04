@@ -64,8 +64,11 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
   const [submitting, setSubmitting] = useState(false);
 
   const answersRef = useRef(answersMap);
-  answersRef.current = answersMap;
   const autoSubmittedRef = useRef(false);
+
+  useEffect(() => {
+    answersRef.current = answersMap;
+  }, [answersMap]);
 
   const serializeAnswers = useCallback((map: Record<string, AnswerState>) => {
     return Object.entries(map).map(([questionId, state]) => ({
@@ -177,8 +180,8 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
   // Debounced autosave whenever answersMap changes
   useEffect(() => {
     if (!attemptId || loading) return;
-    setSavingStatus("saving");
     const timer = setTimeout(async () => {
+      setSavingStatus("saving");
       try {
         const res = await fetch(`/api/attempts/${attemptId}`, {
           method: "PATCH",

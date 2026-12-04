@@ -20,26 +20,25 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!isValidObjectId(attemptId)) return fail("Invalid attempt ID", 400);
 
     await connectDB();
-    let attempt = await TestAttempt.findById(attemptId);
-    if (!attempt) return fail("Attempt not found", 404);
+    const attemptDoc = await TestAttempt.findById(attemptId);
+    if (!attemptDoc) return fail("Attempt not found", 404);
 
     if (
       user.role === ROLES.STUDENT &&
-      attempt.studentId.toString() !== user.id
+      attemptDoc.studentId.toString() !== user.id
     ) {
       return fail("Forbidden", 403);
     }
 
     // Auto-submit if expired while in progress
-    if (
-      attempt.status === ATTEMPT_STATUS.IN_PROGRESS &&
-      new Date() >= attempt.expiresAt
-    ) {
-      attempt = await finalizeAndScoreAttempt(
-        attempt,
-        ATTEMPT_STATUS.AUTO_SUBMITTED
-      );
-    }
+    const attempt =
+      attemptDoc.status === ATTEMPT_STATUS.IN_PROGRESS &&
+      new Date() >= attemptDoc.expiresAt
+        ? await finalizeAndScoreAttempt(
+            attemptDoc,
+            ATTEMPT_STATUS.AUTO_SUBMITTED
+          )
+        : attemptDoc;
 
     const test = await Test.findById(attempt.testId)
       .populate("classId", "name")

@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 import { Test, type ITest } from "@/models/Test";
 import { Question, type IQuestion } from "@/models/Question";
 import {
-  TestAttempt,
   type IAttemptAnswer,
   type ITestAttempt,
 } from "@/models/TestAttempt";

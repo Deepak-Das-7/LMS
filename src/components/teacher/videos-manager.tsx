@@ -123,7 +123,10 @@ export function VideosManager() {
   }, [page, search, classFilter]);
 
   useEffect(() => {
-    void fetchVideos();
+    const timer = setTimeout(() => {
+      void fetchVideos();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchVideos]);
 
   function openCreate() {

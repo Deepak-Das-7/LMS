@@ -129,7 +129,10 @@ export function ChaptersManager() {
   }, [page, search, classFilter, subjectFilter]);
 
   useEffect(() => {
-    void fetchChapters();
+    const timer = setTimeout(() => {
+      void fetchChapters();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchChapters]);
 
   function openCreate() {

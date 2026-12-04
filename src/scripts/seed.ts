@@ -40,7 +40,7 @@ async function seed() {
       role: ROLES.ADMIN,
       status: USER_STATUS.ACTIVE,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const teacher = await User.findOneAndUpdate(
@@ -52,7 +52,7 @@ async function seed() {
       role: ROLES.TEACHER,
       status: USER_STATUS.ACTIVE,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const student = await User.findOneAndUpdate(
@@ -66,7 +66,7 @@ async function seed() {
       enrollmentNumber: "STU260001",
       phone: "+91 9876543210",
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const class10 = await ClassModel.findOneAndUpdate(
@@ -80,7 +80,7 @@ async function seed() {
       order: 1,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const class12 = await ClassModel.findOneAndUpdate(
@@ -94,7 +94,7 @@ async function seed() {
       order: 2,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const math = await Subject.findOneAndUpdate(
@@ -108,7 +108,7 @@ async function seed() {
       order: 1,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const science = await Subject.findOneAndUpdate(
@@ -122,7 +122,7 @@ async function seed() {
       order: 2,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await Subject.findOneAndUpdate(
@@ -136,7 +136,7 @@ async function seed() {
       order: 1,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const chapter1 = await Chapter.findOneAndUpdate(
@@ -150,7 +150,7 @@ async function seed() {
       isPublished: true,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const chapter2 = await Chapter.findOneAndUpdate(
@@ -164,7 +164,7 @@ async function seed() {
       isPublished: true,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await Chapter.findOneAndUpdate(
@@ -178,7 +178,7 @@ async function seed() {
       isPublished: true,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await Enrollment.findOneAndUpdate(
@@ -189,7 +189,7 @@ async function seed() {
       status: ENROLLMENT_STATUS.ACTIVE,
       enrolledBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await Note.findOneAndUpdate(
@@ -207,7 +207,7 @@ async function seed() {
       allowDownload: true,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await Video.findOneAndUpdate(
@@ -226,7 +226,7 @@ async function seed() {
       isPublished: true,
       createdBy: teacher._id,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const existingQCount = await Question.countDocuments({ subjectId: math._id });

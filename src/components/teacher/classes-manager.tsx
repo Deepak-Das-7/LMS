@@ -100,7 +100,10 @@ export function ClassesManager() {
   }, [page, search, statusFilter]);
 
   useEffect(() => {
-    void fetchClasses();
+    const timer = setTimeout(() => {
+      void fetchClasses();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchClasses]);
 
   function openCreate() {

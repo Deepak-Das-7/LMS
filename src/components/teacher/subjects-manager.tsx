@@ -108,7 +108,10 @@ export function SubjectsManager() {
   }, [page, search, classFilter]);
 
   useEffect(() => {
-    void fetchSubjects();
+    const timer = setTimeout(() => {
+      void fetchSubjects();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchSubjects]);
 
   function openCreate() {

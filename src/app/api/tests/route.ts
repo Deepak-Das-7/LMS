@@ -70,7 +70,7 @@ export async function GET(request: Request) {
       Test.countDocuments(filter),
     ]);
 
-    let attemptMap = new Map<string, { completed: number; inProgress: boolean }>();
+    const attemptMap = new Map<string, { completed: number; inProgress: boolean }>();
     if (user.role === ROLES.STUDENT && tests.length > 0) {
       const attempts = await TestAttempt.find({
         studentId: user.id,

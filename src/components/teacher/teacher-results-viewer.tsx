@@ -112,7 +112,10 @@ export function TeacherResultsViewer() {
   }, [page, testFilter]);
 
   useEffect(() => {
-    void fetchResults();
+    const timer = setTimeout(() => {
+      void fetchResults();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchResults]);
 
   async function openReview(row: AttemptRow) {

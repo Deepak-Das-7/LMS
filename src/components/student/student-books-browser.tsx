@@ -90,7 +90,10 @@ export function StudentBooksBrowser() {
   }, [page, search, classFilter, subjectFilter]);
 
   useEffect(() => {
-    void fetchBooks();
+    const timer = setTimeout(() => {
+      void fetchBooks();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchBooks]);
 
   return (

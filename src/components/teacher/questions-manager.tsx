@@ -160,7 +160,10 @@ export function QuestionsManager() {
   }, [page, search, subjectFilter, difficultyFilter]);
 
   useEffect(() => {
-    void fetchQuestions();
+    const timer = setTimeout(() => {
+      void fetchQuestions();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchQuestions]);
 
   function openCreate() {

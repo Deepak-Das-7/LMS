@@ -179,7 +179,10 @@ export function TestsManager() {
   }, [page, search, statusFilter]);
 
   useEffect(() => {
-    void fetchTests();
+    const timer = setTimeout(() => {
+      void fetchTests();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchTests]);
 
   function openCreate() {

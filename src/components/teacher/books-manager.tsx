@@ -140,7 +140,10 @@ export function BooksManager() {
   }, [page, search, classFilter]);
 
   useEffect(() => {
-    void fetchBooks();
+    const timer = setTimeout(() => {
+      void fetchBooks();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchBooks]);
 
   function openCreate() {

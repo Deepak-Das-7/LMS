@@ -100,7 +100,10 @@ export function StudentVideosBrowser() {
   }, [search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
 
   useEffect(() => {
-    void fetchVideos();
+    const timer = setTimeout(() => {
+      void fetchVideos();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchVideos]);
 
   async function toggleCompleted(video: StudentVideo) {

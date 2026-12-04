@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Award, BarChart3, Eye } from "lucide-react";
+import { Award, Eye } from "lucide-react";
 import { format } from "date-fns";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

@@ -26,6 +26,10 @@ import { TestAttempt } from "@/models/TestAttempt";
 import { ATTEMPT_STATUS, ROLES, STAFF_ROLES } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
 import { format } from "date-fns";
+import {
+  TeacherAnalyticsChart,
+  type TeacherTestStat,
+} from "@/components/dashboard/teacher-analytics-chart";
 
 export const metadata = {
   title: "Teacher Dashboard",
@@ -46,6 +50,7 @@ export default async function TeacherDashboardPage() {
     totalTests,
     recentStudents,
     recentAttempts,
+    testAggregations,
   ] = await Promise.all([
     User.countDocuments({ role: ROLES.STUDENT }),
     ClassModel.countDocuments(),
@@ -68,7 +73,44 @@ export default async function TeacherDashboardPage() {
       .populate("studentId", "name email")
       .populate("testId", "title totalMarks")
       .lean(),
+    TestAttempt.aggregate<{
+      _id: string;
+      avgPercentage: number;
+      attempts: number;
+      testDoc?: { title?: string };
+    }>([
+      {
+        $match: {
+          status: {
+            $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED],
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$testId",
+          avgPercentage: { $avg: "$percentage" },
+          attempts: { $sum: 1 },
+        },
+      },
+      {
+        $lookup: {
+          from: "tests",
+          localField: "_id",
+          foreignField: "_id",
+          as: "testDoc",
+        },
+      },
+      { $unwind: { path: "$testDoc", preserveNullAndEmptyArrays: true } },
+      { $limit: 8 },
+    ]),
   ]);
+
+  const chartData: TeacherTestStat[] = testAggregations.map((t) => ({
+    testTitle: t.testDoc?.title || "Test",
+    avgPercentage: Number((t.avgPercentage || 0).toFixed(1)),
+    attempts: t.attempts,
+  }));
 
   return (
     <div className="space-y-6">
@@ -101,6 +143,8 @@ export default async function TeacherDashboardPage() {
         <StatCard title="Books" value={totalBooks} icon={Library} tone="emerald" />
         <StatCard title="Test Series" value={totalTests} icon={ClipboardCheck} tone="amber" />
       </div>
+
+      <TeacherAnalyticsChart data={chartData} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

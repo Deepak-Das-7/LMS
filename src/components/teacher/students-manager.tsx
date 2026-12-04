@@ -112,7 +112,10 @@ export function StudentsManager() {
   }, [page, search, classFilter, statusFilter]);
 
   useEffect(() => {
-    void fetchStudents();
+    const timer = setTimeout(() => {
+      void fetchStudents();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchStudents]);
 
   async function toggleStudentStatus(stu: StudentRow) {

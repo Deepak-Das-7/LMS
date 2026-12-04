@@ -116,7 +116,10 @@ export function StudentNotesBrowser() {
   }, [page, search, classFilter, subjectFilter, chapterFilter, initialNoteId]);
 
   useEffect(() => {
-    void fetchNotes();
+    const timer = setTimeout(() => {
+      void fetchNotes();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchNotes]);
 
   async function toggleCompleted(note: StudentNote) {

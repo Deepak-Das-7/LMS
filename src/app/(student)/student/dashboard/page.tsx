@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Bell,
   BookOpen,
   ClipboardCheck,
   FileText,
@@ -8,6 +7,14 @@ import {
   Library,
   PlayCircle,
 } from "lucide-react";
+import {
+  StudentProgressChart,
+  type StudentScorePoint,
+} from "@/components/dashboard/student-progress-chart";
+import {
+  NotificationsPanel,
+  type NotificationItem,
+} from "@/components/student/notifications-panel";
 import { StatCard } from "@/components/common/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -172,22 +179,50 @@ export default async function StudentDashboardPage() {
         />
       </div>
 
-      {/* Learning Progress */}
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <CardTitle>Overall Learning Progress</CardTitle>
-            <Badge variant="secondary">{progressPercent}% Completed</Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <Progress value={progressPercent} />
-          <p className="text-xs text-muted-foreground">
-            Completed {completedCount} of {totalStudyItems} published notes &amp;
-            video lectures across your enrolled classes.
-          </p>
-        </CardContent>
-      </Card>
+      {/* Learning Progress & Score Trend */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader className="pb-3">
+            <div className="flex items-center justify-between">
+              <CardTitle>Overall Learning Progress</CardTitle>
+              <Badge variant="secondary">{progressPercent}% Completed</Badge>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Progress value={progressPercent} />
+            <p className="text-xs text-muted-foreground">
+              Completed {completedCount} of {totalStudyItems} published notes
+              &amp; video lectures across your enrolled classes.
+            </p>
+            <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
+              <div className="rounded-lg border border-border p-3">
+                <p className="text-muted-foreground">Notes Completed</p>
+                <p className="text-lg font-bold mt-0.5">
+                  {completedNoteIds.size}/{totalNotesCount}
+                </p>
+              </div>
+              <div className="rounded-lg border border-border p-3">
+                <p className="text-muted-foreground">Lectures Watched</p>
+                <p className="text-lg font-bold mt-0.5">
+                  {completedVideoIds.size}/{totalVideosCount}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <StudentProgressChart
+          data={[...recentResults]
+            .reverse()
+            .map((r): StudentScorePoint => {
+              const t = r.testId as unknown as { title?: string } | null;
+              return {
+                label: t?.title || "Test",
+                percentage: Number(r.percentage.toFixed(1)),
+              };
+            })}
+        />
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Recent Notes */}
@@ -364,38 +399,19 @@ export default async function StudentDashboardPage() {
       </div>
 
       {/* Notifications */}
-      <Card id="notifications">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <Bell className="h-4 w-4 text-primary" />
-            Recent Notifications
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {notifications.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-3">
-              No notifications yet.
-            </p>
-          ) : (
-            <div className="divide-y divide-border">
-              {notifications.map((n) => (
-                <div
-                  key={n._id.toString()}
-                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2"
-                >
-                  <div>
-                    <p className="text-sm font-medium">{n.title}</p>
-                    <p className="text-xs text-muted-foreground">{n.message}</p>
-                  </div>
-                  <span className="text-xs text-muted-foreground shrink-0">
-                    {format(new Date(n.createdAt), "MMM d, h:mm a")}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <NotificationsPanel
+        initialItems={notifications.map(
+          (n): NotificationItem => ({
+            _id: n._id.toString(),
+            type: n.type,
+            title: n.title,
+            message: n.message,
+            link: n.link,
+            createdAt: n.createdAt.toISOString(),
+            isRead: (n.readBy || []).some((id) => id.toString() === user.id),
+          })
+        )}
+      />
     </div>
   );
 }

@@ -142,7 +142,10 @@ export function NotesManager() {
   }, [page, search, classFilter, subjectFilter]);
 
   useEffect(() => {
-    void fetchNotes();
+    const timer = setTimeout(() => {
+      void fetchNotes();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchNotes]);
 
   function openCreate() {
