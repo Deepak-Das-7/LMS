@@ -12,7 +12,7 @@ import { Question } from "@/models/Question";
 import { Test } from "@/models/Test";
 import { TestAttempt } from "@/models/TestAttempt";
 import { Notification } from "@/models/Notification";
-import { storageProvider } from "@/lib/storage";
+import { saveUploadedFile } from "@/lib/storage";
 import { slugify } from "@/lib/utils/slug";
 import {
   ATTEMPT_STATUS,
@@ -75,11 +75,24 @@ async function ensurePdfFile(
   lines: string[]
 ) {
   const buffer = buildSamplePdf(title, lines);
-  return storageProvider.saveFile(buffer, {
-    category,
-    originalName: fileName,
-    mimeType: "application/pdf",
-  });
+  try {
+    return await saveUploadedFile(buffer, {
+      category,
+      originalName: fileName,
+      mimeType: "application/pdf",
+    });
+  } catch (error) {
+    console.warn(
+      `[seed] Could not upload ${fileName} to Filebase (check FILEBASE_* env vars); recording fallback metadata.`,
+      error instanceof Error ? error.message : error
+    );
+    return {
+      fileKey: `${category}/${fileName}`,
+      fileName,
+      mimeType: "application/pdf",
+      fileSize: buffer.length,
+    };
+  }
 }
 
 interface CurriculumSeedSpec {

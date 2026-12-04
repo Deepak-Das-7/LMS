@@ -9,6 +9,7 @@ import { STAFF_ROLES } from "@/constants/roles";
 import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
 import { slugify } from "@/lib/utils/slug";
+import { deleteImageFile } from "@/lib/storage";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -47,6 +48,11 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     await connectDB();
 
+    const existing = await ClassModel.findById(id).select("thumbnail").lean();
+    if (!existing) {
+      return fail("Class not found", 404);
+    }
+
     const updateData: Record<string, unknown> = { ...parsed };
     if (parsed.name) {
       const baseSlug = slugify(parsed.name);
@@ -72,6 +78,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       return fail("Class not found", 404);
     }
 
+    if (
+      parsed.thumbnail !== undefined &&
+      existing.thumbnail &&
+      parsed.thumbnail !== existing.thumbnail
+    ) {
+      await deleteImageFile(existing.thumbnail).catch(() => {});
+    }
+
     return ok(updated, "Class updated successfully");
   } catch (error) {
     return handleApiError(error);
@@ -87,7 +101,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
     }
 
     await connectDB();
-    const cls = await ClassModel.findById(id).select("_id").lean();
+    const cls = await ClassModel.findById(id).select("_id thumbnail").lean();
     if (!cls) {
       return fail("Class not found", 404);
     }
@@ -106,6 +120,9 @@ export async function DELETE(_request: Request, context: RouteContext) {
 
     await Chapter.deleteMany({ classId: id });
     await ClassModel.findByIdAndDelete(id);
+    if (cls.thumbnail) {
+      await deleteImageFile(cls.thumbnail).catch(() => {});
+    }
 
     return ok({ id }, "Class deleted successfully");
   } catch (error) {

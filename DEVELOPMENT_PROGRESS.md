@@ -7,7 +7,7 @@
 - **Authentication & RBAC**: Auth.js v5 (`next-auth`) with Credentials provider, `bcryptjs` password hashing, JWT session carrying `id`, `role` (`ADMIN | TEACHER | STUDENT`), and `status`. Server-side route/API guards (`requireAuth`, `requireRole`, `requireEnrollment`) validate permissions on every request.
 - **Validation & API Layer**: Shared Zod schemas (`src/lib/validations/`) used on both client forms (`react-hook-form`) and REST API route handlers (`src/app/api/**`). Standardized JSON responses (`{ success, message, data, errors? }`) and in-memory rate limiting on auth/submission endpoints.
 - **Service Layer**: Domain logic extracted into `src/services/` (academic structure, content management, file storage, test evaluation, analytics, notifications).
-- **File Storage Adapter**: `StorageProvider` interface in `src/lib/storage/` with a `LocalStorageProvider` storing PDFs/images outside `public/` (in `./storage/uploads`) and serving them through authenticated, enrollment-checked API endpoints (`/api/files/[...key]` / resource download routes). Easily swappable for S3/R2 later.
+- **File Storage Adapters**: Cloud storage adapters in `src/lib/storage/`: Cloudinary (`cloudinary.ts`) for images (thumbnails, book covers, question images) and Filebase S3 (`filebase.ts`) for PDFs (notes and books), served through authenticated, enrollment-checked API routes (`/api/notes/[id]/file`, `/api/books/[id]/file`).
 - **UI & Design**: Tailwind CSS + shadcn/ui + Lucide React + Recharts + TanStack Table + `next-themes` (Light/Dark theme). Responsive desktop sidebar + mobile drawer layouts.
 
 ---
@@ -65,7 +65,7 @@ src/
     db/                 # connect.ts, env validation
     auth/               # auth.config.ts, auth.ts, rbac.ts
     validations/        # Zod schemas per domain
-    storage/            # StorageProvider interface + LocalStorageProvider
+    storage/            # Cloudinary (images) & Filebase S3 (PDFs) storage adapters
     utils/              # api-response, rate-limit, youtube, cn, pagination
   models/               # 12 Mongoose schemas
   services/             # business logic per module
@@ -80,7 +80,7 @@ src/
 
 - [x] **Phase 1 – Foundation**: Project setup, Tailwind/shadcn/ui, env config, MongoDB connection, 12 Mongoose models, Auth.js v5 + RBAC, rate limiting, public pages (`/`, `/about`, `/courses`, `/contact`, `/login`, `/register`), student & teacher dashboard shells, theme toggle, seed script.
 - [x] **Phase 2 – Academic Structure**: Class, Subject, Chapter CRUD + reordering + publish toggles, Student Management + Enrollment assignment/removal, Student browsing (`/student/classes`, `/student/subjects/[id]`, `/student/chapters/[id]`).
-- [x] **Phase 3 – Learning Content**: Configurable StorageProvider, secure PDF/image upload & access-controlled streaming, Notes (PDF & HTML), YouTube Video Lectures (URL validation, embed player, completion tracking), Books management (restricted/download controls), Student learning views + search/filtering.
+- [x] **Phase 3 – Learning Content**: Cloud file storage (Cloudinary for images, Filebase S3 for PDFs), access-controlled PDF streaming, Notes (PDF & HTML), YouTube Video Lectures (URL validation, embed player, completion tracking), Books management (restricted/download controls), Student learning views + search/filtering.
 - [x] **Phase 4 – Online Test Series**: Question Bank (MCQ, True/False, Multiple Select), Test builder & configuration, Student Test Engine (server-validated availability & attempt limits, question shuffling, autosave, countdown timer, page-refresh recovery, auto-submit, server-side scoring & negative marking), Result analytics & answer review.
 - [x] **Phase 5 – Dashboard, Notifications & Finalization**: Teacher & Student analytics charts (Recharts), In-app Notifications, Profile & Password management, Server-side pagination & filtering audit, Security & RBAC verification, End-to-end tests, README & deployment docs.
 
@@ -98,3 +98,4 @@ src/
 - **Phase 5 Started (2026-12-04)**: Implementing Recharts analytics, interactive notifications, profile/password management, end-to-end verification, and documentation.
 - **Phase 5 Completed (2026-12-04)**: Added Recharts analytics charts on Teacher & Student dashboards, interactive `/api/notifications` + `NotificationsPanel`, `/api/profile` + `/student/profile` + `/teacher/settings`, and complete `README.md`. Resolved all ESLint, TypeScript, and Next.js 16 production build checks (`npm run lint`, `tsc --noEmit`, `npm run build` all exited 0) and passed live end-to-end workflow + RBAC security tests against `next start` and MongoDB.
 - **Post-Audit Polish & Design Upgrade (2026-12-04)**: Added `/student/subjects`, `/student/progress`, `/student/settings`, `/teacher/profile`, `loading.tsx`/`error.tsx` boundaries, login rate limiting, thumbnail uploads across Classes/Subjects/Notes, chapter tagging & filtering in Test Builder, TanStack Table v8 `DataTable` in Teacher Results, and redesigned the Public landing/contact/login pages and grouped Dashboard Shell + welcome banners.
+- **Cloud Storage Migration (2026-12-04)**: Removed local filesystem upload storage completely and migrated images to Cloudinary (`CLOUDINARY_*`) and PDFs to Filebase S3 (`FILEBASE_*`), including automatic cleanup of replaced/deleted assets.

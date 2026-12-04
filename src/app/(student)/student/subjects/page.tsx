@@ -67,7 +67,7 @@ export default async function StudentSubjectsPage() {
                 {sub.thumbnail ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={`/api/uploads?key=${encodeURIComponent(sub.thumbnail)}`}
+                    src={sub.thumbnail}
                     alt={sub.name}
                     className="h-36 w-full object-cover border-b border-border"
                   />

@@ -20,9 +20,6 @@
 # production
 /build
 
-# local storage uploads
-/storage/
-
 # misc
 .DS_Store
 *.pem
@@ -43,3 +40,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env.local

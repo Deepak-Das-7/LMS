@@ -8,6 +8,7 @@ import { STAFF_ROLES } from "@/constants/roles";
 import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
 import { slugify } from "@/lib/utils/slug";
+import { deleteImageFile } from "@/lib/storage";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -93,6 +94,13 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (parsed.classId && parsed.classId !== existing.classId.toString()) {
       await Chapter.updateMany({ subjectId: id }, { classId: parsed.classId });
     }
+    if (
+      parsed.thumbnail !== undefined &&
+      existing.thumbnail &&
+      parsed.thumbnail !== existing.thumbnail
+    ) {
+      await deleteImageFile(existing.thumbnail).catch(() => {});
+    }
 
     return ok(updated, "Subject updated successfully");
   } catch (error) {
@@ -117,9 +125,13 @@ export async function DELETE(_request: Request, context: RouteContext) {
       );
     }
 
-    const deleted = await Subject.findByIdAndDelete(id);
+    const deleted = await Subject.findByIdAndDelete(id).lean();
     if (!deleted) {
       return fail("Subject not found", 404);
+    }
+
+    if (deleted.thumbnail) {
+      await deleteImageFile(deleted.thumbnail).catch(() => {});
     }
 
     return ok({ id }, "Subject deleted successfully");

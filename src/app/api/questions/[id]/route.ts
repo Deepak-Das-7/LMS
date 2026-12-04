@@ -7,6 +7,7 @@ import { STAFF_ROLES } from "@/constants/roles";
 import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
 import { recomputeTestTotalMarks } from "@/services/test-engine";
+import { deleteImageFile } from "@/lib/storage";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -42,6 +43,9 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     await connectDB();
 
+    const existing = await Question.findById(id).select("questionImage").lean();
+    if (!existing) return fail("Question not found", 404);
+
     const updateData: Record<string, unknown> = { ...parsed };
     if (parsed.chapterId === "") {
       updateData.chapterId = undefined;
@@ -55,6 +59,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       .lean();
 
     if (!updated) return fail("Question not found", 404);
+
+    if (
+      parsed.questionImage !== undefined &&
+      existing.questionImage &&
+      parsed.questionImage !== existing.questionImage
+    ) {
+      await deleteImageFile(existing.questionImage).catch(() => {});
+    }
 
     if (parsed.marks !== undefined) {
       const affectedTests = await Test.find({ questionIds: id })
@@ -80,6 +92,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
     await connectDB();
     const deleted = await Question.findByIdAndDelete(id).lean();
     if (!deleted) return fail("Question not found", 404);
+
+    if (deleted.questionImage) {
+      await deleteImageFile(deleted.questionImage).catch(() => {});
+    }
 
     const affectedTests = await Test.find({ questionIds: id })
       .select("_id")

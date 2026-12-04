@@ -4,7 +4,7 @@ import { Chapter } from "@/models/Chapter";
 import { Notification } from "@/models/Notification";
 import { requireAuth, requireClassAccess, requireRole } from "@/lib/auth/rbac";
 import { noteUpdateSchema } from "@/lib/validations/content";
-import { storageProvider } from "@/lib/storage";
+import { deleteImageFile, deletePdfFile } from "@/lib/storage";
 import {
   NOTE_TYPES,
   NOTIFICATION_TYPES,
@@ -79,7 +79,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       existing.fileKey &&
       parsed.fileKey !== existing.fileKey
     ) {
-      await storageProvider.deleteFile(existing.fileKey).catch(() => {});
+      await deletePdfFile(existing.fileKey).catch(() => {});
+    }
+    if (
+      parsed.thumbnail !== undefined &&
+      existing.thumbnail &&
+      parsed.thumbnail !== existing.thumbnail
+    ) {
+      await deleteImageFile(existing.thumbnail).catch(() => {});
     }
 
     const updated = await Note.findByIdAndUpdate(id, updateData, {
@@ -119,7 +126,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
     if (!existing) return fail("Note not found", 404);
 
     if (existing.type === NOTE_TYPES.PDF && existing.fileKey) {
-      await storageProvider.deleteFile(existing.fileKey).catch(() => {});
+      await deletePdfFile(existing.fileKey).catch(() => {});
+    }
+    if (existing.thumbnail) {
+      await deleteImageFile(existing.thumbnail).catch(() => {});
     }
 
     return ok({ id }, "Note deleted successfully");

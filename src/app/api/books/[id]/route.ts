@@ -3,7 +3,7 @@ import { Book } from "@/models/Book";
 import { Notification } from "@/models/Notification";
 import { requireAuth, requireClassAccess, requireRole } from "@/lib/auth/rbac";
 import { bookUpdateSchema } from "@/lib/validations/content";
-import { storageProvider } from "@/lib/storage";
+import { deleteImageFile, deletePdfFile } from "@/lib/storage";
 import { NOTIFICATION_TYPES, ROLES, STAFF_ROLES } from "@/constants/roles";
 import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
@@ -61,7 +61,14 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     if (parsed.fileKey && existing.fileKey !== parsed.fileKey) {
-      await storageProvider.deleteFile(existing.fileKey).catch(() => {});
+      await deletePdfFile(existing.fileKey).catch(() => {});
+    }
+    if (
+      parsed.coverImage !== undefined &&
+      existing.coverImage &&
+      parsed.coverImage !== existing.coverImage
+    ) {
+      await deleteImageFile(existing.coverImage).catch(() => {});
     }
 
     const updated = await Book.findByIdAndUpdate(id, updateData, {
@@ -100,10 +107,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
     if (!existing) return fail("Book not found", 404);
 
     if (existing.fileKey) {
-      await storageProvider.deleteFile(existing.fileKey).catch(() => {});
+      await deletePdfFile(existing.fileKey).catch(() => {});
     }
-    if (existing.coverImage && existing.coverImage.startsWith("thumbnails/")) {
-      await storageProvider.deleteFile(existing.coverImage).catch(() => {});
+    if (existing.coverImage) {
+      await deleteImageFile(existing.coverImage).catch(() => {});
     }
 
     return ok({ id }, "Book deleted successfully");

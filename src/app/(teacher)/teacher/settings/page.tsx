@@ -51,12 +51,14 @@ export default async function TeacherSettingsPage() {
             System &amp; Storage Configuration
           </CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-3 text-sm">
+        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
           <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs text-muted-foreground">Storage Provider</p>
-            <p className="font-semibold uppercase mt-0.5">
-              {env.STORAGE_PROVIDER}
-            </p>
+            <p className="text-xs text-muted-foreground">Image Storage</p>
+            <p className="font-semibold mt-0.5">Cloudinary</p>
+          </div>
+          <div className="rounded-2xl bg-muted/50 p-4">
+            <p className="text-xs text-muted-foreground">PDF Storage</p>
+            <p className="font-semibold mt-0.5">Filebase (S3)</p>
           </div>
           <div className="rounded-2xl bg-muted/50 p-4">
             <p className="text-xs text-muted-foreground">Max PDF Upload Size</p>

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Note } from "@/models/Note";
 import { requireAuth, requireClassAccess } from "@/lib/auth/rbac";
-import { storageProvider } from "@/lib/storage";
+import { pdfFileExists, readPdfFile } from "@/lib/storage";
 import { NOTE_TYPES, ROLES } from "@/constants/roles";
 import { fail, handleApiError } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
@@ -36,12 +36,12 @@ export async function GET(request: Request, context: RouteContext) {
       return fail("Downloading is disabled for this note", 403);
     }
 
-    const exists = await storageProvider.exists(note.fileKey);
+    const exists = await pdfFileExists(note.fileKey);
     if (!exists) {
-      return fail("PDF file could not be found in storage", 404);
+      return fail("PDF file could not be found in Filebase storage", 404);
     }
 
-    const buffer = await storageProvider.readFile(note.fileKey);
+    const buffer = await readPdfFile(note.fileKey);
     const safeFileName = (note.fileName || "note.pdf").replace(/"/g, "");
     const disposition = download
       ? `attachment; filename="${safeFileName}"`
