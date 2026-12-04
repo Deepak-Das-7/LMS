@@ -19,6 +19,8 @@ function getFilebaseClient(): S3Client {
       endpoint: env.FILEBASE_ENDPOINT,
       region: "us-east-1",
       forcePathStyle: true,
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
       credentials: {
         accessKeyId: env.FILEBASE_ACCESS_KEY,
         secretAccessKey: env.FILEBASE_SECRET_KEY,
