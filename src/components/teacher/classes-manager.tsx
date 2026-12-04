@@ -1,0 +1,419 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  Edit,
+  GraduationCap,
+  Loader2,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/common/empty-state";
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
+import { PaginationControls } from "@/components/common/pagination-controls";
+import { ENTITY_STATUS } from "@/constants/roles";
+import type { PaginationMeta } from "@/types";
+
+interface ClassItem {
+  _id: string;
+  name: string;
+  slug: string;
+  description: string;
+  status: "ACTIVE" | "INACTIVE";
+  order: number;
+  subjectCount: number;
+  studentCount: number;
+}
+
+export function ClassesManager() {
+  const [items, setItems] = useState<ClassItem[]>([]);
+  const [meta, setMeta] = useState<PaginationMeta>({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [page, setPage] = useState(1);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<ClassItem | null>(null);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [order, setOrder] = useState("1");
+  const [status, setStatus] = useState<"ACTIVE" | "INACTIVE">("ACTIVE");
+  const [saving, setSaving] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<ClassItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const fetchClasses = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: "12",
+      });
+      if (search.trim()) params.set("search", search.trim());
+      if (statusFilter) params.set("status", statusFilter);
+
+      const res = await fetch(`/api/classes?${params.toString()}`);
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        setItems(payload.data);
+        if (payload.meta) setMeta(payload.meta);
+      } else {
+        toast.error(payload.message || "Failed to load classes");
+      }
+    } catch {
+      toast.error("Network error loading classes");
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, statusFilter]);
+
+  useEffect(() => {
+    void fetchClasses();
+  }, [fetchClasses]);
+
+  function openCreate() {
+    setEditing(null);
+    setName("");
+    setDescription("");
+    setOrder(String(meta.total + 1));
+    setStatus(ENTITY_STATUS.ACTIVE);
+    setDialogOpen(true);
+  }
+
+  function openEdit(item: ClassItem) {
+    setEditing(item);
+    setName(item.name);
+    setDescription(item.description || "");
+    setOrder(String(item.order ?? 0));
+    setStatus(item.status);
+    setDialogOpen(true);
+  }
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    if (name.trim().length < 2) {
+      toast.error("Class name must be at least 2 characters");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const url = editing ? `/api/classes/${editing._id}` : "/api/classes";
+      const method = editing ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          description: description.trim(),
+          order: Number(order) || 0,
+          status,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not save class");
+        return;
+      }
+
+      toast.success(editing ? "Class updated" : "Class created");
+      setDialogOpen(false);
+      void fetchClasses();
+    } catch {
+      toast.error("Error saving class");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function toggleStatus(item: ClassItem) {
+    const nextStatus =
+      item.status === ENTITY_STATUS.ACTIVE
+        ? ENTITY_STATUS.INACTIVE
+        : ENTITY_STATUS.ACTIVE;
+    const res = await fetch(`/api/classes/${item._id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success(`Class ${nextStatus.toLowerCase()}`);
+      void fetchClasses();
+    } else {
+      toast.error(payload.message || "Failed to update status");
+    }
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/classes/${deleteTarget._id}`, {
+        method: "DELETE",
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Failed to delete class");
+        return;
+      }
+      toast.success("Class deleted");
+      setDeleteTarget(null);
+      void fetchClasses();
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Class Management</h1>
+          <p className="text-sm text-muted-foreground">
+            Create classes, manage their status, and monitor enrolled students.
+          </p>
+        </div>
+        <Button onClick={openCreate}>
+          <Plus className="h-4 w-4" />
+          Add Class
+        </Button>
+      </div>
+
+      <Card>
+        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search classes..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              className="pl-9"
+            />
+          </div>
+          <select
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Statuses</option>
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+          </select>
+        </CardContent>
+      </Card>
+
+      {loading ? (
+        <div className="space-y-3">
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+        </div>
+      ) : items.length === 0 ? (
+        <EmptyState
+          icon={GraduationCap}
+          title="No classes found"
+          description="Create your first academic class (e.g. Class 10) to start adding subjects and enrolling students."
+          action={
+            <Button onClick={openCreate}>
+              <Plus className="h-4 w-4" />
+              Create Class
+            </Button>
+          }
+        />
+      ) : (
+        <Card>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Order</TableHead>
+                <TableHead>Class Name</TableHead>
+                <TableHead>Subjects</TableHead>
+                <TableHead>Students</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <TableRow key={item._id}>
+                  <TableCell className="font-mono text-xs text-muted-foreground">
+                    #{item.order}
+                  </TableCell>
+                  <TableCell>
+                    <p className="font-medium">{item.name}</p>
+                    {item.description ? (
+                      <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
+                        {item.description}
+                      </p>
+                    ) : null}
+                  </TableCell>
+                  <TableCell>{item.subjectCount}</TableCell>
+                  <TableCell>{item.studentCount}</TableCell>
+                  <TableCell>
+                    <button
+                      type="button"
+                      onClick={() => void toggleStatus(item)}
+                      className="cursor-pointer"
+                      title="Click to toggle status"
+                    >
+                      <Badge
+                        variant={
+                          item.status === "ACTIVE" ? "success" : "secondary"
+                        }
+                      >
+                        {item.status}
+                      </Badge>
+                    </button>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => openEdit(item)}
+                        aria-label="Edit class"
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => setDeleteTarget(item)}
+                        aria-label="Delete class"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      <PaginationControls meta={meta} onPageChange={setPage} />
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editing ? "Edit Class" : "Create New Class"}</DialogTitle>
+            <DialogDescription>
+              Organize subjects, chapters, and student enrollments under this class.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSave} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="cls-name">Class Name</Label>
+              <Input
+                id="cls-name"
+                placeholder="e.g. Class 10"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cls-desc">Description</Label>
+              <Textarea
+                id="cls-desc"
+                placeholder="Curriculum summary..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="cls-order">Display Order</Label>
+                <Input
+                  id="cls-order"
+                  type="number"
+                  min={0}
+                  value={order}
+                  onChange={(e) => setOrder(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="cls-status">Status</Label>
+                <select
+                  id="cls-status"
+                  value={status}
+                  onChange={(e) =>
+                    setStatus(e.target.value as "ACTIVE" | "INACTIVE")
+                  }
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                >
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                </select>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setDialogOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {editing ? "Save Changes" : "Create Class"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete Class"
+        description={`Are you sure you want to delete "${deleteTarget?.name}"? Classes with existing subjects or enrollments cannot be deleted until emptied.`}
+        loading={deleting}
+        onConfirm={handleDelete}
+      />
+    </div>
+  );
+}

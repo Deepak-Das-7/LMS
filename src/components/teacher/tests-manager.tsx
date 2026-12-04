@@ -1,0 +1,826 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  ClipboardCheck,
+  Edit,
+  Eye,
+  Loader2,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/common/empty-state";
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
+import { PaginationControls } from "@/components/common/pagination-controls";
+import { TEST_STATUS } from "@/constants/roles";
+import type { PaginationMeta } from "@/types";
+
+interface RefDoc {
+  _id: string;
+  name?: string;
+  title?: string;
+  classId?: RefDoc | string;
+}
+
+interface QuestionSummary {
+  _id: string;
+  questionText: string;
+  type: string;
+  marks: number;
+  difficulty: string;
+  subjectId: RefDoc | string;
+}
+
+interface TestItem {
+  _id: string;
+  title: string;
+  description: string;
+  instructions: string;
+  classId: RefDoc | string;
+  subjectId: RefDoc | string;
+  questionIds: string[];
+  questionCount: number;
+  totalMarks: number;
+  passingMarks: number;
+  durationMinutes: number;
+  startDate: string;
+  endDate: string;
+  maxAttempts: number;
+  enableNegativeMarking: boolean;
+  shuffleQuestions: boolean;
+  showResultsImmediately: boolean;
+  allowAnswerReview: boolean;
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+}
+
+function toLocalDateTimeInput(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+    date.getDate()
+  )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+export function TestsManager() {
+  const [classes, setClasses] = useState<RefDoc[]>([]);
+  const [subjects, setSubjects] = useState<RefDoc[]>([]);
+  const [questionsPool, setQuestionsPool] = useState<QuestionSummary[]>([]);
+
+  const [items, setItems] = useState<TestItem[]>([]);
+  const [meta, setMeta] = useState<PaginationMeta>({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [page, setPage] = useState(1);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<TestItem | null>(null);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [instructions, setInstructions] = useState(
+    "Read each question carefully. Answers are saved automatically."
+  );
+  const [classId, setClassId] = useState("");
+  const [subjectId, setSubjectId] = useState("");
+  const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
+  const [passingMarks, setPassingMarks] = useState("0");
+  const [durationMinutes, setDurationMinutes] = useState("30");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [maxAttempts, setMaxAttempts] = useState("1");
+  const [enableNegativeMarking, setEnableNegativeMarking] = useState(false);
+  const [shuffleQuestions, setShuffleQuestions] = useState(false);
+  const [showResultsImmediately, setShowResultsImmediately] = useState(true);
+  const [allowAnswerReview, setAllowAnswerReview] = useState(true);
+  const [status, setStatus] = useState<"DRAFT" | "PUBLISHED" | "ARCHIVED">(
+    TEST_STATUS.DRAFT
+  );
+  const [saving, setSaving] = useState(false);
+
+  const [previewTest, setPreviewTest] = useState<{
+    title: string;
+    questions: Array<{
+      _id: string;
+      questionText: string;
+      options: Array<{ id: string; text: string }>;
+      correctAnswers: string[];
+      marks: number;
+    }>;
+  } | null>(null);
+
+  const [deleteTarget, setDeleteTarget] = useState<TestItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/classes?limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=100").then((r) => r.json()),
+      fetch("/api/questions?limit=100").then((r) => r.json()),
+    ])
+      .then(([c, s, q]) => {
+        if (c.success) setClasses(c.data);
+        if (s.success) setSubjects(s.data);
+        if (q.success) setQuestionsPool(q.data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const fetchTests = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: "12",
+      });
+      if (search.trim()) params.set("search", search.trim());
+      if (statusFilter) params.set("status", statusFilter);
+
+      const res = await fetch(`/api/tests?${params.toString()}`);
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        setItems(payload.data);
+        if (payload.meta) setMeta(payload.meta);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, statusFilter]);
+
+  useEffect(() => {
+    void fetchTests();
+  }, [fetchTests]);
+
+  function openCreate() {
+    const now = new Date();
+    const nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    setEditing(null);
+    setTitle("");
+    setDescription("");
+    setInstructions(
+      "Read each question carefully. Answers are saved automatically."
+    );
+    const firstClass = classes[0]?._id || "";
+    setClassId(firstClass);
+    const firstSub =
+      subjects.find((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === firstClass;
+      })?._id || "";
+    setSubjectId(firstSub);
+    setSelectedQuestionIds([]);
+    setPassingMarks("0");
+    setDurationMinutes("30");
+    setStartDate(toLocalDateTimeInput(now));
+    setEndDate(toLocalDateTimeInput(nextWeek));
+    setMaxAttempts("1");
+    setEnableNegativeMarking(false);
+    setShuffleQuestions(false);
+    setShowResultsImmediately(true);
+    setAllowAnswerReview(true);
+    setStatus(TEST_STATUS.DRAFT);
+    setDialogOpen(true);
+  }
+
+  function openEdit(item: TestItem) {
+    setEditing(item);
+    setTitle(item.title);
+    setDescription(item.description || "");
+    setInstructions(item.instructions || "");
+    setClassId(
+      typeof item.classId === "object" ? item.classId._id : item.classId
+    );
+    setSubjectId(
+      typeof item.subjectId === "object" ? item.subjectId._id : item.subjectId
+    );
+    setSelectedQuestionIds(item.questionIds || []);
+    setPassingMarks(String(item.passingMarks));
+    setDurationMinutes(String(item.durationMinutes));
+    setStartDate(toLocalDateTimeInput(new Date(item.startDate)));
+    setEndDate(toLocalDateTimeInput(new Date(item.endDate)));
+    setMaxAttempts(String(item.maxAttempts));
+    setEnableNegativeMarking(item.enableNegativeMarking);
+    setShuffleQuestions(item.shuffleQuestions);
+    setShowResultsImmediately(item.showResultsImmediately);
+    setAllowAnswerReview(item.allowAnswerReview);
+    setStatus(item.status);
+    setDialogOpen(true);
+  }
+
+  async function openPreview(item: TestItem) {
+    const res = await fetch(`/api/tests/${item._id}`);
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      setPreviewTest({
+        title: payload.data.title,
+        questions: payload.data.questions || [],
+      });
+    } else {
+      toast.error(payload.message || "Could not load test preview");
+    }
+  }
+
+  function toggleQuestion(qId: string) {
+    setSelectedQuestionIds((prev) =>
+      prev.includes(qId) ? prev.filter((id) => id !== qId) : [...prev, qId]
+    );
+  }
+
+  const subjectQuestions = questionsPool.filter((q) => {
+    const sid = typeof q.subjectId === "object" ? q.subjectId._id : q.subjectId;
+    return !subjectId || sid === subjectId;
+  });
+
+  const computedTotalMarks = questionsPool
+    .filter((q) => selectedQuestionIds.includes(q._id))
+    .reduce((sum, q) => sum + (q.marks || 0), 0);
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    if (!classId || !subjectId) {
+      toast.error("Please select class and subject");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const url = editing ? `/api/tests/${editing._id}` : "/api/tests";
+      const method = editing ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title.trim(),
+          description: description.trim(),
+          instructions: instructions.trim(),
+          classId,
+          subjectId,
+          questionIds: selectedQuestionIds,
+          passingMarks: Number(passingMarks) || 0,
+          durationMinutes: Number(durationMinutes) || 30,
+          startDate: new Date(startDate).toISOString(),
+          endDate: new Date(endDate).toISOString(),
+          maxAttempts: Number(maxAttempts) || 1,
+          enableNegativeMarking,
+          shuffleQuestions,
+          showResultsImmediately,
+          allowAnswerReview,
+          status,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not save test");
+        return;
+      }
+
+      toast.success(editing ? "Test updated" : "Test created");
+      setDialogOpen(false);
+      void fetchTests();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function quickPublish(item: TestItem) {
+    const nextStatus =
+      item.status === TEST_STATUS.PUBLISHED
+        ? TEST_STATUS.DRAFT
+        : TEST_STATUS.PUBLISHED;
+    const res = await fetch(`/api/tests/${item._id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success(`Test ${nextStatus.toLowerCase()}`);
+      void fetchTests();
+    } else {
+      toast.error(payload.message || "Could not update status");
+    }
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/tests/${deleteTarget._id}`, {
+        method: "DELETE",
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not delete test");
+        return;
+      }
+      toast.success("Test deleted");
+      setDeleteTarget(null);
+      void fetchTests();
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  const classSubjects = subjects.filter((s) => {
+    const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+    return cid === classId;
+  });
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">
+            Test Series Management
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Assemble tests from your question bank, configure timing &amp; negative marking, and publish.
+          </p>
+        </div>
+        <Button onClick={openCreate} disabled={subjects.length === 0}>
+          <Plus className="h-4 w-4" />
+          Create Test
+        </Button>
+      </div>
+
+      <Card>
+        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search tests..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              className="pl-9"
+            />
+          </div>
+          <select
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Statuses</option>
+            <option value="DRAFT">Draft</option>
+            <option value="PUBLISHED">Published</option>
+            <option value="ARCHIVED">Archived</option>
+          </select>
+        </CardContent>
+      </Card>
+
+      {loading ? (
+        <div className="space-y-3">
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+        </div>
+      ) : items.length === 0 ? (
+        <EmptyState
+          icon={ClipboardCheck}
+          title="No tests created"
+          description="Create an online test and attach questions from your Question Bank."
+          action={
+            subjects.length > 0 ? (
+              <Button onClick={openCreate}>
+                <Plus className="h-4 w-4" />
+                Create Test
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : (
+        <Card>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Test Title</TableHead>
+                <TableHead>Class / Subject</TableHead>
+                <TableHead>Questions / Marks</TableHead>
+                <TableHead>Window</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((t) => {
+                const cName =
+                  typeof t.classId === "object" ? t.classId?.name : "";
+                const sName =
+                  typeof t.subjectId === "object" ? t.subjectId?.name : "";
+                return (
+                  <TableRow key={t._id}>
+                    <TableCell>
+                      <p className="font-medium">{t.title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t.durationMinutes} mins · Max {t.maxAttempts} attempt(s)
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline">{cName}</Badge>
+                        <Badge variant="secondary">{sName}</Badge>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-xs">
+                      {t.questionCount} Qs · {t.totalMarks} marks (Pass:{" "}
+                      {t.passingMarks})
+                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {format(new Date(t.startDate), "MMM d")} –{" "}
+                      {format(new Date(t.endDate), "MMM d, yyyy")}
+                    </TableCell>
+                    <TableCell>
+                      <button
+                        type="button"
+                        onClick={() => void quickPublish(t)}
+                        className="cursor-pointer"
+                      >
+                        <Badge
+                          variant={
+                            t.status === "PUBLISHED"
+                              ? "success"
+                              : t.status === "ARCHIVED"
+                                ? "secondary"
+                                : "warning"
+                          }
+                        >
+                          {t.status}
+                        </Badge>
+                      </button>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => void openPreview(t)}
+                          title="Preview Test"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => openEdit(t)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => setDeleteTarget(t)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      <PaginationControls meta={meta} onPageChange={setPage} />
+
+      {/* Create / Edit Test Dialog */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>
+              {editing ? "Edit Test" : "Create Online Test"}
+            </DialogTitle>
+            <DialogDescription>
+              Configure test timing, rules, and select questions from your bank.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSave} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Class</Label>
+                <select
+                  value={classId}
+                  onChange={(e) => {
+                    const nextCid = e.target.value;
+                    setClassId(nextCid);
+                    const firstSub =
+                      subjects.find((s) => {
+                        const cid =
+                          typeof s.classId === "object"
+                            ? s.classId?._id
+                            : s.classId;
+                        return cid === nextCid;
+                      })?._id || "";
+                    setSubjectId(firstSub);
+                  }}
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  required
+                >
+                  <option value="">Select class</option>
+                  {classes.map((c) => (
+                    <option key={c._id} value={c._id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-2">
+                <Label>Subject</Label>
+                <select
+                  value={subjectId}
+                  onChange={(e) => setSubjectId(e.target.value)}
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  required
+                >
+                  <option value="">Select subject</option>
+                  {classSubjects.map((s) => (
+                    <option key={s._id} value={s._id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Test Title</Label>
+              <Input
+                placeholder="e.g. Midterm Assessment — Mathematics"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Description</Label>
+                <Textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Instructions</Label>
+                <Textarea
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-4">
+              <div className="space-y-2">
+                <Label>Duration (mins)</Label>
+                <Input
+                  type="number"
+                  min={1}
+                  max={360}
+                  value={durationMinutes}
+                  onChange={(e) => setDurationMinutes(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Passing Marks</Label>
+                <Input
+                  type="number"
+                  step="0.5"
+                  min={0}
+                  value={passingMarks}
+                  onChange={(e) => setPassingMarks(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Max Attempts</Label>
+                <Input
+                  type="number"
+                  min={1}
+                  max={20}
+                  value={maxAttempts}
+                  onChange={(e) => setMaxAttempts(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Status</Label>
+                <select
+                  value={status}
+                  onChange={(e) =>
+                    setStatus(
+                      e.target.value as "DRAFT" | "PUBLISHED" | "ARCHIVED"
+                    )
+                  }
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                >
+                  <option value="DRAFT">DRAFT</option>
+                  <option value="PUBLISHED">PUBLISHED</option>
+                  <option value="ARCHIVED">ARCHIVED</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Start Date &amp; Time</Label>
+                <Input
+                  type="datetime-local"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>End Date &amp; Time</Label>
+                <Input
+                  type="datetime-local"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 pt-1">
+              <div className="flex items-center gap-2.5">
+                <Switch
+                  checked={enableNegativeMarking}
+                  onCheckedChange={setEnableNegativeMarking}
+                />
+                <Label>Enable negative marking</Label>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Switch
+                  checked={shuffleQuestions}
+                  onCheckedChange={setShuffleQuestions}
+                />
+                <Label>Randomize question order</Label>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Switch
+                  checked={showResultsImmediately}
+                  onCheckedChange={setShowResultsImmediately}
+                />
+                <Label>Show results immediately</Label>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Switch
+                  checked={allowAnswerReview}
+                  onCheckedChange={setAllowAnswerReview}
+                />
+                <Label>Allow answer review</Label>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label>
+                  Select Questions ({selectedQuestionIds.length} selected · Total{" "}
+                  {computedTotalMarks} marks)
+                </Label>
+              </div>
+              <div className="max-h-52 overflow-y-auto rounded-lg border border-border p-2 space-y-1.5">
+                {subjectQuestions.length === 0 ? (
+                  <p className="p-3 text-xs text-muted-foreground">
+                    No questions found for this subject. Add questions in the Question Bank first.
+                  </p>
+                ) : (
+                  subjectQuestions.map((q) => (
+                    <label
+                      key={q._id}
+                      className="flex items-start gap-2.5 rounded-md p-2 hover:bg-secondary/60 cursor-pointer"
+                    >
+                      <Checkbox
+                        checked={selectedQuestionIds.includes(q._id)}
+                        onCheckedChange={() => toggleQuestion(q._id)}
+                        className="mt-0.5"
+                      />
+                      <div className="flex-1 min-w-0 text-xs">
+                        <p className="font-medium text-foreground">
+                          {q.questionText}
+                        </p>
+                        <p className="text-muted-foreground">
+                          {q.type} · {q.marks} marks · {q.difficulty}
+                        </p>
+                      </div>
+                    </label>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setDialogOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {editing ? "Save Changes" : "Create Test"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Teacher Preview Dialog */}
+      <Dialog
+        open={Boolean(previewTest)}
+        onOpenChange={(open) => !open && setPreviewTest(null)}
+      >
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Test Preview: {previewTest?.title}</DialogTitle>
+            <DialogDescription>
+              {previewTest?.questions.length || 0} questions configured
+            </DialogDescription>
+          </DialogHeader>
+          <div className="max-h-[65vh] overflow-y-auto space-y-4">
+            {previewTest?.questions.map((q, idx) => (
+              <div
+                key={q._id}
+                className="rounded-lg border border-border p-4 space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    Question {idx + 1}
+                  </span>
+                  <Badge variant="outline">{q.marks} marks</Badge>
+                </div>
+                <p className="text-sm font-medium">{q.questionText}</p>
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {q.options.map((opt) => {
+                    const isAns = q.correctAnswers?.includes(opt.id);
+                    return (
+                      <div
+                        key={opt.id}
+                        className={`rounded-md border px-3 py-1.5 text-xs ${
+                          isAns
+                            ? "border-emerald-500 bg-emerald-500/10 font-medium"
+                            : "border-border"
+                        }`}
+                      >
+                        <span className="uppercase font-mono mr-1.5">
+                          {opt.id}.
+                        </span>
+                        {opt.text}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete Test"
+        description={`Delete "${deleteTarget?.title}"? Tests with existing student attempts cannot be deleted.`}
+        loading={deleting}
+        onConfirm={handleDelete}
+      />
+    </div>
+  );
+}

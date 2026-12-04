@@ -1,0 +1,337 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  PlayCircle,
+  Search,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/common/empty-state";
+import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
+import { cn } from "@/lib/utils/cn";
+
+interface RefDoc {
+  _id: string;
+  name?: string;
+  title?: string;
+}
+
+interface StudentVideo {
+  _id: string;
+  title: string;
+  description: string;
+  youtubeVideoId: string;
+  thumbnail?: string;
+  sequence: number;
+  duration?: string;
+  isCompleted?: boolean;
+  classId: RefDoc | string;
+  subjectId: RefDoc | string;
+  chapterId: RefDoc | string;
+}
+
+export function StudentVideosBrowser() {
+  const searchParams = useSearchParams();
+  const initialVideoId = searchParams.get("videoId");
+  const initialChapterId = searchParams.get("chapterId") || "";
+
+  const [classes, setClasses] = useState<RefDoc[]>([]);
+  const [subjects, setSubjects] = useState<RefDoc[]>([]);
+  const [chapters, setChapters] = useState<RefDoc[]>([]);
+
+  const [videos, setVideos] = useState<StudentVideo[]>([]);
+  const [selectedVideo, setSelectedVideo] = useState<StudentVideo | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const [search, setSearch] = useState("");
+  const [classFilter, setClassFilter] = useState("");
+  const [subjectFilter, setSubjectFilter] = useState("");
+  const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/classes?enrolledOnly=true&limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=100").then((r) => r.json()),
+      fetch("/api/chapters?limit=200").then((r) => r.json()),
+    ])
+      .then(([c, s, ch]) => {
+        if (c.success) setClasses(c.data);
+        if (s.success) setSubjects(s.data);
+        if (ch.success) setChapters(ch.data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const fetchVideos = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({ limit: "50" });
+      if (search.trim()) params.set("search", search.trim());
+      if (classFilter) params.set("classId", classFilter);
+      if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (chapterFilter) params.set("chapterId", chapterFilter);
+
+      const res = await fetch(`/api/videos?${params.toString()}`);
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        const list = payload.data as StudentVideo[];
+        setVideos(list);
+        if (list.length > 0) {
+          const matched =
+            (initialVideoId && list.find((v) => v._id === initialVideoId)) ||
+            list[0];
+          setSelectedVideo(matched);
+        } else {
+          setSelectedVideo(null);
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
+
+  useEffect(() => {
+    void fetchVideos();
+  }, [fetchVideos]);
+
+  async function toggleCompleted(video: StudentVideo) {
+    const next = !video.isCompleted;
+    const res = await fetch(`/api/videos/${video._id}/complete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ completed: next }),
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success(payload.message);
+      setVideos((prev) =>
+        prev.map((v) => (v._id === video._id ? { ...v, isCompleted: next } : v))
+      );
+      if (selectedVideo?._id === video._id) {
+        setSelectedVideo({ ...selectedVideo, isCompleted: next });
+      }
+    }
+  }
+
+  const currentIdx = selectedVideo
+    ? videos.findIndex((v) => v._id === selectedVideo._id)
+    : -1;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Video Lectures</h1>
+        <p className="text-sm text-muted-foreground">
+          Watch chapter-wise video playlists and track your completed lectures.
+        </p>
+      </div>
+
+      <Card>
+        <CardContent className="p-4 grid gap-3 md:grid-cols-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search lectures..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <select
+            value={classFilter}
+            onChange={(e) => {
+              setClassFilter(e.target.value);
+              setSubjectFilter("");
+              setChapterFilter("");
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Classes</option>
+            {classes.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={subjectFilter}
+            onChange={(e) => {
+              setSubjectFilter(e.target.value);
+              setChapterFilter("");
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Subjects</option>
+            {subjects.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={chapterFilter}
+            onChange={(e) => setChapterFilter(e.target.value)}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Chapters</option>
+            {chapters.map((ch) => (
+              <option key={ch._id} value={ch._id}>
+                {ch.title}
+              </option>
+            ))}
+          </select>
+        </CardContent>
+      </Card>
+
+      {loading ? (
+        <Skeleton className="h-[420px] w-full" />
+      ) : videos.length === 0 ? (
+        <EmptyState
+          icon={PlayCircle}
+          title="No video lectures found"
+          description="No published lectures match your current filter."
+        />
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-3">
+          {/* Player */}
+          <Card className="lg:col-span-2 overflow-hidden">
+            {selectedVideo ? (
+              <>
+                <div className="aspect-video w-full bg-black">
+                  <iframe
+                    src={getYouTubeEmbedUrl(selectedVideo.youtubeVideoId)}
+                    title={selectedVideo.title}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <CardContent className="p-5 space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline">
+                          Lecture #{selectedVideo.sequence}
+                        </Badge>
+                        {typeof selectedVideo.subjectId === "object" ? (
+                          <Badge variant="secondary">
+                            {selectedVideo.subjectId.name}
+                          </Badge>
+                        ) : null}
+                        {typeof selectedVideo.chapterId === "object" ? (
+                          <Badge variant="secondary">
+                            {selectedVideo.chapterId.title}
+                          </Badge>
+                        ) : null}
+                      </div>
+                      <h2 className="text-xl font-bold pt-1">
+                        {selectedVideo.title}
+                      </h2>
+                    </div>
+
+                    <Button
+                      variant={
+                        selectedVideo.isCompleted ? "secondary" : "default"
+                      }
+                      size="sm"
+                      onClick={() => void toggleCompleted(selectedVideo)}
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      {selectedVideo.isCompleted
+                        ? "Completed"
+                        : "Mark Completed"}
+                    </Button>
+                  </div>
+
+                  {selectedVideo.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      {selectedVideo.description}
+                    </p>
+                  ) : null}
+
+                  <div className="flex items-center justify-between border-t border-border pt-4">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={currentIdx <= 0}
+                      onClick={() =>
+                        currentIdx > 0 &&
+                        setSelectedVideo(videos[currentIdx - 1])
+                      }
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      Previous Lecture
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={
+                        currentIdx < 0 || currentIdx >= videos.length - 1
+                      }
+                      onClick={() =>
+                        currentIdx < videos.length - 1 &&
+                        setSelectedVideo(videos[currentIdx + 1])
+                      }
+                    >
+                      Next Lecture
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </>
+            ) : null}
+          </Card>
+
+          {/* Playlist */}
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle>Playlist ({videos.length})</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 max-h-[520px] overflow-y-auto">
+              {videos.map((v, idx) => {
+                const active = selectedVideo?._id === v._id;
+                return (
+                  <button
+                    key={v._id}
+                    type="button"
+                    onClick={() => setSelectedVideo(v)}
+                    className={cn(
+                      "w-full flex items-start gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer",
+                      active
+                        ? "border-primary bg-accent/50"
+                        : "border-border hover:bg-secondary/60"
+                    )}
+                  >
+                    <span className="mt-0.5 text-xs font-mono text-muted-foreground">
+                      {idx + 1}.
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium line-clamp-2">
+                        {v.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {v.duration || "YouTube"}
+                      </p>
+                    </div>
+                    {v.isCompleted ? (
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}

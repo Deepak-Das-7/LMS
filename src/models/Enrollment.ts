@@ -1,0 +1,67 @@
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+import { ENROLLMENT_STATUS, type EnrollmentStatus } from "@/constants/roles";
+
+export interface IEnrollment extends Document {
+  _id: mongoose.Types.ObjectId;
+  studentId: mongoose.Types.ObjectId;
+  classId: mongoose.Types.ObjectId;
+  status: EnrollmentStatus;
+  enrolledBy?: mongoose.Types.ObjectId;
+  completedVideos: mongoose.Types.ObjectId[];
+  completedNotes: mongoose.Types.ObjectId[];
+  enrolledAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const EnrollmentSchema = new Schema<IEnrollment>(
+  {
+    studentId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: [true, "Student is required"],
+    },
+    classId: {
+      type: Schema.Types.ObjectId,
+      ref: "Class",
+      required: [true, "Class is required"],
+    },
+    status: {
+      type: String,
+      enum: Object.values(ENROLLMENT_STATUS),
+      default: ENROLLMENT_STATUS.ACTIVE,
+      required: true,
+    },
+    enrolledBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    completedVideos: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Video",
+      },
+    ],
+    completedNotes: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Note",
+      },
+    ],
+    enrolledAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+EnrollmentSchema.index({ studentId: 1, classId: 1 }, { unique: true });
+EnrollmentSchema.index({ classId: 1, status: 1 });
+EnrollmentSchema.index({ studentId: 1, status: 1 });
+
+export const Enrollment: Model<IEnrollment> =
+  mongoose.models.Enrollment ||
+  mongoose.model<IEnrollment>("Enrollment", EnrollmentSchema);

@@ -1,0 +1,565 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Edit, Loader2, PlayCircle, Plus, Search, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/common/empty-state";
+import { ConfirmDialog } from "@/components/common/confirm-dialog";
+import { PaginationControls } from "@/components/common/pagination-controls";
+import {
+  extractYouTubeVideoId,
+  getYouTubeEmbedUrl,
+} from "@/lib/utils/youtube";
+import type { PaginationMeta } from "@/types";
+
+interface RefDoc {
+  _id: string;
+  name?: string;
+  title?: string;
+  classId?: RefDoc | string;
+  subjectId?: RefDoc | string;
+}
+
+interface VideoItem {
+  _id: string;
+  title: string;
+  description: string;
+  youtubeUrl: string;
+  youtubeVideoId: string;
+  thumbnail?: string;
+  sequence: number;
+  duration?: string;
+  classId: RefDoc | string;
+  subjectId: RefDoc | string;
+  chapterId: RefDoc | string;
+  isPublished: boolean;
+}
+
+export function VideosManager() {
+  const [classes, setClasses] = useState<RefDoc[]>([]);
+  const [chapters, setChapters] = useState<RefDoc[]>([]);
+  const [items, setItems] = useState<VideoItem[]>([]);
+  const [meta, setMeta] = useState<PaginationMeta>({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [classFilter, setClassFilter] = useState("");
+  const [page, setPage] = useState(1);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<VideoItem | null>(null);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [chapterId, setChapterId] = useState("");
+  const [sequence, setSequence] = useState("1");
+  const [duration, setDuration] = useState("");
+  const [isPublished, setIsPublished] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const [previewVideo, setPreviewVideo] = useState<VideoItem | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<VideoItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/classes?limit=100").then((r) => r.json()),
+      fetch("/api/chapters?limit=200").then((r) => r.json()),
+    ])
+      .then(([c, ch]) => {
+        if (c.success) setClasses(c.data);
+        if (ch.success) setChapters(ch.data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const fetchVideos = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: "12",
+      });
+      if (search.trim()) params.set("search", search.trim());
+      if (classFilter) params.set("classId", classFilter);
+
+      const res = await fetch(`/api/videos?${params.toString()}`);
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        setItems(payload.data);
+        if (payload.meta) setMeta(payload.meta);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, classFilter]);
+
+  useEffect(() => {
+    void fetchVideos();
+  }, [fetchVideos]);
+
+  function openCreate() {
+    setEditing(null);
+    setTitle("");
+    setDescription("");
+    setYoutubeUrl("");
+    setChapterId(chapters[0]?._id || "");
+    setSequence(String(items.length + 1));
+    setDuration("");
+    setIsPublished(true);
+    setDialogOpen(true);
+  }
+
+  function openEdit(item: VideoItem) {
+    setEditing(item);
+    setTitle(item.title);
+    setDescription(item.description || "");
+    setYoutubeUrl(item.youtubeUrl);
+    const chId =
+      typeof item.chapterId === "object" ? item.chapterId._id : item.chapterId;
+    setChapterId(chId);
+    setSequence(String(item.sequence));
+    setDuration(item.duration || "");
+    setIsPublished(item.isPublished);
+    setDialogOpen(true);
+  }
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    const ytId = extractYouTubeVideoId(youtubeUrl);
+    if (!ytId) {
+      toast.error("Please enter a valid YouTube link");
+      return;
+    }
+    if (!chapterId) {
+      toast.error("Please select a chapter");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const url = editing ? `/api/videos/${editing._id}` : "/api/videos";
+      const method = editing ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title.trim(),
+          description: description.trim(),
+          youtubeUrl: youtubeUrl.trim(),
+          chapterId,
+          sequence: Number(sequence) || 1,
+          duration: duration.trim(),
+          isPublished,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not save video lecture");
+        return;
+      }
+
+      toast.success(editing ? "Video updated" : "Video added");
+      setDialogOpen(false);
+      void fetchVideos();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function togglePublish(item: VideoItem) {
+    const res = await fetch(`/api/videos/${item._id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isPublished: !item.isPublished }),
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success(
+        !item.isPublished ? "Video published" : "Video unpublished"
+      );
+      void fetchVideos();
+    }
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/videos/${deleteTarget._id}`, {
+        method: "DELETE",
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Failed to delete video");
+        return;
+      }
+      toast.success("Video deleted");
+      setDeleteTarget(null);
+      void fetchVideos();
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  const detectedVideoId = extractYouTubeVideoId(youtubeUrl);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">
+            Video Lecture Management
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Add YouTube video lectures organized by class, subject, and chapter sequence.
+          </p>
+        </div>
+        <Button onClick={openCreate} disabled={chapters.length === 0}>
+          <Plus className="h-4 w-4" />
+          Add Video Lecture
+        </Button>
+      </div>
+
+      <Card>
+        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search video lectures..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              className="pl-9"
+            />
+          </div>
+          <select
+            value={classFilter}
+            onChange={(e) => {
+              setClassFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="">All Classes</option>
+            {classes.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </CardContent>
+      </Card>
+
+      {loading ? (
+        <div className="space-y-3">
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+        </div>
+      ) : items.length === 0 ? (
+        <EmptyState
+          icon={PlayCircle}
+          title="No video lectures found"
+          description="Add YouTube links to build chapter-wise video playlists for your students."
+          action={
+            chapters.length > 0 ? (
+              <Button onClick={openCreate}>
+                <Plus className="h-4 w-4" />
+                Add Video Lecture
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : (
+        <Card>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Seq</TableHead>
+                <TableHead>Lecture</TableHead>
+                <TableHead>Location</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => {
+                const cName =
+                  typeof item.classId === "object" ? item.classId?.name : "";
+                const sName =
+                  typeof item.subjectId === "object" ? item.subjectId?.name : "";
+                const chName =
+                  typeof item.chapterId === "object" ? item.chapterId?.title : "";
+
+                return (
+                  <TableRow key={item._id}>
+                    <TableCell className="font-mono text-xs">
+                      #{item.sequence}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            item.thumbnail ||
+                            `https://img.youtube.com/vi/${item.youtubeVideoId}/hqdefault.jpg`
+                          }
+                          alt={item.title}
+                          className="h-11 w-18 rounded object-cover border border-border shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-medium truncate max-w-xs">
+                            {item.title}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            ID: {item.youtubeVideoId}
+                            {item.duration ? ` · ${item.duration}` : ""}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {cName} → {sName} →{" "}
+                      <span className="text-foreground font-medium">
+                        {chName}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <button
+                        type="button"
+                        onClick={() => void togglePublish(item)}
+                        className="cursor-pointer"
+                      >
+                        <Badge
+                          variant={item.isPublished ? "success" : "warning"}
+                        >
+                          {item.isPublished ? "Published" : "Draft"}
+                        </Badge>
+                      </button>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setPreviewVideo(item)}
+                          title="Watch preview"
+                        >
+                          <PlayCircle className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => openEdit(item)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => setDeleteTarget(item)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      <PaginationControls meta={meta} onPageChange={setPage} />
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="max-w-xl">
+          <DialogHeader>
+            <DialogTitle>
+              {editing ? "Edit Video Lecture" : "Add YouTube Video Lecture"}
+            </DialogTitle>
+            <DialogDescription>
+              Paste any YouTube watch, share, or embed URL. The video ID will be extracted automatically.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSave} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="vid-ch">Chapter</Label>
+              <select
+                id="vid-ch"
+                value={chapterId}
+                onChange={(e) => setChapterId(e.target.value)}
+                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                required
+              >
+                <option value="">Select chapter</option>
+                {chapters.map((ch) => {
+                  const cName =
+                    typeof ch.classId === "object" ? ch.classId?.name : "";
+                  const sName =
+                    typeof ch.subjectId === "object" ? ch.subjectId?.name : "";
+                  return (
+                    <option key={ch._id} value={ch._id}>
+                      {[cName, sName, ch.title].filter(Boolean).join(" — ")}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="vid-url">YouTube URL</Label>
+              <Input
+                id="vid-url"
+                placeholder="https://www.youtube.com/watch?v=..."
+                value={youtubeUrl}
+                onChange={(e) => setYoutubeUrl(e.target.value)}
+                required
+              />
+              {detectedVideoId ? (
+                <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                  Valid YouTube Video ID detected: {detectedVideoId}
+                </p>
+              ) : youtubeUrl ? (
+                <p className="text-xs text-destructive">
+                  Could not extract a valid 11-character YouTube video ID
+                </p>
+              ) : null}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="vid-title">Lecture Title</Label>
+              <Input
+                id="vid-title"
+                placeholder="e.g. Lecture 1: Euclid's Division Lemma"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="vid-desc">Description</Label>
+              <Textarea
+                id="vid-desc"
+                placeholder="Topics explained in this lecture..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="vid-seq">Sequence</Label>
+                <Input
+                  id="vid-seq"
+                  type="number"
+                  min={1}
+                  value={sequence}
+                  onChange={(e) => setSequence(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="vid-dur">Duration (optional)</Label>
+                <Input
+                  id="vid-dur"
+                  placeholder="e.g. 18:45"
+                  value={duration}
+                  onChange={(e) => setDuration(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Switch
+                id="vid-pub"
+                checked={isPublished}
+                onCheckedChange={setIsPublished}
+              />
+              <Label htmlFor="vid-pub">Publish to students</Label>
+            </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setDialogOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {editing ? "Save Changes" : "Add Video"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(previewVideo)}
+        onOpenChange={(open) => !open && setPreviewVideo(null)}
+      >
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{previewVideo?.title}</DialogTitle>
+            <DialogDescription>{previewVideo?.description}</DialogDescription>
+          </DialogHeader>
+          {previewVideo ? (
+            <div className="aspect-video w-full overflow-hidden rounded-lg border border-border bg-black">
+              <iframe
+                src={getYouTubeEmbedUrl(previewVideo.youtubeVideoId)}
+                title={previewVideo.title}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete Video Lecture"
+        description={`Delete "${deleteTarget?.title}"?`}
+        loading={deleting}
+        onConfirm={handleDelete}
+      />
+    </div>
+  );
+}

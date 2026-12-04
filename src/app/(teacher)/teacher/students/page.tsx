@@ -1,0 +1,12 @@
+import { StudentsManager } from "@/components/teacher/students-manager";
+import { STAFF_ROLES } from "@/constants/roles";
+import { requirePageRole } from "@/lib/auth/rbac";
+
+export const metadata = {
+  title: "Student Management",
+};
+
+export default async function TeacherStudentsPage() {
+  await requirePageRole(STAFF_ROLES);
+  return <StudentsManager />;
+}
