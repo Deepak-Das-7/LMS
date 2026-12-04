@@ -180,7 +180,7 @@ export default async function StudentProgressPage() {
               {subjectRows.map((row) => (
                 <div
                   key={row._id}
-                  className="rounded-xl border border-border p-4 space-y-2.5"
+                  className="rounded-2xl bg-muted/40 p-4 space-y-2.5 transition-colors hover:bg-muted/60"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">

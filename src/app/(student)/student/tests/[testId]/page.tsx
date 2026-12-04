@@ -113,21 +113,21 @@ export default async function StudentTestDetailPage(props: {
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-4">
-            <div className="rounded-lg border border-border p-3">
+            <div className="rounded-2xl bg-muted/50 p-3.5">
               <p className="text-xs text-muted-foreground">Questions</p>
               <p className="text-lg font-bold">{test.questionIds.length}</p>
             </div>
-            <div className="rounded-lg border border-border p-3">
+            <div className="rounded-2xl bg-muted/50 p-3.5">
               <p className="text-xs text-muted-foreground">Duration</p>
               <p className="text-lg font-bold">{test.durationMinutes} mins</p>
             </div>
-            <div className="rounded-lg border border-border p-3">
+            <div className="rounded-2xl bg-muted/50 p-3.5">
               <p className="text-xs text-muted-foreground">Total / Pass</p>
               <p className="text-lg font-bold">
                 {test.totalMarks} / {test.passingMarks}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-3">
+            <div className="rounded-2xl bg-muted/50 p-3.5">
               <p className="text-xs text-muted-foreground">Attempts</p>
               <p className="text-lg font-bold">
                 {completedAttempts.length} / {test.maxAttempts}
@@ -135,7 +135,7 @@ export default async function StudentTestDetailPage(props: {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-muted/30 p-4 space-y-2">
+          <div className="rounded-2xl bg-muted/40 p-5 space-y-2">
             <h3 className="text-sm font-semibold">Instructions</h3>
             <p className="text-sm text-muted-foreground whitespace-pre-line">
               {test.instructions}

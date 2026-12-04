@@ -10,6 +10,7 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export interface TeacherTestStat {
   testTitle: string;
@@ -17,15 +18,63 @@ export interface TeacherTestStat {
   attempts: number;
 }
 
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value?: number;
+    payload?: TeacherTestStat;
+  }>;
+}
+
+function TeacherChartTooltip({ active, payload }: CustomTooltipProps) {
+  if (!active || !payload || payload.length === 0) return null;
+  const item = payload[0]?.payload;
+  const val = Number(payload[0]?.value ?? 0);
+
+  return (
+    <div className="rounded-2xl border border-border/80 bg-popover/95 px-4 py-3 text-popover-foreground shadow-xl backdrop-blur-md">
+      <p className="text-xs font-semibold max-w-[220px] leading-snug">
+        {item?.testTitle || "Test"}
+      </p>
+      <div className="mt-2 flex items-center gap-3 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-bold text-primary">
+          <span className="h-2 w-2 rounded-full bg-primary" />
+          {val.toFixed(1)}% Avg
+        </span>
+        {item?.attempts !== undefined ? (
+          <span className="text-muted-foreground">
+            {item.attempts} {item.attempts === 1 ? "attempt" : "attempts"}
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 export function TeacherAnalyticsChart({ data }: { data: TeacherTestStat[] }) {
+  const overallAvg =
+    data.length > 0
+      ? data.reduce((sum, d) => sum + d.avgPercentage, 0) / data.length
+      : 0;
+
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Student Test Performance Overview</CardTitle>
+      <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
+        <div>
+          <CardTitle>Student Test Performance Overview</CardTitle>
+          <p className="text-xs text-muted-foreground mt-1">
+            Average score percentage across published tests
+          </p>
+        </div>
+        {data.length > 0 ? (
+          <Badge variant="secondary" className="rounded-full px-3">
+            Overall Avg: {overallAvg.toFixed(1)}%
+          </Badge>
+        ) : null}
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-2">
         {data.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">
+          <p className="text-sm text-muted-foreground py-10 text-center">
             Performance chart will appear once students submit online tests.
           </p>
         ) : (
@@ -33,25 +82,73 @@ export function TeacherAnalyticsChart({ data }: { data: TeacherTestStat[] }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}
-                margin={{ top: 10, right: 16, left: -10, bottom: 5 }}
+                margin={{ top: 14, right: 16, left: -12, bottom: 8 }}
               >
-                <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
+                <defs>
+                  <linearGradient
+                    id="teacherBarGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#6366f1" stopOpacity={0.75} />
+                  </linearGradient>
+                  <linearGradient
+                    id="teacherBarGradientHover"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#2563eb" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#4f46e5" stopOpacity={0.95} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid
+                  vertical={false}
+                  stroke="currentColor"
+                  strokeOpacity={0.08}
+                  strokeDasharray="4 4"
+                />
                 <XAxis
                   dataKey="testTitle"
-                  tick={{ fontSize: 12 }}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: "currentColor", opacity: 0.65 }}
                   interval={0}
+                  dy={6}
                   tickFormatter={(v: string) =>
                     v.length > 16 ? `${v.slice(0, 16)}…` : v
                   }
                 />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} unit="%" />
+                <YAxis
+                  domain={[0, 100]}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: "currentColor", opacity: 0.65 }}
+                  unit="%"
+                />
                 <Tooltip
-                  formatter={(value) => [`${Number(value).toFixed(1)}%`, "Avg Score"]}
+                  cursor={{
+                    fill: "rgba(59, 130, 246, 0.08)",
+                    radius: 12,
+                  }}
+                  content={<TeacherChartTooltip />}
                 />
                 <Bar
                   dataKey="avgPercentage"
-                  fill="#2563eb"
-                  radius={[6, 6, 0, 0]}
+                  fill="url(#teacherBarGradient)"
+                  radius={[12, 12, 6, 6]}
+                  maxBarSize={46}
+                  animationDuration={650}
+                  animationEasing="ease-out"
+                  activeBar={{
+                    fill: "url(#teacherBarGradientHover)",
+                    stroke: "#93c5fd",
+                    strokeWidth: 2,
+                  }}
                 />
               </BarChart>
             </ResponsiveContainer>

@@ -200,13 +200,13 @@ export default async function StudentDashboardPage() {
               &amp; video lectures across your enrolled classes.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-              <div className="rounded-lg border border-border p-3">
+              <div className="rounded-2xl bg-muted/50 p-3.5">
                 <p className="text-muted-foreground">Notes Completed</p>
                 <p className="text-lg font-bold mt-0.5">
                   {completedNoteIds.size}/{totalNotesCount}
                 </p>
               </div>
-              <div className="rounded-lg border border-border p-3">
+              <div className="rounded-2xl bg-muted/50 p-3.5">
                 <p className="text-muted-foreground">Lectures Watched</p>
                 <p className="text-lg font-bold mt-0.5">
                   {completedVideoIds.size}/{totalVideosCount}

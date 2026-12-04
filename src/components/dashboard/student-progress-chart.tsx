@@ -10,21 +10,60 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export interface StudentScorePoint {
   label: string;
   percentage: number;
 }
 
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value?: number;
+    payload?: StudentScorePoint;
+  }>;
+}
+
+function StudentChartTooltip({ active, payload }: CustomTooltipProps) {
+  if (!active || !payload || payload.length === 0) return null;
+  const item = payload[0]?.payload;
+  const val = Number(payload[0]?.value ?? 0);
+
+  return (
+    <div className="rounded-2xl border border-border/80 bg-popover/95 px-4 py-3 text-popover-foreground shadow-xl backdrop-blur-md">
+      <p className="text-xs font-semibold max-w-[210px] leading-snug">
+        {item?.label || "Test"}
+      </p>
+      <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-primary">
+        <span className="h-2 w-2 rounded-full bg-primary" />
+        Score: {val.toFixed(1)}%
+      </p>
+    </div>
+  );
+}
+
 export function StudentProgressChart({ data }: { data: StudentScorePoint[] }) {
+  const latest = data.length > 0 ? data[data.length - 1].percentage : null;
+
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>My Test Score Trend</CardTitle>
+      <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
+        <div>
+          <CardTitle>My Test Score Trend</CardTitle>
+          <p className="text-xs text-muted-foreground mt-1">
+            Recent assessment performance over time
+          </p>
+        </div>
+        {latest !== null ? (
+          <Badge variant="secondary" className="rounded-full px-3">
+            Latest: {latest.toFixed(1)}%
+          </Badge>
+        ) : null}
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-2">
         {data.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">
+          <p className="text-sm text-muted-foreground py-10 text-center">
             Complete your first online test to visualize your score trend here.
           </p>
         ) : (
@@ -32,26 +71,71 @@ export function StudentProgressChart({ data }: { data: StudentScorePoint[] }) {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 data={data}
-                margin={{ top: 10, right: 16, left: -10, bottom: 5 }}
+                margin={{ top: 14, right: 18, left: -12, bottom: 8 }}
               >
-                <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
+                <defs>
+                  <linearGradient
+                    id="studentScoreGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.38} />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid
+                  vertical={false}
+                  stroke="currentColor"
+                  strokeOpacity={0.08}
+                  strokeDasharray="4 4"
+                />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 12 }}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: "currentColor", opacity: 0.65 }}
+                  dy={6}
                   tickFormatter={(v: string) =>
                     v.length > 14 ? `${v.slice(0, 14)}…` : v
                   }
                 />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} unit="%" />
+                <YAxis
+                  domain={[0, 100]}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: "currentColor", opacity: 0.65 }}
+                  unit="%"
+                />
                 <Tooltip
-                  formatter={(value) => [`${Number(value).toFixed(1)}%`, "Score"]}
+                  cursor={{
+                    stroke: "#3b82f6",
+                    strokeWidth: 1.5,
+                    strokeDasharray: "4 4",
+                  }}
+                  content={<StudentChartTooltip />}
                 />
                 <Area
                   type="monotone"
                   dataKey="percentage"
                   stroke="#2563eb"
-                  fill="#3b82f6"
-                  fillOpacity={0.2}
+                  strokeWidth={3}
+                  fill="url(#studentScoreGradient)"
+                  animationDuration={650}
+                  animationEasing="ease-out"
+                  dot={{
+                    r: 4,
+                    strokeWidth: 2,
+                    fill: "#ffffff",
+                    stroke: "#2563eb",
+                  }}
+                  activeDot={{
+                    r: 7,
+                    strokeWidth: 3,
+                    stroke: "#ffffff",
+                    fill: "#2563eb",
+                  }}
                 />
               </AreaChart>
             </ResponsiveContainer>
