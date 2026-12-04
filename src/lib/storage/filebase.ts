@@ -17,7 +17,7 @@ function getFilebaseClient(): S3Client {
   if (!s3Client) {
     s3Client = new S3Client({
       endpoint: env.FILEBASE_ENDPOINT,
-      region: "us-east-1",
+      region: "auto",
       forcePathStyle: true,
       requestChecksumCalculation: "WHEN_REQUIRED",
       responseChecksumValidation: "WHEN_REQUIRED",

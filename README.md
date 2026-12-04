@@ -64,7 +64,7 @@ CLOUDINARY_API_SECRET=your_api_secret
 FILEBASE_BUCKET=your_filebase_bucket
 FILEBASE_ACCESS_KEY=your_filebase_access_key
 FILEBASE_SECRET_KEY=your_filebase_secret_key
-FILEBASE_ENDPOINT=https://s3.filebase.com
+FILEBASE_ENDPOINT=https://s3.filebase.io
 
 MAX_PDF_SIZE_MB=25
 MAX_IMAGE_SIZE_MB=5

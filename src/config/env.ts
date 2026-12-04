@@ -48,6 +48,6 @@ export const env = {
     return getRequiredEnv("FILEBASE_SECRET_KEY");
   },
   get FILEBASE_ENDPOINT(): string {
-    return process.env.FILEBASE_ENDPOINT || "https://s3.filebase.com";
+    return process.env.FILEBASE_ENDPOINT || "https://s3.filebase.io";
   },
 };
