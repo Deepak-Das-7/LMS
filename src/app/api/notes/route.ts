@@ -154,7 +154,7 @@ export async function POST(request: Request) {
         type: NOTIFICATION_TYPES.NOTE,
         title: `New Note: ${doc.title}`,
         message: `New study note uploaded in ${chapter.title}.`,
-        link: `/student/notes?noteId=${doc._id.toString()}`,
+        link: `/student/notes/${doc._id.toString()}`,
         createdBy: user.id,
       });
     }

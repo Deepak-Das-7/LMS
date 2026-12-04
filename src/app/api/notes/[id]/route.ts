@@ -97,7 +97,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         type: NOTIFICATION_TYPES.NOTE,
         title: `New Note Published: ${updated.title}`,
         message: "A new study note is now available.",
-        link: `/student/notes?noteId=${updated._id.toString()}`,
+        link: `/student/notes/${updated._id.toString()}`,
         createdBy: user.id,
       });
     }

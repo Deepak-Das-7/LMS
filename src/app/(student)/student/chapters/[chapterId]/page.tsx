@@ -113,7 +113,7 @@ export default async function StudentChapterDetailPage(props: {
                         </p>
                       </div>
                       <Button size="sm" variant="outline" asChild>
-                        <Link href={`/student/notes?noteId=${n._id.toString()}`}>
+                        <Link href={`/student/notes/${n._id.toString()}`}>
                           Read
                         </Link>
                       </Button>

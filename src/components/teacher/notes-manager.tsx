@@ -610,7 +610,7 @@ export function NotesManager() {
         open={Boolean(previewNote)}
         onOpenChange={(open) => !open && setPreviewNote(null)}
       >
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="max-w-5xl">
           <DialogHeader>
             <DialogTitle>{previewNote?.title}</DialogTitle>
             <DialogDescription>{previewNote?.description}</DialogDescription>
@@ -619,11 +619,11 @@ export function NotesManager() {
             <iframe
               src={`/api/notes/${previewNote._id}/file`}
               title={previewNote.title}
-              className="h-[65vh] w-full rounded-lg border border-border"
+              className="h-[75vh] w-full rounded-lg border border-border bg-white"
             />
           ) : (
             <div
-              className="prose prose-sm dark:prose-invert max-w-none rounded-lg border border-border p-4 max-h-[65vh] overflow-y-auto"
+              className="lms-note-prose rounded-lg border border-border p-6 sm:p-8 max-h-[75vh] overflow-y-auto"
               dangerouslySetInnerHTML={{
                 __html: previewNote?.htmlContent || "",
               }}

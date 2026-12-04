@@ -235,9 +235,9 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
   const currentQuestion = questions[currentIdx];
   const currentState = currentQuestion
     ? answersMap[currentQuestion._id] || {
-        selectedOptions: [],
-        markedForReview: false,
-      }
+      selectedOptions: [],
+      markedForReview: false,
+    }
     : { selectedOptions: [], markedForReview: false };
 
   function selectOption(optionId: string) {
@@ -376,34 +376,42 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                     />
                   ) : null}
                 </div>
-
                 <div className="space-y-2.5">
                   {currentQuestion.options.map((opt) => {
-                    const checked = currentState.selectedOptions.includes(
-                      opt.id
-                    );
+                    const checked = currentState.selectedOptions.includes(opt.id);
                     return (
-                      <button
+                      <div
                         key={opt.id}
-                        type="button"
+                        role="button"
+                        tabIndex={0}
                         onClick={() => selectOption(opt.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            selectOption(opt.id);
+                          }
+                        }}
                         className={cn(
-                          "w-full flex items-center gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer",
+                          "w-full flex items-center gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           checked
                             ? "border-primary bg-accent/60"
                             : "border-border hover:bg-secondary/50"
                         )}
                       >
-                        <Checkbox checked={checked} className="pointer-events-none" />
+                        <Checkbox
+                          checked={checked}
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          className="pointer-events-none"
+                        />
                         <span className="font-mono text-xs uppercase text-muted-foreground">
                           {opt.id}.
                         </span>
                         <span className="text-sm">{opt.text}</span>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
-
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                   <div className="flex gap-2">
                     <Button

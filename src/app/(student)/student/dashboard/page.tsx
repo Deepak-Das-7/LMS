@@ -262,7 +262,7 @@ export default async function StudentDashboardPage() {
                         </p>
                       </div>
                       <Button variant="outline" size="sm" asChild>
-                        <Link href={`/student/notes?noteId=${note._id.toString()}`}>
+                        <Link href={`/student/notes/${note._id.toString()}`}>
                           Open
                         </Link>
                       </Button>

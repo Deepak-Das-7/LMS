@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
   Download,
@@ -14,13 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
@@ -49,6 +43,7 @@ interface StudentNote {
 }
 
 export function StudentNotesBrowser() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialNoteId = searchParams.get("noteId");
 
@@ -70,7 +65,11 @@ export function StudentNotesBrowser() {
   const [chapterFilter, setChapterFilter] = useState("");
   const [page, setPage] = useState(1);
 
-  const [activeNote, setActiveNote] = useState<StudentNote | null>(null);
+  useEffect(() => {
+    if (initialNoteId) {
+      router.replace(`/student/notes/${initialNoteId}`);
+    }
+  }, [initialNoteId, router]);
 
   useEffect(() => {
     Promise.all([
@@ -103,18 +102,11 @@ export function StudentNotesBrowser() {
       if (res.ok && payload.success) {
         setItems(payload.data);
         if (payload.meta) setMeta(payload.meta);
-
-        if (initialNoteId) {
-          const found = (payload.data as StudentNote[]).find(
-            (n) => n._id === initialNoteId
-          );
-          if (found) setActiveNote(found);
-        }
       }
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, subjectFilter, chapterFilter, initialNoteId]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -136,9 +128,6 @@ export function StudentNotesBrowser() {
       setItems((prev) =>
         prev.map((n) => (n._id === note._id ? { ...n, isCompleted: next } : n))
       );
-      if (activeNote?._id === note._id) {
-        setActiveNote({ ...activeNote, isCompleted: next });
-      }
     }
   }
 
@@ -268,13 +257,11 @@ export function StudentNotesBrowser() {
                     {note.description || "Chapter study material."}
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    <Button
-                      size="sm"
-                      className="flex-1"
-                      onClick={() => setActiveNote(note)}
-                    >
-                      <Eye className="h-4 w-4" />
-                      Read
+                    <Button size="sm" className="flex-1" asChild>
+                      <Link href={`/student/notes/${note._id}`}>
+                        <Eye className="h-4 w-4" />
+                        Read Note
+                      </Link>
                     </Button>
                     {note.type === "PDF" && note.allowDownload ? (
                       <Button size="sm" variant="outline" asChild>
@@ -300,49 +287,6 @@ export function StudentNotesBrowser() {
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
-
-      <Dialog
-        open={Boolean(activeNote)}
-        onOpenChange={(open) => !open && setActiveNote(null)}
-      >
-        <DialogContent className="max-w-4xl">
-          <DialogHeader>
-            <DialogTitle>{activeNote?.title}</DialogTitle>
-            <DialogDescription>{activeNote?.description}</DialogDescription>
-          </DialogHeader>
-          {activeNote?.type === "PDF" ? (
-            <iframe
-              src={`/api/notes/${activeNote._id}/file`}
-              title={activeNote.title}
-              className="h-[65vh] w-full rounded-lg border border-border"
-            />
-          ) : (
-            <div
-              className="prose prose-sm dark:prose-invert max-w-none rounded-lg border border-border p-4 max-h-[65vh] overflow-y-auto"
-              dangerouslySetInnerHTML={{
-                __html: activeNote?.htmlContent || "",
-              }}
-            />
-          )}
-          <div className="flex flex-wrap justify-between gap-2 pt-2">
-            <Button
-              variant={activeNote?.isCompleted ? "secondary" : "outline"}
-              onClick={() => activeNote && void toggleCompleted(activeNote)}
-            >
-              <CheckCircle2 className="h-4 w-4" />
-              {activeNote?.isCompleted ? "Completed" : "Mark as Completed"}
-            </Button>
-            {activeNote?.type === "PDF" && activeNote.allowDownload ? (
-              <Button asChild>
-                <a href={`/api/notes/${activeNote._id}/file?download=1`}>
-                  <Download className="h-4 w-4" />
-                  Download PDF
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
