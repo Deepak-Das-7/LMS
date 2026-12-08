@@ -8,7 +8,7 @@ import { isValidObjectId } from "@/lib/utils/sanitize";
 
 export async function PATCH(request: Request) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const body = await request.json();
     const parsed = chapterReorderSchema.parse(body);
 
@@ -25,7 +25,11 @@ export async function PATCH(request: Request) {
 
     const ops = parsed.orderedChapterIds.map((chapterId, index) => ({
       updateOne: {
-        filter: { _id: chapterId, subjectId: parsed.subjectId },
+        filter: {
+          _id: chapterId,
+          subjectId: parsed.subjectId,
+          organizationId: user.organizationId,
+        },
         update: { $set: { order: index + 1 } },
       },
     }));

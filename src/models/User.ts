@@ -3,6 +3,7 @@ import { ROLES, USER_STATUS, type UserRole, type UserStatus } from "@/constants/
 
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId?: mongoose.Types.ObjectId;
   name: string;
   email: string;
   passwordHash: string;
@@ -17,6 +18,14 @@ export interface IUser extends Document {
 
 const UserSchema = new Schema<IUser>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      index: true,
+      required: function (this: IUser) {
+        return this.role !== ROLES.SUPER_ADMIN;
+      },
+    },
     name: {
       type: String,
       required: [true, "Full name is required"],
@@ -27,7 +36,6 @@ const UserSchema = new Schema<IUser>(
     email: {
       type: String,
       required: [true, "Email is required"],
-      unique: true,
       lowercase: true,
       trim: true,
       match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email"],
@@ -55,8 +63,6 @@ const UserSchema = new Schema<IUser>(
     enrollmentNumber: {
       type: String,
       trim: true,
-      sparse: true,
-      unique: true,
     },
     status: {
       type: String,
@@ -70,7 +76,15 @@ const UserSchema = new Schema<IUser>(
   }
 );
 
-UserSchema.index({ role: 1, status: 1 });
+UserSchema.index({ organizationId: 1, email: 1 }, { unique: true });
+UserSchema.index(
+  { organizationId: 1, enrollmentNumber: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { enrollmentNumber: { $type: "string" } },
+  }
+);
+UserSchema.index({ organizationId: 1, role: 1, status: 1 });
 UserSchema.index({ name: "text", email: "text", enrollmentNumber: "text" });
 
 export const User: Model<IUser> =

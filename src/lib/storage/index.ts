@@ -67,6 +67,7 @@ export async function saveUploadedFile(
     category: UploadCategory;
     originalName: string;
     mimeType: string;
+    organizationSlug?: string;
   }
 ): Promise<StoredFileMeta> {
   if (options.category === "notes" || options.category === "books") {
@@ -74,6 +75,7 @@ export async function saveUploadedFile(
       category: options.category,
       originalName: options.originalName,
       mimeType: options.mimeType,
+      organizationSlug: options.organizationSlug,
     });
   }
 
@@ -81,6 +83,7 @@ export async function saveUploadedFile(
     category: options.category,
     originalName: options.originalName,
     mimeType: options.mimeType,
+    organizationSlug: options.organizationSlug,
   });
 }
 

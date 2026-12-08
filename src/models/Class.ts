@@ -3,6 +3,7 @@ import { ENTITY_STATUS, type EntityStatus } from "@/constants/roles";
 
 export interface IClass extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   name: string;
   slug: string;
   description: string;
@@ -16,6 +17,12 @@ export interface IClass extends Document {
 
 const ClassSchema = new Schema<IClass>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     name: {
       type: String,
       required: [true, "Class name is required"],
@@ -25,7 +32,6 @@ const ClassSchema = new Schema<IClass>(
     slug: {
       type: String,
       required: [true, "Slug is required"],
-      unique: true,
       lowercase: true,
       trim: true,
     },
@@ -60,7 +66,8 @@ const ClassSchema = new Schema<IClass>(
   }
 );
 
-ClassSchema.index({ status: 1, order: 1 });
+ClassSchema.index({ organizationId: 1, slug: 1 }, { unique: true });
+ClassSchema.index({ organizationId: 1, status: 1, order: 1 });
 ClassSchema.index({ name: "text", description: "text" });
 
 export const ClassModel: Model<IClass> =

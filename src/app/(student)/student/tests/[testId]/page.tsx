@@ -40,6 +40,7 @@ export default async function StudentTestDetailPage(props: {
 
   const test = await Test.findOne({
     _id: testId,
+    organizationId: user.organizationId,
     status: TEST_STATUS.PUBLISHED,
   })
     .populate("classId", "name")
@@ -54,6 +55,7 @@ export default async function StudentTestDetailPage(props: {
   const sub = test.subjectId as unknown as { name: string };
 
   const enrollment = await Enrollment.findOne({
+    organizationId: user.organizationId,
     studentId: user.id,
     classId: cls._id.toString(),
     status: ENROLLMENT_STATUS.ACTIVE,
@@ -61,6 +63,7 @@ export default async function StudentTestDetailPage(props: {
   if (!enrollment) redirect("/student/tests");
 
   const attempts = await TestAttempt.find({
+    organizationId: user.organizationId,
     testId,
     studentId: user.id,
   })

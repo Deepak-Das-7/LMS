@@ -28,7 +28,10 @@ export async function POST(request: Request, context: RouteContext) {
       : undefined;
 
     await connectDB();
-    const attempt = await TestAttempt.findById(attemptId);
+    const attempt = await TestAttempt.findOne({
+      _id: attemptId,
+      organizationId: user.organizationId,
+    });
     if (!attempt) return fail("Attempt not found", 404);
     if (attempt.studentId.toString() !== user.id) {
       return fail("Forbidden", 403);

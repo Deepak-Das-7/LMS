@@ -26,7 +26,11 @@ export default async function StudentChapterDetailPage(props: {
 
   await connectDB();
 
-  const chapter = await Chapter.findOne({ _id: chapterId, isPublished: true })
+  const chapter = await Chapter.findOne({
+    _id: chapterId,
+    organizationId: user.organizationId,
+    isPublished: true,
+  })
     .populate("classId", "name")
     .populate("subjectId", "name")
     .lean();
@@ -42,6 +46,7 @@ export default async function StudentChapterDetailPage(props: {
   };
 
   const enrollment = await Enrollment.findOne({
+    organizationId: user.organizationId,
     studentId: user.id,
     classId: cls._id.toString(),
     status: ENROLLMENT_STATUS.ACTIVE,
@@ -56,8 +61,20 @@ export default async function StudentChapterDetailPage(props: {
   );
 
   const [notes, videos] = await Promise.all([
-    Note.find({ chapterId, isPublished: true }).sort({ createdAt: -1 }).lean(),
-    Video.find({ chapterId, isPublished: true }).sort({ sequence: 1 }).lean(),
+    Note.find({
+      organizationId: user.organizationId,
+      chapterId,
+      isPublished: true,
+    })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Video.find({
+      organizationId: user.organizationId,
+      chapterId,
+      isPublished: true,
+    })
+      .sort({ sequence: 1 })
+      .lean(),
   ]);
 
   return (

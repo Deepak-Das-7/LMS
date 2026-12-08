@@ -4,13 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, UserPlus } from "lucide-react";
+import { Building2, Loader2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
   CardContent,
@@ -20,6 +21,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
+import { createOrgSchema, type CreateOrgInput } from "@/lib/validations/organization";
+
+interface OrgOption {
+  _id: string;
+  name: string;
+  slug: string;
+  allowSelfRegistration: boolean;
+}
 
 interface ClassOption {
   _id: string;
@@ -27,20 +36,28 @@ interface ClassOption {
 }
 
 export function RegisterForm({
-  classes,
+  organizations,
+  initialOrgSlug = "",
+  initialClasses,
   initialClassId = "",
+  initialTab = "student",
 }: {
-  classes: ClassOption[];
+  organizations: OrgOption[];
+  initialOrgSlug?: string;
+  initialClasses: ClassOption[];
   initialClassId?: string;
+  initialTab?: "student" | "org";
 }) {
   const router = useRouter();
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [tab, setTab] = useState<"student" | "org">(initialTab);
+  const [studentServerError, setStudentServerError] = useState<string | null>(null);
+  const [orgServerError, setOrgServerError] = useState<string | null>(null);
+  const [classesByOrg, setClassesByOrg] = useState<Record<string, ClassOption[]>>(
+    () => (initialOrgSlug ? { [initialOrgSlug]: initialClasses } : {})
+  );
+  const [loadingClasses, setLoadingClasses] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<RegisterInput>({
+  const studentForm = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       name: "",
@@ -49,11 +66,58 @@ export function RegisterForm({
       password: "",
       confirmPassword: "",
       classId: initialClassId,
+      organizationSlug: initialOrgSlug,
     },
   });
 
-  async function onSubmit(values: RegisterInput) {
-    setServerError(null);
+  const selectedOrgSlug =
+    useWatch({
+      control: studentForm.control,
+      name: "organizationSlug",
+    }) || "";
+
+  const classes =
+    selectedOrgSlug === initialOrgSlug
+      ? initialClasses
+      : classesByOrg[selectedOrgSlug] ?? [];
+
+  async function loadClassesForOrg(slug: string) {
+    if (!slug || slug === initialOrgSlug || classesByOrg[slug]) {
+      return;
+    }
+    setLoadingClasses(true);
+    try {
+      const res = await fetch(
+        `/api/classes?orgSlug=${encodeURIComponent(slug)}&limit=50`
+      );
+      const payload = await res.json();
+      if (res.ok && payload.success && Array.isArray(payload.data)) {
+        const list = payload.data.map((c: { _id: string; name: string }) => ({
+          _id: c._id,
+          name: c.name,
+        }));
+        setClassesByOrg((prev) => ({ ...prev, [slug]: list }));
+      }
+    } finally {
+      setLoadingClasses(false);
+    }
+  }
+
+  const orgForm = useForm<CreateOrgInput>({
+    resolver: zodResolver(createOrgSchema),
+    defaultValues: {
+      name: "",
+      slug: "",
+      contactEmail: "",
+      adminName: "",
+      adminEmail: "",
+      adminPassword: "",
+      adminConfirmPassword: "",
+    },
+  });
+
+  async function onSubmitStudent(values: RegisterInput) {
+    setStudentServerError(null);
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -62,19 +126,19 @@ export function RegisterForm({
 
     const payload = await res.json();
     if (!res.ok || !payload.success) {
-      setServerError(payload.message || "Registration failed");
+      setStudentServerError(payload.message || "Registration failed");
       return;
     }
 
     toast.success("Account created! Signing you in...");
-
-    const signInRes = await signIn("credentials", {
+    const result = await signIn("credentials", {
       email: values.email,
       password: values.password,
+      organizationSlug: payload.data?.organizationSlug || values.organizationSlug || "",
       redirect: false,
     });
 
-    if (signInRes && !signInRes.error) {
+    if (result && !result.error) {
       router.push("/student/dashboard");
       router.refresh();
     } else {
@@ -82,134 +146,357 @@ export function RegisterForm({
     }
   }
 
+  async function onSubmitOrg(values: CreateOrgInput) {
+    setOrgServerError(null);
+    const res = await fetch("/api/organizations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
+
+    const payload = await res.json();
+    if (!res.ok || !payload.success) {
+      setOrgServerError(payload.message || "Could not create organization");
+      return;
+    }
+
+    const createdSlug = payload.data?.organization?.slug || "";
+    toast.success("Organization workspace created! Signing in...");
+
+    const result = await signIn("credentials", {
+      email: values.adminEmail,
+      password: values.adminPassword,
+      organizationSlug: createdSlug,
+      redirect: false,
+    });
+
+    if (result && !result.error) {
+      router.push("/teacher/dashboard");
+      router.refresh();
+    } else {
+      router.push(
+        createdSlug
+          ? `/login?org=${encodeURIComponent(createdSlug)}`
+          : "/login"
+      );
+    }
+  }
+
+  const selectedOrgMeta = organizations.find((o) => o.slug === selectedOrgSlug);
+
   return (
-    <Card className="w-full max-w-md shadow-md">
-      <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Student Registration</CardTitle>
+    <Card className="w-full max-w-md shadow-lg border-border/80">
+      <CardHeader className="space-y-1 text-center">
+        <CardTitle className="text-2xl">Get Started on EduPulse</CardTitle>
         <CardDescription>
-          Create your student account to access classes, notes, lectures, and tests
+          Join your institution as a student or launch a new organization workspace
         </CardDescription>
       </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <CardContent className="space-y-4">
-          {serverError ? (
-            <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {serverError}
-            </div>
-          ) : null}
 
-          <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
-            <Input
-              id="name"
-              placeholder="Aarav Sharma"
-              autoComplete="name"
-              {...register("name")}
-            />
-            {errors.name ? (
-              <p className="text-xs text-destructive">{errors.name.message}</p>
-            ) : null}
-          </div>
+      <div className="px-6">
+        <Tabs value={tab} onValueChange={(v) => setTab(v as "student" | "org")}>
+          <TabsList className="w-full grid grid-cols-2">
+            <TabsTrigger value="student" className="gap-1.5">
+              <UserPlus className="h-3.5 w-3.5" />
+              Join as Student
+            </TabsTrigger>
+            <TabsTrigger value="org" className="gap-1.5">
+              <Building2 className="h-3.5 w-3.5" />
+              New Organization
+            </TabsTrigger>
+          </TabsList>
 
-          <div className="space-y-2">
-            <Label htmlFor="email">Email Address</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="aarav@example.com"
-              autoComplete="email"
-              {...register("email")}
-            />
-            {errors.email ? (
-              <p className="text-xs text-destructive">{errors.email.message}</p>
-            ) : null}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="phone">Phone Number (optional)</Label>
-            <Input
-              id="phone"
-              type="tel"
-              placeholder="+91 98765 43210"
-              {...register("phone")}
-            />
-            {errors.phone ? (
-              <p className="text-xs text-destructive">{errors.phone.message}</p>
-            ) : null}
-          </div>
-
-          {classes.length > 0 ? (
-            <div className="space-y-2">
-              <Label htmlFor="classId">Enroll in Class (optional)</Label>
-              <select
-                id="classId"
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                {...register("classId")}
-              >
-                <option value="">Select a class (or assign later)</option>
-                {classes.map((cls) => (
-                  <option key={cls._id} value={cls._id}>
-                    {cls.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : null}
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Min. 6 chars"
-                autoComplete="new-password"
-                {...register("password")}
-              />
-              {errors.password ? (
-                <p className="text-xs text-destructive">
-                  {errors.password.message}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
-              <Input
-                id="confirmPassword"
-                type="password"
-                placeholder="Repeat password"
-                autoComplete="new-password"
-                {...register("confirmPassword")}
-              />
-              {errors.confirmPassword ? (
-                <p className="text-xs text-destructive">
-                  {errors.confirmPassword.message}
-                </p>
-              ) : null}
-            </div>
-          </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <UserPlus className="h-4 w-4" />
-            )}
-            {isSubmitting ? "Creating account..." : "Create Student Account"}
-          </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            Already have an account?{" "}
-            <Link
-              href="/login"
-              className="font-medium text-primary hover:underline"
+          <TabsContent value="student" className="mt-4">
+            <form
+              onSubmit={studentForm.handleSubmit(onSubmitStudent)}
+              noValidate
             >
-              Sign in
-            </Link>
-          </p>
-        </CardFooter>
-      </form>
+              <CardContent className="space-y-4 px-0">
+                {studentServerError ? (
+                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                    {studentServerError}
+                  </div>
+                ) : null}
+
+                <div className="space-y-2">
+                  <Label htmlFor="organizationSlug">Organization</Label>
+                  {organizations.length > 0 ? (
+                    <select
+                      id="organizationSlug"
+                      value={selectedOrgSlug}
+                      onChange={(e) => {
+                        const slug = e.target.value;
+                        studentForm.setValue("organizationSlug", slug);
+                        studentForm.setValue("classId", "");
+                        void loadClassesForOrg(slug);
+                      }}
+                      className="flex h-11 sm:h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      required
+                    >
+                      <option value="">Select organization</option>
+                      {organizations.map((org) => (
+                        <option key={org._id} value={org.slug}>
+                          {org.name} (@{org.slug})
+                          {!org.allowSelfRegistration ? " — Invite only" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <Input
+                      id="organizationSlug"
+                      placeholder="e.g. apex-academy"
+                      {...studentForm.register("organizationSlug")}
+                    />
+                  )}
+                  {selectedOrgMeta && !selectedOrgMeta.allowSelfRegistration ? (
+                    <p className="text-xs text-amber-600">
+                      Self-registration is currently disabled for this organization.
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="name">Full Name</Label>
+                  <Input
+                    id="name"
+                    placeholder="Aarav Sharma"
+                    autoComplete="name"
+                    {...studentForm.register("name")}
+                  />
+                  {studentForm.formState.errors.name ? (
+                    <p className="text-xs text-destructive">
+                      {studentForm.formState.errors.name.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email Address</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="aarav@example.com"
+                    autoComplete="email"
+                    {...studentForm.register("email")}
+                  />
+                  {studentForm.formState.errors.email ? (
+                    <p className="text-xs text-destructive">
+                      {studentForm.formState.errors.email.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number (optional)</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    {...studentForm.register("phone")}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="classId">
+                    Enroll in Class {loadingClasses ? "(loading...)" : "(optional)"}
+                  </Label>
+                  <select
+                    id="classId"
+                    className="flex h-11 sm:h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                    {...studentForm.register("classId")}
+                  >
+                    <option value="">Select a class (or assign later)</option>
+                    {classes.map((cls) => (
+                      <option key={cls._id} value={cls._id}>
+                        {cls.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      placeholder="Min. 6 chars"
+                      autoComplete="new-password"
+                      {...studentForm.register("password")}
+                    />
+                    {studentForm.formState.errors.password ? (
+                      <p className="text-xs text-destructive">
+                        {studentForm.formState.errors.password.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="confirmPassword">Confirm Password</Label>
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      placeholder="Repeat password"
+                      autoComplete="new-password"
+                      {...studentForm.register("confirmPassword")}
+                    />
+                    {studentForm.formState.errors.confirmPassword ? (
+                      <p className="text-xs text-destructive">
+                        {studentForm.formState.errors.confirmPassword.message}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col gap-3 px-0 pt-2">
+                <Button
+                  type="submit"
+                  className="w-full min-h-11 sm:min-h-0"
+                  disabled={studentForm.formState.isSubmitting}
+                >
+                  {studentForm.formState.isSubmitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <UserPlus className="h-4 w-4" />
+                  )}
+                  {studentForm.formState.isSubmitting
+                    ? "Creating account..."
+                    : "Create Student Account"}
+                </Button>
+                <p className="text-center text-sm text-muted-foreground">
+                  Already have an account?{" "}
+                  <Link
+                    href={
+                      selectedOrgSlug
+                        ? `/login?org=${encodeURIComponent(selectedOrgSlug)}`
+                        : "/login"
+                    }
+                    className="font-medium text-primary hover:underline"
+                  >
+                    Sign in
+                  </Link>
+                </p>
+              </CardFooter>
+            </form>
+          </TabsContent>
+
+          <TabsContent value="org" className="mt-4">
+            <form onSubmit={orgForm.handleSubmit(onSubmitOrg)} noValidate>
+              <CardContent className="space-y-4 px-0">
+                {orgServerError ? (
+                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                    {orgServerError}
+                  </div>
+                ) : null}
+
+                <div className="space-y-2">
+                  <Label htmlFor="org-name">Organization / Institute Name</Label>
+                  <Input
+                    id="org-name"
+                    placeholder="e.g. Horizon Science Academy"
+                    {...orgForm.register("name")}
+                  />
+                  {orgForm.formState.errors.name ? (
+                    <p className="text-xs text-destructive">
+                      {orgForm.formState.errors.name.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="org-slug">Organization Code (optional)</Label>
+                  <Input
+                    id="org-slug"
+                    placeholder="horizon-academy (auto-generated if blank)"
+                    {...orgForm.register("slug")}
+                  />
+                  {orgForm.formState.errors.slug ? (
+                    <p className="text-xs text-destructive">
+                      {orgForm.formState.errors.slug.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="admin-name">Administrator Name</Label>
+                  <Input
+                    id="admin-name"
+                    placeholder="Dr. Meera Nair"
+                    {...orgForm.register("adminName")}
+                  />
+                  {orgForm.formState.errors.adminName ? (
+                    <p className="text-xs text-destructive">
+                      {orgForm.formState.errors.adminName.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="admin-email">Administrator Email</Label>
+                  <Input
+                    id="admin-email"
+                    type="email"
+                    placeholder="admin@horizon.edu"
+                    {...orgForm.register("adminEmail")}
+                  />
+                  {orgForm.formState.errors.adminEmail ? (
+                    <p className="text-xs text-destructive">
+                      {orgForm.formState.errors.adminEmail.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="admin-pass">Password</Label>
+                    <Input
+                      id="admin-pass"
+                      type="password"
+                      placeholder="Min. 6 chars"
+                      {...orgForm.register("adminPassword")}
+                    />
+                    {orgForm.formState.errors.adminPassword ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.adminPassword.message}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="admin-pass2">Confirm</Label>
+                    <Input
+                      id="admin-pass2"
+                      type="password"
+                      placeholder="Repeat password"
+                      {...orgForm.register("adminConfirmPassword")}
+                    />
+                    {orgForm.formState.errors.adminConfirmPassword ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.adminConfirmPassword.message}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col gap-3 px-0 pt-2">
+                <Button
+                  type="submit"
+                  className="w-full min-h-11 sm:min-h-0"
+                  disabled={orgForm.formState.isSubmitting}
+                >
+                  {orgForm.formState.isSubmitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Building2 className="h-4 w-4" />
+                  )}
+                  {orgForm.formState.isSubmitting
+                    ? "Provisioning workspace..."
+                    : "Create Organization Workspace"}
+                </Button>
+              </CardFooter>
+            </form>
+          </TabsContent>
+        </Tabs>
+      </div>
     </Card>
   );
 }

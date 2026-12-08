@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +24,7 @@ export default async function StudentClassesPage() {
   await connectDB();
 
   const enrollments = await Enrollment.find({
+    organizationId: user.organizationId,
     studentId: user.id,
     status: ENROLLMENT_STATUS.ACTIVE,
   })
@@ -41,7 +43,13 @@ export default async function StudentClassesPage() {
 
   const classIds = activeClasses.map((c) => c._id);
   const subjectCounts = await Subject.aggregate<{ _id: string; count: number }>([
-    { $match: { classId: { $in: classIds }, status: ENTITY_STATUS.ACTIVE } },
+    {
+      $match: {
+        organizationId: new mongoose.Types.ObjectId(user.organizationId),
+        classId: { $in: classIds },
+        status: ENTITY_STATUS.ACTIVE,
+      },
+    },
     { $group: { _id: "$classId", count: { $sum: 1 } } },
   ]);
   const countMap = new Map(

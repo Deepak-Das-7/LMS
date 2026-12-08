@@ -10,7 +10,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid enrollment ID", 400);
@@ -21,8 +21,8 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const updated = await Enrollment.findByIdAndUpdate(
-      id,
+    const updated = await Enrollment.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
       { status: parsed.status },
       { returnDocument: "after", runValidators: true }
     ).lean();
@@ -39,7 +39,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid enrollment ID", 400);
@@ -47,7 +47,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const deleted = await Enrollment.findByIdAndDelete(id);
+    const deleted = await Enrollment.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    });
     if (!deleted) {
       return fail("Enrollment not found", 404);
     }

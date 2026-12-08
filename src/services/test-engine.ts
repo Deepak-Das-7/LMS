@@ -45,7 +45,10 @@ export async function finalizeAndScoreAttempt(
     return attempt;
   }
 
-  const test = await Test.findById(attempt.testId).lean();
+  const test = await Test.findOne({
+    _id: attempt.testId,
+    organizationId: attempt.organizationId,
+  }).lean();
   if (!test) {
     throw new ApiHttpError("Test not found", 404);
   }
@@ -71,6 +74,7 @@ export async function finalizeAndScoreAttempt(
 
   const questions = await Question.find({
     _id: { $in: attempt.questionOrder },
+    organizationId: attempt.organizationId,
   })
     .select("+correctAnswers")
     .lean();
@@ -144,6 +148,7 @@ export async function finalizeAndScoreAttempt(
   await attempt.save();
 
   await Notification.create({
+    organizationId: attempt.organizationId,
     recipientId: attempt.studentId,
     classId: test.classId,
     type: NOTIFICATION_TYPES.RESULT,
@@ -155,10 +160,19 @@ export async function finalizeAndScoreAttempt(
   return attempt;
 }
 
-export async function recomputeTestTotalMarks(testId: string): Promise<number> {
-  const test = await Test.findById(testId);
+export async function recomputeTestTotalMarks(
+  testId: string,
+  organizationId?: string
+): Promise<number> {
+  const test = await Test.findOne({
+    _id: testId,
+    ...(organizationId ? { organizationId } : {}),
+  });
   if (!test) return 0;
-  const questions = await Question.find({ _id: { $in: test.questionIds } })
+  const questions = await Question.find({
+    _id: { $in: test.questionIds },
+    organizationId: test.organizationId,
+  })
     .select("marks")
     .lean();
   const total = questions.reduce((sum, q) => sum + (q.marks || 0), 0);

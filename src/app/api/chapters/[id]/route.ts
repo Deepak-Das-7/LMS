@@ -20,7 +20,10 @@ export async function GET(_request: Request, context: RouteContext) {
     }
 
     await connectDB();
-    const doc = await Chapter.findById(id)
+    const doc = await Chapter.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
@@ -47,7 +50,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid chapter ID", 400);
@@ -63,7 +66,10 @@ export async function PATCH(request: Request, context: RouteContext) {
       if (!isValidObjectId(parsed.subjectId)) {
         return fail("Invalid subject ID", 400);
       }
-      const sub = await Subject.findById(parsed.subjectId)
+      const sub = await Subject.findOne({
+        _id: parsed.subjectId,
+        organizationId: user.organizationId,
+      })
         .select("_id classId")
         .lean();
       if (!sub) {
@@ -72,10 +78,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       updateData.classId = sub.classId;
     }
 
-    const updated = await Chapter.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    })
+    const updated = await Chapter.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    )
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
@@ -92,7 +102,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid chapter ID", 400);
@@ -101,8 +111,8 @@ export async function DELETE(_request: Request, context: RouteContext) {
     await connectDB();
 
     const [noteCount, videoCount] = await Promise.all([
-      Note.countDocuments({ chapterId: id }),
-      Video.countDocuments({ chapterId: id }),
+      Note.countDocuments({ chapterId: id, organizationId: user.organizationId }),
+      Video.countDocuments({ chapterId: id, organizationId: user.organizationId }),
     ]);
 
     if (noteCount > 0 || videoCount > 0) {
@@ -112,7 +122,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
       );
     }
 
-    const deleted = await Chapter.findByIdAndDelete(id);
+    const deleted = await Chapter.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    });
     if (!deleted) {
       return fail("Chapter not found", 404);
     }

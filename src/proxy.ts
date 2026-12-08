@@ -1,16 +1,49 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "@/lib/auth/auth";
-import { STAFF_ROLES, ROLES } from "@/constants/roles";
+import {
+  ORG_SLUG_COOKIE,
+  ORG_SLUG_HEADER,
+  ROLES,
+  STAFF_ROLES,
+} from "@/constants/roles";
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  const requestHeaders = new Headers(request.headers);
+  let orgSlugOverride: string | null = null;
+
+  // Support /org/[orgSlug] path prefix or ?org= query parameter to pin public/auth tenant context
+  const orgPathMatch = pathname.match(/^\/org\/([a-z0-9-]+)(?:\/(.*))?$/i);
+  if (orgPathMatch) {
+    orgSlugOverride = orgPathMatch[1].toLowerCase();
+  } else {
+    const queryOrg = searchParams.get("org")?.trim().toLowerCase();
+    if (queryOrg && /^[a-z0-9-]+$/.test(queryOrg)) {
+      orgSlugOverride = queryOrg;
+    }
+  }
+
+  if (orgSlugOverride) {
+    requestHeaders.set(ORG_SLUG_HEADER, orgSlugOverride);
+  }
 
   const isTeacherRoute = pathname.startsWith("/teacher");
   const isStudentRoute = pathname.startsWith("/student");
   const isAuthPage = pathname === "/login" || pathname === "/register";
 
   if (!isTeacherRoute && !isStudentRoute && !isAuthPage) {
-    return NextResponse.next();
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    if (orgSlugOverride) {
+      response.cookies.set(ORG_SLUG_COOKIE, orgSlugOverride, {
+        path: "/",
+        sameSite: "lax",
+        httpOnly: false,
+      });
+    }
+    return response;
   }
 
   const session = await auth();
@@ -45,9 +78,29 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
+  if (orgSlugOverride) {
+    response.cookies.set(ORG_SLUG_COOKIE, orgSlugOverride, {
+      path: "/",
+      sameSite: "lax",
+      httpOnly: false,
+    });
+  }
+  return response;
 }
 
 export const config = {
-  matcher: ["/teacher/:path*", "/student/:path*", "/login", "/register"],
+  matcher: [
+    "/teacher/:path*",
+    "/student/:path*",
+    "/login",
+    "/register",
+    "/courses",
+    "/about",
+    "/contact",
+    "/org/:path*",
+    "/",
+  ],
 };

@@ -3,6 +3,7 @@ import { NOTE_TYPES, type NoteType } from "@/constants/roles";
 
 export interface INote extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   title: string;
   description: string;
   type: NoteType;
@@ -24,6 +25,12 @@ export interface INote extends Document {
 
 const NoteSchema = new Schema<INote>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Note title is required"],
@@ -100,8 +107,8 @@ const NoteSchema = new Schema<INote>(
   }
 );
 
-NoteSchema.index({ chapterId: 1, isPublished: 1, createdAt: -1 });
-NoteSchema.index({ classId: 1, subjectId: 1, isPublished: 1 });
+NoteSchema.index({ organizationId: 1, chapterId: 1, isPublished: 1, createdAt: -1 });
+NoteSchema.index({ organizationId: 1, classId: 1, subjectId: 1, isPublished: 1 });
 NoteSchema.index({ title: "text", description: "text" });
 
 export const Note: Model<INote> =

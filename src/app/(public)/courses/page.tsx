@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/common/empty-state";
 import { connectDB } from "@/lib/db/connect";
+import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { ENTITY_STATUS } from "@/constants/roles";
@@ -22,30 +23,43 @@ export default async function CoursesPage() {
     description: string;
     subjects: Array<{ _id: string; name: string }>;
   }> = [];
+  let orgName = "";
 
   try {
     await connectDB();
-    const classes = await ClassModel.find({ status: ENTITY_STATUS.ACTIVE })
-      .sort({ order: 1, createdAt: -1 })
-      .lean();
-    const subjects = await Subject.find({ status: ENTITY_STATUS.ACTIVE })
-      .sort({ order: 1, name: 1 })
-      .lean();
+    const org = await resolvePublicOrganization();
+    if (org) {
+      orgName = org.name;
+      const [classes, subjects] = await Promise.all([
+        ClassModel.find({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        })
+          .sort({ order: 1, createdAt: -1 })
+          .lean(),
+        Subject.find({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        })
+          .sort({ order: 1, name: 1 })
+          .lean(),
+      ]);
 
-    const byClass = new Map<string, Array<{ _id: string; name: string }>>();
-    for (const s of subjects) {
-      const cid = s.classId.toString();
-      const arr = byClass.get(cid) ?? [];
-      arr.push({ _id: s._id.toString(), name: s.name });
-      byClass.set(cid, arr);
+      const byClass = new Map<string, Array<{ _id: string; name: string }>>();
+      for (const s of subjects) {
+        const cid = s.classId.toString();
+        const arr = byClass.get(cid) ?? [];
+        arr.push({ _id: s._id.toString(), name: s.name });
+        byClass.set(cid, arr);
+      }
+
+      classesData = classes.map((c) => ({
+        _id: c._id.toString(),
+        name: c.name,
+        description: c.description,
+        subjects: byClass.get(c._id.toString()) ?? [],
+      }));
     }
-
-    classesData = classes.map((c) => ({
-      _id: c._id.toString(),
-      name: c.name,
-      description: c.description,
-      subjects: byClass.get(c._id.toString()) ?? [],
-    }));
   } catch {
     classesData = [];
   }
@@ -55,7 +69,7 @@ export default async function CoursesPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Courses &amp; Classes
+            {orgName ? `${orgName} — Courses & Classes` : "Courses & Classes"}
           </h1>
           <p className="mt-1 text-muted-foreground">
             Explore all active academic classes and their included subjects.

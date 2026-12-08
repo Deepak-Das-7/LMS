@@ -13,12 +13,18 @@ export async function GET() {
     const filter =
       user.role === ROLES.STUDENT
         ? {
+            organizationId: user.organizationId,
             $or: [
               { recipientId: user.id },
-              { classId: { $in: await getEnrolledClassIds(user.id) } },
+              {
+                classId: {
+                  $in: await getEnrolledClassIds(user.id, user.organizationId),
+                },
+              },
             ],
           }
         : {
+            organizationId: user.organizationId,
             $or: [{ recipientId: user.id }, { createdBy: user.id }],
           };
 
@@ -54,10 +60,13 @@ export async function PATCH(request: Request) {
 
     if (body?.markAll) {
       const enrolledIds =
-        user.role === ROLES.STUDENT ? await getEnrolledClassIds(user.id) : [];
+        user.role === ROLES.STUDENT
+          ? await getEnrolledClassIds(user.id, user.organizationId)
+          : [];
 
       await Notification.updateMany(
         {
+          organizationId: user.organizationId,
           $or: [
             { recipientId: user.id },
             ...(enrolledIds.length > 0
@@ -76,9 +85,10 @@ export async function PATCH(request: Request) {
       return fail("Invalid notification ID", 400);
     }
 
-    await Notification.findByIdAndUpdate(notificationId, {
-      $addToSet: { readBy: user.id },
-    });
+    await Notification.findOneAndUpdate(
+      { _id: notificationId, organizationId: user.organizationId },
+      { $addToSet: { readBy: user.id } }
+    );
 
     return ok({ notificationId }, "Notification marked as read");
   } catch (error) {

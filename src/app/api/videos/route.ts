@@ -33,7 +33,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
       filter.$or = [{ title: rx }, { description: rx }];
@@ -53,7 +55,7 @@ export async function GET(request: Request) {
 
     let completedSet = new Set<string>();
     if (user.role === ROLES.STUDENT) {
-      const enrolledIds = await getEnrolledClassIds(user.id);
+      const enrolledIds = await getEnrolledClassIds(user.id, user.organizationId);
       if (classId) {
         if (!enrolledIds.some((e) => e.toString() === classId)) {
           return fail("You are not enrolled in this class", 403);
@@ -64,6 +66,7 @@ export async function GET(request: Request) {
       filter.isPublished = true;
 
       const enrollments = await Enrollment.find({
+        organizationId: user.organizationId,
         studentId: user.id,
         status: ENROLLMENT_STATUS.ACTIVE,
       })
@@ -124,7 +127,10 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const chapter = await Chapter.findById(parsed.chapterId)
+    const chapter = await Chapter.findOne({
+      _id: parsed.chapterId,
+      organizationId: user.organizationId,
+    })
       .select("_id classId subjectId title")
       .lean();
     if (!chapter) {
@@ -132,6 +138,7 @@ export async function POST(request: Request) {
     }
 
     const doc = await Video.create({
+      organizationId: user.organizationId,
       title: parsed.title,
       description: parsed.description,
       youtubeUrl: parsed.youtubeUrl,
@@ -149,6 +156,7 @@ export async function POST(request: Request) {
 
     if (doc.isPublished) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: chapter.classId,
         type: NOTIFICATION_TYPES.VIDEO,
         title: `New Video Lecture: ${doc.title}`,

@@ -1,36 +1,105 @@
 import { ShieldCheck } from "lucide-react";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
+import {
+  OrganizationSettingsPanel,
+  type OrganizationPanelData,
+} from "@/components/teacher/organization-settings-panel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { connectDB } from "@/lib/db/connect";
 import { User } from "@/models/User";
-import { STAFF_ROLES } from "@/constants/roles";
+import { Organization } from "@/models/Organization";
+import { ROLES, STAFF_ROLES } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
+import { getOrganizationUsage } from "@/services/organization";
 import { env } from "@/config/env";
 
 export const metadata = {
-  title: "Teacher Settings",
+  title: "Teacher & Organization Settings",
 };
 
 export default async function TeacherSettingsPage() {
   const sessionUser = await requirePageRole(STAFF_ROLES);
   await connectDB();
 
-  const dbUser = await User.findById(sessionUser.id)
-    .select("-passwordHash")
-    .lean();
+  const [dbUser, activeOrg] = await Promise.all([
+    User.findById(sessionUser.id).select("-passwordHash").lean(),
+    sessionUser.organizationId
+      ? Organization.findById(sessionUser.organizationId).lean()
+      : null,
+  ]);
 
   if (!dbUser) {
     return null;
+  }
+
+  let orgData: OrganizationPanelData | null = null;
+  if (activeOrg) {
+    const usage = await getOrganizationUsage(activeOrg._id.toString());
+    orgData = {
+      _id: activeOrg._id.toString(),
+      name: activeOrg.name,
+      slug: activeOrg.slug,
+      customDomain: activeOrg.customDomain,
+      logo: activeOrg.logo,
+      primaryColor: activeOrg.primaryColor,
+      secondaryColor: activeOrg.secondaryColor,
+      contactEmail: activeOrg.contactEmail,
+      phone: activeOrg.phone,
+      address: activeOrg.address,
+      plan: activeOrg.plan,
+      status: activeOrg.status,
+      settings: {
+        allowSelfRegistration: activeOrg.settings?.allowSelfRegistration ?? true,
+        defaultEnrollmentStatus:
+          activeOrg.settings?.defaultEnrollmentStatus === "SUSPENDED"
+            ? "SUSPENDED"
+            : "ACTIVE",
+        maxStudents: activeOrg.settings?.maxStudents ?? 500,
+        maxTeachers: activeOrg.settings?.maxTeachers ?? 25,
+      },
+      usage,
+    };
+  }
+
+  let allOrganizations: OrganizationPanelData[] = [];
+  if (sessionUser.role === ROLES.SUPER_ADMIN) {
+    const orgs = await Organization.find().sort({ createdAt: 1 }).lean();
+    allOrganizations = await Promise.all(
+      orgs.map(async (o) => ({
+        _id: o._id.toString(),
+        name: o.name,
+        slug: o.slug,
+        customDomain: o.customDomain,
+        logo: o.logo,
+        primaryColor: o.primaryColor,
+        secondaryColor: o.secondaryColor,
+        contactEmail: o.contactEmail,
+        phone: o.phone,
+        address: o.address,
+        plan: o.plan,
+        status: o.status,
+        settings: {
+          allowSelfRegistration: o.settings?.allowSelfRegistration ?? true,
+          defaultEnrollmentStatus:
+            o.settings?.defaultEnrollmentStatus === "SUSPENDED"
+              ? "SUSPENDED"
+              : "ACTIVE",
+          maxStudents: o.settings?.maxStudents ?? 500,
+          maxTeachers: o.settings?.maxTeachers ?? 25,
+        },
+        usage: await getOrganizationUsage(o._id.toString()),
+      }))
+    );
   }
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          Profile &amp; Portal Settings
+          Profile &amp; Organization Settings
         </h1>
         <p className="text-sm text-muted-foreground">
-          Update your account credentials and view portal storage/security settings.
+          Update your account credentials, organization branding/onboarding settings, and storage configuration.
         </p>
       </div>
 
@@ -43,6 +112,14 @@ export default async function TeacherSettingsPage() {
           status: dbUser.status,
         }}
       />
+
+      {orgData ? (
+        <OrganizationSettingsPanel
+          organization={orgData}
+          allOrganizations={allOrganizations}
+          userRole={sessionUser.role}
+        />
+      ) : null}
 
       <Card>
         <CardHeader>

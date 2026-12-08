@@ -14,9 +14,13 @@ export default async function StudentLayout({
 }) {
   const user = await requirePageRole([ROLES.STUDENT]);
   await connectDB();
-  const enrolledClassIds = await getEnrolledClassIds(user.id);
+  const enrolledClassIds = await getEnrolledClassIds(
+    user.id,
+    user.organizationId
+  );
 
   const unreadNotifications = await Notification.countDocuments({
+    organizationId: user.organizationId,
     $or: [{ recipientId: user.id }, { classId: { $in: enrolledClassIds } }],
     readBy: { $ne: user.id },
   });

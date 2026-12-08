@@ -27,6 +27,7 @@ export default async function StudentResultsPage() {
   await connectDB();
 
   const attempts = await TestAttempt.find({
+    organizationId: user.organizationId,
     studentId: user.id,
     status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
   })
