@@ -1,3 +1,4 @@
+import { Organization } from "./Organization";
 import { User } from "./User";
 import { ClassModel } from "./Class";
 import { Subject } from "./Subject";
@@ -11,6 +12,12 @@ import { Test } from "./Test";
 import { TestAttempt } from "./TestAttempt";
 import { Notification } from "./Notification";
 
+export {
+  Organization,
+  ORG_DEFAULT_SETTINGS,
+  type IOrganization,
+  type IOrganizationSettings,
+} from "./Organization";
 export { User, type IUser } from "./User";
 export { ClassModel, type IClass } from "./Class";
 export { Subject, type ISubject } from "./Subject";
@@ -27,6 +34,7 @@ export { Notification, type INotification } from "./Notification";
 /** Ensures all Mongoose schemas are registered in the current server bundle before .populate() runs. */
 export function ensureModelsRegistered() {
   return {
+    Organization,
     User,
     ClassModel,
     Subject,

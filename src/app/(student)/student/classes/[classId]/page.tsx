@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Layers } from "lucide-react";
@@ -32,6 +33,7 @@ export default async function StudentClassDetailPage(props: {
   await connectDB();
 
   const enrollment = await Enrollment.findOne({
+    organizationId: user.organizationId,
     studentId: user.id,
     classId,
     status: ENROLLMENT_STATUS.ACTIVE,
@@ -40,11 +42,13 @@ export default async function StudentClassDetailPage(props: {
 
   const cls = await ClassModel.findOne({
     _id: classId,
+    organizationId: user.organizationId,
     status: ENTITY_STATUS.ACTIVE,
   }).lean();
   if (!cls) notFound();
 
   const subjects = await Subject.find({
+    organizationId: user.organizationId,
     classId,
     status: ENTITY_STATUS.ACTIVE,
   })
@@ -53,7 +57,13 @@ export default async function StudentClassDetailPage(props: {
 
   const subjectIds = subjects.map((s) => s._id);
   const chapterCounts = await Chapter.aggregate<{ _id: string; count: number }>([
-    { $match: { subjectId: { $in: subjectIds }, isPublished: true } },
+    {
+      $match: {
+        organizationId: new mongoose.Types.ObjectId(user.organizationId),
+        subjectId: { $in: subjectIds },
+        isPublished: true,
+      },
+    },
     { $group: { _id: "$subjectId", count: { $sum: 1 } } },
   ]);
   const chMap = new Map(chapterCounts.map((c) => [c._id.toString(), c.count]));

@@ -21,7 +21,10 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!isValidObjectId(id)) return fail("Invalid video ID", 400);
 
     await connectDB();
-    const video = await Video.findById(id)
+    const video = await Video.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name")
       .populate("subjectId", "name")
       .populate("chapterId", "title")
@@ -54,7 +57,10 @@ export async function PATCH(request: Request, context: RouteContext) {
     const parsed = videoUpdateSchema.parse(body);
 
     await connectDB();
-    const existing = await Video.findById(id).lean();
+    const existing = await Video.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!existing) return fail("Video not found", 404);
 
     const updateData: Record<string, unknown> = { ...parsed };
@@ -70,7 +76,10 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     if (parsed.chapterId) {
       if (!isValidObjectId(parsed.chapterId)) return fail("Invalid chapter ID", 400);
-      const chapter = await Chapter.findById(parsed.chapterId)
+      const chapter = await Chapter.findOne({
+        _id: parsed.chapterId,
+        organizationId: user.organizationId,
+      })
         .select("_id classId subjectId")
         .lean();
       if (!chapter) return fail("Target chapter not found", 404);
@@ -78,10 +87,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       updateData.subjectId = chapter.subjectId;
     }
 
-    const updated = await Video.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    })
+    const updated = await Video.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    )
       .populate("classId", "name")
       .populate("subjectId", "name")
       .populate("chapterId", "title")
@@ -89,6 +102,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     if (!existing.isPublished && updated?.isPublished) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: updated.classId,
         type: NOTIFICATION_TYPES.VIDEO,
         title: `New Video Published: ${updated.title}`,
@@ -106,12 +120,15 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) return fail("Invalid video ID", 400);
 
     await connectDB();
-    const deleted = await Video.findByIdAndDelete(id).lean();
+    const deleted = await Video.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!deleted) return fail("Video not found", 404);
 
     return ok({ id }, "Video deleted successfully");

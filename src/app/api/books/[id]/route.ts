@@ -1,5 +1,7 @@
 import { connectDB } from "@/lib/db/connect";
 import { Book } from "@/models/Book";
+import { ClassModel } from "@/models/Class";
+import { Subject } from "@/models/Subject";
 import { Notification } from "@/models/Notification";
 import { requireAuth, requireClassAccess, requireRole } from "@/lib/auth/rbac";
 import { bookUpdateSchema } from "@/lib/validations/content";
@@ -17,7 +19,10 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!isValidObjectId(id)) return fail("Invalid book ID", 400);
 
     await connectDB();
-    const book = await Book.findById(id)
+    const book = await Book.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
@@ -49,8 +54,32 @@ export async function PATCH(request: Request, context: RouteContext) {
     const parsed = bookUpdateSchema.parse(body);
 
     await connectDB();
-    const existing = await Book.findById(id).lean();
+    const existing = await Book.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!existing) return fail("Book not found", 404);
+
+    if (parsed.classId) {
+      if (!isValidObjectId(parsed.classId)) return fail("Invalid class ID", 400);
+      const cls = await ClassModel.findOne({
+        _id: parsed.classId,
+        organizationId: user.organizationId,
+      })
+        .select("_id")
+        .lean();
+      if (!cls) return fail("Parent class not found", 404);
+    }
+    if (parsed.subjectId) {
+      if (!isValidObjectId(parsed.subjectId)) return fail("Invalid subject ID", 400);
+      const sub = await Subject.findOne({
+        _id: parsed.subjectId,
+        organizationId: user.organizationId,
+      })
+        .select("_id")
+        .lean();
+      if (!sub) return fail("Subject not found", 404);
+    }
 
     const updateData: Record<string, unknown> = { ...parsed };
     if (parsed.subjectId === "") {
@@ -71,16 +100,21 @@ export async function PATCH(request: Request, context: RouteContext) {
       await deleteImageFile(existing.coverImage).catch(() => {});
     }
 
-    const updated = await Book.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    })
+    const updated = await Book.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    )
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
 
     if (!existing.isPublished && updated?.isPublished) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: updated.classId,
         type: NOTIFICATION_TYPES.BOOK,
         title: `New Book Published: ${updated.title}`,
@@ -98,12 +132,15 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) return fail("Invalid book ID", 400);
 
     await connectDB();
-    const existing = await Book.findByIdAndDelete(id).lean();
+    const existing = await Book.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!existing) return fail("Book not found", 404);
 
     if (existing.fileKey) {

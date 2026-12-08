@@ -18,7 +18,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (user.role === ROLES.STUDENT) {
       filter.studentId = user.id;
     } else {
@@ -57,16 +59,26 @@ export async function POST(request: Request) {
     await connectDB();
 
     const [student, cls] = await Promise.all([
-      User.findOne({ _id: parsed.studentId, role: ROLES.STUDENT })
+      User.findOne({
+        _id: parsed.studentId,
+        organizationId: teacher.organizationId,
+        role: ROLES.STUDENT,
+      })
         .select("_id name")
         .lean(),
-      ClassModel.findById(parsed.classId).select("_id name").lean(),
+      ClassModel.findOne({
+        _id: parsed.classId,
+        organizationId: teacher.organizationId,
+      })
+        .select("_id name")
+        .lean(),
     ]);
 
-    if (!student) return fail("Student not found", 404);
-    if (!cls) return fail("Class not found", 404);
+    if (!student) return fail("Student not found in your organization", 404);
+    if (!cls) return fail("Class not found in your organization", 404);
 
     const existing = await Enrollment.findOne({
+      organizationId: teacher.organizationId,
       studentId: parsed.studentId,
       classId: parsed.classId,
     }).lean();
@@ -76,6 +88,7 @@ export async function POST(request: Request) {
     }
 
     const enrollment = await Enrollment.create({
+      organizationId: teacher.organizationId,
       studentId: parsed.studentId,
       classId: parsed.classId,
       status: parsed.status,
@@ -83,6 +96,7 @@ export async function POST(request: Request) {
     });
 
     await Notification.create({
+      organizationId: teacher.organizationId,
       recipientId: parsed.studentId,
       classId: parsed.classId,
       type: NOTIFICATION_TYPES.SYSTEM,

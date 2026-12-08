@@ -3,6 +3,7 @@ import { ENROLLMENT_STATUS, type EnrollmentStatus } from "@/constants/roles";
 
 export interface IEnrollment extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   studentId: mongoose.Types.ObjectId;
   classId: mongoose.Types.ObjectId;
   status: EnrollmentStatus;
@@ -16,6 +17,12 @@ export interface IEnrollment extends Document {
 
 const EnrollmentSchema = new Schema<IEnrollment>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     studentId: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -58,9 +65,12 @@ const EnrollmentSchema = new Schema<IEnrollment>(
   }
 );
 
-EnrollmentSchema.index({ studentId: 1, classId: 1 }, { unique: true });
-EnrollmentSchema.index({ classId: 1, status: 1 });
-EnrollmentSchema.index({ studentId: 1, status: 1 });
+EnrollmentSchema.index(
+  { organizationId: 1, studentId: 1, classId: 1 },
+  { unique: true }
+);
+EnrollmentSchema.index({ organizationId: 1, classId: 1, status: 1 });
+EnrollmentSchema.index({ organizationId: 1, studentId: 1, status: 1 });
 
 export const Enrollment: Model<IEnrollment> =
   mongoose.models.Enrollment ||

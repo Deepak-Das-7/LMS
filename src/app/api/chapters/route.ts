@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import { Chapter } from "@/models/Chapter";
 import { Subject } from "@/models/Subject";
@@ -23,7 +24,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
       filter.$or = [{ title: rx }, { description: rx }];
@@ -38,7 +41,7 @@ export async function GET(request: Request) {
     }
 
     if (user.role === ROLES.STUDENT) {
-      const enrolledIds = await getEnrolledClassIds(user.id);
+      const enrolledIds = await getEnrolledClassIds(user.id, user.organizationId);
       if (classId) {
         if (!enrolledIds.some((e) => e.toString() === classId)) {
           return fail("You are not enrolled in this class", 403);
@@ -63,8 +66,10 @@ export async function GET(request: Request) {
     ]);
 
     const chapterIds = items.map((c) => c._id);
-    const contentFilter =
-      user.role === ROLES.STUDENT ? { isPublished: true } : {};
+    const contentFilter = {
+      organizationId: new mongoose.Types.ObjectId(user.organizationId),
+      ...(user.role === ROLES.STUDENT ? { isPublished: true } : {}),
+    };
 
     const [noteCounts, videoCounts] = await Promise.all([
       Note.aggregate<{ _id: string; count: number }>([
@@ -110,7 +115,10 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const subject = await Subject.findById(parsed.subjectId)
+    const subject = await Subject.findOne({
+      _id: parsed.subjectId,
+      organizationId: user.organizationId,
+    })
       .select("_id classId")
       .lean();
     if (!subject) {
@@ -119,11 +127,15 @@ export async function POST(request: Request) {
 
     let order = parsed.order;
     if (!order || order <= 0) {
-      const count = await Chapter.countDocuments({ subjectId: parsed.subjectId });
+      const count = await Chapter.countDocuments({
+        subjectId: parsed.subjectId,
+        organizationId: user.organizationId,
+      });
       order = count + 1;
     }
 
     const doc = await Chapter.create({
+      organizationId: user.organizationId,
       title: parsed.title,
       description: parsed.description,
       order,

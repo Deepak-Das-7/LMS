@@ -27,7 +27,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (testId) {
       if (!isValidObjectId(testId)) return fail("Invalid test ID", 400);
       filter.testId = testId;
@@ -96,7 +98,10 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const test = await Test.findById(testId).lean();
+    const test = await Test.findOne({
+      _id: testId,
+      organizationId: user.organizationId,
+    }).lean();
     if (!test) return fail("Test not found", 404);
 
     await requireClassAccess(user, test.classId.toString());
@@ -118,6 +123,7 @@ export async function POST(request: Request) {
 
     // Check for an existing IN_PROGRESS attempt
     const inProgress = await TestAttempt.findOne({
+      organizationId: user.organizationId,
       testId,
       studentId: user.id,
       status: ATTEMPT_STATUS.IN_PROGRESS,
@@ -127,6 +133,7 @@ export async function POST(request: Request) {
       if (now < inProgress.expiresAt) {
         const questions = await Question.find({
           _id: { $in: inProgress.questionOrder },
+          organizationId: user.organizationId,
         }).lean();
 
         return ok(
@@ -161,6 +168,7 @@ export async function POST(request: Request) {
     }
 
     const existingAttemptsCount = await TestAttempt.countDocuments({
+      organizationId: user.organizationId,
       testId,
       studentId: user.id,
     });
@@ -184,6 +192,7 @@ export async function POST(request: Request) {
     );
 
     const attempt = await TestAttempt.create({
+      organizationId: user.organizationId,
       testId: test._id,
       studentId: user.id,
       attemptNumber: existingAttemptsCount + 1,
@@ -198,6 +207,7 @@ export async function POST(request: Request) {
 
     const questions = await Question.find({
       _id: { $in: questionOrder },
+      organizationId: user.organizationId,
     }).lean();
 
     return created(

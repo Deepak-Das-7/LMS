@@ -20,7 +20,10 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!isValidObjectId(attemptId)) return fail("Invalid attempt ID", 400);
 
     await connectDB();
-    const attemptDoc = await TestAttempt.findById(attemptId);
+    const attemptDoc = await TestAttempt.findOne({
+      _id: attemptId,
+      organizationId: user.organizationId,
+    });
     if (!attemptDoc) return fail("Attempt not found", 404);
 
     if (
@@ -40,7 +43,10 @@ export async function GET(_request: Request, context: RouteContext) {
           )
         : attemptDoc;
 
-    const test = await Test.findById(attempt.testId)
+    const test = await Test.findOne({
+      _id: attempt.testId,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
@@ -71,6 +77,7 @@ export async function GET(_request: Request, context: RouteContext) {
     if (isStaff || test.allowAnswerReview) {
       const questions = await Question.find({
         _id: { $in: attempt.questionOrder },
+        organizationId: user.organizationId,
       })
         .select("+correctAnswers")
         .lean();
@@ -139,7 +146,10 @@ export async function PATCH(request: Request, context: RouteContext) {
     const parsed = saveAnswersSchema.parse(body);
 
     await connectDB();
-    const attempt = await TestAttempt.findById(attemptId);
+    const attempt = await TestAttempt.findOne({
+      _id: attemptId,
+      organizationId: user.organizationId,
+    });
     if (!attempt) return fail("Attempt not found", 404);
     if (attempt.studentId.toString() !== user.id) {
       return fail("Forbidden", 403);

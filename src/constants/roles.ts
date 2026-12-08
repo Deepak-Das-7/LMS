@@ -1,4 +1,5 @@
 export const ROLES = {
+  SUPER_ADMIN: "SUPER_ADMIN",
   ADMIN: "ADMIN",
   TEACHER: "TEACHER",
   STUDENT: "STUDENT",
@@ -83,4 +84,24 @@ export const NOTIFICATION_TYPES = {
 export type NotificationType =
   (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES];
 
-export const STAFF_ROLES: UserRole[] = [ROLES.ADMIN, ROLES.TEACHER];
+export const ORG_PLANS = {
+  FREE: "FREE",
+  PRO: "PRO",
+  ENTERPRISE: "ENTERPRISE",
+} as const;
+
+export type OrgPlan = (typeof ORG_PLANS)[keyof typeof ORG_PLANS];
+
+export const ORG_STATUSES = {
+  ACTIVE: "ACTIVE",
+  SUSPENDED: "SUSPENDED",
+  PENDING: "PENDING",
+} as const;
+
+export type OrgStatus = (typeof ORG_STATUSES)[keyof typeof ORG_STATUSES];
+
+export const ORG_SLUG_COOKIE = "lms_org_slug";
+export const ORG_SLUG_HEADER = "x-org-slug";
+
+export const ORG_ADMIN_ROLES: UserRole[] = [ROLES.SUPER_ADMIN, ROLES.ADMIN];
+export const STAFF_ROLES: UserRole[] = [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.TEACHER];

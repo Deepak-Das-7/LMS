@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, FileText, Layers, PlayCircle } from "lucide-react";
@@ -34,6 +35,7 @@ export default async function StudentSubjectDetailPage(props: {
 
   const subject = await Subject.findOne({
     _id: subjectId,
+    organizationId: user.organizationId,
     status: ENTITY_STATUS.ACTIVE,
   })
     .populate("classId", "name")
@@ -46,6 +48,7 @@ export default async function StudentSubjectDetailPage(props: {
   };
 
   const enrollment = await Enrollment.findOne({
+    organizationId: user.organizationId,
     studentId: user.id,
     classId: cls._id.toString(),
     status: ENROLLMENT_STATUS.ACTIVE,
@@ -53,6 +56,7 @@ export default async function StudentSubjectDetailPage(props: {
   if (!enrollment) redirect("/student/classes");
 
   const chapters = await Chapter.find({
+    organizationId: user.organizationId,
     subjectId,
     isPublished: true,
   })
@@ -60,13 +64,26 @@ export default async function StudentSubjectDetailPage(props: {
     .lean();
 
   const chapterIds = chapters.map((c) => c._id);
+  const orgObjectId = new mongoose.Types.ObjectId(user.organizationId);
   const [noteCounts, videoCounts] = await Promise.all([
     Note.aggregate<{ _id: string; count: number }>([
-      { $match: { chapterId: { $in: chapterIds }, isPublished: true } },
+      {
+        $match: {
+          organizationId: orgObjectId,
+          chapterId: { $in: chapterIds },
+          isPublished: true,
+        },
+      },
       { $group: { _id: "$chapterId", count: { $sum: 1 } } },
     ]),
     Video.aggregate<{ _id: string; count: number }>([
-      { $match: { chapterId: { $in: chapterIds }, isPublished: true } },
+      {
+        $match: {
+          organizationId: orgObjectId,
+          chapterId: { $in: chapterIds },
+          isPublished: true,
+        },
+      },
       { $group: { _id: "$chapterId", count: { $sum: 1 } } },
     ]),
   ]);

@@ -46,13 +46,17 @@ export async function uploadPdfToFilebase(
     category: "notes" | "books";
     originalName: string;
     mimeType: string;
+    organizationSlug?: string;
   }
 ): Promise<UploadedCloudFile> {
   const client = getFilebaseClient();
   const safeName = path
     .basename(options.originalName)
     .replace(SAFE_FILENAME_REGEX, "_");
-  const fileKey = `${options.category}/${crypto.randomUUID()}-${safeName}`;
+  const prefix = options.organizationSlug
+    ? `orgs/${options.organizationSlug}/${options.category}`
+    : options.category;
+  const fileKey = `${prefix}/${crypto.randomUUID()}-${safeName}`;
 
   await client.send(
     new PutObjectCommand({

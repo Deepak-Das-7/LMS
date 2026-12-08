@@ -24,7 +24,10 @@ export async function GET(_request: Request, context: RouteContext) {
     await requireClassAccess(user, id);
     await connectDB();
 
-    const doc = await ClassModel.findById(id).lean();
+    const doc = await ClassModel.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!doc) {
       return fail("Class not found", 404);
     }
@@ -37,7 +40,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid class ID", 400);
@@ -48,7 +51,12 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const existing = await ClassModel.findById(id).select("thumbnail").lean();
+    const existing = await ClassModel.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
+      .select("thumbnail")
+      .lean();
     if (!existing) {
       return fail("Class not found", 404);
     }
@@ -58,6 +66,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       const baseSlug = slugify(parsed.name);
       if (baseSlug) {
         const collision = await ClassModel.findOne({
+          organizationId: user.organizationId,
           slug: baseSlug,
           _id: { $ne: id },
         })
@@ -69,10 +78,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
     }
 
-    const updated = await ClassModel.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    }).lean();
+    const updated = await ClassModel.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    ).lean();
 
     if (!updated) {
       return fail("Class not found", 404);
@@ -94,21 +107,26 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid class ID", 400);
     }
 
     await connectDB();
-    const cls = await ClassModel.findById(id).select("_id thumbnail").lean();
+    const cls = await ClassModel.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
+      .select("_id thumbnail")
+      .lean();
     if (!cls) {
       return fail("Class not found", 404);
     }
 
     const [subjectCount, enrollmentCount] = await Promise.all([
-      Subject.countDocuments({ classId: id }),
-      Enrollment.countDocuments({ classId: id }),
+      Subject.countDocuments({ classId: id, organizationId: user.organizationId }),
+      Enrollment.countDocuments({ classId: id, organizationId: user.organizationId }),
     ]);
 
     if (subjectCount > 0 || enrollmentCount > 0) {
@@ -118,8 +136,11 @@ export async function DELETE(_request: Request, context: RouteContext) {
       );
     }
 
-    await Chapter.deleteMany({ classId: id });
-    await ClassModel.findByIdAndDelete(id);
+    await Chapter.deleteMany({ classId: id, organizationId: user.organizationId });
+    await ClassModel.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    });
     if (cls.thumbnail) {
       await deleteImageFile(cls.thumbnail).catch(() => {});
     }

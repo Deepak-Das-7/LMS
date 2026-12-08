@@ -9,7 +9,7 @@ import { escapeRegex, isValidObjectId } from "@/lib/utils/sanitize";
 
 export async function GET(request: Request) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { searchParams } = new URL(request.url);
     const { page, limit, skip } = parsePagination(searchParams);
 
@@ -19,7 +19,10 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = { role: ROLES.STUDENT };
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+      role: ROLES.STUDENT,
+    };
 
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
@@ -33,7 +36,10 @@ export async function GET(request: Request) {
       if (!isValidObjectId(classId)) {
         return fail("Invalid class ID filter", 400);
       }
-      const enrollmentsForClass = await Enrollment.find({ classId })
+      const enrollmentsForClass = await Enrollment.find({
+        organizationId: user.organizationId,
+        classId,
+      })
         .select("studentId")
         .lean();
       filter._id = { $in: enrollmentsForClass.map((e) => e.studentId) };
@@ -51,6 +57,7 @@ export async function GET(request: Request) {
 
     const studentIds = students.map((s) => s._id);
     const enrollments = await Enrollment.find({
+      organizationId: user.organizationId,
       studentId: { $in: studentIds },
     })
       .populate("classId", "name status")

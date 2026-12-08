@@ -1,4 +1,4 @@
-import type { UserRole, UserStatus } from "@/constants/roles";
+import type { OrgPlan, UserRole, UserStatus } from "@/constants/roles";
 
 export interface SessionUser {
   id: string;
@@ -8,6 +8,12 @@ export interface SessionUser {
   status: UserStatus;
   image?: string | null;
   enrollmentNumber?: string;
+  organizationId: string;
+  organizationSlug: string;
+  organizationName: string;
+  organizationPlan?: OrgPlan;
+  organizationLogo?: string | null;
+  organizationPrimaryColor?: string | null;
 }
 
 export interface PaginationMeta {

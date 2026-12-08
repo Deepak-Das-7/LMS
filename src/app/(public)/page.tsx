@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { connectDB } from "@/lib/db/connect";
+import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Note } from "@/models/Note";
@@ -72,41 +74,59 @@ export default async function HomePage() {
     subjectCount: number;
   }> = [];
   let stats = { classes: 0, subjects: 0, resources: 0, tests: 0 };
+  let activeOrgName: string | null = null;
 
   try {
     await connectDB();
-    const [classes, subjectCounts, totalSubjects, totalNotes, totalVideos, totalTests] =
-      await Promise.all([
-        ClassModel.find({ status: ENTITY_STATUS.ACTIVE })
-          .sort({ order: 1, createdAt: -1 })
-          .limit(6)
-          .lean(),
-        Subject.aggregate<{ _id: string; count: number }>([
-          { $match: { status: ENTITY_STATUS.ACTIVE } },
-          { $group: { _id: "$classId", count: { $sum: 1 } } },
-        ]),
-        Subject.countDocuments({ status: ENTITY_STATUS.ACTIVE }),
-        Note.countDocuments({ isPublished: true }),
-        Video.countDocuments({ isPublished: true }),
-        Test.countDocuments({ status: TEST_STATUS.PUBLISHED }),
-      ]);
+    const org = await resolvePublicOrganization();
+    activeOrgName = org?.name || null;
 
-    const countMap = new Map(
-      subjectCounts.map((s) => [s._id.toString(), s.count])
-    );
+    if (org) {
+      const orgObjectId = new mongoose.Types.ObjectId(org.id);
+      const [classes, subjectCounts, totalSubjects, totalNotes, totalVideos, totalTests] =
+        await Promise.all([
+          ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
+            .sort({ order: 1, createdAt: -1 })
+            .limit(6)
+            .lean(),
+          Subject.aggregate<{ _id: string; count: number }>([
+            {
+              $match: {
+                organizationId: orgObjectId,
+                status: ENTITY_STATUS.ACTIVE,
+              },
+            },
+            { $group: { _id: "$classId", count: { $sum: 1 } } },
+          ]),
+          Subject.countDocuments({
+            organizationId: org.id,
+            status: ENTITY_STATUS.ACTIVE,
+          }),
+          Note.countDocuments({ organizationId: org.id, isPublished: true }),
+          Video.countDocuments({ organizationId: org.id, isPublished: true }),
+          Test.countDocuments({
+            organizationId: org.id,
+            status: TEST_STATUS.PUBLISHED,
+          }),
+        ]);
 
-    activeClasses = classes.map((c) => ({
-      _id: c._id.toString(),
-      name: c.name,
-      description: c.description,
-      subjectCount: countMap.get(c._id.toString()) ?? 0,
-    }));
-    stats = {
-      classes: classes.length,
-      subjects: totalSubjects,
-      resources: totalNotes + totalVideos,
-      tests: totalTests,
-    };
+      const countMap = new Map(
+        subjectCounts.map((s) => [s._id.toString(), s.count])
+      );
+
+      activeClasses = classes.map((c) => ({
+        _id: c._id.toString(),
+        name: c.name,
+        description: c.description,
+        subjectCount: countMap.get(c._id.toString()) ?? 0,
+      }));
+      stats = {
+        classes: classes.length,
+        subjects: totalSubjects,
+        resources: totalNotes + totalVideos,
+        tests: totalTests,
+      };
+    }
   } catch {
     activeClasses = [];
   }
@@ -119,7 +139,9 @@ export default async function HomePage() {
           <div className="mx-auto max-w-3xl text-center space-y-6">
             <Badge variant="secondary" className="gap-1.5 px-3.5 py-1 text-xs">
               <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Complete Academic &amp; Online Test Series Portal
+              {activeOrgName
+                ? `${activeOrgName} · Academic & Online Test Series Portal`
+                : "Multi-Organization Academic & Online Test Series Portal"}
             </Badge>
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
               Learn Smarter with{" "}

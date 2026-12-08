@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Layers } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,8 +19,12 @@ export default async function StudentSubjectsPage() {
   const user = await requirePageRole([ROLES.STUDENT]);
   await connectDB();
 
-  const enrolledClassIds = await getEnrolledClassIds(user.id);
+  const enrolledClassIds = await getEnrolledClassIds(
+    user.id,
+    user.organizationId
+  );
   const subjects = await Subject.find({
+    organizationId: user.organizationId,
     classId: { $in: enrolledClassIds },
     status: ENTITY_STATUS.ACTIVE,
   })
@@ -29,7 +34,13 @@ export default async function StudentSubjectsPage() {
 
   const subjectIds = subjects.map((s) => s._id);
   const chapterCounts = await Chapter.aggregate<{ _id: string; count: number }>([
-    { $match: { subjectId: { $in: subjectIds }, isPublished: true } },
+    {
+      $match: {
+        organizationId: new mongoose.Types.ObjectId(user.organizationId),
+        subjectId: { $in: subjectIds },
+        isPublished: true,
+      },
+    },
     { $group: { _id: "$subjectId", count: { $sum: 1 } } },
   ]);
   const chMap = new Map(chapterCounts.map((c) => [c._id.toString(), c.count]));

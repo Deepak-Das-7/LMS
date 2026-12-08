@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
+import { Organization } from "@/models/Organization";
 import { User, type IUser } from "@/models/User";
 import { ClassModel, type IClass } from "@/models/Class";
 import { Subject, type ISubject } from "@/models/Subject";
@@ -21,6 +22,8 @@ import {
   ENTITY_STATUS,
   NOTE_TYPES,
   NOTIFICATION_TYPES,
+  ORG_PLANS,
+  ORG_STATUSES,
   QUESTION_TYPES,
   ROLES,
   TEST_STATUS,
@@ -72,7 +75,8 @@ async function ensurePdfFile(
   category: "notes" | "books",
   fileName: string,
   title: string,
-  lines: string[]
+  lines: string[],
+  organizationSlug?: string
 ) {
   const buffer = buildSamplePdf(title, lines);
   try {
@@ -80,6 +84,7 @@ async function ensurePdfFile(
       category,
       originalName: fileName,
       mimeType: "application/pdf",
+      organizationSlug,
     });
     return { ...meta, uploaded: true };
   } catch (error) {
@@ -514,11 +519,111 @@ async function seed() {
   const teacherPasswordHash = await bcrypt.hash("Teacher@123", 12);
   const adminPasswordHash = await bcrypt.hash("Admin@123", 12);
   const studentPasswordHash = await bcrypt.hash("Student@123", 12);
+  const superAdminPasswordHash = await bcrypt.hash("SuperAdmin@123", 12);
 
-  await User.findOneAndUpdate(
-    { email: "admin@edupulse.local" },
+  // Drop legacy single-tenant unique indexes before creating multi-tenant compound indexes
+  const legacyDrops: Array<{ collection: mongoose.Collection; indexName: string }> = [
+    { collection: User.collection, indexName: "email_1" },
+    { collection: User.collection, indexName: "enrollmentNumber_1" },
+    { collection: ClassModel.collection, indexName: "slug_1" },
+    { collection: Subject.collection, indexName: "classId_1_slug_1" },
+    { collection: Enrollment.collection, indexName: "studentId_1_classId_1" },
     {
-      name: "Portal Admin",
+      collection: TestAttempt.collection,
+      indexName: "testId_1_studentId_1_attemptNumber_1",
+    },
+  ];
+  for (const { collection, indexName } of legacyDrops) {
+    try {
+      await collection.dropIndex(indexName);
+      console.log(`Dropped legacy unique index: ${collection.collectionName}.${indexName}`);
+    } catch {
+      // Index does not exist or was already dropped
+    }
+  }
+
+  // Upsert Platform Super Admin (unscoped)
+  const superAdmin = await User.findOneAndUpdate(
+    { email: "superadmin@edupulse.local", role: ROLES.SUPER_ADMIN },
+    {
+      name: "Platform Super Admin",
+      email: "superadmin@edupulse.local",
+      passwordHash: superAdminPasswordHash,
+      role: ROLES.SUPER_ADMIN,
+      status: USER_STATUS.ACTIVE,
+      $unset: { organizationId: "" },
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  // Upsert Primary Tenant: Apex Academy
+  const apexOrg = await Organization.findOneAndUpdate(
+    { slug: "apex-academy" },
+    {
+      name: "Apex Academy",
+      slug: "apex-academy",
+      primaryColor: "#2563eb",
+      secondaryColor: "#0f172a",
+      contactEmail: "admin@edupulse.local",
+      phone: "+91 9811122233",
+      address: "Sector 62, Noida, India",
+      plan: ORG_PLANS.PRO,
+      status: ORG_STATUSES.ACTIVE,
+      settings: {
+        allowSelfRegistration: true,
+        defaultEnrollmentStatus: ENROLLMENT_STATUS.ACTIVE,
+        maxStudents: 500,
+        maxTeachers: 25,
+      },
+      createdBy: superAdmin._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  // Backfill any pre-existing single-tenant documents missing organizationId -> apexOrg
+  const missingOrgFilter = {
+    $or: [{ organizationId: { $exists: false } }, { organizationId: null }],
+  };
+  await Promise.all([
+    User.updateMany(
+      { ...missingOrgFilter, role: { $ne: ROLES.SUPER_ADMIN } },
+      { $set: { organizationId: apexOrg._id } }
+    ),
+    ClassModel.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Subject.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Chapter.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Enrollment.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Note.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Video.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Book.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Question.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Test.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    TestAttempt.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+    Notification.updateMany(missingOrgFilter, { $set: { organizationId: apexOrg._id } }),
+  ]);
+
+  // Synchronize compound tenant indexes across all collections
+  await Promise.all([
+    Organization.syncIndexes(),
+    User.syncIndexes(),
+    ClassModel.syncIndexes(),
+    Subject.syncIndexes(),
+    Chapter.syncIndexes(),
+    Enrollment.syncIndexes(),
+    Note.syncIndexes(),
+    Video.syncIndexes(),
+    Book.syncIndexes(),
+    Question.syncIndexes(),
+    Test.syncIndexes(),
+    TestAttempt.syncIndexes(),
+    Notification.syncIndexes(),
+  ]);
+
+  const apexAdmin = await User.findOneAndUpdate(
+    { organizationId: apexOrg._id, email: "admin@edupulse.local" },
+    {
+      organizationId: apexOrg._id,
+      name: "Apex Portal Admin",
       email: "admin@edupulse.local",
       passwordHash: adminPasswordHash,
       role: ROLES.ADMIN,
@@ -527,9 +632,15 @@ async function seed() {
     { upsert: true, returnDocument: "after" }
   );
 
+  if (!apexOrg.ownerId) {
+    apexOrg.ownerId = apexAdmin._id;
+    await apexOrg.save();
+  }
+
   const teacher = await User.findOneAndUpdate(
-    { email: "teacher@edupulse.local" },
+    { organizationId: apexOrg._id, email: "teacher@edupulse.local" },
     {
+      organizationId: apexOrg._id,
       name: "Dr. Meera Nair",
       email: "teacher@edupulse.local",
       passwordHash: teacherPasswordHash,
@@ -583,14 +694,22 @@ async function seed() {
       phone: "+91 9876543215",
       status: USER_STATUS.INACTIVE,
     },
+    {
+      name: "Devansh Joshi (Apex)",
+      email: "shared@demo.local",
+      enrollmentNumber: "STU260099",
+      phone: "+91 9876543299",
+      status: USER_STATUS.ACTIVE,
+    },
   ];
 
   const studentsByEmail = new Map<string, IUser>();
   for (const spec of studentSpecs) {
     const doc = await User.findOneAndUpdate(
-      { email: spec.email },
+      { organizationId: apexOrg._id, email: spec.email },
       {
         ...spec,
+        organizationId: apexOrg._id,
         passwordHash: studentPasswordHash,
         role: ROLES.STUDENT,
       },
@@ -609,8 +728,9 @@ async function seed() {
   for (const clsSpec of CURRICULUM) {
     const clsSlug = slugify(clsSpec.name);
     const clsDoc = await ClassModel.findOneAndUpdate(
-      { slug: clsSlug },
+      { organizationId: apexOrg._id, slug: clsSlug },
       {
+        organizationId: apexOrg._id,
         name: clsSpec.name,
         slug: clsSlug,
         description: clsSpec.description,
@@ -626,8 +746,9 @@ async function seed() {
       const subSpec = clsSpec.subjects[sIdx];
       const subSlug = slugify(subSpec.name);
       const subDoc = await Subject.findOneAndUpdate(
-        { classId: clsDoc._id, slug: subSlug },
+        { organizationId: apexOrg._id, classId: clsDoc._id, slug: subSlug },
         {
+          organizationId: apexOrg._id,
           name: subSpec.name,
           slug: subSlug,
           description: subSpec.description,
@@ -643,8 +764,9 @@ async function seed() {
       for (let cIdx = 0; cIdx < subSpec.chapters.length; cIdx++) {
         const chSpec = subSpec.chapters[cIdx];
         const chDoc = await Chapter.findOneAndUpdate(
-          { subjectId: subDoc._id, title: chSpec.title },
+          { organizationId: apexOrg._id, subjectId: subDoc._id, title: chSpec.title },
           {
+            organizationId: apexOrg._id,
             title: chSpec.title,
             description: chSpec.description,
             order: cIdx + 1,
@@ -672,6 +794,7 @@ async function seed() {
     { email: "priya@edupulse.local", className: "Class 9" },
     { email: "kabir@edupulse.local", className: "Class 8" },
     { email: "kabir@edupulse.local", className: "Class 11" },
+    { email: "shared@demo.local", className: "Class 10" },
   ];
 
   for (const item of enrollmentPlan) {
@@ -679,8 +802,9 @@ async function seed() {
     const cls = classMap.get(item.className);
     if (!stu || !cls) continue;
     await Enrollment.findOneAndUpdate(
-      { studentId: stu._id, classId: cls._id },
+      { organizationId: apexOrg._id, studentId: stu._id, classId: cls._id },
       {
+        organizationId: apexOrg._id,
         studentId: stu._id,
         classId: cls._id,
         status: ENROLLMENT_STATUS.ACTIVE,
@@ -1105,6 +1229,7 @@ async function seed() {
 
   // Remove legacy short-titled demo notes superseded by rich versions
   await Note.deleteMany({
+    organizationId: apexOrg._id,
     title: {
       $in: [
         "Percentage Fraction Shortcuts",
@@ -1118,8 +1243,9 @@ async function seed() {
     const ch = getCh(n.key[0], n.key[1], n.key[2]);
     if (!ch) continue;
     const doc = await Note.findOneAndUpdate(
-      { chapterId: ch._id, title: n.title },
+      { organizationId: apexOrg._id, chapterId: ch._id, title: n.title },
       {
+        organizationId: apexOrg._id,
         title: n.title,
         description: n.description,
         type: NOTE_TYPES.HTML,
@@ -1178,16 +1304,22 @@ async function seed() {
   for (const pn of pdfNotesSpec) {
     const ch = getCh(pn.key[0], pn.key[1], pn.key[2]);
     if (!ch) continue;
-    const existing = await Note.findOne({ chapterId: ch._id, title: pn.title });
+    const existing = await Note.findOne({
+      organizationId: apexOrg._id,
+      chapterId: ch._id,
+      title: pn.title,
+    });
     if (!existing) {
       const { uploaded: _uploaded, ...stored } = await ensurePdfFile(
         "notes",
         pn.fileName,
         pn.title,
-        pn.lines
+        pn.lines,
+        apexOrg.slug
       );
       void _uploaded;
       const doc = await Note.create({
+        organizationId: apexOrg._id,
         title: pn.title,
         description: pn.description,
         type: NOTE_TYPES.PDF,
@@ -1206,7 +1338,8 @@ async function seed() {
           "notes",
           pn.fileName,
           pn.title,
-          pn.lines
+          pn.lines,
+          apexOrg.slug
         );
         if (uploaded) {
           existing.set(stored);
@@ -1298,8 +1431,9 @@ async function seed() {
     const ch = getCh(v.key[0], v.key[1], v.key[2]);
     if (!ch) continue;
     const doc = await Video.findOneAndUpdate(
-      { chapterId: ch._id, title: v.title },
+      { organizationId: apexOrg._id, chapterId: ch._id, title: v.title },
       {
+        organizationId: apexOrg._id,
         title: v.title,
         description: v.description,
         youtubeUrl: v.youtubeUrl,
@@ -1321,7 +1455,7 @@ async function seed() {
   // Mark 2 Class 10 notes & 1 video completed for primary student
   const class10Doc = classMap.get("Class 10")!;
   await Enrollment.findOneAndUpdate(
-    { studentId: primaryStudent._id, classId: class10Doc._id },
+    { organizationId: apexOrg._id, studentId: primaryStudent._id, classId: class10Doc._id },
     {
       $addToSet: {
         completedNotes: { $each: createdNoteIds.slice(0, 2) },
@@ -1424,16 +1558,22 @@ async function seed() {
   for (const b of booksSpec) {
     const sub = subjectMap.get(`${b.className}::${b.subjectName}`);
     if (!sub) continue;
-    const exists = await Book.findOne({ classId: sub.classId, title: b.title });
+    const exists = await Book.findOne({
+      organizationId: apexOrg._id,
+      classId: sub.classId,
+      title: b.title,
+    });
     if (!exists) {
       const { uploaded: _uploaded, ...stored } = await ensurePdfFile(
         "books",
         b.fileName,
         b.title,
-        b.lines
+        b.lines,
+        apexOrg.slug
       );
       void _uploaded;
       await Book.create({
+        organizationId: apexOrg._id,
         title: b.title,
         author: b.author,
         publisher: b.publisher,
@@ -1452,7 +1592,8 @@ async function seed() {
         "books",
         b.fileName,
         b.title,
-        b.lines
+        b.lines,
+        apexOrg.slug
       );
       if (uploaded) {
         exists.set(stored);
@@ -1473,10 +1614,16 @@ async function seed() {
   const nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 
   // 1. Class 10 Math Test
-  if ((await Test.countDocuments({ title: "Class 10 Mathematics — Unit Test 1" })) === 0) {
+  if (
+    (await Test.countDocuments({
+      organizationId: apexOrg._id,
+      title: "Class 10 Mathematics — Unit Test 1",
+    })) === 0
+  ) {
     const chReal = getCh("Class 10", "Mathematics", "Real Numbers");
     const chPoly = getCh("Class 10", "Mathematics", "Polynomials");
     const q1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "What is the HCF of 26 and 91?",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1496,6 +1643,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const q2 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "Every rational number is a real number.",
       type: QUESTION_TYPES.TRUE_FALSE,
       options: [
@@ -1513,6 +1661,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const q3 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "What is the maximum number of zeroes a quadratic polynomial can have?",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1533,6 +1682,7 @@ async function seed() {
     });
 
     await Test.create({
+      organizationId: apexOrg._id,
       title: "Class 10 Mathematics — Unit Test 1",
       description: "Covers Real Numbers and Polynomials fundamentals.",
       instructions:
@@ -1559,6 +1709,7 @@ async function seed() {
   // 2. Class 10 Science Practice Test + Seeded Completed Attempts for Analytics
   if (
     (await Test.countDocuments({
+      organizationId: apexOrg._id,
       title: "Class 10 Science — Physics & Chemistry Practice Test",
     })) === 0
   ) {
@@ -1566,6 +1717,7 @@ async function seed() {
     const chElec = getCh("Class 10", "Science", "Electricity");
 
     const sq1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "What is the SI unit of electric resistance?",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1585,6 +1737,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const sq2 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "Which of the following are true about balanced chemical equations?",
       type: QUESTION_TYPES.MULTI_SELECT,
       options: [
@@ -1604,6 +1757,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const sq3 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "In a series circuit, the current through each resistor is the same.",
       type: QUESTION_TYPES.TRUE_FALSE,
       options: [
@@ -1622,6 +1776,7 @@ async function seed() {
     });
 
     const sciTest = await Test.create({
+      organizationId: apexOrg._id,
       title: "Class 10 Science — Physics & Chemistry Practice Test",
       description: "Covers Chemical Reactions and Electricity with multi-select.",
       instructions: "Attempt all questions carefully. Multiple attempts allowed.",
@@ -1647,6 +1802,7 @@ async function seed() {
     const ananya = studentsByEmail.get("ananya@edupulse.local")!;
     await TestAttempt.create([
       {
+        organizationId: apexOrg._id,
         testId: sciTest._id,
         studentId: primaryStudent._id,
         attemptNumber: 1,
@@ -1672,6 +1828,7 @@ async function seed() {
         isPassed: true,
       },
       {
+        organizationId: apexOrg._id,
         testId: sciTest._id,
         studentId: ananya._id,
         attemptNumber: 1,
@@ -1702,6 +1859,7 @@ async function seed() {
   // 3. Competitive Aptitude Test + Attempt
   if (
     (await Test.countDocuments({
+      organizationId: apexOrg._id,
       title: "Competitive Aptitude — Speed & Accuracy Drill",
     })) === 0
   ) {
@@ -1717,6 +1875,7 @@ async function seed() {
     );
 
     const cq1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText:
         "If an item priced at Rs. 500 is sold at a 20% discount, what is the selling price?",
       type: QUESTION_TYPES.MCQ,
@@ -1737,6 +1896,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const cq2 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "A train running at 72 km/h has a speed in m/s equal to:",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1756,6 +1916,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const cq3 = await Question.create({
+      organizationId: apexOrg._id,
       questionText:
         "Successive discounts of 10% and 20% are equivalent to a single discount of 30%.",
       type: QUESTION_TYPES.TRUE_FALSE,
@@ -1775,6 +1936,7 @@ async function seed() {
     });
 
     const quantTest = await Test.create({
+      organizationId: apexOrg._id,
       title: "Competitive Aptitude — Speed & Accuracy Drill",
       description: "Timed speed drill on percentages and relative speed.",
       instructions: "Use mental math shortcuts. +4/-1 for MCQs.",
@@ -1797,6 +1959,7 @@ async function seed() {
     });
 
     await TestAttempt.create({
+      organizationId: apexOrg._id,
       testId: quantTest._id,
       studentId: primaryStudent._id,
       attemptNumber: 1,
@@ -1826,12 +1989,14 @@ async function seed() {
   // 4. Upcoming Class 10 Math Test + 5. Class 12 Physics Test + 6. Class 9 Draft Test
   if (
     (await Test.countDocuments({
+      organizationId: apexOrg._id,
       title: "Class 10 Mathematics — Quadratic & AP Challenge",
     })) === 0
   ) {
     const chQuad = getCh("Class 10", "Mathematics", "Quadratic Equations");
     const chAp = getCh("Class 10", "Mathematics", "Arithmetic Progressions");
     const uq1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "If the discriminant b^2 - 4ac > 0, the quadratic equation has:",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1851,6 +2016,7 @@ async function seed() {
       createdBy: teacher._id,
     });
     const uq2 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "Find the 10th term of the AP: 2, 7, 12, ...",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1871,6 +2037,7 @@ async function seed() {
     });
 
     await Test.create({
+      organizationId: apexOrg._id,
       title: "Class 10 Mathematics — Quadratic & AP Challenge",
       description: "Upcoming scheduled test for Quadratic Equations and AP.",
       instructions: "Test opens next week. Review chapter notes before attempting.",
@@ -1895,11 +2062,13 @@ async function seed() {
 
   if (
     (await Test.countDocuments({
+      organizationId: apexOrg._id,
       title: "Class 12 Physics — Electrostatics Mock Exam",
     })) === 0
   ) {
     const chElec12 = getCh("Class 12", "Physics", "Electric Charges and Fields");
     const pq1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "The SI unit of electric flux is:",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1920,6 +2089,7 @@ async function seed() {
     });
 
     const pTest = await Test.create({
+      organizationId: apexOrg._id,
       title: "Class 12 Physics — Electrostatics Mock Exam",
       description: "Quick conceptual check for Class 12 Electrostatics.",
       classId: phys12.classId,
@@ -1942,6 +2112,7 @@ async function seed() {
 
     const rohan = studentsByEmail.get("rohan@edupulse.local")!;
     await TestAttempt.create({
+      organizationId: apexOrg._id,
       testId: pTest._id,
       studentId: rohan._id,
       attemptNumber: 1,
@@ -1968,11 +2139,13 @@ async function seed() {
 
   if (
     (await Test.countDocuments({
+      organizationId: apexOrg._id,
       title: "Class 9 Mathematics — Foundation Draft Quiz",
     })) === 0
   ) {
     const chNum9 = getCh("Class 9", "Mathematics", "Number Systems");
     const mq1 = await Question.create({
+      organizationId: apexOrg._id,
       questionText: "Which of the following is an irrational number?",
       type: QUESTION_TYPES.MCQ,
       options: [
@@ -1993,6 +2166,7 @@ async function seed() {
     });
 
     await Test.create({
+      organizationId: apexOrg._id,
       title: "Class 9 Mathematics — Foundation Draft Quiz",
       description: "Draft quiz ready for teacher review and publishing.",
       classId: math9.classId,
@@ -2014,10 +2188,11 @@ async function seed() {
     });
   }
 
-  // Notifications
-  if ((await Notification.countDocuments()) < 4) {
+  // Notifications for Apex Academy
+  if ((await Notification.countDocuments({ organizationId: apexOrg._id })) < 4) {
     await Notification.create([
       {
+        organizationId: apexOrg._id,
         classId: class10Doc._id,
         type: NOTIFICATION_TYPES.NOTE,
         title: "New PDF Note: Class 10 Polynomials Worksheet",
@@ -2026,6 +2201,7 @@ async function seed() {
         createdBy: teacher._id,
       },
       {
+        organizationId: apexOrg._id,
         classId: class10Doc._id,
         type: NOTIFICATION_TYPES.VIDEO,
         title: "New Lecture: Ohm's Law and Series-Parallel Circuits",
@@ -2034,6 +2210,7 @@ async function seed() {
         createdBy: teacher._id,
       },
       {
+        organizationId: apexOrg._id,
         classId: class10Doc._id,
         type: NOTIFICATION_TYPES.BOOK,
         title: "New Book Added: Class 10 Mathematics Handbook",
@@ -2042,6 +2219,7 @@ async function seed() {
         createdBy: teacher._id,
       },
       {
+        organizationId: apexOrg._id,
         classId: class10Doc._id,
         type: NOTIFICATION_TYPES.TEST,
         title: "New Test Published: Class 10 Mathematics — Unit Test 1",
@@ -2052,14 +2230,422 @@ async function seed() {
     ]);
   }
 
-  console.log("Comprehensive demo seed completed successfully!");
-  console.log(`  Classes: ${classMap.size}`);
-  console.log(`  Subjects: ${subjectMap.size}`);
-  console.log(`  Chapters: ${chapterMap.size}`);
+  // =========================================================================
+  // Organization 2: Summit Institute (strictly isolated second tenant)
+  // =========================================================================
+  const summitOrg = await Organization.findOneAndUpdate(
+    { slug: "summit-institute" },
+    {
+      name: "Summit Institute",
+      slug: "summit-institute",
+      primaryColor: "#059669",
+      secondaryColor: "#064e3b",
+      contactEmail: "admin@summit.local",
+      phone: "+91 9822233344",
+      address: "Indiranagar, Bengaluru, India",
+      plan: ORG_PLANS.ENTERPRISE,
+      status: ORG_STATUSES.ACTIVE,
+      settings: {
+        allowSelfRegistration: true,
+        defaultEnrollmentStatus: ENROLLMENT_STATUS.ACTIVE,
+        maxStudents: 2000,
+        maxTeachers: 100,
+      },
+      createdBy: superAdmin._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitAdmin = await User.findOneAndUpdate(
+    { organizationId: summitOrg._id, email: "admin@summit.local" },
+    {
+      organizationId: summitOrg._id,
+      name: "Summit Portal Admin",
+      email: "admin@summit.local",
+      passwordHash: adminPasswordHash,
+      role: ROLES.ADMIN,
+      status: USER_STATUS.ACTIVE,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  if (!summitOrg.ownerId) {
+    summitOrg.ownerId = summitAdmin._id;
+    await summitOrg.save();
+  }
+
+  const summitTeacher = await User.findOneAndUpdate(
+    { organizationId: summitOrg._id, email: "teacher@summit.local" },
+    {
+      organizationId: summitOrg._id,
+      name: "Prof. Vikram Rao",
+      email: "teacher@summit.local",
+      passwordHash: teacherPasswordHash,
+      role: ROLES.TEACHER,
+      status: USER_STATUS.ACTIVE,
+      phone: "+91 9822233355",
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitStudent = await User.findOneAndUpdate(
+    { organizationId: summitOrg._id, email: "student@summit.local" },
+    {
+      organizationId: summitOrg._id,
+      name: "Neha Kapoor",
+      email: "student@summit.local",
+      enrollmentNumber: "SUM260001",
+      phone: "+91 9822233366",
+      passwordHash: studentPasswordHash,
+      role: ROLES.STUDENT,
+      status: USER_STATUS.ACTIVE,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  // Same email `shared@demo.local` in Summit Institute (verifies per-org email uniqueness)
+  const summitSharedStudent = await User.findOneAndUpdate(
+    { organizationId: summitOrg._id, email: "shared@demo.local" },
+    {
+      organizationId: summitOrg._id,
+      name: "Devansh Joshi (Summit)",
+      email: "shared@demo.local",
+      enrollmentNumber: "SUM260099",
+      phone: "+91 9822233399",
+      passwordHash: studentPasswordHash,
+      role: ROLES.STUDENT,
+      status: USER_STATUS.ACTIVE,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitSciClass = await ClassModel.findOneAndUpdate(
+    { organizationId: summitOrg._id, slug: "grade-11-science" },
+    {
+      organizationId: summitOrg._id,
+      name: "Grade 11 Science",
+      slug: "grade-11-science",
+      description: "JEE & Senior Secondary Science Foundation.",
+      status: ENTITY_STATUS.ACTIVE,
+      order: 1,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitComClass = await ClassModel.findOneAndUpdate(
+    { organizationId: summitOrg._id, slug: "grade-12-commerce" },
+    {
+      organizationId: summitOrg._id,
+      name: "Grade 12 Commerce",
+      slug: "grade-12-commerce",
+      description: "Accountancy, Economics & Business Studies.",
+      status: ENTITY_STATUS.ACTIVE,
+      order: 2,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitPhysicsSub = await Subject.findOneAndUpdate(
+    { organizationId: summitOrg._id, classId: summitSciClass._id, slug: "physics" },
+    {
+      organizationId: summitOrg._id,
+      name: "Physics",
+      slug: "physics",
+      description: "Mechanics, Kinematics & Laws of Motion.",
+      classId: summitSciClass._id,
+      status: ENTITY_STATUS.ACTIVE,
+      order: 1,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitAccSub = await Subject.findOneAndUpdate(
+    { organizationId: summitOrg._id, classId: summitComClass._id, slug: "accountancy" },
+    {
+      organizationId: summitOrg._id,
+      name: "Accountancy",
+      slug: "accountancy",
+      description: "Financial Statements & Partnership Accounts.",
+      classId: summitComClass._id,
+      status: ENTITY_STATUS.ACTIVE,
+      order: 1,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitKinematicsCh = await Chapter.findOneAndUpdate(
+    {
+      organizationId: summitOrg._id,
+      subjectId: summitPhysicsSub._id,
+      title: "Motion in a Straight Line",
+    },
+    {
+      organizationId: summitOrg._id,
+      title: "Motion in a Straight Line",
+      description: "Displacement, velocity, acceleration & kinematic equations.",
+      order: 1,
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      isPublished: true,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  await Chapter.findOneAndUpdate(
+    {
+      organizationId: summitOrg._id,
+      subjectId: summitAccSub._id,
+      title: "Accounting Ratios",
+    },
+    {
+      organizationId: summitOrg._id,
+      title: "Accounting Ratios",
+      description: "Liquidity, solvency, activity, and profitability ratios.",
+      order: 1,
+      classId: summitComClass._id,
+      subjectId: summitAccSub._id,
+      isPublished: true,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  for (const stu of [summitStudent, summitSharedStudent]) {
+    await Enrollment.findOneAndUpdate(
+      {
+        organizationId: summitOrg._id,
+        studentId: stu._id,
+        classId: summitSciClass._id,
+      },
+      {
+        organizationId: summitOrg._id,
+        studentId: stu._id,
+        classId: summitSciClass._id,
+        status: ENROLLMENT_STATUS.ACTIVE,
+        enrolledBy: summitTeacher._id,
+      },
+      { upsert: true, returnDocument: "after" }
+    );
+  }
+
+  await Note.findOneAndUpdate(
+    {
+      organizationId: summitOrg._id,
+      chapterId: summitKinematicsCh._id,
+      title: "Equations of Uniformly Accelerated Motion",
+    },
+    {
+      organizationId: summitOrg._id,
+      title: "Equations of Uniformly Accelerated Motion",
+      description: "Core kinematics equations and graphical derivations.",
+      type: NOTE_TYPES.HTML,
+      htmlContent:
+        "<h2>Kinematics Equations</h2><ul><li>v = u + at</li><li>s = ut + 1/2 at²</li><li>v² = u² + 2as</li></ul>",
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      chapterId: summitKinematicsCh._id,
+      isPublished: true,
+      allowDownload: true,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitPdfExists = await Note.findOne({
+    organizationId: summitOrg._id,
+    chapterId: summitKinematicsCh._id,
+    title: "Summit Physics — Kinematics Formula Sheet PDF",
+  });
+  if (!summitPdfExists) {
+    const { uploaded: _u, ...stored } = await ensurePdfFile(
+      "notes",
+      "summit-kinematics-notes.pdf",
+      "Summit Physics — Kinematics Formula Sheet PDF",
+      [
+        "Summit Institute — Grade 11 Physics",
+        "1. Instantaneous velocity v = dx/dt",
+        "2. Instantaneous acceleration a = dv/dt = v dv/dx",
+      ],
+      summitOrg.slug
+    );
+    void _u;
+    await Note.create({
+      organizationId: summitOrg._id,
+      title: "Summit Physics — Kinematics Formula Sheet PDF",
+      description: "Downloadable calculus-based kinematics summary.",
+      type: NOTE_TYPES.PDF,
+      ...stored,
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      chapterId: summitKinematicsCh._id,
+      isPublished: true,
+      allowDownload: true,
+      createdBy: summitTeacher._id,
+    });
+  }
+
+  await Video.findOneAndUpdate(
+    {
+      organizationId: summitOrg._id,
+      chapterId: summitKinematicsCh._id,
+      title: "Motion in a Straight Line — Graphs & Area Under Curve",
+    },
+    {
+      organizationId: summitOrg._id,
+      title: "Motion in a Straight Line — Graphs & Area Under Curve",
+      description: "Interpreting x-t, v-t, and a-t graphs in physics.",
+      youtubeUrl: "https://www.youtube.com/watch?v=ZM8ECpBuQYE",
+      youtubeVideoId: "ZM8ECpBuQYE",
+      thumbnail: "https://img.youtube.com/vi/ZM8ECpBuQYE/hqdefault.jpg",
+      sequence: 1,
+      duration: "14:20",
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      chapterId: summitKinematicsCh._id,
+      isPublished: true,
+      createdBy: summitTeacher._id,
+    },
+    { upsert: true, returnDocument: "after" }
+  );
+
+  const summitBookExists = await Book.findOne({
+    organizationId: summitOrg._id,
+    classId: summitSciClass._id,
+    title: "Summit Grade 11 Physics — Mechanics Primer",
+  });
+  if (!summitBookExists) {
+    const { uploaded: _u, ...stored } = await ensurePdfFile(
+      "books",
+      "summit-physics-guide.pdf",
+      "Summit Grade 11 Physics — Mechanics Primer",
+      [
+        "Summit Institute Press — Mechanics Primer",
+        "Chapter 1: Vectors & Relative Velocity",
+      ],
+      summitOrg.slug
+    );
+    void _u;
+    await Book.create({
+      organizationId: summitOrg._id,
+      title: "Summit Grade 11 Physics — Mechanics Primer",
+      author: "Prof. Vikram Rao",
+      publisher: "Summit Academic Press",
+      language: "English",
+      description: "Foundational mechanics workbook for Grade 11 Science.",
+      ...stored,
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      allowDownload: true,
+      isRestricted: false,
+      isPublished: true,
+      createdBy: summitTeacher._id,
+    });
+  }
+
+  if (
+    (await Test.countDocuments({
+      organizationId: summitOrg._id,
+      title: "Grade 11 Physics — Kinematics Unit Quiz",
+    })) === 0
+  ) {
+    const kq1 = await Question.create({
+      organizationId: summitOrg._id,
+      questionText: "The slope of a velocity-time graph gives:",
+      type: QUESTION_TYPES.MCQ,
+      options: [
+        { id: "a", text: "Displacement" },
+        { id: "b", text: "Acceleration" },
+        { id: "c", text: "Jerk" },
+        { id: "d", text: "Speed" },
+      ],
+      correctAnswers: ["b"],
+      marks: 4,
+      negativeMarks: 1,
+      explanation: "a = dv/dt, which is the slope of the v-t graph.",
+      difficulty: DIFFICULTY_LEVELS.EASY,
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      chapterId: summitKinematicsCh._id,
+      createdBy: summitTeacher._id,
+    });
+
+    const kTest = await Test.create({
+      organizationId: summitOrg._id,
+      title: "Grade 11 Physics — Kinematics Unit Quiz",
+      description: "Kinematics conceptual assessment for Summit Grade 11.",
+      classId: summitSciClass._id,
+      subjectId: summitPhysicsSub._id,
+      chapterIds: [summitKinematicsCh._id],
+      questionIds: [kq1._id],
+      totalMarks: 4,
+      passingMarks: 2,
+      durationMinutes: 10,
+      startDate: new Date(now.getTime() - 2 * 60 * 60 * 1000),
+      endDate: nextMonth,
+      maxAttempts: 2,
+      enableNegativeMarking: false,
+      shuffleQuestions: false,
+      showResultsImmediately: true,
+      allowAnswerReview: true,
+      status: TEST_STATUS.PUBLISHED,
+      createdBy: summitTeacher._id,
+    });
+
+    await TestAttempt.create({
+      organizationId: summitOrg._id,
+      testId: kTest._id,
+      studentId: summitStudent._id,
+      attemptNumber: 1,
+      questionOrder: [kq1._id],
+      answers: [
+        { questionId: kq1._id, selectedOptions: ["b"], markedForReview: false },
+      ],
+      status: ATTEMPT_STATUS.SUBMITTED,
+      startedAt: new Date(now.getTime() - 40 * 60 * 1000),
+      expiresAt: new Date(now.getTime() - 30 * 60 * 1000),
+      submittedAt: new Date(now.getTime() - 35 * 60 * 1000),
+      timeTakenSeconds: 150,
+      totalQuestions: 1,
+      attemptedCount: 1,
+      correctCount: 1,
+      incorrectCount: 0,
+      unansweredCount: 0,
+      totalMarks: 4,
+      obtainedMarks: 4,
+      percentage: 100,
+      isPassed: true,
+    });
+  }
+
+  if ((await Notification.countDocuments({ organizationId: summitOrg._id })) < 1) {
+    await Notification.create({
+      organizationId: summitOrg._id,
+      classId: summitSciClass._id,
+      type: NOTIFICATION_TYPES.TEST,
+      title: "Welcome to Summit Institute — Kinematics Quiz Open",
+      message: "Your Grade 11 Physics Kinematics Unit Quiz is live.",
+      link: "/student/tests",
+      createdBy: summitTeacher._id,
+    });
+  }
+
+  console.log("Multi-organization demo seed completed successfully!");
+  console.log(`  Apex Academy (${apexOrg.slug}): ${classMap.size} classes, ${subjectMap.size} subjects, ${chapterMap.size} chapters`);
+  console.log(`  Summit Institute (${summitOrg.slug}): 2 classes, 2 subjects, 2 chapters`);
   console.log("Demo login accounts:");
-  console.log("  Teacher: teacher@edupulse.local / Teacher@123");
-  console.log("  Admin:   admin@edupulse.local   / Admin@123");
-  console.log("  Student: student@edupulse.local / Student@123 (Class 10 + Competitive Prep)");
+  console.log("  Super Admin: superadmin@edupulse.local / SuperAdmin@123 (platform-wide)");
+  console.log("  Apex Admin:   admin@edupulse.local    / Admin@123      (org: apex-academy)");
+  console.log("  Apex Teacher: teacher@edupulse.local  / Teacher@123    (org: apex-academy)");
+  console.log("  Apex Student: student@edupulse.local  / Student@123    (org: apex-academy)");
+  console.log("  Summit Admin: admin@summit.local      / Admin@123      (org: summit-institute)");
+  console.log("  Summit Teach: teacher@summit.local    / Teacher@123    (org: summit-institute)");
+  console.log("  Summit Stud:  student@summit.local    / Student@123    (org: summit-institute)");
+  console.log("  Shared Email: shared@demo.local       / Student@123    (exists in BOTH orgs!)");
 
   await mongoose.disconnect();
 }

@@ -2,6 +2,7 @@ import mongoose, { Schema, type Document, type Model } from "mongoose";
 
 export interface IVideo extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   title: string;
   description: string;
   youtubeUrl: string;
@@ -20,6 +21,12 @@ export interface IVideo extends Document {
 
 const VideoSchema = new Schema<IVideo>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Video title is required"],
@@ -88,8 +95,8 @@ const VideoSchema = new Schema<IVideo>(
   }
 );
 
-VideoSchema.index({ chapterId: 1, sequence: 1 });
-VideoSchema.index({ classId: 1, subjectId: 1, isPublished: 1 });
+VideoSchema.index({ organizationId: 1, chapterId: 1, sequence: 1, isPublished: 1 });
+VideoSchema.index({ organizationId: 1, classId: 1, subjectId: 1, isPublished: 1 });
 VideoSchema.index({ title: "text", description: "text" });
 
 export const Video: Model<IVideo> =

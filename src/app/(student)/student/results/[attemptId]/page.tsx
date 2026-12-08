@@ -28,13 +28,17 @@ export default async function StudentResultDetailPage(props: {
 
   const attempt = await TestAttempt.findOne({
     _id: attemptId,
+    organizationId: user.organizationId,
     studentId: user.id,
   }).lean();
   if (!attempt || attempt.status === ATTEMPT_STATUS.IN_PROGRESS) {
     notFound();
   }
 
-  const test = await Test.findById(attempt.testId).lean();
+  const test = await Test.findOne({
+    _id: attempt.testId,
+    organizationId: user.organizationId,
+  }).lean();
   if (!test) notFound();
 
   if (!test.showResultsImmediately) {
@@ -75,6 +79,7 @@ export default async function StudentResultDetailPage(props: {
   if (test.allowAnswerReview) {
     const questions = await Question.find({
       _id: { $in: attempt.questionOrder },
+      organizationId: user.organizationId,
     })
       .select("+correctAnswers")
       .lean();

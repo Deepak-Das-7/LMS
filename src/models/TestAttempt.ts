@@ -9,6 +9,7 @@ export interface IAttemptAnswer {
 
 export interface ITestAttempt extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   testId: mongoose.Types.ObjectId;
   studentId: mongoose.Types.ObjectId;
   attemptNumber: number;
@@ -53,6 +54,12 @@ const AttemptAnswerSchema = new Schema<IAttemptAnswer>(
 
 const TestAttemptSchema = new Schema<ITestAttempt>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     testId: {
       type: Schema.Types.ObjectId,
       ref: "Test",
@@ -143,11 +150,11 @@ const TestAttemptSchema = new Schema<ITestAttempt>(
 );
 
 TestAttemptSchema.index(
-  { testId: 1, studentId: 1, attemptNumber: 1 },
+  { organizationId: 1, testId: 1, studentId: 1, attemptNumber: 1 },
   { unique: true }
 );
-TestAttemptSchema.index({ studentId: 1, status: 1, submittedAt: -1 });
-TestAttemptSchema.index({ testId: 1, status: 1, submittedAt: -1 });
+TestAttemptSchema.index({ organizationId: 1, studentId: 1, status: 1, submittedAt: -1 });
+TestAttemptSchema.index({ organizationId: 1, testId: 1, status: 1, submittedAt: -1 });
 
 export const TestAttempt: Model<ITestAttempt> =
   mongoose.models.TestAttempt ||

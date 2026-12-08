@@ -24,7 +24,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
       filter.$or = [{ title: rx }, { author: rx }, { description: rx }];
@@ -42,7 +44,7 @@ export async function GET(request: Request) {
     }
 
     if (user.role === ROLES.STUDENT) {
-      const enrolledIds = await getEnrolledClassIds(user.id);
+      const enrolledIds = await getEnrolledClassIds(user.id, user.organizationId);
       if (classId) {
         if (!enrolledIds.some((e) => e.toString() === classId)) {
           return fail("You are not enrolled in this class", 403);
@@ -92,15 +94,26 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const cls = await ClassModel.findById(parsed.classId).select("_id name").lean();
+    const cls = await ClassModel.findOne({
+      _id: parsed.classId,
+      organizationId: user.organizationId,
+    })
+      .select("_id name")
+      .lean();
     if (!cls) return fail("Parent class not found", 404);
 
     if (parsed.subjectId) {
-      const sub = await Subject.findById(parsed.subjectId).select("_id").lean();
+      const sub = await Subject.findOne({
+        _id: parsed.subjectId,
+        organizationId: user.organizationId,
+      })
+        .select("_id")
+        .lean();
       if (!sub) return fail("Subject not found", 404);
     }
 
     const doc = await Book.create({
+      organizationId: user.organizationId,
       title: parsed.title,
       author: parsed.author,
       publisher: parsed.publisher || undefined,
@@ -121,6 +134,7 @@ export async function POST(request: Request) {
 
     if (doc.isPublished) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: parsed.classId,
         type: NOTIFICATION_TYPES.BOOK,
         title: `New Book Available: ${doc.title}`,

@@ -17,7 +17,10 @@ export default async function StudentProfilePage() {
 
   const [dbUser, enrollments] = await Promise.all([
     User.findById(sessionUser.id).select("-passwordHash").lean(),
-    Enrollment.find({ studentId: sessionUser.id })
+    Enrollment.find({
+      organizationId: sessionUser.organizationId,
+      studentId: sessionUser.id,
+    })
       .populate("classId", "name")
       .lean(),
   ]);

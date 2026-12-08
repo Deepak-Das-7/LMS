@@ -24,7 +24,10 @@ export async function GET(_request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const test = await Test.findById(id)
+    const test = await Test.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name")
       .populate("subjectId", "name")
       .populate("chapterIds", "title")
@@ -53,7 +56,10 @@ export async function GET(_request: Request, context: RouteContext) {
     }
 
     // Teachers/admins receive full questions with answers for preview/editing
-    const questions = await Question.find({ _id: { $in: test.questionIds } })
+    const questions = await Question.find({
+      _id: { $in: test.questionIds },
+      organizationId: user.organizationId,
+    })
       .select("+correctAnswers")
       .lean();
     const qMap = new Map(questions.map((q) => [q._id.toString(), q]));
@@ -83,24 +89,32 @@ export async function PATCH(request: Request, context: RouteContext) {
     const parsed = testUpdateSchema.parse(body);
 
     await connectDB();
-    const existing = await Test.findById(id).lean();
+    const existing = await Test.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!existing) return fail("Test not found", 404);
 
     const updateData: Record<string, unknown> = { ...parsed };
     if (parsed.startDate) updateData.startDate = new Date(parsed.startDate);
     if (parsed.endDate) updateData.endDate = new Date(parsed.endDate);
 
-    const questionIds = parsed.questionIds
-      ? parsed.questionIds.filter((qid) => isValidObjectId(qid))
-      : existing.questionIds.map((qid) => qid.toString());
+    let questionIds = existing.questionIds.map((qid) => qid.toString());
 
     if (parsed.questionIds) {
-      updateData.questionIds = questionIds;
-      const questions = questionIds.length
-        ? await Question.find({ _id: { $in: questionIds } })
-            .select("marks")
+      const candidateIds = parsed.questionIds.filter((qid) =>
+        isValidObjectId(qid)
+      );
+      const questions = candidateIds.length
+        ? await Question.find({
+            _id: { $in: candidateIds },
+            organizationId: user.organizationId,
+          })
+            .select("_id marks")
             .lean()
         : [];
+      questionIds = questions.map((q) => q._id.toString());
+      updateData.questionIds = questionIds;
       updateData.totalMarks = Number(
         questions.reduce((sum, q) => sum + (q.marks || 0), 0).toFixed(2)
       );
@@ -111,10 +125,14 @@ export async function PATCH(request: Request, context: RouteContext) {
       return fail("Add at least one question before publishing", 400);
     }
 
-    const updated = await Test.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    })
+    const updated = await Test.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    )
       .populate("classId", "name")
       .populate("subjectId", "name")
       .lean();
@@ -124,6 +142,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       updated?.status === TEST_STATUS.PUBLISHED
     ) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: updated.classId,
         type: NOTIFICATION_TYPES.TEST,
         title: `New Test Published: ${updated.title}`,
@@ -141,12 +160,15 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) return fail("Invalid test ID", 400);
 
     await connectDB();
-    const attemptCount = await TestAttempt.countDocuments({ testId: id });
+    const attemptCount = await TestAttempt.countDocuments({
+      testId: id,
+      organizationId: user.organizationId,
+    });
     if (attemptCount > 0) {
       return fail(
         `Cannot delete test with ${attemptCount} student attempt(s). Archive it instead.`,
@@ -154,9 +176,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
       );
     }
 
-    const deleted = await TestAttempt.db
-      .model("Test")
-      .findByIdAndDelete(id);
+    const deleted = await Test.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    });
     if (!deleted) return fail("Test not found", 404);
 
     return ok({ id }, "Test deleted successfully");

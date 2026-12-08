@@ -32,6 +32,7 @@ export async function uploadImageToCloudinary(
     category: "thumbnails" | "questions";
     originalName: string;
     mimeType: string;
+    organizationSlug?: string;
   }
 ): Promise<UploadedCloudFile> {
   const client = getCloudinaryClient();
@@ -40,11 +41,14 @@ export async function uploadImageToCloudinary(
     .replace(/[^a-zA-Z0-9_-]/g, "_")
     .slice(0, 60);
   const publicId = `${crypto.randomUUID()}-${baseName || "image"}`;
+  const folder = options.organizationSlug
+    ? `edupulse/orgs/${options.organizationSlug}/${options.category}`
+    : `edupulse/${options.category}`;
 
   const result = await new Promise<UploadApiResponse>((resolve, reject) => {
     const stream = client.uploader.upload_stream(
       {
-        folder: `edupulse/${options.category}`,
+        folder,
         public_id: publicId,
         resource_type: "image",
         overwrite: false,

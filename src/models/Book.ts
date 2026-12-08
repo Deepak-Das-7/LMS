@@ -2,6 +2,7 @@ import mongoose, { Schema, type Document, type Model } from "mongoose";
 
 export interface IBook extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   title: string;
   author: string;
   publisher?: string;
@@ -24,6 +25,12 @@ export interface IBook extends Document {
 
 const BookSchema = new Schema<IBook>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Book title is required"],
@@ -111,7 +118,8 @@ const BookSchema = new Schema<IBook>(
   }
 );
 
-BookSchema.index({ classId: 1, subjectId: 1, isPublished: 1 });
+BookSchema.index({ organizationId: 1, classId: 1, isPublished: 1 });
+BookSchema.index({ organizationId: 1, classId: 1, subjectId: 1, isPublished: 1 });
 BookSchema.index({ title: "text", author: "text", description: "text" });
 
 export const Book: Model<IBook> =

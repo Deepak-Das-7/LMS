@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { signOut } from "next-auth/react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { signOut, useSession } from "next-auth/react";
 import {
   BarChart3,
   Bell,
   BookOpen,
+  Building2,
   ClipboardCheck,
   FileText,
   GraduationCap,
@@ -108,7 +109,7 @@ function SidebarNav({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all",
+                  "flex items-center gap-3 rounded-lg px-3 py-2.5 lg:py-2 text-sm font-medium transition-all",
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -134,10 +135,57 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { update } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [orgOptions, setOrgOptions] = useState<
+    Array<{ _id: string; name: string; slug: string }>
+  >([]);
+  const [switchingOrg, setSwitchingOrg] = useState(false);
+
+  const isSuperAdmin = user.role === "SUPER_ADMIN";
+
+  useEffect(() => {
+    if (!isSuperAdmin) return;
+    let cancelled = false;
+    async function loadOrgs() {
+      const res = await fetch("/api/organizations");
+      const payload = await res.json();
+      if (!cancelled && res.ok && payload.success && Array.isArray(payload.data)) {
+        setOrgOptions(payload.data);
+      }
+    }
+    void loadOrgs();
+    return () => {
+      cancelled = true;
+    };
+  }, [isSuperAdmin]);
+
+  async function handleOrgSwitch(orgSlug: string) {
+    if (!orgSlug || orgSlug === user.organizationSlug) return;
+    setSwitchingOrg(true);
+    try {
+      const res = await fetch("/api/organizations/switch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ organizationSlug: orgSlug }),
+      });
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        await update(payload.data);
+        setMobileOpen(false);
+        router.refresh();
+      }
+    } finally {
+      setSwitchingOrg(false);
+    }
+  }
 
   const profileHref =
     user.role === "STUDENT" ? "/student/profile" : "/teacher/settings";
+
+  const orgDisplayName = user.organizationName || siteConfig.shortName;
+  const brandColor = user.organizationPrimaryColor || "#2563eb";
 
   const activeTitle =
     navItems.find(
@@ -154,19 +202,55 @@ export function DashboardShell({
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-700 text-primary-foreground shadow-sm">
-              <GraduationCap className="h-5 w-5" />
-            </span>
+            {user.organizationLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.organizationLogo}
+                alt={orgDisplayName}
+                className="h-9 w-9 shrink-0 rounded-xl object-cover border border-border"
+              />
+            ) : (
+              <span
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground shadow-sm"
+                style={{
+                  background: `linear-gradient(135deg, ${brandColor}, #1e40af)`,
+                }}
+              >
+                <GraduationCap className="h-5 w-5" />
+              </span>
+            )}
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight">
-                {siteConfig.shortName}
+                {orgDisplayName}
               </p>
               <p className="truncate text-[11px] text-muted-foreground">
                 {portalLabel}
+                {user.organizationPlan ? ` · ${user.organizationPlan}` : ""}
               </p>
             </div>
           </Link>
         </div>
+
+        {isSuperAdmin && orgOptions.length > 0 ? (
+          <div className="border-b border-border px-3 py-2.5">
+            <label className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <Building2 className="h-3 w-3 text-primary" />
+              Active Workspace
+            </label>
+            <select
+              value={user.organizationSlug}
+              disabled={switchingOrg}
+              onChange={(e) => void handleOrgSwitch(e.target.value)}
+              className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-medium"
+            >
+              {orgOptions.map((o) => (
+                <option key={o._id} value={o.slug}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
 
         <SidebarNav navItems={navItems} pathname={pathname} />
 
@@ -194,36 +278,85 @@ export function DashboardShell({
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card/90 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-6">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="lg:hidden"
+                  className="lg:hidden shrink-0 h-10 w-10"
                   aria-label="Open navigation"
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0">
-                <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                    <GraduationCap className="h-4 w-4" />
-                  </span>
-                  <SheetTitle>{siteConfig.shortName}</SheetTitle>
+              <SheetContent side="left" className="w-[82vw] max-w-72 p-0">
+                <div className="flex h-16 items-center gap-2.5 border-b border-border px-5 pr-12">
+                  {user.organizationLogo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.organizationLogo}
+                      alt={orgDisplayName}
+                      className="h-8 w-8 shrink-0 rounded-lg object-cover border border-border"
+                    />
+                  ) : (
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-primary-foreground"
+                      style={{ backgroundColor: brandColor }}
+                    >
+                      <GraduationCap className="h-4 w-4" />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <SheetTitle className="truncate">{orgDisplayName}</SheetTitle>
+                    <p className="truncate text-[11px] text-muted-foreground">
+                      {portalLabel}
+                    </p>
+                  </div>
                 </div>
+                {isSuperAdmin && orgOptions.length > 0 ? (
+                  <div className="border-b border-border px-3 py-2.5">
+                    <label className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <Building2 className="h-3 w-3 text-primary" />
+                      Active Workspace
+                    </label>
+                    <select
+                      value={user.organizationSlug}
+                      disabled={switchingOrg}
+                      onChange={(e) => void handleOrgSwitch(e.target.value)}
+                      className="h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm font-medium"
+                    >
+                      {orgOptions.map((o) => (
+                        <option key={o._id} value={o.slug}>
+                          {o.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : null}
                 <SidebarNav
                   navItems={navItems}
                   pathname={pathname}
                   onNavigate={() => setMobileOpen(false)}
                 />
-                <div className="border-t border-border p-3">
+                <div className="border-t border-border p-3 space-y-2">
+                  <div className="flex items-center gap-2.5 rounded-lg bg-muted/50 px-2.5 py-2">
+                    <Avatar src={user.image} name={user.name} className="h-8 w-8 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold">{user.name}</p>
+                      <p className="truncate text-[11px] text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </div>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start text-muted-foreground hover:text-destructive"
-                    onClick={() => signOut({ callbackUrl: "/login" })}
+                    className="w-full justify-start min-h-11 text-muted-foreground hover:text-destructive"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      void signOut({ callbackUrl: "/login" });
+                    }}
                   >
                     <LogOut className="h-4 w-4" />
                     Sign out
@@ -233,8 +366,8 @@ export function DashboardShell({
             </Sheet>
 
             <div className="flex items-center gap-2.5 min-w-0">
-              <Badge variant="outline" className="hidden sm:inline-flex">
-                {portalLabel}
+              <Badge variant="outline" className="hidden sm:inline-flex shrink-0">
+                {user.organizationName || portalLabel}
               </Badge>
               <span className="hidden md:inline text-muted-foreground">/</span>
               <span className="truncate text-sm font-semibold">
@@ -243,7 +376,7 @@ export function DashboardShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {notificationsHref ? (
               <Button variant="ghost" size="icon" asChild className="relative">
                 <Link href={notificationsHref} aria-label="Notifications">
@@ -302,7 +435,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-7xl">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-7xl">
           {children}
         </main>
       </div>

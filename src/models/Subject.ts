@@ -3,6 +3,7 @@ import { ENTITY_STATUS, type EntityStatus } from "@/constants/roles";
 
 export interface ISubject extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   name: string;
   slug: string;
   description: string;
@@ -17,6 +18,12 @@ export interface ISubject extends Document {
 
 const SubjectSchema = new Schema<ISubject>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     name: {
       type: String,
       required: [true, "Subject name is required"],
@@ -65,8 +72,8 @@ const SubjectSchema = new Schema<ISubject>(
   }
 );
 
-SubjectSchema.index({ classId: 1, slug: 1 }, { unique: true });
-SubjectSchema.index({ classId: 1, status: 1, order: 1 });
+SubjectSchema.index({ organizationId: 1, classId: 1, slug: 1 }, { unique: true });
+SubjectSchema.index({ organizationId: 1, classId: 1, status: 1, order: 1 });
 
 export const Subject: Model<ISubject> =
   mongoose.models.Subject || mongoose.model<ISubject>("Subject", SubjectSchema);

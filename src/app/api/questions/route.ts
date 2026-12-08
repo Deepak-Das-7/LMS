@@ -11,7 +11,7 @@ import { escapeRegex, isValidObjectId } from "@/lib/utils/sanitize";
 
 export async function GET(request: Request) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { searchParams } = new URL(request.url);
     const { page, limit, skip } = parsePagination(searchParams);
 
@@ -24,7 +24,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (search) {
       filter.questionText = new RegExp(escapeRegex(search), "i");
     }
@@ -85,6 +87,7 @@ export async function POST(request: Request) {
     const subject = await Subject.findOne({
       _id: parsed.subjectId,
       classId: parsed.classId,
+      organizationId: user.organizationId,
     })
       .select("_id")
       .lean();
@@ -96,6 +99,7 @@ export async function POST(request: Request) {
       const ch = await Chapter.findOne({
         _id: parsed.chapterId,
         subjectId: parsed.subjectId,
+        organizationId: user.organizationId,
       })
         .select("_id")
         .lean();
@@ -105,6 +109,7 @@ export async function POST(request: Request) {
     }
 
     const doc = await Question.create({
+      organizationId: user.organizationId,
       questionText: parsed.questionText,
       questionImage: parsed.questionImage || undefined,
       type: parsed.type,
