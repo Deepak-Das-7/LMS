@@ -13,6 +13,7 @@ export interface IQuestionOption {
 
 export interface IQuestion extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   questionText: string;
   questionImage?: string;
   type: QuestionType;
@@ -40,6 +41,12 @@ const QuestionOptionSchema = new Schema<IQuestionOption>(
 
 const QuestionSchema = new Schema<IQuestion>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     questionText: {
       type: String,
       required: [true, "Question text is required"],
@@ -121,8 +128,8 @@ const QuestionSchema = new Schema<IQuestion>(
   }
 );
 
-QuestionSchema.index({ subjectId: 1, chapterId: 1, difficulty: 1 });
-QuestionSchema.index({ classId: 1, subjectId: 1 });
+QuestionSchema.index({ organizationId: 1, classId: 1, subjectId: 1, chapterId: 1 });
+QuestionSchema.index({ organizationId: 1, subjectId: 1, chapterId: 1, difficulty: 1 });
 QuestionSchema.index({ questionText: "text" });
 
 export const Question: Model<IQuestion> =

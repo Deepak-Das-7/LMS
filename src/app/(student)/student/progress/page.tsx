@@ -32,6 +32,7 @@ export default async function StudentProgressPage() {
   await connectDB();
 
   const enrollments = await Enrollment.find({
+    organizationId: user.organizationId,
     studentId: user.id,
     status: ENROLLMENT_STATUS.ACTIVE,
   }).lean();
@@ -45,17 +46,30 @@ export default async function StudentProgressPage() {
   );
 
   const [subjects, notes, videos, attempts] = await Promise.all([
-    Subject.find({ classId: { $in: classIds }, status: ENTITY_STATUS.ACTIVE })
+    Subject.find({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      status: ENTITY_STATUS.ACTIVE,
+    })
       .populate("classId", "name")
       .sort({ order: 1, name: 1 })
       .lean(),
-    Note.find({ classId: { $in: classIds }, isPublished: true })
+    Note.find({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    })
       .select("subjectId")
       .lean(),
-    Video.find({ classId: { $in: classIds }, isPublished: true })
+    Video.find({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    })
       .select("subjectId")
       .lean(),
     TestAttempt.find({
+      organizationId: user.organizationId,
       studentId: user.id,
       status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
     })

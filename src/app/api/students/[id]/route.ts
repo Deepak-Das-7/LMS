@@ -12,7 +12,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid student ID", 400);
@@ -20,7 +20,11 @@ export async function GET(_request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const student = await User.findOne({ _id: id, role: ROLES.STUDENT })
+    const student = await User.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+      role: ROLES.STUDENT,
+    })
       .select("-passwordHash")
       .lean();
     if (!student) {
@@ -28,12 +32,13 @@ export async function GET(_request: Request, context: RouteContext) {
     }
 
     const [enrollments, attempts] = await Promise.all([
-      Enrollment.find({ studentId: id })
+      Enrollment.find({ studentId: id, organizationId: user.organizationId })
         .populate("classId", "name status")
         .sort({ createdAt: -1 })
         .lean(),
       TestAttempt.find({
         studentId: id,
+        organizationId: user.organizationId,
         status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
       })
         .populate("testId", "title totalMarks passingMarks")
@@ -57,7 +62,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid student ID", 400);
@@ -69,7 +74,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     await connectDB();
 
     const updated = await User.findOneAndUpdate(
-      { _id: id, role: ROLES.STUDENT },
+      { _id: id, organizationId: user.organizationId, role: ROLES.STUDENT },
       parsed,
       { returnDocument: "after", runValidators: true }
     )

@@ -24,7 +24,11 @@ export default async function StudentNoteReaderPage(props: {
 
   await connectDB();
 
-  const note = await Note.findOne({ _id: noteId, isPublished: true })
+  const note = await Note.findOne({
+    _id: noteId,
+    organizationId: user.organizationId,
+    isPublished: true,
+  })
     .populate("classId", "name")
     .populate("subjectId", "name")
     .populate("chapterId", "title")
@@ -46,6 +50,7 @@ export default async function StudentNoteReaderPage(props: {
   };
 
   const enrollment = await Enrollment.findOne({
+    organizationId: user.organizationId,
     studentId: user.id,
     classId: cls._id.toString(),
     status: ENROLLMENT_STATUS.ACTIVE,
@@ -60,6 +65,7 @@ export default async function StudentNoteReaderPage(props: {
   );
 
   const siblings = await Note.find({
+    organizationId: user.organizationId,
     chapterId: ch._id.toString(),
     isPublished: true,
   })

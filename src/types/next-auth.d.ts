@@ -1,5 +1,5 @@
 import type { DefaultSession } from "next-auth";
-import type { UserRole, UserStatus } from "@/constants/roles";
+import type { OrgPlan, UserRole, UserStatus } from "@/constants/roles";
 
 declare module "next-auth" {
   interface Session {
@@ -8,6 +8,12 @@ declare module "next-auth" {
       role: UserRole;
       status: UserStatus;
       enrollmentNumber?: string;
+      organizationId: string;
+      organizationSlug: string;
+      organizationName: string;
+      organizationPlan?: OrgPlan;
+      organizationLogo?: string | null;
+      organizationPrimaryColor?: string | null;
     } & DefaultSession["user"];
   }
 
@@ -16,5 +22,11 @@ declare module "next-auth" {
     role: UserRole;
     status: UserStatus;
     enrollmentNumber?: string;
+    organizationId: string;
+    organizationSlug: string;
+    organizationName: string;
+    organizationPlan?: OrgPlan;
+    organizationLogo?: string | null;
+    organizationPrimaryColor?: string | null;
   }
 }

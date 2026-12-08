@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
@@ -22,7 +23,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
 
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
@@ -37,7 +40,7 @@ export async function GET(request: Request) {
     }
 
     if (user.role === ROLES.STUDENT) {
-      const enrolledIds = await getEnrolledClassIds(user.id);
+      const enrolledIds = await getEnrolledClassIds(user.id, user.organizationId);
       if (classId) {
         const isEnrolled = enrolledIds.some((eid) => eid.toString() === classId);
         if (!isEnrolled) {
@@ -65,6 +68,7 @@ export async function GET(request: Request) {
     const chapterCounts = await Chapter.aggregate<{ _id: string; count: number }>([
       {
         $match: {
+          organizationId: new mongoose.Types.ObjectId(user.organizationId),
           subjectId: { $in: subjectIds },
           ...(user.role === ROLES.STUDENT ? { isPublished: true } : {}),
         },
@@ -102,7 +106,12 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const cls = await ClassModel.findById(parsed.classId).select("_id").lean();
+    const cls = await ClassModel.findOne({
+      _id: parsed.classId,
+      organizationId: user.organizationId,
+    })
+      .select("_id")
+      .lean();
     if (!cls) {
       return fail("Parent class not found", 404);
     }
@@ -110,11 +119,18 @@ export async function POST(request: Request) {
     const baseSlug = slugify(parsed.name) || `subject-${Date.now()}`;
     let slug = baseSlug;
     let suffix = 1;
-    while (await Subject.exists({ classId: parsed.classId, slug })) {
+    while (
+      await Subject.exists({
+        organizationId: user.organizationId,
+        classId: parsed.classId,
+        slug,
+      })
+    ) {
       slug = `${baseSlug}-${suffix++}`;
     }
 
     const doc = await Subject.create({
+      organizationId: user.organizationId,
       name: parsed.name,
       slug,
       description: parsed.description,

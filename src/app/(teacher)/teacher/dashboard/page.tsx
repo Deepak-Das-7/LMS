@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Link from "next/link";
 import {
   BookOpen,
@@ -39,6 +40,9 @@ export default async function TeacherDashboardPage() {
   const user = await requirePageRole(STAFF_ROLES);
   await connectDB();
 
+  const orgId = user.organizationId;
+  const orgObjectId = orgId ? new mongoose.Types.ObjectId(orgId) : null;
+
   const [
     totalStudents,
     totalClasses,
@@ -52,20 +56,21 @@ export default async function TeacherDashboardPage() {
     recentAttempts,
     testAggregations,
   ] = await Promise.all([
-    User.countDocuments({ role: ROLES.STUDENT }),
-    ClassModel.countDocuments(),
-    Subject.countDocuments(),
-    Chapter.countDocuments(),
-    Note.countDocuments(),
-    Video.countDocuments(),
-    Book.countDocuments(),
-    Test.countDocuments(),
-    User.find({ role: ROLES.STUDENT })
+    User.countDocuments({ organizationId: orgId, role: ROLES.STUDENT }),
+    ClassModel.countDocuments({ organizationId: orgId }),
+    Subject.countDocuments({ organizationId: orgId }),
+    Chapter.countDocuments({ organizationId: orgId }),
+    Note.countDocuments({ organizationId: orgId }),
+    Video.countDocuments({ organizationId: orgId }),
+    Book.countDocuments({ organizationId: orgId }),
+    Test.countDocuments({ organizationId: orgId }),
+    User.find({ organizationId: orgId, role: ROLES.STUDENT })
       .sort({ createdAt: -1 })
       .limit(5)
       .select("name email enrollmentNumber status createdAt")
       .lean(),
     TestAttempt.find({
+      organizationId: orgId,
       status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
     })
       .sort({ submittedAt: -1 })
@@ -73,19 +78,21 @@ export default async function TeacherDashboardPage() {
       .populate("studentId", "name email")
       .populate("testId", "title totalMarks")
       .lean(),
-    TestAttempt.aggregate<{
-      _id: string;
-      avgPercentage: number;
-      attempts: number;
-      testDoc?: { title?: string };
-    }>([
-      {
-        $match: {
-          status: {
-            $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED],
+    orgObjectId
+      ? TestAttempt.aggregate<{
+          _id: string;
+          avgPercentage: number;
+          attempts: number;
+          testDoc?: { title?: string };
+        }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              status: {
+                $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED],
+              },
+            },
           },
-        },
-      },
       {
         $group: {
           _id: "$testId",
@@ -103,7 +110,8 @@ export default async function TeacherDashboardPage() {
       },
       { $unwind: { path: "$testDoc", preserveNullAndEmptyArrays: true } },
       { $limit: 8 },
-    ]),
+    ])
+      : Promise.resolve([]),
   ]);
 
   const chartData: TeacherTestStat[] = testAggregations.map((t) => ({

@@ -21,7 +21,12 @@ export async function GET(_request: Request, context: RouteContext) {
     }
 
     await connectDB();
-    const doc = await Subject.findById(id).populate("classId", "name").lean();
+    const doc = await Subject.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    })
+      .populate("classId", "name")
+      .lean();
     if (!doc) {
       return fail("Subject not found", 404);
     }
@@ -40,7 +45,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid subject ID", 400);
@@ -51,7 +56,10 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     await connectDB();
 
-    const existing = await Subject.findById(id).lean();
+    const existing = await Subject.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!existing) {
       return fail("Subject not found", 404);
     }
@@ -61,7 +69,12 @@ export async function PATCH(request: Request, context: RouteContext) {
       if (!isValidObjectId(parsed.classId)) {
         return fail("Invalid class ID", 400);
       }
-      const cls = await ClassModel.findById(parsed.classId).select("_id").lean();
+      const cls = await ClassModel.findOne({
+        _id: parsed.classId,
+        organizationId: user.organizationId,
+      })
+        .select("_id")
+        .lean();
       if (!cls) {
         return fail("Target class not found", 404);
       }
@@ -72,6 +85,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       const baseSlug = slugify(parsed.name);
       if (baseSlug) {
         const collision = await Subject.findOne({
+          organizationId: user.organizationId,
           classId: targetClassId,
           slug: baseSlug,
           _id: { $ne: id },
@@ -84,15 +98,22 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
     }
 
-    const updated = await Subject.findByIdAndUpdate(id, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    })
+    const updated = await Subject.findOneAndUpdate(
+      { _id: id, organizationId: user.organizationId },
+      updateData,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    )
       .populate("classId", "name")
       .lean();
 
     if (parsed.classId && parsed.classId !== existing.classId.toString()) {
-      await Chapter.updateMany({ subjectId: id }, { classId: parsed.classId });
+      await Chapter.updateMany(
+        { subjectId: id, organizationId: user.organizationId },
+        { classId: parsed.classId }
+      );
     }
     if (
       parsed.thumbnail !== undefined &&
@@ -110,14 +131,17 @@ export async function PATCH(request: Request, context: RouteContext) {
 
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
     const { id } = await context.params;
     if (!isValidObjectId(id)) {
       return fail("Invalid subject ID", 400);
     }
 
     await connectDB();
-    const chapterCount = await Chapter.countDocuments({ subjectId: id });
+    const chapterCount = await Chapter.countDocuments({
+      subjectId: id,
+      organizationId: user.organizationId,
+    });
     if (chapterCount > 0) {
       return fail(
         `Cannot delete subject with ${chapterCount} chapter(s). Delete chapters first.`,
@@ -125,7 +149,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
       );
     }
 
-    const deleted = await Subject.findByIdAndDelete(id).lean();
+    const deleted = await Subject.findOneAndDelete({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!deleted) {
       return fail("Subject not found", 404);
     }

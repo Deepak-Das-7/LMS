@@ -18,7 +18,11 @@ export async function POST(request: Request, context: RouteContext) {
     const completed = body?.completed !== false;
 
     await connectDB();
-    const note = await Note.findOne({ _id: id, isPublished: true }).lean();
+    const note = await Note.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+      isPublished: true,
+    }).lean();
     if (!note) return fail("Note not found", 404);
 
     const update = completed
@@ -27,6 +31,7 @@ export async function POST(request: Request, context: RouteContext) {
 
     const enrollment = await Enrollment.findOneAndUpdate(
       {
+        organizationId: user.organizationId,
         studentId: user.id,
         classId: note.classId,
         status: ENROLLMENT_STATUS.ACTIVE,

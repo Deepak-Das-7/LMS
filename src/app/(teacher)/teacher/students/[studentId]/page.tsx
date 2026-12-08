@@ -28,24 +28,32 @@ export const metadata = {
 export default async function TeacherStudentDetailPage(props: {
   params: Promise<{ studentId: string }>;
 }) {
-  await requirePageRole(STAFF_ROLES);
+  const user = await requirePageRole(STAFF_ROLES);
   const { studentId } = await props.params;
-  if (!isValidObjectId(studentId)) notFound();
+  if (!isValidObjectId(studentId) || !user.organizationId) notFound();
 
   await connectDB();
-  const student = await User.findOne({ _id: studentId, role: ROLES.STUDENT })
+  const student = await User.findOne({
+    _id: studentId,
+    organizationId: user.organizationId,
+    role: ROLES.STUDENT,
+  })
     .select("-passwordHash")
     .lean();
 
   if (!student) notFound();
 
   const [enrollments, attempts] = await Promise.all([
-    Enrollment.find({ studentId })
+    Enrollment.find({
+      studentId,
+      organizationId: user.organizationId,
+    })
       .populate("classId", "name status")
       .sort({ createdAt: -1 })
       .lean(),
     TestAttempt.find({
       studentId,
+      organizationId: user.organizationId,
       status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
     })
       .populate("testId", "title totalMarks passingMarks")

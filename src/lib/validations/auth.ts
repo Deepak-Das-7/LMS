@@ -3,6 +3,13 @@ import { z } from "zod";
 export const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address").toLowerCase(),
   password: z.string().min(6, "Password must be at least 6 characters"),
+  organizationSlug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(64)
+    .optional()
+    .or(z.literal("")),
 });
 
 export const registerSchema = z
@@ -25,6 +32,14 @@ export const registerSchema = z
       .max(72, "Password cannot exceed 72 characters"),
     confirmPassword: z.string(),
     classId: z.string().optional(),
+    organizationSlug: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(64)
+      .optional()
+      .or(z.literal("")),
+    organizationId: z.string().trim().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",

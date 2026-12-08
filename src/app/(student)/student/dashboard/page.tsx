@@ -48,6 +48,7 @@ export default async function StudentDashboardPage() {
   await connectDB();
 
   const enrollments = await Enrollment.find({
+    organizationId: user.organizationId,
     studentId: user.id,
     status: ENROLLMENT_STATUS.ACTIVE,
   })
@@ -80,23 +81,45 @@ export default async function StudentDashboardPage() {
     notifications,
   ] = await Promise.all([
     Subject.countDocuments({
+      organizationId: user.organizationId,
       classId: { $in: classIds },
       status: ENTITY_STATUS.ACTIVE,
     }),
-    Note.find({ classId: { $in: classIds }, isPublished: true })
+    Note.find({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    })
       .sort({ createdAt: -1 })
       .limit(4)
       .populate("subjectId", "name")
       .lean(),
-    Video.find({ classId: { $in: classIds }, isPublished: true })
+    Video.find({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    })
       .sort({ createdAt: -1 })
       .limit(4)
       .populate("subjectId", "name")
       .lean(),
-    Note.countDocuments({ classId: { $in: classIds }, isPublished: true }),
-    Video.countDocuments({ classId: { $in: classIds }, isPublished: true }),
-    Book.countDocuments({ classId: { $in: classIds }, isPublished: true }),
+    Note.countDocuments({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    }),
+    Video.countDocuments({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    }),
+    Book.countDocuments({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
+      isPublished: true,
+    }),
     Test.find({
+      organizationId: user.organizationId,
       classId: { $in: classIds },
       status: TEST_STATUS.PUBLISHED,
       endDate: { $gte: now },
@@ -106,6 +129,7 @@ export default async function StudentDashboardPage() {
       .populate("subjectId", "name")
       .lean(),
     TestAttempt.find({
+      organizationId: user.organizationId,
       studentId: user.id,
       status: { $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED] },
     })
@@ -114,6 +138,7 @@ export default async function StudentDashboardPage() {
       .populate("testId", "title totalMarks")
       .lean(),
     Notification.find({
+      organizationId: user.organizationId,
       $or: [{ recipientId: user.id }, { classId: { $in: classIds } }],
     })
       .sort({ createdAt: -1 })

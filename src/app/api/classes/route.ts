@@ -7,6 +7,7 @@ import {
   getEnrolledClassIds,
   requireRole,
 } from "@/lib/auth/rbac";
+import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { classSchema } from "@/lib/validations/academic";
 import {
   ENROLLMENT_STATUS,
@@ -29,8 +30,22 @@ export async function GET(request: Request) {
     const search = searchParams.get("search")?.trim() || "";
     const status = searchParams.get("status")?.trim() || "";
     const enrolledOnly = searchParams.get("enrolledOnly") === "true";
+    const requestedOrgSlug = searchParams.get("orgSlug")?.trim().toLowerCase();
 
-    const filter: Record<string, unknown> = {};
+    let organizationId = user?.organizationId;
+    if (!user) {
+      const publicOrg = await resolvePublicOrganization({
+        orgSlug: requestedOrgSlug,
+        request,
+      });
+      organizationId = publicOrg?.id;
+    }
+
+    if (!organizationId) {
+      return ok([], "Classes fetched successfully", 200, buildPaginationMeta(page, limit, 0));
+    }
+
+    const filter: Record<string, unknown> = { organizationId };
 
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
@@ -40,7 +55,7 @@ export async function GET(request: Request) {
     if (!user || user.role === ROLES.STUDENT) {
       filter.status = ENTITY_STATUS.ACTIVE;
       if (user?.role === ROLES.STUDENT && enrolledOnly) {
-        const classIds = await getEnrolledClassIds(user.id);
+        const classIds = await getEnrolledClassIds(user.id, organizationId);
         filter._id = { $in: classIds };
       }
     } else if (status) {
@@ -101,13 +116,16 @@ export async function POST(request: Request) {
     const baseSlug = slugify(parsed.name) || `class-${Date.now()}`;
     let slug = baseSlug;
     let suffix = 1;
-    while (await ClassModel.exists({ slug })) {
+    while (
+      await ClassModel.exists({ organizationId: user.organizationId, slug })
+    ) {
       slug = `${baseSlug}-${suffix++}`;
     }
 
     const existingOrder = parsed.order ?? 0;
 
     const doc = await ClassModel.create({
+      organizationId: user.organizationId,
       name: parsed.name,
       slug,
       description: parsed.description,

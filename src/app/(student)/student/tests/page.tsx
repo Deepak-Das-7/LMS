@@ -20,8 +20,12 @@ export default async function StudentTestsPage() {
   const user = await requirePageRole([ROLES.STUDENT]);
   await connectDB();
 
-  const enrolledClassIds = await getEnrolledClassIds(user.id);
+  const enrolledClassIds = await getEnrolledClassIds(
+    user.id,
+    user.organizationId
+  );
   const tests = await Test.find({
+    organizationId: user.organizationId,
     classId: { $in: enrolledClassIds },
     status: TEST_STATUS.PUBLISHED,
   })
@@ -31,6 +35,7 @@ export default async function StudentTestsPage() {
     .lean();
 
   const attempts = await TestAttempt.find({
+    organizationId: user.organizationId,
     studentId: user.id,
     testId: { $in: tests.map((t) => t._id) },
   })

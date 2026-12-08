@@ -3,6 +3,7 @@ import { TEST_STATUS, type TestStatus } from "@/constants/roles";
 
 export interface ITest extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   title: string;
   description: string;
   instructions: string;
@@ -28,6 +29,12 @@ export interface ITest extends Document {
 
 const TestSchema = new Schema<ITest>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Test title is required"],
@@ -140,8 +147,8 @@ const TestSchema = new Schema<ITest>(
   }
 );
 
-TestSchema.index({ classId: 1, status: 1, startDate: 1, endDate: 1 });
-TestSchema.index({ subjectId: 1, status: 1 });
+TestSchema.index({ organizationId: 1, classId: 1, status: 1, startDate: 1, endDate: 1 });
+TestSchema.index({ organizationId: 1, subjectId: 1, status: 1 });
 TestSchema.index({ title: "text", description: "text" });
 
 export const Test: Model<ITest> =

@@ -2,6 +2,7 @@ import mongoose, { Schema, type Document, type Model } from "mongoose";
 
 export interface IChapter extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   title: string;
   description: string;
   order: number;
@@ -15,6 +16,12 @@ export interface IChapter extends Document {
 
 const ChapterSchema = new Schema<IChapter>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Chapter title is required"],
@@ -58,8 +65,9 @@ const ChapterSchema = new Schema<IChapter>(
   }
 );
 
-ChapterSchema.index({ subjectId: 1, order: 1 });
-ChapterSchema.index({ classId: 1, subjectId: 1, isPublished: 1 });
+ChapterSchema.index({ organizationId: 1, subjectId: 1, order: 1 });
+ChapterSchema.index({ organizationId: 1, classId: 1, subjectId: 1, isPublished: 1 });
+ChapterSchema.index({ organizationId: 1, classId: 1, isPublished: 1 });
 
 export const Chapter: Model<IChapter> =
   mongoose.models.Chapter || mongoose.model<IChapter>("Chapter", ChapterSchema);

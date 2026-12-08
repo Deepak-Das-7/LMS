@@ -1,5 +1,7 @@
 import { connectDB } from "@/lib/db/connect";
 import { Test } from "@/models/Test";
+import { Subject } from "@/models/Subject";
+import { Chapter } from "@/models/Chapter";
 import { Question } from "@/models/Question";
 import { TestAttempt } from "@/models/TestAttempt";
 import { Notification } from "@/models/Notification";
@@ -30,7 +32,9 @@ export async function GET(request: Request) {
 
     await connectDB();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId: user.organizationId,
+    };
     if (search) {
       const rx = new RegExp(escapeRegex(search), "i");
       filter.$or = [{ title: rx }, { description: rx }];
@@ -45,7 +49,7 @@ export async function GET(request: Request) {
     }
 
     if (user.role === ROLES.STUDENT) {
-      const enrolledIds = await getEnrolledClassIds(user.id);
+      const enrolledIds = await getEnrolledClassIds(user.id, user.organizationId);
       if (classId) {
         if (!enrolledIds.some((e) => e.toString() === classId)) {
           return fail("You are not enrolled in this class", 403);
@@ -73,6 +77,7 @@ export async function GET(request: Request) {
     const attemptMap = new Map<string, { completed: number; inProgress: boolean }>();
     if (user.role === ROLES.STUDENT && tests.length > 0) {
       const attempts = await TestAttempt.find({
+        organizationId: user.organizationId,
         studentId: user.id,
         testId: { $in: tests.map((t) => t._id) },
       })
@@ -131,14 +136,39 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    const validQuestionIds = parsed.questionIds.filter((id) =>
-      isValidObjectId(id)
-    );
-    const questions = validQuestionIds.length
-      ? await Question.find({ _id: { $in: validQuestionIds } })
-          .select("marks")
+    const subject = await Subject.findOne({
+      _id: parsed.subjectId,
+      classId: parsed.classId,
+      organizationId: user.organizationId,
+    })
+      .select("_id")
+      .lean();
+    if (!subject) {
+      return fail("Subject does not belong to selected class", 400);
+    }
+
+    const rawChapterIds = parsed.chapterIds.filter((id) => isValidObjectId(id));
+    const validChapters = rawChapterIds.length
+      ? await Chapter.find({
+          _id: { $in: rawChapterIds },
+          organizationId: user.organizationId,
+        })
+          .select("_id")
           .lean()
       : [];
+
+    const candidateQuestionIds = parsed.questionIds.filter((id) =>
+      isValidObjectId(id)
+    );
+    const questions = candidateQuestionIds.length
+      ? await Question.find({
+          _id: { $in: candidateQuestionIds },
+          organizationId: user.organizationId,
+        })
+          .select("_id marks")
+          .lean()
+      : [];
+    const validQuestionIds = questions.map((q) => q._id);
     const totalMarks = Number(
       questions.reduce((sum, q) => sum + (q.marks || 0), 0).toFixed(2)
     );
@@ -155,6 +185,7 @@ export async function POST(request: Request) {
     }
 
     const doc = await Test.create({
+      organizationId: user.organizationId,
       title: parsed.title,
       description: parsed.description,
       instructions:
@@ -162,7 +193,7 @@ export async function POST(request: Request) {
         "Read each question carefully. Your answers are saved automatically.",
       classId: parsed.classId,
       subjectId: parsed.subjectId,
-      chapterIds: parsed.chapterIds.filter((id) => isValidObjectId(id)),
+      chapterIds: validChapters.map((c) => c._id),
       questionIds: validQuestionIds,
       totalMarks,
       passingMarks: parsed.passingMarks,
@@ -180,6 +211,7 @@ export async function POST(request: Request) {
 
     if (doc.status === TEST_STATUS.PUBLISHED) {
       await Notification.create({
+        organizationId: user.organizationId,
         classId: parsed.classId,
         type: NOTIFICATION_TYPES.TEST,
         title: `New Test Published: ${doc.title}`,

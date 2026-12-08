@@ -16,7 +16,10 @@ const ALLOWED_CATEGORIES = new Set<UploadCategory>([
 
 export async function POST(request: Request) {
   try {
-    await requireRole(STAFF_ROLES);
+    const user = await requireRole(STAFF_ROLES);
+    if (!user.organizationId) {
+      return fail("No active organization selected for upload", 403);
+    }
 
     const formData = await request.formData();
     const file = formData.get("file");
@@ -42,6 +45,7 @@ export async function POST(request: Request) {
       category,
       originalName: file.name,
       mimeType: file.type,
+      organizationSlug: user.organizationSlug || user.organizationId,
     });
 
     return created(stored, "File uploaded successfully");

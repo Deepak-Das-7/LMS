@@ -19,7 +19,10 @@ export async function GET(request: Request, context: RouteContext) {
     const download = searchParams.get("download") === "1";
 
     await connectDB();
-    const book = await Book.findById(id).lean();
+    const book = await Book.findOne({
+      _id: id,
+      organizationId: user.organizationId,
+    }).lean();
     if (!book) return fail("Book not found", 404);
 
     await requireClassAccess(user, book.classId.toString());

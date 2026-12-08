@@ -3,6 +3,7 @@ import { NOTIFICATION_TYPES, type NotificationType } from "@/constants/roles";
 
 export interface INotification extends Document {
   _id: mongoose.Types.ObjectId;
+  organizationId: mongoose.Types.ObjectId;
   recipientId?: mongoose.Types.ObjectId;
   classId?: mongoose.Types.ObjectId;
   type: NotificationType;
@@ -17,6 +18,12 @@ export interface INotification extends Document {
 
 const NotificationSchema = new Schema<INotification>(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: [true, "Organization is required"],
+      index: true,
+    },
     recipientId: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -63,8 +70,8 @@ const NotificationSchema = new Schema<INotification>(
   }
 );
 
-NotificationSchema.index({ recipientId: 1, createdAt: -1 });
-NotificationSchema.index({ classId: 1, createdAt: -1 });
+NotificationSchema.index({ organizationId: 1, recipientId: 1, createdAt: -1 });
+NotificationSchema.index({ organizationId: 1, classId: 1, createdAt: -1 });
 
 export const Notification: Model<INotification> =
   mongoose.models.Notification ||
