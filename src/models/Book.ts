@@ -120,7 +120,10 @@ const BookSchema = new Schema<IBook>(
 
 BookSchema.index({ organizationId: 1, classId: 1, isPublished: 1 });
 BookSchema.index({ organizationId: 1, classId: 1, subjectId: 1, isPublished: 1 });
-BookSchema.index({ title: "text", author: "text", description: "text" });
+BookSchema.index(
+  { title: "text", author: "text", description: "text" },
+  { language_override: "textSearchLanguage" }
+);
 
 export const Book: Model<IBook> =
   mongoose.models.Book || mongoose.model<IBook>("Book", BookSchema);

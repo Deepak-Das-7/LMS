@@ -152,9 +152,9 @@ export function TestsManager() {
   useEffect(() => {
     Promise.all([
       fetch("/api/classes?limit=100").then((r) => r.json()),
-      fetch("/api/subjects?limit=100").then((r) => r.json()),
-      fetch("/api/chapters?limit=200").then((r) => r.json()),
-      fetch("/api/questions?limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=200").then((r) => r.json()),
+      fetch("/api/chapters?limit=1500").then((r) => r.json()),
+      fetch("/api/questions?limit=500").then((r) => r.json()),
     ])
       .then(([c, s, ch, q]) => {
         if (c.success) setClasses(c.data);
@@ -164,6 +164,24 @@ export function TestsManager() {
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!dialogOpen || !subjectId) return;
+    fetch(`/api/questions?subjectId=${encodeURIComponent(subjectId)}&limit=500`)
+      .then((r) => r.json())
+      .then((q) => {
+        if (q.success && Array.isArray(q.data)) {
+          setQuestionsPool((prev) => {
+            const merged = new Map(prev.map((item) => [item._id, item]));
+            for (const item of q.data as QuestionSummary[]) {
+              merged.set(item._id, item);
+            }
+            return Array.from(merged.values());
+          });
+        }
+      })
+      .catch(() => {});
+  }, [dialogOpen, subjectId]);
 
   const fetchTests = useCallback(async () => {
     setLoading(true);

@@ -112,8 +112,8 @@ export function NotesManager() {
   useEffect(() => {
     Promise.all([
       fetch("/api/classes?limit=100").then((r) => r.json()),
-      fetch("/api/subjects?limit=100").then((r) => r.json()),
-      fetch("/api/chapters?limit=200").then((r) => r.json()),
+      fetch("/api/subjects?limit=200").then((r) => r.json()),
+      fetch("/api/chapters?limit=1500").then((r) => r.json()),
     ])
       .then(([c, s, ch]) => {
         if (c.success) setClasses(c.data);

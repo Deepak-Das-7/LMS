@@ -58,7 +58,7 @@ export function StudentBooksBrowser() {
   useEffect(() => {
     Promise.all([
       fetch("/api/classes?enrolledOnly=true&limit=100").then((r) => r.json()),
-      fetch("/api/subjects?limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=200").then((r) => r.json()),
     ])
       .then(([c, s]) => {
         if (c.success) setClasses(c.data);

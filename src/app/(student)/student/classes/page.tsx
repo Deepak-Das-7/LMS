@@ -38,8 +38,10 @@ export default async function StudentClassesPage() {
       description: string;
       thumbnail?: string;
       status: string;
+      order?: number;
     } | null)
-    .filter((c): c is NonNullable<typeof c> => Boolean(c && c.status === ENTITY_STATUS.ACTIVE));
+    .filter((c): c is NonNullable<typeof c> => Boolean(c && c.status === ENTITY_STATUS.ACTIVE))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name));
 
   const classIds = activeClasses.map((c) => c._id);
   const subjectCounts = await Subject.aggregate<{ _id: string; count: number }>([

@@ -1,7 +1,9 @@
+import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/forms/login-form";
 import { connectDB } from "@/lib/db/connect";
 import { Organization } from "@/models/Organization";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
+import { getActiveSessionUser, getDashboardPathForRole } from "@/lib/auth/rbac";
 import { ORG_STATUSES } from "@/constants/roles";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +17,11 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ callbackUrl?: string; org?: string }>;
 }) {
+  const activeUser = await getActiveSessionUser();
+  if (activeUser) {
+    redirect(getDashboardPathForRole(activeUser.role));
+  }
+
   const { callbackUrl, org: orgParam } = await searchParams;
   let organizations: Array<{ _id: string; name: string; slug: string }> = [];
   let initialOrgSlug = "";

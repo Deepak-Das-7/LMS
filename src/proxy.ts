@@ -46,15 +46,24 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
+  // Note: /login and /register verify active DB user + org in their Server Components
+  // instead of redirecting purely from an Edge JWT cookie, preventing stale-cookie loops.
+  if (isAuthPage) {
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    if (orgSlugOverride) {
+      response.cookies.set(ORG_SLUG_COOKIE, orgSlugOverride, {
+        path: "/",
+        sameSite: "lax",
+        httpOnly: false,
+      });
+    }
+    return response;
+  }
+
   const session = await auth();
   const user = session?.user;
-
-  if (isAuthPage && user?.role) {
-    const target = STAFF_ROLES.includes(user.role)
-      ? "/teacher/dashboard"
-      : "/student/dashboard";
-    return NextResponse.redirect(new URL(target, request.url));
-  }
 
   if (isTeacherRoute) {
     if (!user) {

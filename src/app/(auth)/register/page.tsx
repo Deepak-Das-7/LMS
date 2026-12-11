@@ -1,8 +1,10 @@
+import { redirect } from "next/navigation";
 import { RegisterForm } from "@/components/forms/register-form";
 import { connectDB } from "@/lib/db/connect";
 import { Organization } from "@/models/Organization";
 import { ClassModel } from "@/models/Class";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
+import { getActiveSessionUser, getDashboardPathForRole } from "@/lib/auth/rbac";
 import { ENTITY_STATUS, ORG_STATUSES } from "@/constants/roles";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +18,11 @@ export default async function RegisterPage({
 }: {
   searchParams: Promise<{ classId?: string; org?: string; mode?: string }>;
 }) {
+  const activeUser = await getActiveSessionUser();
+  if (activeUser) {
+    redirect(getDashboardPathForRole(activeUser.role));
+  }
+
   const { classId, org: orgParam, mode } = await searchParams;
   let organizations: Array<{
     _id: string;

@@ -1,0 +1,2469 @@
+import type { SeedSubjectSpec } from "../../lib/seed-runner";
+import { DIFFICULTY_LEVELS, QUESTION_TYPES } from "@/constants/roles";
+
+export const CLASS1_HINDI: SeedSubjectSpec = {
+  name: "Hindi",
+  description:
+    "सारंगी (Sarangi, NCERT Class 1) — सभी 5 इकाइयों के 19 पाठ, मात्रा ज्ञान, शब्द-अर्थ तालिकाएँ, कहानियाँ, कविताएँ और प्रश्न-उत्तर।",
+  books: [
+    {
+      title: "Class 1 Sarangi Hindi — Complete Matra, Shabd-Arth & Story Guide",
+      author: "EduPulse Primary Hindi Faculty",
+      publisher: "EduPulse NCERT Study Series",
+      language: "Hindi",
+      description:
+        "Complete Class 1 Sarangi (Hindi) companion covering all 19 lessons across Units 1-5 with matra rules, word meanings, morals, and practice Q&A.",
+      fileName: "class1-sarangi-hindi-guide.pdf",
+      allowDownload: true,
+      isRestricted: false,
+      sections: [
+        {
+          heading: "Unit 1: Parivaar (Ch. 1 - 5)",
+          lines: [
+            "1. Meena ka Parivaar: Joint family love, elders (Dada-Dadi, Chacha, Mata-Pita), Diwakar and Meena.",
+            "2. Dada-Dadi: Respecting grandparents, joyful rhyming poem on Dada and Dadi.",
+            "3. Reena ka Din: Daily healthy routine from morning wake-up to bedtime.",
+            "4. Rani Bhi: Equal love for sister Rani and brother Ramesh; doing things together.",
+            "5. Mithai: Squirrel, Donkey, Rabbit, Elephant and Fox deciding their favourite sweets; sharing.",
+          ],
+        },
+        {
+          heading: "Unit 2 & 3: Jeev-Jantu & Hamara Khaan-Paan (Ch. 6 - 12)",
+          lines: [
+            "6. Teen Saathi: Friendship among Elephant, Goat, and Rabbit helping each other.",
+            "7. Waah Mere Ghode: Playful horse song, rhythm, and action words.",
+            "8. Khatre mein Saanp: Nature awareness - snake trapped or in danger, saving animals safely.",
+            "9. Aaloo ki Sadak: Clever story of a boy carrying a sack of potatoes with a hole to mark the way.",
+            "10. Jhoolam-Jhooli: Joy of swinging on swings in the garden and courtyard.",
+            "11. Bhutte: Roasted corn (bhutta) in monsoon, sweet and salty taste.",
+            "12. Phooli Roti: How wheat turns into flour, dough, and soft puffed roti on tawa.",
+          ],
+        },
+        {
+          heading: "Unit 4 & 5: Tyohar, Mela & Prakriti (Ch. 13 - 19)",
+          lines: [
+            "13. Mela: Village fair sights, rides, sweets, toys, and staying safe with elders.",
+            "14. Barkha aur Megha: Raindrops, dark clouds, paper boats, and cool weather.",
+            "15. Holi: Festival of colours, gulal, singing, and spreading happiness.",
+            "16. Janamdiwas par Ped Lagao: Planting a sapling on birthdays to protect nature.",
+            "17. Hawa: Invisible breeze moving leaves, kites, and cooling us.",
+            "18. Kitni Pyaari hai ye Duniya: Gratitude for sun, moon, trees, rivers, and flowers.",
+            "19. Chaand ka Baccha: Loving lullaby poem about the moon, stars, and crescent moon.",
+          ],
+        },
+      ],
+    },
+  ],
+  unitTests: [
+    {
+      title: "Class 1 Hindi — सारंगी इकाई 1 व 2 परीक्षा (पाठ 1-9)",
+      description:
+        "परिवार, जीव-जंतु, मात्रा और शब्द-अर्थ पर आधारित प्रथम इकाई परीक्षा (पाठ 1 से 9)।",
+      durationMinutes: 30,
+      maxAttempts: 3,
+      enableNegativeMarking: false,
+      chapterTitles: [
+        "मीना का परिवार",
+        "दादा-दादी",
+        "रीना का दिन",
+        "रानी भी",
+        "मिठाई",
+        "तीन साथी",
+        "वाह मेरे घोड़े",
+        "खतरे में साँप",
+        "आलू की सड़क",
+      ],
+    },
+    {
+      title: "Class 1 Hindi — सारंगी इकाई 3, 4 व 5 परीक्षा (पाठ 10-19)",
+      description:
+        "खान-पान, मेला, त्योहार और प्रकृति पर आधारित द्वितीय इकाई परीक्षा (पाठ 10 से 19)।",
+      durationMinutes: 30,
+      maxAttempts: 3,
+      enableNegativeMarking: false,
+      chapterTitles: [
+        "झूलम-झूली",
+        "भुट्टे",
+        "फूली रोटी",
+        "मेला",
+        "बरखा और मेघा",
+        "होली",
+        "जन्मदिवस पर पेड़ लगाओ",
+        "हवा",
+        "कितनी प्यारी है ये दुनिया",
+        "चाँद का बच्चा",
+      ],
+    },
+  ],
+  chapters: [
+    {
+      title: "मीना का परिवार",
+      description:
+        "इकाई 1 (परिवार), पाठ 1 — संयुक्त परिवार के सदस्य, आपसी प्रेम, आ की मात्रा (ा) और ई की मात्रा (ी) का अभ्यास।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>मीना का परिवार</strong> पाठ हमें एक प्यारे संयुक्त परिवार से मिलाता है। मीना के घर में दादा-दादी, माता-पिता, चाचा, भाई दिवाकर और छोटी बहन सब मिल-जुलकर प्यार से रहते हैं।</p>
+        <ul>
+          <li>परिवार के सदस्यों के नाम और रिश्ते पहचानना।</li>
+          <li><strong>आ (ा)</strong> और <strong>ई (ी)</strong> की मात्रा वाले शब्दों को पढ़ना व लिखना।</li>
+          <li>परिवार में बड़ों का सम्मान और एक-दूसरे की मदद करना सीखना।</li>
+        </ul>
+
+        <h2>2. पाठ का मुख्य सार</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">मीना के परिवार में कौन-कौन हैं?</span>
+          <p>मीना के परिवार में कुल <strong>सात सदस्य</strong> हैं—दादा जी, दादी जी, माता जी, पिता जी, चाचा जी, मीना और उसका छोटा भाई <strong>दिवाकर</strong>। मीना दिवाकर से बहुत प्यार करती है और उसके साथ खेलती है।</p>
+        </div>
+
+        <h2>3. शब्द-अर्थ और मात्रा अभ्यास तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ / पहचान</th>
+              <th>मात्रा का ध्यान</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>परिवार</strong></td><td>घर में साथ रहने वाले लोग</td><td>प + रि (इ) + वा (आ) + र</td></tr>
+            <tr><td><strong>दादा-दादी</strong></td><td>पिता के माता-पिता</td><td>आ (ा) और ई (ी) की मात्रा</td></tr>
+            <tr><td><strong>चाचा</strong></td><td>पिता के छोटे भाई</td><td>च + आ + च + आ</td></tr>
+            <tr><td><strong>प्यार</strong></td><td>स्नेह, दुलार</td><td>आधा प + या + र</td></tr>
+            <tr><td><strong>साथ-साथ</strong></td><td>मिलकर</td><td>दोहरा शब्द</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर (अभ्यास उदाहरण)</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — पाठ बोध</span>
+          <p><strong>प्रश्न:</strong> मीना के भाई का क्या नाम है?</p>
+          <p><strong>उत्तर:</strong> मीना के छोटे भाई का नाम <strong>दिवाकर</strong> है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — मात्रा पहचान</span>
+          <p><strong>प्रश्न:</strong> 'माता', 'दादा', 'चाचा' में कौन-सी मात्रा बार-बार आई है?</p>
+          <p><strong>उत्तर:</strong> इन सभी शब्दों में <strong>आ (ा)</strong> की मात्रा आई है।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — विलोम (उलटे) शब्द</span>
+          <p><strong>प्रश्न:</strong> इनके उलटे शब्द बताओ: <em>छोटा, दादा, माता</em>।</p>
+          <p><strong>उत्तर:</strong> छोटा &harr; <strong>बड़ा</strong> | दादा &harr; <strong>दादी</strong> | माता &harr; <strong>पिता</strong>।</p>
+        </div>
+
+        <h2>5. नैतिक शिक्षा व ध्यान रखने योग्य बातें</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">सीख व सावधानी</span>
+          <ul>
+            <li>परिवार के सभी सदस्यों की मदद करनी चाहिए और बड़ों को प्रणाम करना चाहिए।</li>
+            <li>लिखते समय <strong>इ (ि)</strong> (बाईं ओर से) और <strong>ई (ी)</strong> (दाईं ओर से) की मात्रा में अंतर याद रखें।</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "मीना का परिवार — मात्रा और रिश्तों का चार्ट",
+          description: "आ, इ, ई की मात्रा और परिवार के रिश्तों का त्वरित अभ्यास।",
+          htmlContent: `
+            <h2>रिश्ते और मात्रा अभ्यास</h2>
+            <ul>
+              <li><strong>आ की मात्रा:</strong> दादा, माता, चाचा, मामा, नाना</li>
+              <li><strong>ई की मात्रा:</strong> दादी, नानी, चाची, मामी, मीना</li>
+              <li><strong>इ की मात्रा:</strong> पिता, दिवाकर, परिवार</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "मीना के छोटे भाई का क्या नाम था?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रमेश" },
+            { id: "b", text: "दिवाकर" },
+            { id: "c", text: "सोहन" },
+            { id: "d", text: "राजू" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पाठ के अनुसार मीना के छोटे भाई का नाम दिवाकर है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'दादा' शब्द में किस स्वर की मात्रा लगी है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "इ (ि)" },
+            { id: "b", text: "आ (ा)" },
+            { id: "c", text: "उ (ु)" },
+            { id: "d", text: "ए (े)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "दादा = द + ा + द + ा, इसमें आ (ा) की मात्रा है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मीना अपने परिवार के साथ मिल-जुलकर रहती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "मीना का पूरा परिवार एक साथ प्यार से रहता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "उन शब्दों को चुनें जिनमें 'ई (ी)' की मात्रा आई है:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "दादी" },
+            { id: "b", text: "मीना" },
+            { id: "c", text: "नानी" },
+            { id: "d", text: "दादा" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "दादी, मीना और नानी में बड़ी ई (ी) की मात्रा है, जबकि दादा में आ (ा) की मात्रा है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "दादा-दादी",
+      description:
+        "इकाई 1, पाठ 2 — दादा-दादी पर मधुर कविता, तुकांत (मिलते-जुलते) शब्द और बुजुर्गों के प्रति सम्मान।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>दादा-दादी</strong> एक प्यारी कविता है जो हमें बताती है कि हमारे घर में दादा और दादी कितने प्यारे और खास होते हैं! दादा जी हमें घुमाने ले जाते हैं और दादी जी मीठी कहानियाँ सुनाती हैं।</p>
+        <ul>
+          <li>कविता को लय और हाव-भाव के साथ गाना।</li>
+          <li><strong>तुकांत (Rhyming) शब्द</strong> पहचानना सीखना।</li>
+          <li>दादा-दादी व नाना-नानी की सेवा और सम्मान करना।</li>
+        </ul>
+
+        <h2>2. कविता का भाव और मुख्य बिंदु</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">दादा-दादी का प्यार</span>
+          <p>कविता में बच्चा अपने एक दादा और एक दादी के बारे में खुशी से बताता है। वे दोनों बच्चों के सबसे अच्छे दोस्त होते हैं—प्यार करते हैं, अच्छी आदतें सिखाते हैं और कहानियाँ सुनाते हैं।</p>
+        </div>
+
+        <h2>3. शब्द-अर्थ व तुकांत शब्द तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ</th>
+              <th>तुकांत (मिलता-जुलता) शब्द</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>दादा</strong></td><td>पिताजी के पिता</td><td>आधा, सादा</td></tr>
+            <tr><td><strong>दादी</strong></td><td>पिताजी की माता</td><td>शादी, वादी</td></tr>
+            <tr><td><strong>नाना</strong></td><td>माँ के पिता</td><td>गाना, खाना, आना</td></tr>
+            <tr><td><strong>नानी</strong></td><td>माँ की माता</td><td>पानी, कहानी, रानी</td></tr>
+            <tr><td><strong>प्यारी</strong></td><td>दुलारी</td><td>न्यारी, क्यारी</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — रिश्ते पहचानो</span>
+          <p><strong>प्रश्न:</strong> माँ के पिता को क्या कहते हैं और माँ की माता को क्या कहते हैं?</p>
+          <p><strong>उत्तर:</strong> माँ के पिता को <strong>नाना जी</strong> और माँ की माता को <strong>नानी जी</strong> कहते हैं।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — तुकांत शब्द बनाओ</span>
+          <p><strong>प्रश्न:</strong> 'नानी' और 'नाना' के दो-दो मिलते-जुलते शब्द लिखो।</p>
+          <p><strong>उत्तर:</strong> नानी &rarr; <strong>पानी, कहानी</strong> | नाना &rarr; <strong>गाना, जाना</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — दादा-दादी की मदद</span>
+          <p><strong>प्रश्न:</strong> हम अपने दादा-दादी को खुश कैसे रख सकते हैं?</p>
+          <p><strong>उत्तर:</strong> रोज़ उन्हें नमस्ते कहकर, उनके पास बैठकर बातें करके और छोटा-मोटा सामान (जैसे चश्मा या पानी) लाकर हम उन्हें खुश रख सकते हैं।</p>
+        </div>
+
+        <h2>5. नैतिक शिक्षा व अभ्यास टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">याद रखें!</span>
+          <ul>
+            <li>तुकांत शब्दों के आखिरी अक्षर की आवाज एक जैसी होती है (जैसे <em>कहानी - पानी</em>)।</li>
+            <li>घर के बुजुर्गों से हमेशा मीठी आवाज़ में बात करें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "माँ के पिता को क्या कहा जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दादा जी" },
+            { id: "b", text: "नाना जी" },
+            { id: "c", text: "चाचा जी" },
+            { id: "d", text: "मामा जी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "माँ के पिता को नाना जी और पिता के पिता को दादा जी कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'कहानी' शब्द से मिलता-जुलता (तुकांत) शब्द कौन-सा है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कमल" },
+            { id: "b", text: "पानी" },
+            { id: "c", text: "सूरज" },
+            { id: "d", text: "पेड़" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "'कहानी' और 'पानी' दोनों के अंत में 'नी' की ध्वनि आती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हमें अपने दादा-दादी की बात ध्यान से सुननी चाहिए और उनका आदर करना चाहिए।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बड़ों का आदर करना और उनकी सेवा करना अच्छी आदत है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'गाना' के सही तुकांत (मिलते-जुलते) शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आना" },
+            { id: "b", text: "खाना" },
+            { id: "c", text: "मेला" },
+            { id: "d", text: "जाना" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "आना, खाना और जाना सभी के अंत में 'ना' है, इसलिए ये 'गाना' के तुकांत शब्द हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "रीना का दिन",
+      description:
+        "इकाई 1, पाठ 3 — रीना की सुबह से रात तक की दिनचर्या, अच्छी आदतें, समय और क्रिया शब्द।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>रीना का दिन</strong> पाठ हमें सिखाता है कि सुबह जल्दी उठकर नहाने, पढ़ने, खेलने और समय पर सोने से हमारा पूरा दिन कितना अच्छा बीतता है!</p>
+        <ul>
+          <li>सुबह, दोपहर, शाम और रात की <strong>दिनचर्या</strong> समझना।</li>
+          <li>साफ-सफाई और अच्छी आदतों का महत्व जानना।</li>
+          <li><strong>क्रिया शब्द</strong> (उठना, नहाना, खाना, पढ़ना, खेलना) पहचानना।</li>
+        </ul>
+
+        <h2>2. रीना की पूरी दिनचर्या</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">रीना सुबह से रात तक क्या करती है?</span>
+          <ol>
+            <li>रीना सुबह सूरज निकलने से पहले उठती है और ब्रश व स्नान करके तैयार होती है।</li>
+            <li>वह घर में बड़ों को प्रणाम करती है, नाश्ता करती है और समय पर स्कूल जाती है।</li>
+            <li>स्कूल में मन लगाकर पढ़ती है और मित्रों के साथ खेलती है।</li>
+            <li>शाम को हाथ-पैर धोकर गृहकार्य करती है और रात को भोजन करके समय पर सो जाती है।</li>
+          </ol>
+        </div>
+
+        <h2>3. समय व अच्छी आदतें तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>समय</th>
+              <th>काम / क्रिया</th>
+              <th>अच्छी आदत</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>सुबह (प्रातः)</strong></td><td>उठना, ब्रश करना, नहाना</td><td>दाँत साफ रखना, समय पर स्कूल जाना</td></tr>
+            <tr><td><strong>दोपहर</strong></td><td>भोजन करना, आराम करना</td><td>खाना चबाकर खाना, पानी पीना</td></tr>
+            <tr><td><strong>शाम</strong></td><td>खेलना, पढ़ाई करना</td><td>खेलने के बाद हाथ-मुँह धोना</td></tr>
+            <tr><td><strong>रात</strong></td><td>रात्रि भोजन, सोना</td><td>सोने से पहले ब्रश करना</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — सही क्रम</span>
+          <p><strong>प्रश्न:</strong> सही क्रम में लगाओ: <em>स्कूल जाना, ब्रश करना, सुबह उठना</em>।</p>
+          <p><strong>उत्तर:</strong> 1. सुबह उठना &rarr; 2. ब्रश करना &rarr; 3. स्कूल जाना।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — दिन में कितनी बार ब्रश?</span>
+          <p><strong>प्रश्न:</strong> हमें दिन में कितनी बार ब्रश करना चाहिए?</p>
+          <p><strong>उत्तर:</strong> हमें दिन में <strong>दो बार</strong>—सुबह उठने के बाद और रात को सोने से पहले—ब्रश करना चाहिए।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — शब्द बनाओ</span>
+          <p><strong>प्रश्न:</strong> 'रीना', 'दिन', 'स्कूल' में कौन-सी मात्राएँ हैं?</p>
+          <p><strong>उत्तर:</strong> रीना में <strong>ई (ी)</strong> व <strong>आ (ा)</strong>; दिन में <strong>इ (ि)</strong>; स्कूल में <strong>ऊ (ू)</strong> की मात्रा है।</p>
+        </div>
+
+        <h2>5. सीख व सावधानी</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">स्वस्थ दिनचर्या नियम</span>
+          <ul>
+            <li>रात को देर तक जागने से सुबह आँख नहीं खुलती, इसलिए समय पर सोएँ।</li>
+            <li>खाने से पहले साबुन से हाथ धोना कभी न भूलें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "सुबह उठने के बाद सबसे अच्छी आदत क्या है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ब्रश करना और नहाना" },
+            { id: "b", text: "बिना मुँह धोए खेलना" },
+            { id: "c", text: "रात तक सोना" },
+            { id: "d", text: "किताबें फेंकना" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सुबह उठकर ब्रश करना और नहाना शरीर को साफ और ताज़ा रखता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "रात में आकाश में हमें क्या दिखाई देता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "तेज़ धूप वाला सूरज" },
+            { id: "b", text: "चाँद और तारे" },
+            { id: "c", text: "इंद्रधनुष" },
+            { id: "d", text: "दोपहर की धूप" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रात के समय आकाश में चाँद और तारे चमकते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हमें खाना खाने से पहले हाथ धोने चाहिए।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हाथ धोने से हाथों की गंदगी और कीटाणु साफ हो जाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से सभी अच्छी आदतों को चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "समय पर स्कूल जाना" },
+            { id: "b", text: "दिन में दो बार ब्रश करना" },
+            { id: "c", text: "नाखून दाँतों से काटना" },
+            { id: "d", text: "बड़ों को नमस्ते करना" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "समय पर स्कूल जाना, दो बार ब्रश करना और बड़ों को नमस्ते करना अच्छी आदतें हैं। नाखून काटना बुरी आदत है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "रानी भी",
+      description:
+        "इकाई 1, पाठ 4 — रानी और उसके भाई रमेश की कहानी, भाई-बहन की बराबरी और साथ-साथ खेलने व पढ़ने की खुशी।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>रानी भी</strong> एक बहुत ही सुंदर कहानी है! इसमें छोटी बहन <strong>रानी</strong> अपने बड़े भाई <strong>रमेश</strong> की तरह ही स्कूल जाना, पढ़ना और हर काम करना चाहती है।</p>
+        <ul>
+          <li>भाई-बहन के बीच प्रेम और <strong>समानता (बराबरी)</strong> का महत्व समझना।</li>
+          <li><strong>भी</strong> शब्द के प्रयोग से वाक्य बनाना सीखना।</li>
+          <li><strong>र</strong> अक्षर और <strong>ई (ी)</strong> / <strong>ए (े)</strong> की मात्रा का अभ्यास करना।</li>
+        </ul>
+
+        <h2>2. कहानी का सार</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">रानी हर जगह भाई के साथ!</span>
+          <p>रमेश और रानी भाई-बहन हैं। रमेश रोज़ स्कूल जाता है—तो <strong>रानी भी</strong> स्कूल जाना चाहती है। रमेश चित्र बनाता है—<strong>रानी भी</strong> चित्र बनाती है। माँ-पापा दोनों को बराबर प्यार करते हैं और दोनों साथ मिलकर पढ़ते-खेलते हैं।</p>
+        </div>
+
+        <h2>3. शब्द-अर्थ व व्याकरण अभ्यास तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ / प्रयोग</th>
+              <th>उदाहरण वाक्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>भी</strong></td><td>उसी की तरह / साथ ही</td><td>रमेश पढ़ता है, रानी <strong>भी</strong> पढ़ती है।</td></tr>
+            <tr><td><strong>भाई-बहन</strong></td><td>माता-पिता के बेटा और बेटी</td><td>रमेश और रानी भाई-बहन हैं।</td></tr>
+            <tr><td><strong>रंग</strong></td><td>लाल, नीला, पीला आदि</td><td>रानी रंग से चित्र भरती है।</td></tr>
+            <tr><td><strong>साथ</strong></td><td>एक साथ मिलकर</td><td>दोनों साथ खाना खाते हैं।</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — कहानी से प्रश्न</span>
+          <p><strong>प्रश्न:</strong> कहानी में रानी के भाई का क्या नाम है?</p>
+          <p><strong>उत्तर:</strong> रानी के भाई का नाम <strong>रमेश</strong> है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — 'भी' लगाकर वाक्य पूरा करो</span>
+          <p><strong>प्रश्न:</strong> दादा जी बाग में टहलते हैं। दादी जी ______ टहलती हैं।</p>
+          <p><strong>उत्तर:</strong> दादी जी <strong>भी</strong> टहलती हैं।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — समान अक्षर पहचान</span>
+          <p><strong>प्रश्न:</strong> 'रानी' और 'रमेश' दोनों नाम किस अक्षर से शुरू होते हैं?</p>
+          <p><strong>उत्तर:</strong> दोनों नाम <strong>र</strong> अक्षर से शुरू होते हैं। (जैसे: रथ, रस, रात)।</p>
+        </div>
+
+        <h2>5. नैतिक शिक्षा व अभ्यास टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">याद रखें!</span>
+          <ul>
+            <li>लड़का और लड़की दोनों को पढ़ने और आगे बढ़ने का बराबर हक है।</li>
+            <li>अपने भाई-बहन के साथ खिलौने और किताबें बाँटकर इस्तेमाल करें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "'रानी भी' कहानी में रानी किसके साथ हर काम करना चाहती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "अपने भाई रमेश के साथ" },
+            { id: "b", text: "एक हाथी के साथ" },
+            { id: "c", text: "एक बंदर के साथ" },
+            { id: "d", text: "किसी के साथ नहीं" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रानी अपने भाई रमेश की तरह स्कूल जाना, पढ़ना और चित्र बनाना चाहती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'रानी' और 'रमेश' दोनों शब्द किस अक्षर से शुरू होते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "म" },
+            { id: "b", text: "क" },
+            { id: "c", text: "र" },
+            { id: "d", text: "स" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रानी और रमेश दोनों के पहले अक्षर 'र' हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "लड़का और लड़की दोनों को बराबर पढ़ने और खेलने का अवसर मिलना चाहिए।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "यह पाठ समानता और साथ मिलकर सीखने की प्रेरणा देता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से 'र' अक्षर से शुरू होने वाले सभी शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "रथ" },
+            { id: "b", text: "राजा" },
+            { id: "c", text: "कमल" },
+            { id: "d", text: "रोटी" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "रथ, राजा और रोटी 'र' से शुरू होते हैं। कमल 'क' से शुरू होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "मिठाई",
+      description:
+        "इकाई 1, पाठ 5 — गधा, खरगोश, हाथी, गिलहरी और लोमड़ी की मज़ेदार कहानी, स्वाद की पहचान और मिल-बाँटकर खाना।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>नाम सुनते ही मुँह में पानी आ गया न—<strong>मिठाई</strong>! इस कहानी में एक <strong>गधे</strong> का मन कुछ मीठा खाने का हुआ। वह अपने दोस्तों—खरगोश, हाथी, भालू और गिलहरी—से पूछता है कि सबसे अच्छी मिठाई कौन-सी है!</p>
+        <ul>
+          <li>जानवरों के नाम और उनकी पसंदीदा चीज़ें जानना।</li>
+          <li><strong>मीठा, खट्टा, नमकीन</strong> स्वाद पहचानना।</li>
+          <li><strong>मिल-बाँटकर खाने</strong> और मित्रता की खुशी समझना।</li>
+        </ul>
+
+        <h2>2. कहानी का मज़ेदार क्रम</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">किस जानवर को क्या पसंद आया?</span>
+          <ul>
+            <li><strong>गधा:</strong> बोला, "आज मेरा कुछ मीठा खाने का मन है!"</li>
+            <li><strong>भालू:</strong> बोला, "मेरे साथ <strong>शहद</strong> खाओ!" (गधे ने मना किया)।</li>
+            <li><strong>खरगोश:</strong> बोला, "आओ <strong>गाजर</strong> खाएँ!"</li>
+            <li><strong>हाथी:</strong> बोला, "आओ <strong>गन्ना</strong> चबाएँ!"</li>
+            <li><strong>गिलहरी:</strong> बोली, "सबसे अच्छा है मीठा-मीठा <strong>हलवा / जलेबी</strong>!" अंत में सब दोस्तों ने मिलकर मिठाई की दुकान पर जलेबियाँ और लड्डू खाए!</li>
+          </ul>
+        </div>
+
+        <h2>3. शब्द-अर्थ और स्वाद तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>खाद्य वस्तु / शब्द</th>
+              <th>स्वाद</th>
+              <th>किसने पसंद किया</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>शहद (मधु)</strong></td><td>मीठा और गाढ़ा</td><td>भालू</td></tr>
+            <tr><td><strong>गाजर</strong></td><td>मीठी और कुरकुरी</td><td>खरगोश</td></tr>
+            <tr><td><strong>गन्ना</strong></td><td>मीठा और रसीला</td><td>हाथी</td></tr>
+            <tr><td><strong>जलेबी / लड्डू</strong></td><td>गरम-गरम मीठी मिठाई</td><td>सब दोस्तों ने मिलकर खाई</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — कहानी का प्रश्न</span>
+          <p><strong>प्रश्न:</strong> गधे का मन क्या खाने का हुआ था?</p>
+          <p><strong>उत्तर:</strong> गधे का मन कुछ <strong>मीठा (मिठाई)</strong> खाने का हुआ था।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — जानवर और भोजन का मिलान</span>
+          <p><strong>प्रश्न:</strong> बताओ <em>शहद, गन्ना, गाजर</em> किसने सुझाए?</p>
+          <p><strong>उत्तर:</strong> शहद &rarr; <strong>भालू</strong> | गन्ना &rarr; <strong>हाथी</strong> | गाजर &rarr; <strong>खरगोश</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — एक से अनेक (वचन)</span>
+          <p><strong>प्रश्न:</strong> वचन बदलो: <em>मिठाई, जलेबी, लड्डू</em>।</p>
+          <p><strong>उत्तर:</strong> मिठाई &rarr; <strong>मिठाइयाँ</strong> | जलेबी &rarr; <strong>जलेबियाँ</strong> | लड्डू &rarr; <strong>लड्डू</strong>।</p>
+        </div>
+
+        <h2>5. नैतिक शिक्षा व स्वास्थ्य टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">सीख व सावधानी</span>
+          <ul>
+            <li>दोस्तों के साथ मिलकर खाने से खुशी दोगुनी हो जाती है।</li>
+            <li>मीठी चीज़ें कम मात्रा में खाएँ और उसके बाद कुल्ला या ब्रश जरूर करें ताकि दाँत स्वस्थ रहें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "'मिठाई' कहानी में गधे ने दोस्तों से क्या खाने की इच्छा बताई?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कड़वी दवा" },
+            { id: "b", text: "कुछ मीठा (मिठाई)" },
+            { id: "c", text: "तीखी मिर्च" },
+            { id: "d", text: "नमक" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "गधे का मन कुछ मीठा खाने का हुआ था, इसलिए वह दोस्तों से पूछता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हाथी ने गधे को क्या खाने को कहा?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गन्ना" },
+            { id: "b", text: "केला" },
+            { id: "c", text: "सेब" },
+            { id: "d", text: "रोटी" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हाथी को गन्ना बहुत पसंद होता है, उसने गन्ना खाने का सुझाव दिया।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "शहद स्वाद में खट्टा होता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "शहद स्वाद में बहुत मीठा होता है। नींबू और इमली खट्टे होते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से स्वाद में मीठी लगने वाली चीज़ें चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "जलेबी" },
+            { id: "b", text: "शहद" },
+            { id: "c", text: "हरी मिर्च" },
+            { id: "d", text: "लड्डू" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "जलेबी, शहद और लड्डू मीठे होते हैं। हरी मिर्च तीखी होती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "तीन साथी",
+      description:
+        "इकाई 2 (जीव-जंतु), पाठ 6 — हाथी, बकरी और खरगोश की सच्ची दोस्ती, एक-दूसरे की मदद और मुसीबत में साथ निभाना।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>इकाई 2 हमें प्यारे <strong>जीव-जंतुओं</strong> की दुनिया में ले जाती है! <strong>तीन साथी</strong> कहानी में एक बड़ा हाथी, एक चंचल बकरी और एक छोटा-सा खरगोश पक्के दोस्त बनते हैं और मुसीबत आने पर मिलकर समाधान निकालते हैं।</p>
+        <ul>
+          <li>छोटे या बड़े सभी प्राणियों का महत्व समझना।</li>
+          <li>सच्ची मित्रता और मिल-जुलकर काम करने की शक्ति जानना।</li>
+          <li>जंगल व पालतू जानवरों के अंतर और आवास पहचानना।</li>
+        </ul>
+
+        <h2>2. कहानी का सार</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">एकता में शक्ति है!</span>
+          <p>हाथी, बकरी और खरगोश जंगल में साथ घूमने जाते हैं। रास्ते में जब कोई ऊँचे पेड़ का फल तोड़ना होता है तो बड़ा <strong>हाथी</strong> अपनी सूँड़ से मदद करता है, और जब सँकरी जगह से निकलना या खोजबीन करनी होती है तो फुर्तीला <strong>खरगोश</strong> व <strong>बकरी</strong> मदद करते हैं। तीनों मिलकर खुश रहते हैं।</p>
+        </div>
+
+        <h2>3. तीनों साथियों की विशेषताएँ तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>साथी</th>
+              <th>आकार / खास अंग</th>
+              <th>क्या काम कर सकता है</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>हाथी</strong></td><td>बहुत बड़ा, लंबी सूँड़</td><td>ऊँची डाल से फल लाना, भारी चीज़ उठाना</td></tr>
+            <tr><td><strong>बकरी</strong></td><td>मध्यम, तेज़ नज़र</td><td>पत्तियाँ खाना, साथी का साथ देना</td></tr>
+            <tr><td><strong>खरगोश</strong></td><td>छोटा, लंबे कान, तेज़ दौड़</td><td>फुर्ती से दौड़ना, छोटे बिल के पास जाना</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — पाठ का मुख्य संदेश</span>
+          <p><strong>प्रश्न:</strong> कहानी में कौन-कौन से तीन साथी थे?</p>
+          <p><strong>उत्तर:</strong> हाथी, बकरी और खरगोश तीन साथी थे।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — विलोम शब्द</span>
+          <p><strong>प्रश्न:</strong> 'छोटा', 'दोस्त' और 'ऊँचा' के उलटे शब्द लिखो।</p>
+          <p><strong>उत्तर:</strong> छोटा &harr; <strong>बड़ा</strong> | दोस्त &harr; <strong>दुश्मन</strong> | ऊँचा &harr; <strong>नीचा</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — मित्रता का गुण</span>
+          <p><strong>प्रश्न:</strong> अगर आपका दोस्त कक्षा में पेंसिल लाना भूल जाए, तो आप क्या करेंगे?</p>
+          <p><strong>उत्तर:</strong> हम अपनी दूसरी पेंसिल दोस्त के साथ बाँटकर उसकी मदद करेंगे।</p>
+        </div>
+
+        <h2>5. नैतिक शिक्षा</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">सीख</span>
+          <p>कभी किसी को छोटा या कमजोर समझकर मज़ाक नहीं उड़ाना चाहिए—हर किसी में कोई न कोई खास गुण होता है!</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "'तीन साथी' कहानी में इनमें से कौन शामिल था?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "मगरमच्छ" },
+            { id: "b", text: "हाथी" },
+            { id: "c", text: "ऊँट" },
+            { id: "d", text: "मछली" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हाथी, बकरी और खरगोश तीन अच्छे साथी थे।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हाथी अपने किस अंग से ऊँची डाली या भारी लकड़ी पकड़ सकता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सूँड़ से" },
+            { id: "b", text: "पंख से" },
+            { id: "c", text: "चोंच से" },
+            { id: "d", text: "पूंछ से" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हाथी की लंबी सूँड़ उसे पानी पीने, फल तोड़ने और चीज़ें उठाने में मदद करती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मुसीबत में एक-दूसरे की मदद करना सच्ची दोस्ती की पहचान है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सच्चे दोस्त सुख और दुख दोनों में एक-दूसरे का साथ निभाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "सही विलोम (उलटे शब्द) जोड़े चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "बड़ा — छोटा" },
+            { id: "b", text: "ऊँचा — नीचा" },
+            { id: "c", text: "मोटा — पतला" },
+            { id: "d", text: "मित्र — साथी" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "बड़ा-छोटा, ऊँचा-नीचा और मोटा-पतला विलोम शब्द हैं। मित्र और साथी समान अर्थ वाले शब्द हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "वाह मेरे घोड़े",
+      description:
+        "इकाई 2, पाठ 7 — घोड़े की चाल पर मज़ेदार गीत, ध्वनि शब्द (टप-टप) और ओ (ो) व ए (े) की मात्रा का अभ्यास।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>वाह मेरे घोड़े</strong> एक बहुत ही चुलबुला बाल-गीत है! इसमें बच्चा अपने घोड़े के साथ टप-टप दौड़ने, घास खिलाने और सैर करने का आनंद लेता है।</p>
+        <ul>
+          <li>ध्वनि वाले शब्द (<span class="note-formula">टप-टप</span>, <span class="note-formula">हिन-हिन</span>) बोलकर आनंद लेना।</li>
+          <li><strong>ओ (ो)</strong> और <strong>ए (े)</strong> की मात्रा वाले शब्द सीखना।</li>
+          <li>पालतू जानवरों की देखभाल व भोजन जानना।</li>
+        </ul>
+
+        <h2>2. गीत की लय और भाव</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">टप-टप चलता घोड़ा!</span>
+          <p>घोड़ा तेज़ दौड़ता है तो उसके खुरों से <strong>"टप-टप"</strong> या <strong>"तबड़क-तबड़क"</strong> की आवाज़ आती है। बच्चे को घोड़े की सवारी बहुत भाती है। घोड़ा हरी घास और चना खाकर ताकतवर बनता है।</p>
+        </div>
+
+        <h2>3. मात्रा व ध्वनि शब्द तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>मात्रा / प्रकार</th>
+              <th>उदाहरण शब्द</th>
+              <th>अर्थ / पहचान</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ओ (ो) की मात्रा</strong></td><td>घोड़ा, मोटा, रोटी, सोता</td><td>व्यंजन के बाद ो लगती है</td></tr>
+            <tr><td><strong>ए (े) की मात्रा</strong></td><td>मेरे, तेरे, खेल, रेल</td><td>व्यंजन के ऊपर े लगती है</td></tr>
+            <tr><td><strong>आवाज़ शब्द</strong></td><td>टप-टप, हिनहिनाना</td><td>घोड़े के दौड़ने और बोलने की आवाज़</td></tr>
+            <tr><td><strong>घोड़े का भोजन</strong></td><td>चना, हरी घास</td><td>ताकत देने वाला भोजन</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — जानवर और बोली</span>
+          <p><strong>प्रश्न:</strong> घोड़ा कैसे बोलता है और वह क्या खाता है?</p>
+          <p><strong>उत्तर:</strong> घोड़ा <strong>हिनहिनाता</strong> है और वह <strong>चना व हरी घास</strong> खाता है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — मात्रा जोड़ो</span>
+          <p><strong>प्रश्न:</strong> मात्रा जोड़कर शब्द बनाओ: घ + ो + ड़ + ा = ?</p>
+          <p><strong>उत्तर:</strong> <strong>घोड़ा</strong>!</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — सवारी और घर</span>
+          <p><strong>प्रश्न:</strong> घोड़े के रहने की जगह को क्या कहते हैं?</p>
+          <p><strong>उत्तर:</strong> घोड़े के घर को <strong>अस्तबल (घुड़साल)</strong> कहते हैं।</p>
+        </div>
+
+        <h2>5. सीख व अभ्यास टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">ध्यान दें!</span>
+          <p><strong>ओ (ो)</strong> की मात्रा में नीचे एक खड़ी पाई और ऊपर एक मात्रा होती है (जैसे <em>घोड़ा</em>), जबकि <strong>ए (े)</strong> की मात्रा में खड़ी पाई नहीं होती, केवल ऊपर एक मात्रा होती है (जैसे <em>मेरे</em>)।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "घोड़े की बोली को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दहाड़ना" },
+            { id: "b", text: "हिनहिनाना" },
+            { id: "c", text: "भौंकना" },
+            { id: "d", text: "टर्राना" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "घोड़ा हिनहिनाता है। शेर दहाड़ता है, कुत्ता भौंकता है और मेंढक टर्राता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'घोड़ा' शब्द में 'घ' पर किस स्वर की मात्रा लगी है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ओ (ो)" },
+            { id: "b", text: "उ (ु)" },
+            { id: "c", text: "इ (ि)" },
+            { id: "d", text: "ऐ (ै)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "घ + ो + ड़ + ा = घोड़ा। इसमें 'ओ' की मात्रा लगी है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "घोड़े के रहने की जगह को अस्तबल कहते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "घोड़ा अस्तबल (घुड़साल) में रहता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से 'ओ (ो)' की मात्रा वाले सभी शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "घोड़ा" },
+            { id: "b", text: "तोता" },
+            { id: "c", text: "केला" },
+            { id: "d", text: "मोर" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "घोड़ा, तोता और मोर में 'ओ' की मात्रा है। केला में 'ए' की मात्रा है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "खतरे में साँप",
+      description:
+        "इकाई 2, पाठ 8 — बगीचे या खेत में मुसीबत में फँसे साँप की कहानी, जीव-दया और खतरनाक जीवों से सुरक्षित दूरी बनाए रखना।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>खतरे में साँप</strong> एक बहुत ही रोचक चित्रकथा है! जब एक साँप किसी मुसीबत या खतरे में फँस जाता है (जैसे घड़े, जाल या बिल्ली/चील के बीच), तो हम सीखते हैं कि प्रकृति के सभी जीवों की रक्षा कैसे करें और साथ ही खुद भी सुरक्षित कैसे रहें।</p>
+        <ul>
+          <li>चित्रों को देखकर कहानी समझना और अपने शब्दों में बताना।</li>
+          <li><strong>चंद्रबिंदु (ँ)</strong> वाले शब्दों (<span class="note-formula">साँप, चाँद, आँख</span>) का उच्चारण सीखना।</li>
+          <li>वन्य जीवों से सुरक्षित दूरी रखने का नियम जानना।</li>
+        </ul>
+
+        <h2>2. मुख्य सीख व सुरक्षा नियम</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">जीव-दया और सुरक्षा साथ-साथ!</span>
+          <p>साँप खेतों में चूहों को खाकर किसानों की फसलों की रक्षा भी करते हैं! लेकिन हमें कभी किसी साँप को हाथ से नहीं छूना चाहिए। यदि कोई साँप घर के पास दिखे या फँसा हो, तो तुरंत <strong>बड़ों को बुलाना</strong> चाहिए।</p>
+        </div>
+
+        <h2>3. चंद्रबिंदु (ँ) और शब्द-अर्थ तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ</th>
+              <th>मात्रा / चिह्न</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>साँप</strong></td><td>बिना पैरों वाला रेंगने वाला जीव (सर्प)</td><td>आ (ा) + चंद्रबिंदु (ँ)</td></tr>
+            <tr><td><strong>खतरा</strong></td><td>मुसीबत, संकट</td><td>ख + त + र + ा</td></tr>
+            <tr><td><strong>बिल</strong></td><td>ज़मीन के अंदर साँप/चूहे का घर</td><td>ब + ि + ल</td></tr>
+            <tr><td><strong>मदद</strong></td><td>सहायता करना</td><td>तीन अक्षर का सरल शब्द</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — साँप कहाँ रहता है?</span>
+          <p><strong>प्रश्न:</strong> साँप ज़मीन में किस जगह रहता है और वह कैसे चलता है?</p>
+          <p><strong>उत्तर:</strong> साँप <strong>बिल</strong> में रहता है और वह ज़मीन पर <strong>रेंगकर</strong> चलता है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — चंद्रबिंदु (ँ) वाले शब्द</span>
+          <p><strong>प्रश्न:</strong> 'साँप' की तरह चंद्रबिंदु (ँ) वाले तीन और शब्द लिखो।</p>
+          <p><strong>उत्तर:</strong> <strong>चाँद, आँख, दाँत</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — सुरक्षा व्यवहार</span>
+          <p><strong>प्रश्न:</strong> यदि खेलते समय झाड़ियों के पास साँप दिखाई दे तो आप क्या करेंगे?</p>
+          <p><strong>उत्तर:</strong> हम तुरंत चुपचाप पीछे हटकर सुरक्षित जगह जाएँगे और <strong>बड़ों (माता-पिता या शिक्षक)</strong> को बताएँगे। उसे छेड़ेंगे नहीं।</p>
+        </div>
+
+        <h2>5. सावधानी व अभ्यास टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">ज़रूरी सुरक्षा बात!</span>
+          <ul>
+            <li>साँप या किसी भी अनजान जीव को कभी पत्थर न मारें और न ही हाथ से पकड़ें।</li>
+            <li>चंद्रबिंदु (ँ) बोलते समय आवाज़ मुँह और नाक दोनों से निकलती है।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "साँप कैसे चलता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पंखों से उड़कर" },
+            { id: "b", text: "ज़मीन पर रेंगकर" },
+            { id: "c", text: "दो पैरों पर दौड़कर" },
+            { id: "d", text: "उछल-उछल कर" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "साँप के पैर नहीं होते, वह ज़मीन पर रेंगकर चलता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "खेलते समय साँप दिखने पर हमें सबसे पहले क्या करना चाहिए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "उसे हाथ से पकड़ लेना चाहिए" },
+            { id: "b", text: "सुरक्षित दूर हटकर बड़ों को बताना चाहिए" },
+            { id: "c", text: "उसके पास बैठ जाना चाहिए" },
+            { id: "d", text: "उसकी पूँछ खींचनी चाहिए" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "किसी भी साँप से सुरक्षित दूरी बनाकर बड़ों को सूचित करना सबसे सही व सुरक्षित है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'साँप' शब्द के ऊपर चंद्रबिंदु (ँ) लगा होता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सही! साँप, चाँद और आँख में चंद्रबिंदु (ँ) का प्रयोग होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "चंद्रबिंदु (ँ) वाले सभी शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "साँप" },
+            { id: "b", text: "दाँत" },
+            { id: "c", text: "कमल" },
+            { id: "d", text: "चाँद" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "साँप, दाँत और चाँद में चंद्रबिंदु (ँ) है। कमल में कोई मात्रा या बिंदु नहीं है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "आलू की सड़क",
+      description:
+        "इकाई 2, पाठ 9 — भालू और चतुर लड़के (नीलू) की मज़ेदार कहानी, सूझ-बूझ, उ/ऊ की मात्रा और रास्ता पहचानना।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>आलू की सड़क</strong> एक बड़ी मज़ेदार और बुद्धिमानी भरी कहानी है! एक लड़का अपने भालू दोस्त या रिश्तेदार के घर जा रहा था और उसके पास आलुओं से भरा बोरा था। बोरे में छोटा-सा छेद होने पर भी कैसे रास्ते में <strong>आलू की सड़क</strong> बन गई और उसने घर लौटने का रास्ता ढूँढ लिया—चलिए जानते हैं!</p>
+        <ul>
+          <li>कहानी में <strong>चतुराई और सूझ-बूझ</strong> का महत्व समझना।</li>
+          <li><strong>आलू</strong> में लगी <strong>ऊ (ू)</strong> की मात्रा का अभ्यास करना।</li>
+          <li>सब्ज़ियों के नाम और उनके रंग-रूप पहचानना।</li>
+        </ul>
+
+        <h2>2. कहानी का सार</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">कैसे बनी आलू की सड़क?</span>
+          <p>भालू को जंगल के रास्ते में घर लौटना था, पर वह रास्ता भूल सकता था। बोरे में एक छोटा छेद था जिससे हर कदम पर एक-एक <strong>आलू</strong> गिरता गया! लौटते समय आलुओं की कतार (आलू की सड़क) देखकर आसानी से सही रास्ता मिल गया!</p>
+        </div>
+
+        <h2>3. शब्द-अर्थ व मात्रा तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ</th>
+              <th>मात्रा पहचान</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>आलू</strong></td><td>ज़मीन के नीचे उगने वाली एक सब्ज़ी</td><td>ल में बड़े ऊ (ू) की मात्रा</td></tr>
+            <tr><td><strong>सड़क</strong></td><td>चलने का रास्ता</td><td>ड़ के नीचे बिंदु</td></tr>
+            <tr><td><strong>बोरा</strong></td><td>अनाज या सब्ज़ी रखने का बड़ा थैला</td><td>ओ (ो) और आ (ा) की मात्रा</td></tr>
+            <tr><td><strong>रास्ता</strong></td><td>मार्ग, पथ</td><td>आधा स + त</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — कहानी बोध</span>
+          <p><strong>प्रश्न:</strong> रास्ते में आलू क्यों गिरते जा रहे थे?</p>
+          <p><strong>उत्तर:</strong> आलुओं के बोरे में एक <strong>छोटा-सा छेद</strong> था, जिससे चलते समय एक-एक आलू गिरता गया और आलू की सड़क बन गई।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — ऊ (ू) की मात्रा वाले शब्द</span>
+          <p><strong>प्रश्न:</strong> 'आलू' की तरह बड़े ऊ (ू) की मात्रा वाले तीन और शब्द लिखो।</p>
+          <p><strong>उत्तर:</strong> <strong>भालू, फूल, दूध</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — आलू से बनने वाले पकवान</span>
+          <p><strong>प्रश्न:</strong> आलू से बनने वाली कोई दो स्वादिष्ट चीज़ों के नाम बताओ।</p>
+          <p><strong>उत्तर:</strong> आलू के पराँठे, आलू की सब्ज़ी और आलू टिक्की।</p>
+        </div>
+
+        <h2>5. सीख व अभ्यास टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">ध्यान रखें!</span>
+          <ul>
+            <li>छोटे <strong>उ (ु)</strong> की आवाज़ जल्दी बोली जाती है (जैसे <em>पुड़िया, खुश</em>) और बड़े <strong>ऊ (ू)</strong> की आवाज़ थोड़ी लंबी होती है (जैसे <em>आलू, भालू</em>)।</li>
+            <li>बाहर जाते समय हमेशा घर वालों के साथ ही चलें ताकि रास्ता न भटकें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "आलुओं के गिरने से रास्ते में किसकी सड़क बन गई?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पत्थरों की" },
+            { id: "b", text: "आलू की" },
+            { id: "c", text: "फूलों की" },
+            { id: "d", text: "कागज की" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बोरे में छेद होने से आलू गिरते गए और आलू की सड़क बन गई।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'आलू' और 'भालू' में कौन-सी मात्रा लगी है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "बड़े ऊ (ू) की" },
+            { id: "b", text: "छोटी इ (ि) की" },
+            { id: "c", text: "ए (े) की" },
+            { id: "d", text: "ओ (ो) की" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "आ + ल + ू = आलू और भ + ा + ल + ू = भालू; दोनों में बड़े ऊ (ू) की मात्रा है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "आलू पेड़ की ऊँची डाली पर लगने वाला एक फल है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "आलू एक सब्ज़ी है जो मिट्टी (ज़मीन) के नीचे उगती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बड़े ऊ (ू) की मात्रा वाले सभी शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आलू" },
+            { id: "b", text: "भालू" },
+            { id: "c", text: "जूता" },
+            { id: "d", text: "किताब" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "आलू, भालू और जूता में बड़े ऊ (ू) की मात्रा है। किताब में छोटी इ (ि) और आ (ा) की मात्रा है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "झूलम-झूली",
+      description:
+        "इकाई 3 (हमारा खान-पान व खेल), पाठ 10 — झूला झूलने का आनंद, लयबद्ध कविता और खेल-कूद से जुड़े शब्द।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>पेड़ की डाली पर रस्सी का झूला या पार्क का झूला—झूलने में कितना मज़ा आता है! <strong>झूलम-झूली</strong> कविता में बच्चे पेंग बढ़ाकर आसमान छूने जैसा अनुभव करते हैं।</p>
+        <ul>
+          <li>कविता को लय और पेंग की ताल के साथ गाना।</li>
+          <li><strong>झ</strong> अक्षर और <strong>ऊ (ू)</strong> / <strong>ई (ी)</strong> की मात्रा का अभ्यास करना।</li>
+          <li>पार्क में झूला झूलते समय सुरक्षित रहने के नियम जानना।</li>
+        </ul>
+
+        <h2>2. कविता का आनंद और खेल</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">झूले की पेंग</span>
+          <p>जब हम झूले पर बैठकर आगे-पीछे झूलते हैं तो ठंडी हवा चेहरे को छूती है, धरती-आसमान झूलते लगते हैं और सभी बच्चे बारी-बारी से झूलकर खुश होते हैं।</p>
+        </div>
+
+        <h2>3. शब्द-अर्थ और खेल शब्द तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ</th>
+              <th>वाक्य प्रयोग</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>झूला</strong></td><td>लटकने वाली सीट जिस पर झूलते हैं</td><td>आम के पेड़ पर झूला पड़ा है।</td></tr>
+            <tr><td><strong>पेंग बढ़ाना</strong></td><td>झूले को तेज़ी से आगे-पीछे झुलाना</td><td>मैंने खूब ऊँची पेंग बढ़ाई।</td></tr>
+            <tr><td><strong>डाली</strong></td><td>पेड़ की शाखा</td><td>मज़बूत डाली पर रस्सी बाँधी गई।</td></tr>
+            <tr><td><strong>बारी-बारी</strong></td><td>एक के बाद एक</td><td>सब बच्चों ने बारी-बारी से झूला झूला।</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — झूला किस पर डालते हैं?</span>
+          <p><strong>प्रश्न:</strong> गाँव या बगीचे में रस्सी का झूला किस पर डाला जाता है?</p>
+          <p><strong>उत्तर:</strong> पेड़ की मज़बूत <strong>डाली</strong> पर।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — 'झ' से शब्द बनाओ</span>
+          <p><strong>प्रश्न:</strong> 'झूला' की तरह 'झ' से शुरू होने वाले तीन शब्द लिखो।</p>
+          <p><strong>उत्तर:</strong> <strong>झरना, झंडा, झाड़ी</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — बारी का इंतजार</span>
+          <p><strong>प्रश्न:</strong> पार्क में कई बच्चे झूला झूलना चाहते हैं और झूला एक है, तो क्या करना चाहिए?</p>
+          <p><strong>उत्तर:</strong> धक्का-मुक्की किए बिना <strong>बारी-बारी</strong> से झूलना चाहिए।</p>
+        </div>
+
+        <h2>5. सुरक्षा टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">सुरक्षित झूलना</span>
+          <p>झूले की रस्सी या जंजीर को दोनों हाथों से कसकर पकड़ें और चलते झूले के आगे या पीछे अचानक न आएँ।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "गाँव में रस्सी का झूला किस पर डाला जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "फूल की पंखुड़ी पर" },
+            { id: "b", text: "पेड़ की मज़बूत डाली पर" },
+            { id: "c", text: "नदी के पानी पर" },
+            { id: "d", text: "कागज पर" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रस्सी का झूला पेड़ की मज़बूत डाली पर बाँधा जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से कौन-सा शब्द 'झ' अक्षर से शुरू होता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "झरना" },
+            { id: "b", text: "कमल" },
+            { id: "c", text: "मेला" },
+            { id: "d", text: "रोटी" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "'झरना' शब्द 'झ' से शुरू होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "झूले पर बैठते समय हमें दोनों हाथों से रस्सी या जंजीर पकड़नी चाहिए।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "दोनों हाथों से कसकर पकड़ने से हम गिरते नहीं हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'झ' अक्षर से शुरू होने वाले सभी शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "झूला" },
+            { id: "b", text: "झंडा" },
+            { id: "c", text: "झील" },
+            { id: "d", text: "गेंद" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "झूला, झंडा और झील 'झ' से शुरू होते हैं। गेंद 'ग' से शुरू होती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "भुट्टे",
+      description:
+        "इकाई 3, पाठ 11 — बरसात में गरम-गरम भुने भुट्टे की कहानी, मक्का के दाने और स्वादिष्ट स्वास्थ्यकर अनाज।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>रिमझिम बारिश में नींबू-नमक लगा गरम-गरम भुना हुआ <strong>भुट्टा</strong> किसे पसंद नहीं! <strong>भुट्टे</strong> पाठ में बच्चे और परिवार मिलकर मक्का (भुट्टा) भूनने व खाने का मज़ा लेते हैं और जानते हैं कि मक्का खेतों में कैसे उगता है।</p>
+        <ul>
+          <li>भुट्टे (मक्का) की फसल और इससे बनने वाले पकवान जानना।</li>
+          <li><strong>ट</strong> और संयुक्त व्यंजन <strong>ट्ट</strong> वाले शब्द पढ़ना।</li>
+          <li>खेत और किसान की मेहनत का आदर करना।</li>
+        </ul>
+
+        <h2>2. भुट्टे की खास बातें</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">मक्का से पॉपकॉर्न तक!</span>
+          <ul>
+            <li>भुट्टे के ऊपर हरे पत्ते (छिलके) और सुनहरे रेशे (बाल) होते हैं।</li>
+            <li>अंदर पीले-सुनहरे मोती जैसे <strong>मक्का के दाने</strong> सजे रहते हैं।</li>
+            <li>कोयले पर भूनकर नींबू-नमक लगाकर भुट्टा खाया जाता है, और सूखे दानों से <strong>पॉपकॉर्न</strong> व <strong>मक्के की रोटी</strong> बनती है!</li>
+          </ul>
+        </div>
+
+        <h2>3. शब्द-अर्थ व संयुक्त अक्षर तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ / जानकारी</th>
+              <th>विशेषता</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>भुट्टा</strong></td><td>मक्का की बाली</td><td>आधा ट + ट (ट्ट)</td></tr>
+            <tr><td><strong>भूनना</strong></td><td>आग या रेत में सेंकना</td><td>काम (क्रिया) शब्द</td></tr>
+            <tr><td><strong>मीठा-खट्टा</strong></td><td>नींबू व मीठे दाने का स्वाद</td><td>दो स्वाद</td></tr>
+            <tr><td><strong>किसान</strong></td><td>खेत में फसल उगाने वाला</td><td>इ (ि) और आ (ा)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — भुट्टे का स्वाद</span>
+          <p><strong>प्रश्न:</strong> भुने हुए भुट्टे पर क्या लगाकर खाने से स्वाद और बढ़ जाता है?</p>
+          <p><strong>उत्तर:</strong> भुने हुए भुट्टे पर <strong>नींबू और नमक</strong> (या हल्का मसाला) लगाने से स्वाद बहुत बढ़ जाता है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — 'ट्ट' वाले शब्द</span>
+          <p><strong>प्रश्न:</strong> 'भुट्टा' की तरह 'ट्ट' (आधा ट + पूरा ट) वाले दो और शब्द बताओ।</p>
+          <p><strong>उत्तर:</strong> <strong>खट्टा, पट्टा, लट्टू</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — मक्का से बने व्यंजन</span>
+          <p><strong>प्रश्न:</strong> मक्का के दानों से कौन-सी दो चीज़ें बनती हैं?</p>
+          <p><strong>उत्तर:</strong> <strong>पॉपकॉर्न</strong> और <strong>मक्के की रोटी</strong>।</p>
+        </div>
+
+        <h2>5. सीख</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">याद रखें!</span>
+          <p>भुट्टा और पॉपकॉर्न पैकेट के तले हुए चिप्स से कहीं अधिक सेहतमंद और पौष्टिक होते हैं!</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "भुने हुए भुट्टे पर आमतौर पर स्वाद के लिए क्या लगाया जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "नींबू और नमक" },
+            { id: "b", text: "चीनी की चाशनी" },
+            { id: "c", text: "साबुन" },
+            { id: "d", text: "चॉकलेट" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "गरम भुने भुट्टे पर नींबू और नमक लगाने से वह बहुत स्वादिष्ट लगता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मक्का के सूखे दानों को गरम करने पर क्या बनता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पॉपकॉर्न" },
+            { id: "b", text: "जलेबी" },
+            { id: "c", text: "बर्फ" },
+            { id: "d", text: "चावल" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "मक्का के दानों को गरम करने पर वे फूटकर पॉपकॉर्न बन जाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "भुट्टे के दाने अंदर मोतियों की तरह कतार में लगे होते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "छिलका हटाने पर भुट्टे में दाने सीधी कतारों में सजे दिखते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से संयुक्त अक्षर 'ट्ट' वाले शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "भुट्टा" },
+            { id: "b", text: "खट्टा" },
+            { id: "c", text: "लट्टू" },
+            { id: "d", text: "गाजर" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "भुट्टा, खट्टा और लट्टू में 'ट्ट' का प्रयोग हुआ है। गाजर में नहीं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "फूली रोटी",
+      description:
+        "इकाई 3, पाठ 12 — गेहूँ से आटा गूँथने और तवे पर गोल फूली रोटी बनने तक का पूरा सफर और भोजन के प्रति सम्मान।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>हमारी थाली में गरमा-गरम गोल <strong>फूली रोटी</strong> कैसे आती है? क्या रोटी अपने आप बन जाती है? नहीं! <strong>फूली रोटी</strong> पाठ हमें गेहूँ के खेत से लेकर चक्की, आटा गूँथने, बेलन-चकले से बेलने और तवे पर सेंकने तक की पूरी कहानी सिखाता है।</p>
+        <ul>
+          <li>रोटी बनाने के सभी चरणों को सही क्रम में जानना।</li>
+          <li>रसोई की चीज़ों के नाम (चकला, बेलन, तवा, परात) सीखना।</li>
+          <li>अन्न का सम्मान करना और भोजन बर्बाद न करना।</li>
+        </ul>
+
+        <h2>2. रोटी बनाने के 5 कदम</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">गेहूँ से फूली रोटी तक</span>
+          <ol>
+            <li><strong>कदम 1:</strong> खेत से <strong>गेहूँ</strong> के दाने आते हैं और चक्की में पिसकर <strong>आटा</strong> बनता है।</li>
+            <li><strong>कदम 2:</strong> परात में आटे और थोड़ा पानी मिलाकर <strong>आटा गूँथते</strong> हैं।</li>
+            <li><strong>कदम 3:</strong> गूँथे आटे की छोटी गोल <strong>लोई</strong> बनाते हैं।</li>
+            <li><strong>कदम 4:</strong> <strong>चकले-बेलन</strong> से गोल रोटी बेलते हैं।</li>
+            <li><strong>कदम 5:</strong> गरम <strong>तवे</strong> पर रखकर आँच पर सेंकते हैं—और रोटी गुब्बारे-सी <strong>फूल</strong> जाती है!</li>
+          </ol>
+        </div>
+
+        <h2>3. रसोई शब्द-अर्थ तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>उपयोग / अर्थ</th>
+              <th>आकार / गुण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>परात</strong></td><td>आटा गूँथने की बड़ी थाली</td><td>गोल और गहरी</td></tr>
+            <tr><td><strong>चकला</strong></td><td>गोल पटिया जिस पर रोटी बेलते हैं</td><td>गोल व सपाट</td></tr>
+            <tr><td><strong>बेलन</strong></td><td>रोटी बेलने की लकड़ी</td><td>लंबी व बेलनाकार</td></tr>
+            <tr><td><strong>तवा</strong></td><td>जिस पर रोटी सेंकी जाती है</td><td>लोहे का गोल तवा</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — रोटी किससे बनती है?</span>
+          <p><strong>प्रश्न:</strong> रोटी बनाने के लिए आटा किस अनाज से पिसता है और उसे किस पर बेला जाता है?</p>
+          <p><strong>उत्तर:</strong> आटा <strong>गेहूँ</strong> (या बाजरा, मक्का) से पिसता है और रोटी <strong>चकले-बेलन</strong> से बेली जाती है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — सही क्रम बताओ</span>
+          <p><strong>प्रश्न:</strong> पहले क्या करते हैं: <em>रोटी सेंकना, आटा गूँथना, लोई बेलना</em>?</p>
+          <p><strong>उत्तर:</strong> 1. आटा गूँथना &rarr; 2. लोई बेलना &rarr; 3. रोटी सेंकना।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — अन्न का सम्मान</span>
+          <p><strong>प्रश्न:</strong> हमें थाली में उतना ही खाना क्यों लेना चाहिए जितना हम खा सकें?</p>
+          <p><strong>उत्तर:</strong> क्योंकि रोटी और भोजन बनने में किसान और माता-पिता की बहुत मेहनत लगती है, इसलिए खाना कभी जूठा या बर्बाद नहीं करना चाहिए।</p>
+        </div>
+
+        <h2>5. सीख व सुरक्षा टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">रसोई सुरक्षा!</span>
+          <p>गरम तवे और गैस के चूल्हे से बच्चों को दूर रहना चाहिए। रसोई के काम बड़ों की देख-रेख में ही सीखें।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "रोटी बेलने के लिए किन दो चीज़ों का उपयोग किया जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चकला और बेलन" },
+            { id: "b", text: "बल्ला और गेंद" },
+            { id: "c", text: "पेन और किताब" },
+            { id: "d", text: "कुर्सी और मेज़" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "चकले पर लोई रखकर बेलन से गोल रोटी बेली जाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "रोटी बनाने के लिए सबसे पहले आटे में क्या मिलाकर गूँथते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रेत" },
+            { id: "b", text: "पानी" },
+            { id: "c", text: "स्याही" },
+            { id: "d", text: "मिट्टी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "आटे में पानी मिलाकर नरम आटा गूँथा जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "रोटी को गरम तवे पर रखकर सेंका जाता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बेलने के बाद रोटी गरम तवे पर दोनों तरफ से सेंकी जाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "रोटी बनाने में काम आने वाली सभी वस्तुएँ चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आटा" },
+            { id: "b", text: "चकला-बेलन" },
+            { id: "c", text: "तवा" },
+            { id: "d", text: "साइकिल" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "आटा, चकला-बेलन और तवा रोटी बनाने के काम आते हैं। साइकिल सवारी के लिए है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "मेला",
+      description:
+        "इकाई 4 (त्योहार और मेला), पाठ 13 — गाँव-शहर के मेले की रौनक, झूले, खिलौने, मिठाइयाँ, ए (े) की मात्रा और भीड़ में सावधानी।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>रंग-बिरंगे गुब्बारे, गोल घूमने वाला चर्खी-झूला, बांसुरी की तान और गरम जलेबियाँ—वाह, यह तो <strong>मेला</strong> है! इकाई 4 के पाठ <strong>मेला</strong> में बच्चे अपने माता-पिता और दोस्तों के साथ मेले की सैर करते हैं।</p>
+        <ul>
+          <li>मेले में दिखने वाली चीज़ों और दुकानों के नाम जानना।</li>
+          <li><strong>ए (े)</strong> और <strong>ऐ (ै)</strong> की मात्रा वाले शब्द पहचानना।</li>
+          <li>भीड़ में बड़ों का हाथ पकड़कर रहने का सुरक्षा नियम सीखना।</li>
+        </ul>
+
+        <h2>2. मेले की सैर</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">मेले में क्या-क्या दिखा?</span>
+          <ul>
+            <li><strong>झूले:</strong> बड़ा गोल चर्खी-झूला और नाव वाला झूला।</li>
+            <li><strong>खिलौने:</strong> गुब्बारे, बांसुरी, फिरकी (चकरी), मिट्टी के खिलौने।</li>
+            <li><strong>खान-पान:</strong> जलेबी, चाट, कुल्फी और ठंडा शरबत।</li>
+          </ul>
+        </div>
+
+        <h2>3. ए (े) व ऐ (ै) मात्रा तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>मात्रा</th>
+              <th>उदाहरण शब्द</th>
+              <th>अर्थ / पहचान</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ए (े) की मात्रा</strong></td><td>मेला, केला, पेड़, जलेबी</td><td>ऊपर एक मात्रा</td></tr>
+            <tr><td><strong>ऐ (ै) की मात्रा</strong></td><td>सैर, थैला, पैसा, मैना</td><td>ऊपर दो मात्राएँ</td></tr>
+            <tr><td><strong>दुकानें</strong></td><td>मिठाई, खिलौना, गुब्बारा</td><td>मेले की रौनक</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — मेले में दिखने वाली चीज़ें</span>
+          <p><strong>प्रश्न:</strong> मेले में मिलने वाले तीन खिलौनों के नाम बताओ।</p>
+          <p><strong>उत्तर:</strong> गुब्बारा, बांसुरी और फिरकी (या खिलौना कार)।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — मात्रा अंतर</span>
+          <p><strong>प्रश्न:</strong> 'मेला' और 'सैर' में किस-किस मात्रा का अंतर है?</p>
+          <p><strong>उत्तर:</strong> 'मेला' में <strong>ए (े)</strong> की एक मात्रा है, और 'सैर' में <strong>ऐ (ै)</strong> की दो मात्राएँ हैं।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — भीड़ में सुरक्षा</span>
+          <p><strong>प्रश्न:</strong> मेले की भीड़ में खोने से बचने के लिए हमें क्या करना चाहिए?</p>
+          <p><strong>उत्तर:</strong> हमेशा अपने माता-पिता या बड़ों का <strong>हाथ पकड़कर</strong> चलना चाहिए और कभी अकेले दूर नहीं भागना चाहिए।</p>
+        </div>
+
+        <h2>5. सीख व सुरक्षा नियम</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">मेले का सुनहरा नियम!</span>
+          <p>मेले में खुले और मक्खी बैठे खाने की जगह ताज़ी, ढकी हुई चीज़ें ही खाएँ और अपने परिवार का मोबाइल नंबर व पता याद रखें।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "'मेला' शब्द के पहले अक्षर 'म' पर किसकी मात्रा लगी है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "आ (ा)" },
+            { id: "b", text: "ए (े)" },
+            { id: "c", text: "ओ (ो)" },
+            { id: "d", text: "उ (ु)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "म + े + ल + ा = मेला। इसमें 'ए' (े) की मात्रा लगी है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मेले की भीड़ में घूमते समय बच्चों को क्या करना चाहिए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "अकेले भीड़ में दौड़ जाना चाहिए" },
+            { id: "b", text: "माता-पिता या बड़ों का हाथ पकड़कर चलना चाहिए" },
+            { id: "c", text: "अनजान व्यक्ति के साथ चले जाना चाहिए" },
+            { id: "d", text: "आँख बंद करके चलना चाहिए" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "भीड़ में बड़ों का हाथ पकड़कर चलने से हम खोने से बचे रहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'सैर' और 'पैसा' शब्दों में 'ऐ (ै)' की मात्रा लगी होती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "स + ै + र = सैर और प + ै + स + ा = पैसा; दोनों में ऐ (ै) की दो मात्राएँ हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मेले में आमतौर पर दिखाई देने वाली सभी चीज़ें चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "रंग-बिरंगे गुब्बारे" },
+            { id: "b", text: "बड़ा गोल झूला" },
+            { id: "c", text: "खिलौने और जलेबी की दुकान" },
+            { id: "d", text: "बर्फ का पहाड़" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "मेले में गुब्बारे, झूले और खिलौने-जलेबी की दुकानें होती हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "बरखा और मेघा",
+      description:
+        "इकाई 4, पाठ 14 — वर्षा ऋतु में बरखा और मेघा की खुशी, काले बादल, कागज की नाव और वर्षा के लाभ।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>टिप-टिप बरसा पानी! <strong>बरखा और मेघा</strong> पाठ हमें वर्षा ऋतु (मानसून) के सुहावने दृश्य दिखाता है—जब आसमान में काले-काले बादल छा जाते हैं, मोर नाचते हैं, मेंढक टर्राते हैं और बच्चे पानी में कागज की नाव तैराते हैं।</p>
+        <ul>
+          <li>बरसात के मौसम के प्राकृतिक बदलाव पहचानना।</li>
+          <li><strong>वर्षा</strong> के पर्यायवाची शब्द (बरखा, बारिश, मेघ, बादल) जानना।</li>
+          <li>जल संरक्षण (बारिश का पानी बचाना) का महत्व समझना।</li>
+        </ul>
+
+        <h2>2. बारिश का सुंदर दृश्य</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">बरसात में क्या-क्या होता है?</span>
+          <ul>
+            <li>आसमान में काले <strong>मेघ (बादल)</strong> घिर आते हैं।</li>
+            <li>बिजली चमकती है और ठंडी बूँदें बरसती हैं।</li>
+            <li>बच्चे रंग-बिरंगी <strong>कागज की नाव</strong> बनाते हैं और छाता व रेनकोट पहनते हैं।</li>
+            <li>खेतों में फसलें हरी-भरी हो जाती हैं!</li>
+          </ul>
+        </div>
+
+        <h2>3. समान अर्थ वाले शब्द (पर्यायवाची) तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>समान अर्थ (पर्यायवाची)</th>
+              <th>संबंधित दृश्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>बरखा</strong></td><td>बारिश, वर्षा, बरसात</td><td>टिप-टिप गिरती बूँदें</td></tr>
+            <tr><td><strong>मेघ</strong></td><td>बादल, घन</td><td>आसमान में तैरते बादल</td></tr>
+            <tr><td><strong>पानी</strong></td><td>जल, नीर</td><td>नदी, तालाब और फसल के लिए</td></tr>
+            <tr><td><strong>नाव</strong></td><td>नौका, कश्ती</td><td>बच्चों की कागज की नाव</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — बारिश में बच्चे क्या बनाते हैं?</span>
+          <p><strong>प्रश्न:</strong> बरसात के पानी में बच्चे क्या बनाकर तैराते हैं?</p>
+          <p><strong>उत्तर:</strong> बच्चे <strong>कागज की नाव</strong> बनाकर पानी में तैराते हैं।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — बारिश से किसे लाभ?</span>
+          <p><strong>प्रश्न:</strong> बारिश होने से पेड़-पौधों और किसानों को क्या फायदा होता है?</p>
+          <p><strong>उत्तर:</strong> पेड़-पौधे हरे-भरे हो जाते हैं और किसानों की फसलों को सिंचाई के लिए पानी मिलता है।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — समान अर्थ</span>
+          <p><strong>प्रश्न:</strong> 'मेघ' और 'बरखा' का एक-एक और नाम बताओ।</p>
+          <p><strong>उत्तर:</strong> मेघ = <strong>बादल</strong> | बरखा = <strong>बारिश (वर्षा)</strong>।</p>
+        </div>
+
+        <h2>5. सीख व सावधानी</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">बारिश में ध्यान रखें</span>
+          <p>बारिश में भीगने से बचने के लिए <strong>छाता या रेनकोट</strong> का उपयोग करें और सड़क के गड्ढों से बचकर चलें।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "'बरखा' शब्द का समान अर्थ क्या है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "धूप" },
+            { id: "b", text: "बारिश (वर्षा)" },
+            { id: "c", text: "आग" },
+            { id: "d", text: "बर्फ" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बरखा, बारिश और वर्षा एक ही अर्थ वाले शब्द हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बारिश के पानी में बच्चे किस चीज़ की नाव बनाकर तैराते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कागज की" },
+            { id: "b", text: "लोहे की" },
+            { id: "c", text: "पत्थर की" },
+            { id: "d", text: "काँच की" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बच्चे खुशी से कागज की नाव मोड़कर बारिश के पानी में चलाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बारिश के मौसम में आसमान में काले बादल छा जाते हैं और कभी-कभी इंद्रधनुष भी दिखता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बारिश में बादल छाते हैं और धूप निकलने पर इंद्रधनुष बनता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से बारिश के मौसम से जुड़ी सभी चीज़ें चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "छाता" },
+            { id: "b", text: "कागज की नाव" },
+            { id: "c", text: "मोर का नाचना" },
+            { id: "d", text: "ऊनी स्वेटर और आग तापना" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "छाता, कागज की नाव और मोर का नाचना बारिश से जुड़े हैं। स्वेटर और आग तापना सर्दी के मौसम से जुड़े हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "होली",
+      description:
+        "इकाई 4, पाठ 15 — रंगों के त्योहार होली की खुशियाँ, गुलाल, गीत-संगीत, प्रेम-भाईचारा और प्राकृतिक रंगों का उपयोग।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>होली</strong> रंगों, प्रेम और भाईचारे का त्योहार है! इस पाठ में सभी बच्चे और बड़े मिलकर गुलाल लगाते हैं, गुझिया खाते हैं और गीत गाते हुए खुशियाँ मनाते हैं।</p>
+        <ul>
+          <li>होली के त्योहार का महत्व और परंपराएँ जानना।</li>
+          <li>हिंदी में <strong>रंगों के नाम</strong> (लाल, पीला, हरा, नीला, गुलाबी) पढ़ना व लिखना।</li>
+          <li><strong>सुरक्षित और पर्यावरण-मित्र होली</strong> (प्राकृतिक गुलाल, पानी की बचत) सीखना।</li>
+        </ul>
+
+        <h2>2. होली की खुशियाँ</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">रंगों और भाईचारे का त्योहार</span>
+          <p>होली <strong>फाल्गुन</strong> मास (वसंत ऋतु) में मनाई जाती है। लोग पुराने झगड़े भूलकर एक-दूसरे को गले लगाते हैं, गुलाल लगाते हैं और मीठी <strong>गुझिया</strong> खिलाते हैं।</p>
+        </div>
+
+        <h2>3. रंग और त्योहार शब्द तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>रंग / शब्द</th>
+              <th>कहाँ दिखता है</th>
+              <th>होली से जुड़ाव</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>लाल</strong></td><td>गुलाब, टमाटर</td><td>गुलाल का मुख्य रंग</td></tr>
+            <tr><td><strong>पीला</strong></td><td>गेंदा फूल, हल्दी</td><td>हल्दी व टेसू के फूल का रंग</td></tr>
+            <tr><td><strong>हरा</strong></td><td>पत्ते, घास</td><td>पालक या पत्तों से बना प्राकृतिक रंग</td></tr>
+            <tr><td><strong>गुझिया</strong></td><td>खोए-मेवे की मिठाई</td><td>होली का विशेष पकवान</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — त्योहार पहचानो</span>
+          <p><strong>प्रश्न:</strong> रंगों का त्योहार किसे कहते हैं और इसमें कौन-सा पकवान खास तौर पर बनता है?</p>
+          <p><strong>उत्तर:</strong> <strong>होली</strong> को रंगों का त्योहार कहते हैं और इसमें <strong>गुझिया</strong> खास तौर पर बनती है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — सुरक्षित होली</span>
+          <p><strong>प्रश्न:</strong> हमें कैसी होली खेलनी चाहिए—पक्के रासायनिक रंगों से या फूलों के प्राकृतिक गुलाल से?</p>
+          <p><strong>उत्तर:</strong> हमें फूलों (जैसे टेसू, गेंदा) से बने <strong>प्राकृतिक गुलाल</strong> से होली खेलनी चाहिए ताकि त्वचा और आँखें सुरक्षित रहें और पानी भी बचे।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — होली के रंग</span>
+          <p><strong>प्रश्न:</strong> इंद्रधनुष या होली के किन्हीं चार रंगों के नाम हिंदी में लिखो।</p>
+          <p><strong>उत्तर:</strong> <strong>लाल, पीला, हरा, नीला</strong> (और गुलाबी, नारंगी)।</p>
+        </div>
+
+        <h2>5. सुरक्षा व पर्यावरण टिप</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">शुभ और सुरक्षित होली!</span>
+          <ul>
+            <li>किसी की आँखों में रंग या पानी के गुब्बारे कभी न मारें।</li>
+            <li>पशु-पक्षियों (कुत्ते, गाय, चिड़िया) पर रंग कभी न डालें।</li>
+          </ul>
+        </div>
+      `,
+      questions: [
+        {
+          text: "इनमें से किस त्योहार को 'रंगों का त्योहार' कहा जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "होली" },
+            { id: "b", text: "दीवाली" },
+            { id: "c", text: "रक्षाबंधन" },
+            { id: "d", text: "पोंगल" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "होली को रंगों का त्योहार कहते हैं। दीवाली को दीपों का त्योहार कहा जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "होली के अवसर पर कौन-सी मीठी चीज़ विशेष रूप से बनाई जाती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गुझिया" },
+            { id: "b", text: "नमकीन पापड़" },
+            { id: "c", text: "खिचड़ी" },
+            { id: "d", text: "दलिया" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "होली पर घरों में स्वादिष्ट मीठी गुझिया बनाई जाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हमें पशु-पक्षियों पर होली का रंग नहीं डालना चाहिए।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रंग पशु-पक्षियों की आँखों और त्वचा को नुकसान पहुँचा सकता है, इसलिए उन पर रंग नहीं डालना चाहिए।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से सुरक्षित और अच्छी होली के तरीके चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "प्राकृतिक गुलाल से खेलना" },
+            { id: "b", text: "पानी की बर्बादी रोकना" },
+            { id: "c", text: "किसी की आँख में रंग डालना" },
+            { id: "d", text: "प्यार से गले मिलकर शुभकामनाएँ देना" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "प्राकृतिक गुलाल, जल संरक्षण और प्रेम से बधाई देना सही तरीके हैं। आँखों में रंग डालना खतरनाक है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "जन्मदिवस पर पेड़ लगाओ",
+      description:
+        "इकाई 4, पाठ 16 — हर जन्मदिन पर एक पौधा लगाने का सुंदर संदेश, पेड़ों के लाभ और प्रकृति संरक्षण।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>अपने जन्मदिन पर केक और गुब्बारों के साथ अगर हम एक नन्हा-सा <strong>पौधा</strong> भी लगाएँ तो कितना अद्भुत होगा! <strong>जन्मदिवस पर पेड़ लगाओ</strong> पाठ हमें पेड़ों से दोस्ती करने और धरती को हरा-भरा बनाने की प्रेरणा देता है।</p>
+        <ul>
+          <li>पेड़ों से मिलने वाले लाभ (ऑक्सीजन, छाया, फल, फूल, बारिश) जानना।</li>
+          <li><strong>एक-अनेक</strong> (<span class="note-formula">पौधा-पौधे, पेड़-पेड़</span>) और संयुक्ताक्षर (<span class="note-formula">न्म</span> = जन्म) समझना।</li>
+          <li>नियमित रूप से पौधे को पानी देने की जिम्मेदारी निभाना।</li>
+        </ul>
+
+        <h2>2. पेड़ हमारे सच्चे मित्र क्यों हैं?</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">पेड़ों के अनमोल उपहार</span>
+          <ul>
+            <li>पेड़ हमें सांस लेने के लिए शुद्ध हवा (<strong>ऑक्सीजन</strong>) देते हैं।</li>
+            <li>गर्मियों में ठंडी <strong>छाया</strong> और मीठे <strong>फल-फूल</strong> देते हैं।</li>
+            <li>पक्षियों को घोंसला बनाने के लिए घर देते हैं और बादलों को बरसने में मदद करते हैं।</li>
+          </ul>
+        </div>
+
+        <h2>3. शब्द-अर्थ व वचन तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>एक (एकवचन)</th>
+              <th>अनेक (बहुवचन)</th>
+              <th>अर्थ / उपयोग</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>पौधा</strong></td><td>पौधे</td><td>छोटा नन्हा पेड़</td></tr>
+            <tr><td><strong>पत्ता</strong></td><td>पत्ते</td><td>पेड़ का हरा भाग</td></tr>
+            <tr><td><strong>फूल</strong></td><td>फूल</td><td>खुशबूदार और रंगीन हिस्सा</td></tr>
+            <tr><td><strong>डाली</strong></td><td>डालियाँ</td><td>पेड़ की शाखा</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — जन्मदिवस का अच्छा काम</span>
+          <p><strong>प्रश्न:</strong> पाठ में जन्मदिवस पर क्या अच्छा काम करने की सलाह दी गई है?</p>
+          <p><strong>उत्तर:</strong> पाठ में अपने जन्मदिवस पर कम से कम एक <strong>पेड़ (पौधा) लगाने</strong> और उसकी देखभाल करने की सलाह दी गई है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — पौधा बड़ा कैसे होता है?</span>
+          <p><strong>प्रश्न:</strong> छोटे पौधे को बड़ा पेड़ बनने के लिए किन तीन चीज़ों की जरूरत होती है?</p>
+          <p><strong>उत्तर:</strong> <strong>मिट्टी, पानी और सूरज की धूप</strong> (तथा हवा)।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — एक से अनेक</span>
+          <p><strong>प्रश्न:</strong> वचन बदलो: <em>पौधा, पत्ता, डाली</em>।</p>
+          <p><strong>उत्तर:</strong> पौधा &rarr; <strong>पौधे</strong> | पत्ता &rarr; <strong>पत्ते</strong> | डाली &rarr; <strong>डालियाँ</strong>।</p>
+        </div>
+
+        <h2>5. पर्यावरण प्रतिज्ञा</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">हरियाली टिप!</span>
+          <p>केवल पौधा लगाना काफी नहीं है—रोज़ उसमें थोड़ा पानी डालना और जानवरों से बचाना भी जरूरी है!</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "इस पाठ के अनुसार हमें अपने जन्मदिवस पर क्या करना चाहिए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पेड़ (पौधा) लगाना चाहिए" },
+            { id: "b", text: "पत्ते तोड़ने चाहिए" },
+            { id: "c", text: "फूल मसलने चाहिए" },
+            { id: "d", text: "पेड़ काटना चाहिए" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पाठ हमें जन्मदिन पर पेड़ लगाकर धरती को हरा-भरा बनाने की सीख देता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "एक छोटे पौधे को बढ़ने के लिए किसकी आवश्यकता होती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पानी, मिट्टी और धूप की" },
+            { id: "b", text: "केवल प्लास्टिक की" },
+            { id: "c", text: "अँधेरे कमरे की" },
+            { id: "d", text: "गर्म तेल की" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पौधों को बढ़ने के लिए पानी, उपजाऊ मिट्टी, हवा और सूरज की धूप चाहिए।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "पेड़ हमें सांस लेने के लिए शुद्ध हवा और छाया देते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पेड़ ऑक्सीजन देते हैं, ठंडी छाया देते हैं और फल-फूल प्रदान करते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "पेड़ों से हमें मिलने वाले सभी उपहार चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "शुद्ध हवा" },
+            { id: "b", text: "मीठे फल और फूल" },
+            { id: "c", text: "ठंडी छाया" },
+            { id: "d", text: "प्लास्टिक की बोतल" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "पेड़ हमें हवा, फल, फूल और छाया देते हैं। प्लास्टिक कारखाने में बनता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "हवा",
+      description:
+        "इकाई 5 (आस-पास/प्रकृति), पाठ 17 — दिखाई न देने वाली पर महसूस होने वाली हवा, पतंग, पवनचक्की और हवा के उपयोग।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>क्या आपने कभी <strong>हवा</strong> को देखा है? हम हवा को देख नहीं सकते, पर जब पेड़ों के पत्ते सरसराते हैं, कपड़े सूखते हैं और पतंग आकाश में उड़ती है—तब हम हवा को <strong>महसूस</strong> करते हैं!</p>
+        <ul>
+          <li>हवा के गुण समझना (हवा हर जगह है, अदृश्य है, पर बल रखती है)।</li>
+          <li><strong>हवा, पवन, समीर, वायु</strong> जैसे शब्द सीखना।</li>
+          <li>स्वच्छ हवा (बिना धुएँ की हवा) का महत्व जानना।</li>
+        </ul>
+
+        <h2>2. हवा क्या-क्या करती है?</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">हवा के कमाल</span>
+          <ul>
+            <li><strong>सांस लेना:</strong> सभी इंसान, जानवर और पेड़-पौधे हवा में सांस लेते हैं।</li>
+            <li><strong>उड़ाना व चलाना:</strong> हवा पतंग उड़ाती है, नाव की पाल चलाती है और फिरकी घुमाती है।</li>
+            <li><strong>सुखाना व ठंडक:</strong> गीले कपड़े हवा से सूखते हैं और ठंडी हवा गर्मी में आराम देती है।</li>
+          </ul>
+        </div>
+
+        <h2>3. शब्द-अर्थ व गुण तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ</th>
+              <th>उदाहरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>हवा / वायु</strong></td><td>पृथ्वी के चारों ओर की गैस</td><td>हम शुद्ध वायु में सांस लेते हैं।</td></tr>
+            <tr><td><strong>सरसराना</strong></td><td>हवा से पत्तों की आवाज़</td><td>पेड़ के पत्ते सरसरा रहे हैं।</td></tr>
+            <tr><td><strong>फिरकी</strong></td><td>हवा में घूमने वाला खिलौना</td><td>तेज़ हवा से फिरकी घूमती है।</td></tr>
+            <tr><td><strong>आँधी</strong></td><td>बहुत तेज़ चलने वाली हवा</td><td>आँधी में धूल उड़ती है।</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — हवा कैसे पता चलती है?</span>
+          <p><strong>प्रश्न:</strong> हवा दिखाई नहीं देती, फिर हमें कैसे पता चलता है कि हवा चल रही है?</p>
+          <p><strong>उत्तर:</strong> पेड़ों के पत्तों के हिलने, पतंग उड़ने और चेहरे पर ठंडक महसूस होने से पता चलता है कि हवा चल रही है।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — हवा भरे खिलौने</span>
+          <p><strong>प्रश्न:</strong> ऐसे दो खिलौनों के नाम बताओ जिनके अंदर हवा भरी जाती है।</p>
+          <p><strong>उत्तर:</strong> <strong>गुब्बारा</strong> और <strong>फुटबॉल</strong> (या टायर/ट्यूब)।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — हवा को साफ कैसे रखें?</span>
+          <p><strong>प्रश्न:</strong> हवा को धुएँ से गंदा होने से बचाने के लिए क्या करना चाहिए?</p>
+          <p><strong>उत्तर:</strong> अधिक से अधिक <strong>पेड़ लगाने</strong> चाहिए और कूड़ा या पटाखे नहीं जलाने चाहिए।</p>
+        </div>
+
+        <h2>5. सीख</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">याद रखें!</span>
+          <p>हवा हर जगह मौजूद है—खाली दिखने वाले गिलास और गुब्बारे में भी हवा होती है!</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "इनमें से किस वस्तु को उड़ाने के लिए चलती हुई हवा की जरूरत होती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पतंग" },
+            { id: "b", text: "ईंट" },
+            { id: "c", text: "कुर्सी" },
+            { id: "d", text: "पत्थर" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पतंग और फिरकी हवा के सहारे आकाश में उड़ती व घूमती हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बहुत तेज़ और धूल भरी चलने वाली हवा को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "बरसात" },
+            { id: "b", text: "आँधी" },
+            { id: "c", text: "धूप" },
+            { id: "d", text: "ओस" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "जब हवा बहुत तेज़ी से धूल उड़ाते हुए चलती है तो उसे आँधी कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हवा हमें आँखों से साफ दिखाई देती है और उसका रंग नीला होता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हवा अदृश्य (दिखाई न देने वाली) और रंगहीन होती है; हम केवल उसे महसूस कर सकते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "हवा से जुड़े सभी सही कथन चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "हवा गीले कपड़ों को सुखाती है।" },
+            { id: "b", text: "सभी जीव हवा में सांस लेते हैं।" },
+            { id: "c", text: "हवा से फिरकी और पवनचक्की घूमती है।" },
+            { id: "d", text: "हवा केवल बंद अलमारी के अंदर होती है।" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "हवा कपड़े सुखाती है, सांस लेने के काम आती है और फिरकी घुमाती है। हवा हर जगह मौजूद है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "कितनी प्यारी है ये दुनिया",
+      description:
+        "इकाई 5, पाठ 18 — सूरज, चाँद, नदियों, पहाड़ों, फूलों और चिड़ियों से सजी सुंदर धरती के प्रति कृतज्ञता और प्रकृति प्रेम।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>सुबह का सुनहरा सूरज, कल-कल बहती नदियाँ, चहकती चिड़ियाँ और रंग-बिरंगे फूल—सचमुच <strong>कितनी प्यारी है ये दुनिया</strong>! यह पाठ बच्चों को प्रकृति की सुंदरता को निहारने और उसकी रक्षा करने की भावना सिखाता है।</p>
+        <ul>
+          <li>प्रकृति की विभिन्न चीज़ों (पहाड़, नदी, झरने, सूरज, तारे, फूल) को पहचानना।</li>
+          <li>हमारी धरती को साफ और सुंदर बनाए रखने के उपाय सीखना।</li>
+          <li>कविता/पाठ के सुंदर वर्णन वाले शब्द पढ़ना।</li>
+        </ul>
+
+        <h2>2. प्रकृति के अनुपम नज़ारे</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">हमारी प्यारी धरती</span>
+          <p>हमारी दुनिया में ऊँचे-ऊँचे <strong>पहाड़</strong>, मीठे पानी की <strong>नदियाँ</strong>, हरे-भरे <strong>जंगल</strong> और सुंदर <strong>जीव-जंतु</strong> हैं। इन सबके मिलकर रहने से ही यह धरती स्वर्ग जैसी प्यारी बनती है।</p>
+        </div>
+
+        <h2>3. प्राकृतिक बनाम मानव-निर्मित वस्तुएँ तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकृति ने बनाया (प्राकृतिक)</th>
+              <th>इंसान ने बनाया (मानव-निर्मित)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>सूरज, चाँद, तारे</td><td>घर, सड़क, पुल</td></tr>
+            <tr><td>नदी, झरना, समुद्र</td><td>कार, रेलगाड़ी, साइकिल</td></tr>
+            <tr><td>पेड़, फूल, पहाड़</td><td>किताब, पेंसिल, खिलौने</td></tr>
+            <tr><td>चिड़िया, तितली, हिरन</td><td>कुर्सी, मेज़, घड़ी</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — दुनिया प्यारी क्यों है?</span>
+          <p><strong>प्रश्न:</strong> हमारी दुनिया को सुंदर और प्यारी बनाने वाली किन्हीं चार प्राकृतिक चीज़ों के नाम बताओ।</p>
+          <p><strong>उत्तर:</strong> <strong>फूल, नदियाँ, पहाड़ और सूरज-चाँद</strong> (तथा पेड़-पौधे व पक्षी)।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — सही मिलान करो</span>
+          <p><strong>प्रश्न:</strong> कौन कहाँ मिलता है: <em>मछली, चिड़िया, शेर</em> और <em>आकाश, पानी, जंगल</em>।</p>
+          <p><strong>उत्तर:</strong> मछली &rarr; <strong>पानी</strong> | चिड़िया &rarr; <strong>आकाश / पेड़</strong> | शेर &rarr; <strong>जंगल</strong>।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — धरती की देखभाल</span>
+          <p><strong>प्रश्न:</strong> अपनी इस प्यारी दुनिया को साफ रखने के लिए आप एक काम क्या करेंगे?</p>
+          <p><strong>उत्तर:</strong> हम कूड़ा हमेशा <strong>कूड़ेदान (डस्टबिन)</strong> में डालेंगे और नदियों व बगीचे को गंदा नहीं करेंगे।</p>
+        </div>
+
+        <h2>5. सीख</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">याद रखें!</span>
+          <p>प्रकृति हमारी माँ जैसी है—हमें नदियाँ, हवा और जंगल साफ रखकर इस दुनिया को हमेशा प्यारा बनाए रखना है।</p>
+        </div>
+      `,
+      questions: [
+        {
+          text: "इनमें से कौन-सी चीज़ प्रकृति (कुदरत) ने बनाई है, इंसान ने नहीं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "साइकिल" },
+            { id: "b", text: "पहाड़ और नदियाँ" },
+            { id: "c", text: "ट्रेन" },
+            { id: "d", text: "टीवी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पहाड़, नदियाँ, पेड़ और सूरज प्राकृतिक चीज़ें हैं। साइकिल, ट्रेन और टीवी इंसान ने बनाए हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "कागज या छिलका जैसे कचरे को हमें कहाँ डालना चाहिए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "नदी में" },
+            { id: "b", text: "सड़क पर" },
+            { id: "c", text: "कूड़ेदान (डस्टबिन) में" },
+            { id: "d", text: "फूलों की क्यारी में" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "कूड़ा हमेशा कूड़ेदान में डालने से हमारा आस-पास साफ और सुंदर रहता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "चिड़ियाँ आकाश में उड़ती हैं और मछलियाँ पानी में तैरती हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "यह बिल्कुल सही प्राकृतिक तथ्य है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से सभी प्राकृतिक वस्तुएँ चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "सूरज" },
+            { id: "b", text: "झरना" },
+            { id: "c", text: "तितली" },
+            { id: "d", text: "मेज़" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "सूरज, झरना और तितली प्रकृति की देन हैं। मेज़ बढ़ई द्वारा बनाई जाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "चाँद का बच्चा",
+      description:
+        "इकाई 5, पाठ 19 — रात्रि आकाश, घटते-बढ़ते चाँद (दूज का चाँद व पूर्णिमा) और तारों की प्यारी कल्पनात्मक कविता।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p><strong>चाँद का बच्चा</strong> सारंगी पुस्तक का अंतिम और बेहद मनमोहक पाठ है! रात के नीले आकाश में कभी गोल चमकता पूरा चाँद और कभी पतला हँसिया जैसा टेढ़ा चाँद दिखता है—कविता में छोटे बच्चे उस नन्हे चाँद से बातें करते हैं।</p>
+        <ul>
+          <li>चाँद और तारों के बारे में कल्पनाशील कविता पढ़ना।</li>
+          <li><strong>चाँद</strong> और <strong>अँधेरे-उजाले</strong> से जुड़े शब्द सीखना।</li>
+          <li>चाँद के बदलते रूप (<strong>पूर्णिमा</strong> = पूरा गोल चाँद, <strong>अमावस्या</strong> = चाँद न दिखना) जानना।</li>
+        </ul>
+
+        <h2>2. कविता की कल्पना और रात का आकाश</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">प्यारा चंदा मामा!</span>
+          <p>रात होने पर जब सूरज छिप जाता है, तब आसमान में <strong>चाँद</strong> और लाखों झिलमिलाते <strong>तारे</strong> निकलते हैं। बच्चे प्यार से चाँद को "चंदा मामा" कहते हैं। पतला मुड़ा हुआ चाँद ऐसा लगता है मानो बड़ा चाँद नहीं, बल्कि <em>चाँद का छोटा बच्चा</em> खेल रहा हो!</p>
+        </div>
+
+        <h2>3. आकाश व शब्द-अर्थ तालिका</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>अर्थ / पहचान</th>
+              <th>समान शब्द</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>चाँद</strong></td><td>रात का चमकता उपग्रह</td><td>चंदा, चंद्रमा, शशि</td></tr>
+            <tr><td><strong>तारे</strong></td><td>आसमान में टिमटिमाते बिंदु</td><td>सितारे, नक्षत्र</td></tr>
+            <tr><td><strong>आसमान</strong></td><td>ऊपर फैला नीला गगन</td><td>आकाश, नभ</td></tr>
+            <tr><td><strong>पूर्णिमा</strong></td><td>जिस रात चाँद पूरा गोल दिखता है</td><td>पूनम की रात</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 1 — चाँद कब दिखता है?</span>
+          <p><strong>प्रश्न:</strong> चाँद और तारे हमें मुख्य रूप से किस समय चमकते हुए दिखाई देते हैं?</p>
+          <p><strong>उत्तर:</strong> चाँद और तारे हमें <strong>रात के समय</strong> अंधेरे आसमान में चमकते हुए दिखाई देते हैं।</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">उदाहरण 2 — चाँद का आकार</span>
+          <p><strong>प्रश्न:</strong> क्या चाँद हर रात एक जैसा गोल दिखता है?</p>
+          <p><strong>उत्तर:</strong> <strong>नहीं!</strong> चाँद का आकार हर रात थोड़ा बदलता रहता है—कभी पतला हँसिए जैसा, कभी आधा और <strong>पूर्णिमा</strong> को पूरा गोल दिखता है।</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">उदाहरण 3 — विलोम शब्द</span>
+          <p><strong>प्रश्न:</strong> इनके उलटे शब्द बताओ: <em>दिन, उजाला, छोटा</em>।</p>
+          <p><strong>उत्तर:</strong> दिन &harr; <strong>रात</strong> | उजाला &harr; <strong>अँधेरा</strong> | छोटा &harr; <strong>बड़ा</strong>।</p>
+        </div>
+
+        <h2>5. सीख व रोचक तथ्य</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">मज़ेदार तथ्य!</span>
+          <p>चाँद की अपनी रोशनी नहीं होती—वह सूरज की रोशनी से चमकता है! और भारत ने <strong>चंद्रयान</strong> मिशन से चाँद पर यान भी भेजा है।</p>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "सारंगी कक्षा 1 — संपूर्ण मात्रा व विलोम शब्द संग्रह",
+          description: "कक्षा 1 हिंदी की सभी मुख्य मात्राएँ और विलोम शब्दों की त्वरित सूची।",
+          htmlContent: `
+            <h2>कक्षा 1 मुख्य मात्राएँ</h2>
+            <ul>
+              <li><strong>आ (ा):</strong> दादा, मामा, आम | <strong>इ (ि):</strong> दिन, किताब | <strong>ई (ी):</strong> मीना, दादी</li>
+              <li><strong>उ (ु):</strong> गुड़िया, खुश | <strong>ऊ (ू):</strong> आलू, भालू, झूला</li>
+              <li><strong>ए (े):</strong> मेला, केला | <strong>ऐ (ै):</strong> सैर, पैसा | <strong>ओ (ो):</strong> घोड़ा, रोटी | <strong>चंद्रबिंदु (ँ):</strong> साँप, चाँद</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "जिस रात आकाश में पूरा गोल चाँद दिखाई देता है, उसे क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दोपहर" },
+            { id: "b", text: "पूर्णिमा (पूनम)" },
+            { id: "c", text: "भोर" },
+            { id: "d", text: "साँझ" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पूर्णिमा की रात को चाँद पूरा गोल और खूब चमकदार दिखाई देता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "कविता और कहानियों में बच्चे प्यार से चाँद को क्या बुलाते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चंदा मामा" },
+            { id: "b", text: "सूरज चाचा" },
+            { id: "c", text: "बादल भाई" },
+            { id: "d", text: "तारा भैया" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हिंदी बालगीतों में बच्चे चाँद को प्यार से 'चंदा मामा' कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "चाँद हर रात एक ही आकार का रहता है और कभी नहीं बदलता।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "चाँद हर दिन धीरे-धीरे बढ़ता और घटता हुआ दिखाई देता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से रात के आकाश में चमकने वाली चीज़ें चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "चाँद" },
+            { id: "b", text: "तारे" },
+            { id: "c", text: "इंद्रधनुष" },
+            { id: "d", text: "चाँदनी रात" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "रात में चाँद, तारे और चाँदनी दिखाई देते हैं। इंद्रधनुष दिन में धूप और बारिश होने पर बनता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+  ],
+};
