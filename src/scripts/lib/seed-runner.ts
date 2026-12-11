@@ -181,6 +181,22 @@ export async function runClassSeed(config: SeedClassConfig): Promise<void> {
 
   try {
     const { org, teacher } = await getApexContext();
+    try {
+      const bookIndexes = await Book.collection.indexes();
+      for (const idx of bookIndexes) {
+        if (
+          idx.name &&
+          idx.weights &&
+          (idx as { language_override?: string }).language_override !==
+            "textSearchLanguage"
+        ) {
+          await Book.collection.dropIndex(idx.name);
+        }
+      }
+    } catch {
+      // Collection may not exist yet
+    }
+    await Book.syncIndexes();
 
     // 1. Upsert ClassModel
     const clsDoc = await ClassModel.findOneAndUpdate(
