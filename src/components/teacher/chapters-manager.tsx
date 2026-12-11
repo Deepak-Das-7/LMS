@@ -90,7 +90,7 @@ export function ChaptersManager() {
   useEffect(() => {
     Promise.all([
       fetch("/api/classes?limit=100").then((r) => r.json()),
-      fetch("/api/subjects?limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=200").then((r) => r.json()),
     ])
       .then(([clsRes, subRes]) => {
         if (clsRes.success) setClasses(clsRes.data);

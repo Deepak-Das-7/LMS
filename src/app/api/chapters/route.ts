@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   try {
     const user = await requireAuth();
     const { searchParams } = new URL(request.url);
-    const { page, limit, skip } = parsePagination(searchParams);
+    const { page, limit, skip } = parsePagination(searchParams, 12, 1500);
 
     const search = searchParams.get("search")?.trim() || "";
     const classId = searchParams.get("classId")?.trim() || "";
