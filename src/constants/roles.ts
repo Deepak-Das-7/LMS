@@ -41,6 +41,7 @@ export const QUESTION_TYPES = {
   MCQ: "MCQ",
   TRUE_FALSE: "TRUE_FALSE",
   MULTI_SELECT: "MULTI_SELECT",
+  
 } as const;
 
 export type QuestionType =

@@ -7,7 +7,19 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx --env-file=.env.local src/scripts/seed.ts"
+    "seed": "tsx --env-file=.env.local src/scripts/seed.ts",
+    "seed_class1": "tsx --env-file=.env.local src/scripts/seed_class1.ts",
+    "seed_class2": "tsx --env-file=.env.local src/scripts/seed_class2.ts",
+    "seed_class3": "tsx --env-file=.env.local src/scripts/seed_class3.ts",
+    "seed_class4": "tsx --env-file=.env.local src/scripts/seed_class4.ts",
+    "seed_class5": "tsx --env-file=.env.local src/scripts/seed_class5.ts",
+    "seed_class6": "tsx --env-file=.env.local src/scripts/seed_class6.ts",
+    "seed_class7": "tsx --env-file=.env.local src/scripts/seed_class7.ts",
+    "seed_class8": "tsx --env-file=.env.local src/scripts/seed_class8.ts",
+    "seed_class9": "tsx --env-file=.env.local src/scripts/seed_class9.ts",
+    "seed_class10": "tsx --env-file=.env.local src/scripts/seed_class10.ts",
+    "seed_class11": "tsx --env-file=.env.local src/scripts/seed_class11.ts",
+    "seed_class12": "tsx --env-file=.env.local src/scripts/seed_class12.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",
