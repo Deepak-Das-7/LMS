@@ -4941,3 +4941,2227 @@ export const CLASS11_GEOGRAPHY: SeedSubjectSpec = {
         },
       ],
     },
+    {
+      title: "Composition and Structure of Atmosphere",
+      description:
+        "Book 1, Ch. 8 — Gaseous composition (N2, O2, CO2, water vapour, aerosols) and five thermal/functional layers from Troposphere to Exosphere.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Importance of the Atmosphere</h2>
+        <p>The atmosphere is a life-sustaining gaseous envelope held around the Earth by gravity, with 99% of its total mass concentrated within just <span class="note-formula">32 km</span> of the surface. Without it, Earth would swing between scorching daytime highs and frozen nights like the Moon. Mastering this chapter enables you to analyse atmospheric gases, dust aerosols, and thermal stratification.</p>
+        <ul>
+          <li>Identify permanent vs variable gases and their climatic significance.</li>
+          <li>Explain how <strong>water vapour</strong> and <strong>dust particles</strong> regulate clouds, rainfall, and sky colour.</li>
+          <li>Compare the five atmospheric layers (<strong>Troposphere, Stratosphere, Mesosphere, Thermosphere, Exosphere</strong>) by altitude and temperature trend.</li>
+        </ul>
+
+        <h2>2. Composition &amp; Vertical Thermal Layers</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Component / Layer</th>
+              <th>Proportion / Altitude</th>
+              <th>Key Characteristics &amp; Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nitrogen (N<sub>2</sub>) &amp; Oxygen (O<sub>2</sub>)</strong></td>
+              <td>78.08% &amp; 20.95%</td>
+              <td>Together form ~99% of clean dry air; Argon (0.93%) &amp; CO<sub>2</sub> (0.036%–0.04%) follow</td>
+            </tr>
+            <tr>
+              <td><strong>Carbon Dioxide (CO<sub>2</sub>)</strong></td>
+              <td>~0.036% (increasing)</td>
+              <td>Transparent to incoming shortwave solar radiation, opaque to outgoing longwave terrestrial radiation (Greenhouse effect)</td>
+            </tr>
+            <tr>
+              <td><strong>Water Vapour &amp; Dust</strong></td>
+              <td>0–4% by volume; lower troposphere</td>
+              <td>Water vapour acts like a thermal blanket (max at wet tropics, min at poles/deserts); dust/salt acts as <em>hygroscopic nuclei</em> for condensation</td>
+            </tr>
+            <tr>
+              <td><strong>Troposphere</strong></td>
+              <td>0–13 km avg (18 km Equator, 8 km Poles)</td>
+              <td>All weather phenomena occur here; temp falls at <strong>Normal Lapse Rate</strong> <span class="note-formula">6.5&deg;C/km</span> (1&deg;C per 165 m); ends at <em>Tropopause</em></td>
+            </tr>
+            <tr>
+              <td><strong>Stratosphere</strong></td>
+              <td>Up to 50 km</td>
+              <td>Houses the <strong>Ozone layer</strong> (15–35 km) absorbing UV rays; temperature rises upward; ideal for jet aircraft</td>
+            </tr>
+            <tr>
+              <td><strong>Mesosphere</strong></td>
+              <td>50–80 km</td>
+              <td>Temperature drops sharply to <span class="note-formula">-100&deg;C</span> at Mesopause; meteors burn up here</td>
+            </tr>
+            <tr>
+              <td><strong>Thermosphere (Ionosphere)</strong></td>
+              <td>80–400 km</td>
+              <td>Electrically charged ions reflect medium/short radio waves back to Earth; temp rises steeply</td>
+            </tr>
+            <tr>
+              <td><strong>Exosphere</strong></td>
+              <td>Above 400 km</td>
+              <td>Extremely rarefied outer fringe of light H<sub>2</sub> and He merging into interplanetary space</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why is the Troposphere Thicker at the Equator?</span>
+          <p>Intense solar heating at the Equator creates powerful <strong>thermal convection currents</strong> that lift warm air up to <strong>18 km</strong>, whereas cold, dense sinking air over the Poles compresses the tropopause down to just <strong>8 km</strong>.</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Normal Lapse Rate Calculation</span>
+          <p><strong>Question:</strong> If sea-level temperature at Kochi is 30&deg;C, estimate the temperature at an altitude of 4,000 m in the troposphere.</p>
+          <p><strong>Model Answer:</strong> Under the Normal Lapse Rate, temperature drops by 6.5&deg;C per 1,000 m (1 km). Across 4 km, drop = <span class="note-formula">4 &times; 6.5 = 26&deg;C</span>. Estimated temperature = <span class="note-formula">30&deg;C &minus; 26&deg;C = 4&deg;C</span>.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Role of Dust Particles &amp; Aerosols</span>
+          <p><strong>Question:</strong> Why would skies appear completely dark and clouds struggle to form without atmospheric dust?</p>
+          <p><strong>Model Answer:</strong> Fine dust, sea salt, pollen, and smoke scatter incoming solar rays (producing blue skies and red/orange sunrises/sunsets) and serve as essential <strong>hygroscopic condensation nuclei</strong> around which water vapour condenses into cloud droplets.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Memory Trick — Atmospheric Layers Order</span>
+          <p><strong>T</strong>rust <strong>S</strong>cience <strong>M</strong>aking <strong>T</strong>omorrow <strong>E</strong>xcellent &rarr; <strong>T</strong>roposphere, <strong>S</strong>tratosphere, <strong>M</strong>esosphere, <strong>T</strong>hermosphere, <strong>E</strong>xosphere (bottom to top)!</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Ozone Paradox:</strong> Stratospheric ozone is "good ozone" (shields UV); ground-level tropospheric ozone is a harmful photochemical pollutant.</li>
+            <li><strong>Carbon Dioxide Role:</strong> CO<sub>2</sub> lets shortwave sunlight pass down but traps outgoing longwave infrared heat—rising concentrations drive global warming.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Atmosphere — Gases & Vertical Layers Quick Matrix",
+          description: "High-yield revision sheet covering gas percentages, lapse rate, ozone layer, and ionosphere.",
+          htmlContent: `
+            <h2>Rapid Revision Facts</h2>
+            <ul>
+              <li><strong>Dry Air Composition:</strong> N<sub>2</sub> (78.08%), O<sub>2</sub> (20.95%), Ar (0.93%), CO<sub>2</sub> (0.036%).</li>
+              <li><strong>Normal Lapse Rate:</strong> <span class="note-formula">1&deg;C per 165 m</span> or <span class="note-formula">6.5&deg;C per km</span> in Troposphere.</li>
+              <li><strong>Coldest Atmospheric Layer:</strong> Mesopause (~ &minus;100&deg;C at 80 km).</li>
+              <li><strong>Radio Reflection Layer:</strong> Ionosphere (80–400 km inside Thermosphere).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which atmospheric layer contains virtually all weather phenomena (clouds, storms, rainfall) and exhibits a normal lapse rate of 6.5 deg C per km?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Stratosphere" },
+            { id: "b", text: "Troposphere" },
+            { id: "c", text: "Mesosphere" },
+            { id: "d", text: "Thermosphere" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "The Troposphere (0–13 km average) contains ~75% of atmospheric mass and almost all water vapour and weather.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is the troposphere thicker over the Equator (~18 km) than over the Poles (~8 km)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Higher concentration of ozone over the Equator" },
+            { id: "b", text: "Strong thermal convection currents carry heat to greater heights at the Equator" },
+            { id: "c", text: "Stronger polar gravity compresses oxygen atoms" },
+            { id: "d", text: "Higher dust concentration over oceans" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Intense equatorial heating generates strong upward convection currents, pushing the tropopause up to ~18 km.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding variable atmospheric constituents:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Water vapour decreases from the Equator towards the Poles" },
+            { id: "b", text: "Dust particles act as hygroscopic nuclei for cloud droplet formation" },
+            { id: "c", text: "CO2 is transparent to incoming solar radiation but traps outgoing terrestrial radiation" },
+            { id: "d", text: "Argon makes up 21% of clean dry air" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Argon is only 0.93% (Oxygen is 20.95%). The other three statements accurately describe water vapour, dust, and CO2.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In the Mesosphere (50–80 km), temperature decreases with increasing altitude, reaching roughly -100 deg C at the mesopause.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Unlike the stratosphere (warmed by ozone UV absorption) and thermosphere, mesospheric temperature falls steadily with height.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Solar Radiation, Heat Balance and Temperature",
+      description:
+        "Book 1, Ch. 9 — Insolation factors, terrestrial radiation, 100-unit Earth Heat Budget (35% albedo), heating mechanisms, isotherms, and temperature inversion.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Incoming Solar Radiation (Insolation)</h2>
+        <p>Almost all energy driving winds, rains, and ecosystems arrives from the Sun as shortwave <strong>insolation</strong> (Incoming Solar Radiation), averaging <span class="note-formula">1.94 cal/cm&sup2;/min</span> at the top of the atmosphere. Earth intercepts just two-billionths of the Sun's output, yet balances every incoming unit so the planet neither overheats nor freezes over.</p>
+        <ul>
+          <li>Identify the five controls on insolation (rotation, sun's angle of inclination, day length, atmospheric transparency, land configuration).</li>
+          <li>Distinguish <strong>Conduction, Convection, Advection</strong>, and <strong>Terrestrial Longwave Radiation</strong>.</li>
+          <li>Master the classic <strong>100-Unit Heat Budget</strong> and causes of <strong>Temperature Inversion</strong>.</li>
+        </ul>
+
+        <h2>2. Earth's 100-Unit Heat Budget &amp; Heating Processes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage of Heat Budget</th>
+              <th>Solar / Terrestrial Path</th>
+              <th>Units (out of 100)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Planetary Albedo (Reflected)</strong></td>
+              <td>Scattered to space (6) + Clouds (27) + Snow/Ice caps (2)</td>
+              <td><strong>35 units</strong> lost immediately</td>
+            </tr>
+            <tr>
+              <td><strong>2. Absorption of Remaining 65</strong></td>
+              <td>Absorbed by Atmosphere (14) + Absorbed by Earth's Surface (51)</td>
+              <td><strong>65 units</strong> retained</td>
+            </tr>
+            <tr>
+              <td><strong>3. Terrestrial Radiation (51 out)</strong></td>
+              <td>Radiated directly to space (17) + Absorbed by Atmosphere (34: radiation, latent heat, convection)</td>
+              <td><strong>51 units</strong> returned by surface</td>
+            </tr>
+            <tr>
+              <td><strong>4. Atmospheric Outgoing (48 out)</strong></td>
+              <td>Atmosphere holds 14 (solar) + 34 (terrestrial) = <strong>48 units</strong> radiated to space</td>
+              <td>Total out = <span class="note-formula">17 + 48 = 65</span> (Balanced!)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">How the Atmosphere Actually Heats Up</span>
+          <p>The atmosphere is heated primarily <strong>from below</strong> by Earth's outgoing <strong>longwave terrestrial radiation</strong>, NOT directly by incoming shortwave sunlight! Vertical air rise transfers heat by <strong>convection</strong> (confined to troposphere), contact transfers it by <strong>conduction</strong>, and horizontal wind transport is called <strong>advection</strong> (e.g., hot summer <em>Loo</em> in North India).</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Perihelion vs Aphelion Paradox</span>
+          <p><strong>Question:</strong> Earth is closest to the Sun on 3 January (Perihelion: 147 million km) and farthest on 4 July (Aphelion: 152 million km). Why then is January winter in the Northern Hemisphere?</p>
+          <p><strong>Model Answer:</strong> Axial tilt (23.5&deg;) overrides the tiny 3% distance change! In January, the Northern Hemisphere tilts away from the Sun, receiving oblique low-angle rays and shorter days, while distance-driven insolation gains are masked by land-sea contrasts and atmospheric circulation.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — What is Temperature Inversion?</span>
+          <p><strong>Question:</strong> State the ideal meteorological conditions for surface temperature inversion and explain mountain valley "air drainage".</p>
+          <p><strong>Model Answer:</strong> Normally temperature decreases with height, but on a <strong>long winter night with clear skies and still air</strong>, the ground radiates heat rapidly, chilling the bottom air layer below the warmer air aloft (inversion). In valleys, dense cold air slides down slopes overnight to pool at valley bottoms (<em>air drainage</em>), protecting upper hillside orchards from frost.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Isotherms &amp; Continentality</span>
+          <p><strong>Isotherms</strong> (lines joining equal temperature) run nearly east–west, bending sharply equatorward over cold continents in January (NH) and poleward over warm oceans due to land heating/cooling faster than water.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Max Insolation Zone:</strong> Subtropical deserts (~20&deg;–30&deg; latitude) receive MORE insolation than the Equator because equatorial skies remain persistently cloudy!</li>
+            <li><strong>Surplus vs Deficit Zones:</strong> Latitudes between <span class="note-formula">40&deg;N and 40&deg;S</span> have a net radiation surplus; poleward of 40&deg; have a net deficit—winds and ocean currents redistribute this heat.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Heat Balance & Temperature Controls — 100-Unit Cheat Sheet",
+          description: "Quick summary of albedo (35%), terrestrial radiation (51%), perihelion/aphelion, and inversion.",
+          htmlContent: `
+            <h2>Heat Budget Formula Summary</h2>
+            <ul>
+              <li><strong>Albedo = 35%:</strong> 27 (clouds) + 2 (snow/ice) + 6 (scattered).</li>
+              <li><strong>Absorbed = 65%:</strong> 14 (atmosphere) + 51 (Earth surface).</li>
+              <li><strong>Surface Return = 51%:</strong> 17 direct to space + 34 trapped by atmosphere (6 radiation + 9 turbulence + 19 latent heat).</li>
+              <li><strong>Inversion Recipe:</strong> Long winter night + Cloudless sky + Still air + Snow cover.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Out of 100 units of incoming solar radiation reaching the top of Earth's atmosphere, how many units represent Earth's planetary albedo (reflected directly back to space)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "14 units" },
+            { id: "b", text: "35 units" },
+            { id: "c", text: "51 units" },
+            { id: "d", text: "65 units" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "35 units are reflected back (27 by clouds, 2 by snow/ice, 6 scattered by atmosphere), forming Earth's 35% albedo.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do subtropical deserts receive slightly higher annual insolation at the ground than the Equator?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Subtropics are permanently closer to the Sun" },
+            { id: "b", text: "Equatorial belts have dense cloud cover reflecting sunlight, while subtropical skies are relatively cloudless" },
+            { id: "c", text: "Deserts have zero albedo" },
+            { id: "d", text: "Earth rotates faster at 25 deg latitude" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Persistent equatorial cloudiness reflects considerable insolation, making clear-sky subtropical high-pressure zones sunnier at the surface.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL conditions that favour a strong nocturnal Temperature Inversion over plains:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Long winter night allowing prolonged terrestrial cooling" },
+            { id: "b", text: "Clear, cloudless sky" },
+            { id: "c", text: "Calm, still air with minimal vertical mixing" },
+            { id: "d", text: "Gale-force stormy winds and thick overcast clouds" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Clear skies, long winter nights, and calm air trap cold dense air near the ground; storms and clouds prevent inversion.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Horizontal transfer of heat by moving winds—such as the hot summer 'Loo' over northern India—is called Advection.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Convection is vertical heat transfer in fluids, whereas advection is horizontal heat transfer by winds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Atmospheric Circulation and Weather Systems",
+      description:
+        "Book 1, Ch. 10 — Pressure belts, PGF & Coriolis Force (Ferrel's Law), Geostrophic winds, Tricellular circulation, Land/Sea breezes, Air masses, Fronts & Cyclones.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Atmospheric Pressure</h2>
+        <p>Air moves from high pressure to low pressure as <strong>wind</strong>, driven by unequal solar heating. Average sea-level pressure is <span class="note-formula">1013.25 mb</span>, falling vertically at about <span class="note-formula">1 mb per 10 m</span>. Understanding horizontal pressure gradients and Earth's rotation unlocks global wind belts, monsoons, and cyclonic storms.</p>
+        <ul>
+          <li>Explain the interplay of <strong>Pressure Gradient Force (PGF)</strong>, <strong>Coriolis Force</strong>, and <strong>Friction</strong>.</li>
+          <li>Trace the planetary <strong>Tricellular Model</strong> (Hadley, Ferrel, Polar cells) and pressure belts.</li>
+          <li>Contrast <strong>Extra-tropical (Frontal) Cyclones</strong> with warm-ocean <strong>Tropical Cyclones</strong>.</li>
+        </ul>
+
+        <h2>2. Forces Controlling Wind &amp; Global Wind Systems</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Force / System</th>
+              <th>Mechanism &amp; Direction Rule</th>
+              <th>Meteorological Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pressure Gradient Force (PGF)</strong></td>
+              <td>Acts perpendicular to isobars from High to Low pressure</td>
+              <td>Strong when isobars are closely spaced; initiates wind motion</td>
+            </tr>
+            <tr>
+              <td><strong>Coriolis Force (Ferrel's Law)</strong></td>
+              <td>Deflects winds <strong>Right in N. Hemisphere</strong>, <strong>Left in S. Hemisphere</strong></td>
+              <td>Zero at Equator, maximum at Poles; increases with wind velocity</td>
+            </tr>
+            <tr>
+              <td><strong>Geostrophic Wind</strong></td>
+              <td>Upper-air (2–3 km, zero friction) where PGF balances Coriolis</td>
+              <td>Blows <strong>parallel to straight isobars</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Cyclone vs Anticyclone (NH)</strong></td>
+              <td>Low centre vs High centre</td>
+              <td>NH Cyclone: <strong>Anticlockwise inward</strong>; NH Anticyclone: <strong>Clockwise outward</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Tricellular Circulation</strong></td>
+              <td>Hadley (0&deg;–30&deg;), Ferrel (30&deg;–60&deg;), Polar (60&deg;–90&deg;)</td>
+              <td>Trade winds converge at <strong>ITCZ</strong>; Westerlies &amp; Polar Easterlies complete planetary flow</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Do Tropical Cyclones NOT Form at the Equator?</span>
+          <p>Tropical cyclones require sea-surface temperatures above <span class="note-formula">27&deg;C</span>, abundant latent heat, and sufficient <strong>Coriolis force</strong> to initiate cyclonic spin. Because the Coriolis force is <strong>zero at the Equator (0&deg;)</strong>, air rushes straight into low-pressure centres without spiralling!</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Land Breeze vs Sea Breeze</span>
+          <p><strong>Question:</strong> Explain the diurnal reversal of coastal winds between day and night.</p>
+          <p><strong>Model Answer:</strong> By day, land heats faster than water, creating low pressure over land and high pressure over sea; cool <strong>Sea Breeze</strong> blows onshore. At night, land cools faster, forming high pressure over land; offshore <strong>Land Breeze</strong> blows from land to sea.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Tropical vs Extra-Tropical Cyclones</span>
+          <p><strong>Question:</strong> State three structural differences between Tropical and Extra-tropical (Temperate) cyclones.</p>
+          <p><strong>Model Answer:</strong> (1) <em>Origin:</em> Tropical cyclones form only over warm oceans (&gt;27&deg;C) and dissipate on landfall; extra-tropical cyclones form over both land and sea along fronts in mid-latitudes (35&deg;–65&deg;); (2) <em>Fronts:</em> Tropical cyclones lack fronts and feature a calm warm <strong>eye</strong>, whereas extra-tropical cyclones possess clear warm/cold fronts; (3) <em>Track:</em> Tropical move east-to-west (in trade winds), while extra-tropical move west-to-east (in westerlies).</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Memory Trick — Cyclone Rotation in NH</span>
+          <p><strong>NH Cyclone = "CC"</strong>? Careful! NH <strong>C</strong>yclone = <strong>C</strong>ounter-<strong>C</strong>lockwise (Anticlockwise) inward spiral; SH Cyclone = Clockwise! (Opposite for Anticyclones.)</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Katabatic vs Anabatic Winds:</strong> Daytime upslope warm air = <em>Valley Breeze</em> (Anabatic); Nighttime cold dense air sinking down mountains into valleys = <em>Mountain Breeze</em> (Katabatic).</li>
+            <li><strong>Regional Storm Names:</strong> Cyclones (Indian Ocean), Hurricanes (Atlantic), Typhoons (Western Pacific/South China Sea), Willy-willies (Western Australia).</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Pressure Belts, Coriolis & Cyclones — Quick Reference Sheet",
+          description: "Summary of 7 global pressure belts, Ferrel's Law, Air Masses (cP/mT), Fronts, and Cyclone types.",
+          htmlContent: `
+            <h2>Global Wind &amp; Front Summary</h2>
+            <ul>
+              <li><strong>Pressure Belts:</strong> Equatorial Low (0&deg;, Doldrums/ITCZ) &rarr; Subtropical High (30&deg;, Horse Latitudes) &rarr; Subpolar Low (60&deg;) &rarr; Polar High (90&deg;).</li>
+              <li><strong>Five Air Masses:</strong> mT (Maritime Tropical), cT (Continental Tropical), mP (Maritime Polar), cP (Continental Polar), cA (Continental Arctic).</li>
+              <li><strong>Four Fronts:</strong> Stationary, Cold (steep slope, cumulonimbus), Warm (gentle slope, nimbostratus drizzle), Occluded (cold front overtakes warm front).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Under frictionless upper-tropospheric conditions, when Pressure Gradient Force balances the Coriolis Force, the resulting Geostrophic Wind blows:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Perpendicular to isobars toward low pressure" },
+            { id: "b", text: "Parallel to straight isobars" },
+            { id: "c", text: "Vertically downward into valleys" },
+            { id: "d", text: "Directly across the Equator without deflection" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "When PGF and Coriolis reach equilibrium at upper levels (no surface friction), wind is deflected 90 deg and blows parallel to isobars.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do Tropical Cyclones rarely develop within 5 degrees latitude of the Equator?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Equatorial seas are colder than 20 deg C" },
+            { id: "b", text: "The Coriolis force is zero at the Equator, preventing cyclonic spin" },
+            { id: "c", text: "There is zero water vapour near the Equator" },
+            { id: "d", text: "Westerlies blow away storm clouds at the Equator" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Even though equatorial oceans exceed 27 deg C, zero Coriolis force prevents air from spiralling into a cyclone.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL features that accurately characterise Extra-Tropical (Temperate) Cyclones:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "They develop along distinct warm and cold fronts in mid-latitudes" },
+            { id: "b", text: "They can originate over both continents and oceans" },
+            { id: "c", text: "They generally travel from west to east under the Westerlies" },
+            { id: "d", text: "They possess a calm, warm cloudless 'eye' surrounded by an eyewall" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "A calm eye is the hallmark of a Tropical Cyclone; extra-tropical cyclones are frontal systems moving west to east.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In the Northern Hemisphere, surface winds spiral anticlockwise inward around a Low-pressure cyclone centre.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Rightward Coriolis deflection combined with inward PGF and surface friction produces anticlockwise convergence in NH cyclones.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Water in the Atmosphere",
+      description:
+        "Book 1, Ch. 11 — Humidity indices (Absolute, Specific, Relative), Dew, Frost, Fog/Mist, Cloud genera (Cirrus, Cumulus, Stratus, Nimbus), and Precipitation types.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Moisture in Air</h2>
+        <p>Water vapour constitutes up to 4% of atmospheric volume yet drives clouds, storms, and terrestrial freshwater supply through continuous phase changes: evaporation, condensation, and precipitation. Warm air holds exponentially more moisture than cold air—once saturated at <span class="note-formula">100% Relative Humidity</span>, cooling past the <strong>Dew Point</strong> triggers condensation.</p>
+        <ul>
+          <li>Calculate and distinguish <strong>Absolute Humidity</strong> vs <strong>Relative Humidity (RH)</strong>.</li>
+          <li>Differentiate <strong>Dew, Frost, Fog, Mist</strong>, and the four principal <strong>Cloud</strong> types.</li>
+          <li>Explain <strong>Convectional, Orographic (Relief), and Cyclonic/Frontal</strong> rainfall mechanisms.</li>
+        </ul>
+
+        <h2>2. Humidity, Condensation Forms &amp; Cloud Classification</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Concept / Form</th>
+              <th>Definition / Altitude</th>
+              <th>Formation Condition &amp; Key Distinction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Relative Humidity (RH)</strong></td>
+              <td><span class="note-formula">(Actual Vapour / Max Capacity) &times; 100%</span></td>
+              <td>Increases when moisture is added OR when air temperature drops; higher over oceans than continents</td>
+            </tr>
+            <tr>
+              <td><strong>Dew vs White Frost</strong></td>
+              <td>Surface condensation</td>
+              <td><strong>Dew:</strong> Dew point <strong>above 0&deg;C</strong> (liquid droplets); <strong>Frost:</strong> Dew point <strong>&le; 0&deg;C</strong> (direct ice crystals)</td>
+            </tr>
+            <tr>
+              <td><strong>Fog vs Mist</strong></td>
+              <td>Ground-hugging cloud</td>
+              <td><strong>Mist</strong> has more moisture per nucleus (visibility 1–2 km, common on mountains); <strong>Fog</strong> is drier/denser (visibility &lt; 1 km)</td>
+            </tr>
+            <tr>
+              <td><strong>Cirrus Clouds</strong></td>
+              <td>8,000–12,000 m</td>
+              <td>Thin, detached, feathery white clouds composed of ice crystals; fair weather</td>
+            </tr>
+            <tr>
+              <td><strong>Cumulus Clouds</strong></td>
+              <td>4,000–7,000 m</td>
+              <td>Puffy cotton-wool heaps with flat bases; towering <em>Cumulonimbus</em> brings thunder &amp; hail</td>
+            </tr>
+            <tr>
+              <td><strong>Stratus &amp; Nimbus</strong></td>
+              <td>Layered / Low-mid</td>
+              <td><strong>Stratus:</strong> Flat grey sheets; <strong>Nimbus:</strong> Dark grey/black opaque rain-bearing clouds</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Three Types of Rainfall &amp; The Rain-Shadow Effect</span>
+          <ul>
+            <li><strong>Convectional Rain:</strong> Heated air rises rapidly, cools adiabatically, forms thunderclouds—daily afternoon showers in Equatorial regions.</li>
+            <li><strong>Orographic (Relief) Rain:</strong> Moist winds forced up a mountain barrier cool and dump heavy rain on the <strong>windward slope</strong> (e.g., Western Ghats / Mahabaleshwar), while descending dry air warms on the <strong>leeward rain-shadow</strong> side (e.g., Pune / Deccan plateau).</li>
+            <li><strong>Cyclonic / Frontal Rain:</strong> Warm moist air lifted over denser cold air along weather fronts in mid-latitudes.</li>
+          </ul>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Relative Humidity Numerical</span>
+          <p><strong>Question:</strong> At 25&deg;C, 1 m&sup3; of air can hold a maximum of 20 g of water vapour, but currently holds 12 g. Calculate Absolute Humidity and Relative Humidity.</p>
+          <p><strong>Model Answer:</strong> Absolute Humidity = <span class="note-formula">12 g/m&sup3;</span>. Relative Humidity = <span class="note-formula">(12 / 20) &times; 100 = 60%</span>. If air cools until capacity drops to 12 g/m&sup3;, RH reaches 100% (Dew Point) and condensation begins!</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Why Are Subtropical Western Coasts Dry While Eastern Margins Are Wet?</span>
+          <p><strong>Question:</strong> Account for the global rainfall contrast between 20&deg;–30&deg; western deserts and eastern coastal belts.</p>
+          <p><strong>Model Answer:</strong> Between 20&deg;–30&deg; latitude, Trade Winds blow from east to west: they pick up moisture over oceans to wet <strong>eastern continental margins</strong>, then become dry offshore winds over <strong>western coasts</strong> (amplified by cold ocean currents like Benguela/Peru), creating Sahara, Atacama, and Thar deserts.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Sleet vs Hailstones</span>
+          <p><strong>Sleet</strong> consists of frozen raindrops refreezing while falling through a sub-freezing lower air layer; <strong>Hailstones</strong> grow inside violent thunderstorm updrafts into concentric onion-like ice layers.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Adiabatic Cooling:</strong> Clouds form primarily when rising air expands and cools internally—NOT by mixing with cold surrounding air!</li>
+            <li><strong>Smog = Smoke + Fog:</strong> Common in industrial/urban valleys where smoke particles supply dense nuclei for winter fog.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Humidity, Clouds & Rainfall — High-Yield Revision Sheet",
+          description: "Formula for RH, Luke Howard's 4 cloud genera, and global rainfall belts.",
+          htmlContent: `
+            <h2>Rapid Revision Matrix</h2>
+            <ul>
+              <li><strong>Latent Heat of Vaporisation:</strong> Heat absorbed during evaporation and released during condensation (fuels thunderstorms &amp; cyclones).</li>
+              <li><strong>Dew Conditions:</strong> Clear sky + calm air + high RH + cold nights + Dew Point &gt; 0&deg;C.</li>
+              <li><strong>World Rainiest Belt:</strong> Equatorial belt (annual &gt; 200 cm) &amp; windward tropical mountains (Mawsynram/Cherrapunji).</li>
+              <li><strong>Westerlies Rain Belt (45&deg;–65&deg;):</strong> Western continental coasts receive heavier rainfall than eastern interiors.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "If 1 cubic metre of air at 30 deg C has a saturation capacity of 30 g of water vapour and actually contains 15 g, what is its Relative Humidity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "15%" },
+            { id: "b", text: "30%" },
+            { id: "c", text: "50%" },
+            { id: "d", text: "75%" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Relative Humidity = (Actual Vapour / Saturation Capacity) x 100 = (15 / 30) x 100 = 50%.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which cloud type forms at high altitudes (8,000–12,000 m), appears thin and feathery, and consists wholly of ice crystals?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Nimbus" },
+            { id: "b", text: "Stratus" },
+            { id: "c", text: "Cirrus" },
+            { id: "d", text: "Cumulonimbus" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Cirrus clouds are high-altitude, detached, silky/feathery ice-crystal clouds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL conditions favourable for the formation of DEW rather than White Frost:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Clear sky and calm air enabling radiative cooling" },
+            { id: "b", text: "High relative humidity near the ground" },
+            { id: "c", text: "Dew point remaining ABOVE the freezing point (0 deg C)" },
+            { id: "d", text: "Dew point dropping below 0 deg C" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "When dew point falls at or below 0 deg C, moisture freezes directly as white frost instead of liquid dew.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Orographic rainfall, the leeward slope of a mountain receives heavy rain while the windward slope lies in a dry rain-shadow.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "False. The windward slope receives heavy orographic rainfall as moist air ascends; the leeward slope sits in the dry rain-shadow.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "World Climate and Climate Change",
+      description:
+        "Book 1, Ch. 12 — Koeppen's Empirical Climate Classification (A, B, C, D, E, H codes), natural & anthropogenic causes of climate change, GHGs, and global warming.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Classifying World Climates</h2>
+        <p>Meteorologists classify climates using three broad approaches: <strong>Empirical</strong> (observed temperature &amp; precipitation data), <strong>Genetic</strong> (causes like air masses), and <strong>Applied</strong> (specific human uses). The most celebrated empirical system—devised by <strong>V. Koeppen (1918)</strong>—links monthly mean temperature and rainfall thresholds directly to natural vegetation zones using simple letter codes.</p>
+        <ul>
+          <li>Decode all five major Koeppen climate groups (<strong>A, B, C, D, E</strong>) plus Highland (<strong>H</strong>).</li>
+          <li>Explain distinctive regimes like <strong>Af</strong> (Equatorial), <strong>Cs</strong> (Mediterranean winter rain), and <strong>BWh</strong> (Subtropical Desert).</li>
+          <li>Evaluate astronomical, volcanic, and anthropogenic drivers of <strong>Climate Change</strong>.</li>
+        </ul>
+
+        <h2>2. Koeppen's Major Climate Groups &amp; Letter Codes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Group &amp; Name</th>
+              <th>Temperature / Moisture Threshold</th>
+              <th>Key Sub-Types &amp; Regions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A — Tropical Humid</strong></td>
+              <td>Coldest month avg <span class="note-formula">&ge; 18&deg;C</span></td>
+              <td><strong>Af</strong> (Tropical Wet — Amazon/Congo), <strong>Am</strong> (Monsoon — India/SE Asia), <strong>Aw</strong> (Wet &amp; Dry Savanna)</td>
+            </tr>
+            <tr>
+              <td><strong>B — Dry Climates</strong></td>
+              <td>Potential evaporation exceeds precipitation</td>
+              <td><strong>BSh / BWh</strong> (Subtropical Steppe / Desert — Sahara, Thar); <strong>BSk / BWk</strong> (Mid-latitude cold desert — Gobi)</td>
+            </tr>
+            <tr>
+              <td><strong>C — Warm Temperate</strong></td>
+              <td>Coldest month between <span class="note-formula">-3&deg;C and 18&deg;C</span></td>
+              <td><strong>Cfa</strong> (Humid Subtropical), <strong>Cs</strong> (Mediterranean — dry summer, winter rain), <strong>Cfb</strong> (Marine West Coast — UK)</td>
+            </tr>
+            <tr>
+              <td><strong>D — Cold Snow Forest</strong></td>
+              <td>Coldest month <span class="note-formula">&le; -3&deg;C</span>; warmest &gt; 10&deg;C</td>
+              <td><strong>Df</strong> (Cold humid Taiga — Siberia/Canada), <strong>Dw</strong> (Cold dry winter)</td>
+            </tr>
+            <tr>
+              <td><strong>E — Polar / Cold</strong></td>
+              <td>All months avg <span class="note-formula">&lt; 10&deg;C</span></td>
+              <td><strong>ET</strong> (Tundra — mosses/lichens, permafrost), <strong>EF</strong> (Ice Cap — Antarctica/Greenland &lt; 0&deg;C)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Decoding Koeppen Second &amp; Third Letters</span>
+          <p><strong>f</strong> = no dry season (year-round rain); <strong>m</strong> = monsoon; <strong>w</strong> = winter dry; <strong>s</strong> = summer dry; <strong>S</strong> = Semi-arid Steppe; <strong>W</strong> = Arid Desert (<em>W&uuml;ste</em>); <strong>h</strong> = hot (mean annual &ge; 18&deg;C); <strong>k</strong> = cold (&lt; 18&deg;C). Thus <strong>Cs</strong> literally reads: Warm Temperate (C) with Dry Summer (s)!</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Do Mediterranean (Cs) Regions Receive Winter Rainfall?</span>
+          <p><strong>Question:</strong> Explain the seasonal pressure shift behind the Mediterranean climate (30&deg;–40&deg; latitude western coasts).</p>
+          <p><strong>Model Answer:</strong> In summer, the Subtropical High-Pressure belt shifts poleward over these coasts, bringing hot, dry descending air. In winter, the pressure belts shift equatorward, placing these regions under moist onshore <strong>Westerlies</strong>, generating mild, rainy winters ideal for citrus fruits and olives.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Causes of Natural vs Modern Climate Change</span>
+          <p><strong>Question:</strong> Contrast Milankovitch astronomical cycles with modern anthropogenic greenhouse warming.</p>
+          <p><strong>Model Answer:</strong> Slow <strong>astronomical variations</strong> (Earth's orbital eccentricity, axial tilt 22.1&deg;–24.5&deg;, and precession over 20,000–100,000 years) plus volcanic aerosols and sunspot cycles drove Pleistocene Ice Ages and interglacials. Conversely, post-industrial burning of fossil fuels and deforestation surged atmospheric <strong>CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O, and CFCs</strong>, trapping longwave heat and warming Earth ~1.1&deg;C within just a century!</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Global Treaties on Climate</span>
+          <p><strong>Kyoto Protocol (1997, enforced 2005)</strong> set legally binding GHG emission reduction targets for industrialised nations; <strong>Montreal Protocol (1987)</strong> curbed ozone-depleting CFCs.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Only B Group Uses Moisture First:</strong> Groups A, C, D, and E are defined primarily by <em>temperature</em>; only Group <strong>B (Dry)</strong> is defined by precipitation-evaporation deficit!</li>
+            <li><strong>Diurnal vs Annual Range in Af:</strong> Tropical Wet (Af) has very small <em>annual</em> temperature range (~2&deg;C), though daily afternoon thundershowers are intense.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Koeppen Climate Decoder & Climate Change Matrix",
+          description: "Quick letter-by-letter Koeppen decoder + Greenhouse Gases & Kyoto summary.",
+          htmlContent: `
+            <h2>Koeppen Letter Key</h2>
+            <ul>
+              <li><strong>A (&ge;18&deg;C):</strong> Af (Rainforest), Am (Monsoon), Aw (Savanna).</li>
+              <li><strong>B (Evap &gt; Precip):</strong> BS (Steppe), BW (Desert); h = hot, k = cold.</li>
+              <li><strong>C (&minus;3&deg; to 18&deg;C):</strong> Cfa (China type), Cs (Mediterranean), Cfb (British type).</li>
+              <li><strong>D (&le;&minus;3&deg;C coldest):</strong> Df (Taiga), Dw (Cold dry winter).</li>
+              <li><strong>E (&lt;10&deg;C warmest):</strong> ET (Tundra), EF (Ice Cap); <strong>H:</strong> Highland.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "According to Koeppen's scheme, which single major climate group is defined primarily by moisture deficit (evaporation exceeding precipitation) rather than temperature?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Group A (Tropical Humid)" },
+            { id: "b", text: "Group B (Dry Climates)" },
+            { id: "c", text: "Group C (Warm Temperate)" },
+            { id: "d", text: "Group D (Cold Snow Forest)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Groups A, C, D, and E are defined by mean monthly temperature thresholds, while Group B is defined by aridity.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Koeppen climate code represents the Mediterranean climate characterised by hot dry summers and mild rainy winters?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Af" },
+            { id: "b", text: "Aw" },
+            { id: "c", text: "Cs" },
+            { id: "d", text: "ET" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "In 'Cs', C denotes Warm Temperate and lowercase 's' stands for dry summer (winter rainfall under shifting Westerlies).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL major Greenhouse Gases contributing to modern anthropogenic global warming:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Carbon dioxide (CO2)" },
+            { id: "b", text: "Methane (CH4)" },
+            { id: "c", text: "Nitrous oxide (N2O) and CFCs" },
+            { id: "d", text: "Nitrogen (N2) and Argon (Ar)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "CO2, CH4, N2O, and halocarbons/CFCs strongly absorb longwave terrestrial infrared radiation; N2 and Ar are not greenhouse gases.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The Kyoto Protocol (1997) was adopted to set binding targets for industrialised countries to reduce greenhouse gas emissions.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Proclaimed in 1997 and ratified into force in 2005, the Kyoto Protocol targeted 5% emission cuts below 1990 levels by 2008–2012.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Water (Oceans)",
+      description:
+        "Book 1, Ch. 13 — Ocean floor relief (Shelf, Slope, Abyssal Plain, Trenches), vertical temperature thermocline, and ocean salinity patterns.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; The Blue Planet</h2>
+        <p>Oceans hold 97.25% of Earth's water, moderating planetary climate by absorbing and redistributing vast solar heat. Beneath the waves lies a dramatic topography of submerged shelves, deep canyons, flat abyssal plains, and trenches plunging deeper than Mount Everest is tall.</p>
+        <ul>
+          <li>Trace the four major divisions of the ocean floor plus minor relief features (<strong>Guyots, Seamounts, Mid-Oceanic Ridges, Atolls</strong>).</li>
+          <li>Explain horizontal and vertical ocean temperature profiles, especially the <strong>Thermocline</strong>.</li>
+          <li>Analyse factors controlling <strong>Ocean Salinity</strong> (global average <span class="note-formula">35&permil;</span>) and the <strong>Halocline</strong>.</li>
+        </ul>
+
+        <h2>2. Ocean Floor Relief, Temperature &amp; Salinity</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Ocean Feature / Property</th>
+              <th>Depth / Value</th>
+              <th>Key Characteristics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Continental Shelf</strong></td>
+              <td>Up to 200 m; gentle &le; 1&deg; slope</td>
+              <td>Widest along passive coasts (Siberian Shelf ~1,500 km); rich in fisheries &amp; petroleum</td>
+            </tr>
+            <tr>
+              <td><strong>Continental Slope</strong></td>
+              <td>200–3,000 m; steep 2&deg;–5&deg; drop</td>
+              <td>Marks true continent–ocean boundary; scarred by deep <em>submarine canyons</em></td>
+            </tr>
+            <tr>
+              <td><strong>Deep Sea (Abyssal) Plain</strong></td>
+              <td>3,000–6,000 m</td>
+              <td>Flattest, smoothest regions on Earth (~40% of ocean floor), blanketed by pelagic oozes</td>
+            </tr>
+            <tr>
+              <td><strong>Oceanic Deeps (Trenches)</strong></td>
+              <td>3–5 km deeper than ocean floor</td>
+              <td>Narrow, steep subduction zones; <strong>Mariana Trench</strong> (Pacific) reaches ~11,034 m</td>
+            </tr>
+            <tr>
+              <td><strong>Thermocline &amp; Halocline</strong></td>
+              <td>500–1,000 m depth zone</td>
+              <td><strong>Thermocline:</strong> rapid temperature drop; <strong>Halocline:</strong> sharp salinity increase with depth</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Ocean Salinity Controls &amp; Extreme Seas</span>
+          <p>Salinity (grams of dissolved salt per 1,000 g seawater; avg <span class="note-formula">35&permil;</span>, mostly NaCl 77.8%) rises with high evaporation and ice freezing, and drops with heavy rain, river runoff, and ice melt. Thus <strong>subtropical highs (20&deg;–30&deg;N)</strong> are saltier (~37&permil;) than the rainy Equator (~34&permil;)! Closed/semi-enclosed extremes: <strong>Lake Van</strong> (330&permil;), <strong>Dead Sea</strong> (238&permil;), <strong>Red Sea</strong> (~41&permil;) vs brackish <strong>Baltic Sea</strong> (3–15&permil;).</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Is the Northern Hemisphere Ocean Warmer Than the Southern?</span>
+          <p><strong>Question:</strong> Explain why average surface ocean temperature is slightly higher in the Northern Hemisphere (~19&deg;C) than in the Southern Hemisphere (~16&deg;C).</p>
+          <p><strong>Model Answer:</strong> The Northern Hemisphere contains far more landmass, which heats rapidly and transfers warmth to adjacent enclosed seas (e.g., Persian Gulf, Red Sea) and currents, whereas the vast uninterrupted Southern Ocean experiences stronger mixing and cold Antarctic waters.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Seamount vs Guyot vs Atoll</span>
+          <p><strong>Question:</strong> Distinguish between a Seamount, a Guyot, and an Atoll.</p>
+          <p><strong>Model Answer:</strong> A <strong>Seamount</strong> is a pointed volcanic mountain rising from the seafloor without breaking the sea surface (e.g., Emperor Seamount). A <strong>Guyot</strong> is a flat-topped seamount planed by wave erosion before subsiding. An <strong>Atoll</strong> is a ring-shaped coral reef enclosing a lagoon over a submerged volcanic island (e.g., Lakshadweep/Maldives).</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Three-Layer Thermal Profile</span>
+          <p><strong>Layer 1 (0–500 m):</strong> Warm mixed surface water (20&deg;–25&deg;C in tropics year-round); <strong>Layer 2 (500–1,000 m):</strong> Steep Thermocline (~90% of ocean water lies below it!); <strong>Layer 3 (&gt;1,000 m):</strong> Nearly uniform cold abyssal water (0&deg;–4&deg;C).</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Salinity Peak Is NOT at the Equator:</strong> Maximum open-ocean salinity lies at 20&deg;–30&deg;N (high evaporation, clear skies), NOT 0&deg; (heavy daily rain dilutes surface water)!</li>
+            <li><strong>Enclosed vs Open Seas:</strong> In low latitudes, enclosed seas (Red Sea) are <em>saltier</em> than open ocean; in high latitudes, enclosed seas (Baltic) are <em>fresher</em> due to snowmelt/river inflow and low evaporation.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Ocean Floor Relief & Salinity — Quick Exam Sheet",
+          description: "Summary of 4 major ocean floor zones, thermocline/halocline, and salinity rankings.",
+          htmlContent: `
+            <h2>Rapid Revision Facts</h2>
+            <ul>
+              <li><strong>4 Major Divisions:</strong> Continental Shelf &rarr; Continental Slope &rarr; Deep Sea Plain &rarr; Oceanic Trenches.</li>
+              <li><strong>Global Avg Salinity:</strong> <span class="note-formula">35&permil;</span> (brackish upper limit ~24.7&permil;).</li>
+              <li><strong>Highest Salinity Water Bodies:</strong> Lake Van (330&permil;) &gt; Dead Sea (238&permil;) &gt; Great Salt Lake (220&permil;).</li>
+              <li><strong>Indian Seas Contrast:</strong> Arabian Sea (~36&permil;, high evaporation) is saltier than Bay of Bengal (~30–32&permil;, huge Ganga-Brahmaputra freshwater discharge).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Why is the Bay of Bengal noticeably less saline (~30–32 ppt) than the Arabian Sea (~36 ppt) at similar latitudes?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bay of Bengal receives massive freshwater discharge from rivers like Ganga, Brahmaputra, and Mahanadi" },
+            { id: "b", text: "Arabian Sea has zero evaporation" },
+            { id: "c", text: "Bay of Bengal has no continental shelf" },
+            { id: "d", text: "Cold Antarctic currents enter only the Arabian Sea" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Huge freshwater river influx and heavier monsoonal rainfall dilute the Bay of Bengal, whereas dry winds and high evaporation raise Arabian Sea salinity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is a flat-topped underwater volcanic mountain formed by wave erosion and subsequent seafloor subsidence called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Trench" },
+            { id: "b", text: "Guyot" },
+            { id: "c", text: "Submarine Canyon" },
+            { id: "d", text: "Abyssal Fan" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Guyots are flat-topped seamounts, whereas pointed submerged volcanic peaks are simply seamounts.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements regarding ocean temperature and salinity:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Thermocline is a boundary zone (500–1,000 m) of rapid temperature decrease" },
+            { id: "b", text: "Open-ocean surface salinity peaks around 20 deg–30 deg latitude rather than at the Equator" },
+            { id: "c", text: "Continental shelves hold major marine fishing grounds and fossil fuel reserves" },
+            { id: "d", text: "Polar surface oceans have a steeper thermocline than tropical oceans" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Polar oceans are cold from top to bottom (~0 deg C) and therefore lack a sharp thermocline.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: Submarine canyons are deep valleys cut across continental shelves and slopes, often opposite the mouths of large rivers.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Examples include the Hudson Canyon and Congo Canyon.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Movements of Ocean Water",
+      description:
+        "Book 1, Ch. 14 — Ocean Waves, Spring & Neap Tides, and Warm vs Cold Ocean Currents (Gyres, Gulf Stream, Kuroshio, Peru, Benguela) and climatic impacts.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Dynamic Ocean Circulation</h2>
+        <p>Ocean water is ceaselessly in motion—horizontally through <strong>waves</strong> and <strong>ocean currents</strong>, and vertically through <strong>tides</strong> and upwelling/downwelling. While waves transfer energy without shifting water masses across oceans, currents act as giant planetary conveyor belts balancing heat between tropics and poles.</p>
+        <ul>
+          <li>Distinguish oscillatory <strong>Waves</strong> from horizontal <strong>Currents</strong> and astronomical <strong>Tides</strong>.</li>
+          <li>Explain <strong>Spring Tides</strong> (syzygy) vs <strong>Neap Tides</strong> (quadrature) and tidal types.</li>
+          <li>Map major <strong>Warm</strong> and <strong>Cold Ocean Currents</strong> across Atlantic, Pacific, and Indian Oceans.</li>
+        </ul>
+
+        <h2>2. Waves, Tides &amp; Major Ocean Currents</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Movement / Current</th>
+              <th>Driving Force / Type</th>
+              <th>Key Mechanism &amp; Coastal Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ocean Waves</strong></td>
+              <td>Wind friction over sea surface</td>
+              <td>Energy moves forward while water particles move in circular orbits; break as surf when depth &lt; half wavelength</td>
+            </tr>
+            <tr>
+              <td><strong>Spring Tide</strong></td>
+              <td>Sun, Moon &amp; Earth aligned (Full/New Moon)</td>
+              <td>Gravitational pulls reinforce (~20% higher high tides, lower low tides) twice a month</td>
+            </tr>
+            <tr>
+              <td><strong>Neap Tide</strong></td>
+              <td>Sun &amp; Moon at 90&deg; (1st &amp; 3rd Quarter)</td>
+              <td>Forces counteract (~20% smaller tidal range), occurring ~7 days after Spring tide</td>
+            </tr>
+            <tr>
+              <td><strong>Warm Currents</strong></td>
+              <td>Flow equator &rarr; poles (e.g., <strong>Gulf Stream, Kuroshio, Agulhas, Brazil</strong>)</td>
+              <td>Warm west European &amp; Japanese ports, keep them ice-free, boost rainfall on east tropical coasts</td>
+            </tr>
+            <tr>
+              <td><strong>Cold Currents</strong></td>
+              <td>Flow poles &rarr; equator (e.g., <strong>Labrador, Oyashio, Peru/Humboldt, Benguela, Canary</strong>)</td>
+              <td>Cool coastal air, cause coastal fog &amp; arid western deserts (Atacama, Namib)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Are World's Best Fishing Grounds Where Warm &amp; Cold Currents Meet?</span>
+          <p>When warm currents collide with cold currents—such as <strong>Gulf Stream + Labrador</strong> off Newfoundland (<em>Grand Banks</em>) and <strong>Kuroshio + Oyashio</strong> off Japan—gentle mixing replenishes surface oxygen and nutrients, triggering explosive plankton blooms that sustain dense fish populations (though accompanied by thick navigation fog!).</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Do Two Tidal Bulges Form Simultaneously on Opposite Sides of Earth?</span>
+          <p><strong>Question:</strong> Explain the dual-force origin of high tides on both the Moon-facing and opposite sides of Earth.</p>
+          <p><strong>Model Answer:</strong> On the side facing the Moon, the <strong>Moon's gravitational pull</strong> exceeds centrifugal force, pulling water toward the Moon (sub-lunar bulge). On the directly opposite side, the Moon's gravity is weaker while Earth–Moon revolution's <strong>centrifugal force</strong> dominates, flinging water outward into a matching antipodal bulge!</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Unique Reversal of North Indian Ocean Currents</span>
+          <p><strong>Question:</strong> Why do currents in the North Indian Ocean reverse direction every six months unlike the Atlantic or Pacific?</p>
+          <p><strong>Model Answer:</strong> Bounded by Asia on the north, the North Indian Ocean is dominated by <strong>Monsoon winds</strong>: in summer, South-West Monsoon drives a clockwise drift (Somali warm current); in winter, North-East Monsoon reverses surface circulation anticlockwise.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Tidal Extremes &amp; Navigation</span>
+          <p>World's highest tidal range occurs in the funnel-shaped <strong>Bay of Fundy</strong> (Canada, ~15–16 m); in India, strong tides aid river ports like <strong>Kolkata (Hooghly)</strong> and <strong>Kandla</strong> by flushing silt and floating large ships at high tide.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Gyre Rotation Rule:</strong> Subtropical gyres spin <strong>Clockwise</strong> in the Northern Hemisphere and <strong>Anticlockwise</strong> in the Southern Hemisphere due to Coriolis deflection.</li>
+            <li><strong>Perigee vs Apogee Tides:</strong> Once a month when the Moon is closest to Earth (<em>Perigee</em>), tidal range is unusually high; two weeks later at <em>Apogee</em>, it is unusually low.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Warm vs Cold Ocean Currents & Tides Matrix",
+          description: "Quick classification of Atlantic, Pacific, and Indian Ocean currents + Spring/Neap tides.",
+          htmlContent: `
+            <h2>Ocean Current Cheat Sheet</h2>
+            <ul>
+              <li><strong>N. Atlantic Gyre:</strong> N. Equatorial &rarr; <strong>Gulf Stream (W)</strong> &rarr; N. Atlantic Drift (W) &rarr; <strong>Canary (C)</strong>; <strong>Labrador (C)</strong> flows south from Baffin Bay.</li>
+              <li><strong>S. Atlantic Gyre:</strong> S. Equatorial &rarr; <strong>Brazil (W)</strong> &rarr; West Wind Drift (C) &rarr; <strong>Benguela (C)</strong>.</li>
+              <li><strong>N. Pacific Gyre:</strong> <strong>Kuroshio (W)</strong> &rarr; N. Pacific Drift &rarr; <strong>California (C)</strong>; <strong>Oyashio (C)</strong> from Bering Sea.</li>
+              <li><strong>S. Pacific Gyre:</strong> <strong>East Australian (W)</strong> &rarr; West Wind Drift &rarr; <strong>Peru / Humboldt (C)</strong>.</li>
+              <li><strong>S. Indian Gyre:</strong> <strong>Agulhas / Mozambique (W)</strong> &rarr; West Wind Drift &rarr; <strong>West Australian (C)</strong>.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Spring Tides (unusually high high tides and low low tides) occur twice a month when:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Sun and Moon are at right angles to Earth" },
+            { id: "b", text: "The Sun, Moon, and Earth align in a straight line (Full Moon and New Moon)" },
+            { id: "c", text: "Ocean currents reverse during winter monsoons" },
+            { id: "d", text: "The Moon reaches Apogee" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "During syzygy (New and Full Moon), solar and lunar gravitational tides combine constructively to produce Spring Tides.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which pair of Warm and Cold ocean currents converges off Newfoundland to create the Grand Banks—one of the world's richest fishing grounds?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kuroshio and Oyashio" },
+            { id: "b", text: "Gulf Stream and Labrador Current" },
+            { id: "c", text: "Brazil Current and Benguela Current" },
+            { id: "d", text: "Agulhas Current and Peru Current" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "The warm Gulf Stream meets the cold Labrador Current off Newfoundland (Grand Banks); Kuroshio meets Oyashio off Japan.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL COLD ocean currents from the list below:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Peru (Humboldt) Current" },
+            { id: "b", text: "Benguela Current" },
+            { id: "c", text: "Canary Current" },
+            { id: "d", text: "Kuroshio Current" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Peru, Benguela, and Canary are cold currents along western continental margins; Kuroshio is a warm Pacific current.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In an open-ocean wave, individual water particles travel thousands of kilometres across the ocean basin alongside the wave crest.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "False. Waves propagate energy forward while water particles merely trace small circular orbits in place.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Biodiversity and Conservation",
+      description:
+        "Book 1, Ch. 15 — Genetic, Species & Ecosystem diversity, ecological/economic value, IUCN Red List categories, Hotspots, and global/Indian conservation treaties.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; What Is Biodiversity?</h2>
+        <p><strong>Biodiversity</strong> (<em>bio</em> = life, <em>diversity</em> = variety) refers to the astonishing variety of plants, animals, and micro-organisms living across Earth's terrestrial, marine, and freshwater ecosystems—built over billions of years of evolution. Biodiversity peaks in the warm, humid tropics and tapers poleward.</p>
+        <ul>
+          <li>Distinguish the three hierarchical levels: <strong>Genetic, Species, and Ecosystem Diversity</strong>.</li>
+          <li>Explain the ecological, economic, and scientific value of conserving diverse gene pools.</li>
+          <li>Classify threatened species under <strong>IUCN Red List</strong> categories and locate <strong>Biodiversity Hotspots</strong>.</li>
+        </ul>
+
+        <h2>2. Three Levels of Biodiversity &amp; IUCN Conservation Framework</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Level / Category</th>
+              <th>Meaning &amp; Scope</th>
+              <th>Examples &amp; Conservation Relevance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Genetic Diversity</strong></td>
+              <td>Variation of genes within a single species</td>
+              <td>Thousands of rice varieties or dog breeds; lets populations adapt to diseases &amp; climate change</td>
+            </tr>
+            <tr>
+              <td><strong>Species Diversity</strong></td>
+              <td>Richness &amp; relative abundance of species in a region</td>
+              <td>Hotspots like Western Ghats &amp; Eastern Himalayas harbour high endemic amphibian/plant richness</td>
+            </tr>
+            <tr>
+              <td><strong>Ecosystem Diversity</strong></td>
+              <td>Variety of habitats, food webs &amp; ecological processes</td>
+              <td>Coral reefs, mangroves, tropical rainforests, alpine meadows, estuaries</td>
+            </tr>
+            <tr>
+              <td><strong>IUCN Endangered (EN)</strong></td>
+              <td>Species facing high risk of extinction in the wild</td>
+              <td>Snow leopard, tiger, one-horned rhinoceros, red panda (listed in Red Data Book)</td>
+            </tr>
+            <tr>
+              <td><strong>IUCN Vulnerable (VU) &amp; Rare</strong></td>
+              <td>Declining populations likely to become endangered; or small localised ranges</td>
+              <td>Olive Ridley sea turtle, snow cock; isolated island/mountain endemics</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Are Ecosystems More Stable When Biodiversity Is High?</span>
+          <p>In a diverse ecosystem, multiple species share overlapping roles in capturing solar energy, fixing nitrogen, pollinating crops, and recycling nutrients. If drought hits one species, another fills the niche—creating resilience against collapse (the "rivet-popper" principle).</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Major Causes of Rapid Biodiversity Loss</span>
+          <p><strong>Question:</strong> List four human-driven causes accelerating modern species extinction far above natural rates.</p>
+          <p><strong>Model Answer:</strong> (1) <strong>Habitat loss &amp; fragmentation</strong> (deforestation, mining, dam reservoirs—tropical rainforests hold &gt;50% of species on &lt;7% of land); (2) <strong>Over-exploitation &amp; poaching</strong> (tigers, rhinos, whales); (3) <strong>Invasive exotic species</strong> (e.g., <em>Lantana camara</em>, water hyacinth choking native flora); (4) <strong>Industrial pollution, pesticides &amp; climate change</strong>.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — In-Situ vs Ex-Situ Conservation</span>
+          <p><strong>Question:</strong> Differentiate between In-situ and Ex-situ biodiversity conservation with Indian examples.</p>
+          <p><strong>Model Answer:</strong> <strong>In-situ (on-site)</strong> protects species inside their natural habitats—e.g., National Parks (Kaziranga, Jim Corbett), Biosphere Reserves (Nilgiri, Sundarbans), and Wildlife Sanctuaries. <strong>Ex-situ (off-site)</strong> safeguards threatened plants/animals outside wild habitats—e.g., Botanical Gardens, Zoological Parks, Cryopreservation, and Seed Banks.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Global &amp; Indian Conservation Milestones</span>
+          <p><strong>1972:</strong> India's <em>Wildlife Protection Act</em> enacted; <strong>1992:</strong> <em>Convention on Biological Diversity (CBD)</em> signed at the <strong>Rio de Janeiro Earth Summit</strong>; India is among the world's <strong>17 Mega-diversity nations</strong>.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Biodiversity Hotspots (Norman Myers):</strong> Defined by TWO strict criteria: high concentration of <strong>endemic species</strong> (found nowhere else) AND severe <strong>habitat threat/loss</strong>. India's key hotspots include <em>Western Ghats</em> and <em>Eastern Himalayas</em> (plus Indo-Burma &amp; Sundaland Nicobar).</li>
+            <li><strong>Crop Biodiversity Value:</strong> Wild relatives of wheat, rice, and maize supply disease-resistant genes crucial for global food security.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Biodiversity, IUCN Red List & Hotspots — Quick Sheet",
+          description: "Summary of 3 diversity levels, exotic species impact, Rio CBD 1992, and Indian hotspots.",
+          htmlContent: `
+            <h2>Rapid Revision Facts</h2>
+            <ul>
+              <li><strong>Three Levels:</strong> Genetic &rarr; Species &rarr; Ecosystem Diversity.</li>
+              <li><strong>IUCN Threatened Trio:</strong> Endangered (immediate risk), Vulnerable (medium-term risk), Rare (tiny scattered populations).</li>
+              <li><strong>Rio Earth Summit (1992):</strong> Adopted Convention on Biological Diversity (CBD) for conservation, sustainable use, and fair benefit-sharing.</li>
+              <li><strong>Exotic / Alien Species:</strong> Non-native invaders (like <em>Parthenium</em> or Nile perch) that outcompete local endemics.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "At which famous 1992 international conference was the Convention on Biological Diversity (CBD) signed by India and 155 other nations?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kyoto Conference" },
+            { id: "b", text: "Earth Summit at Rio de Janeiro" },
+            { id: "c", text: "Montreal Protocol Meet" },
+            { id: "d", text: "Paris Climate Summit" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "The Convention on Biological Diversity (CBD) was opened for signature at the UN Earth Summit in Rio de Janeiro in June 1992.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which two regions in mainland India are world-renowned Biodiversity Hotspots characterised by exceptional species endemism and habitat threat?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Thar Desert and Rann of Kachchh" },
+            { id: "b", text: "Western Ghats and Eastern Himalayas" },
+            { id: "c", text: "Punjab Plains and Malwa Plateau" },
+            { id: "d", text: "Coromandel Coast and Bundelkhand" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Western Ghats (plus Sri Lanka) and Eastern Himalayas are two of Earth's premier biodiversity hotspots.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL major drivers responsible for accelerating modern global biodiversity loss:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Destruction and fragmentation of tropical forest habitats" },
+            { id: "b", text: "Introduction of aggressive exotic/invasive species" },
+            { id: "c", text: "Over-exploitation and illegal wildlife poaching" },
+            { id: "d", text: "Establishing Biosphere Reserves and seed banks" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Biosphere reserves and seed banks conserve biodiversity; habitat loss, invasive species, and poaching deplete it.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: 'Genetic diversity' refers to variations of genes within individuals of the same species, enabling adaptation to changing environments.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Genetic diversity provides raw material for adaptation, resilience against disease, and crop improvement.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "India — Location",
+      description:
+        "Book 2, Ch. 16 — Latitudinal & longitudinal extent, IST (82 deg 30' E), 2-hour east-west sun lag, Indian Ocean centrality, and land/maritime neighbours.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; India's Geographic Coordinates</h2>
+        <p>Lying wholly in the Northern and Eastern Hemispheres, India forms a massive south-central Asian peninsula projecting boldly into the Indian Ocean. Covering <span class="note-formula">3.28 million sq km</span> (2.4% of Earth's land, 7th largest nation), India anchors maritime trade routes linking Europe and East Asia.</p>
+        <ul>
+          <li>Recall India's exact mainland and island extreme latitudes and longitudes.</li>
+          <li>Explain why the <strong>North–South length (3,214 km)</strong> exceeds the <strong>East–West width (2,933 km)</strong> despite both spanning ~30&deg;.</li>
+          <li>Calculate time differences using the <strong>Indian Standard Meridian (82&deg;30' E)</strong> and identify neighbours.</li>
+        </ul>
+
+        <h2>2. Spatial Dimensions, IST &amp; Neighbours</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Geographic Metric</th>
+              <th>Exact Value / Boundary</th>
+              <th>Geographical Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Latitudinal Extent</strong></td>
+              <td><strong>8&deg;4' N</strong> (Kanyakumari) to <strong>37&deg;6' N</strong> (Indira Col)</td>
+              <td>Tropic of Cancer (23&deg;30' N) bisects India into Tropical South &amp; Subtropical North; Indira Point = 6&deg;45' N</td>
+            </tr>
+            <tr>
+              <td><strong>Longitudinal Extent</strong></td>
+              <td><strong>68&deg;7' E</strong> (Gujarat) to <strong>97&deg;25' E</strong> (Arunachal)</td>
+              <td>~30&deg; span causes a ~2-hour earlier sunrise in Arunachal Pradesh than Gujarat</td>
+            </tr>
+            <tr>
+              <td><strong>Standard Meridian (IST)</strong></td>
+              <td><span class="note-formula">82&deg;30' E</span> (passes near Mirzapur, UP)</td>
+              <td>Divisible by 7&deg;30' (international norm); puts IST at <strong>GMT + 5 hours 30 minutes</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Boundaries</strong></td>
+              <td>Land: <strong>15,200 km</strong>; Coastline: <strong>7,516.6 km</strong></td>
+              <td>Mainland coastline 6,100 km; 7 land neighbours (longest border with <strong>Bangladesh</strong>, 4,096 km)</td>
+            </tr>
+            <tr>
+              <td><strong>Island Neighbours</strong></td>
+              <td><strong>Sri Lanka</strong> &amp; <strong>Maldives</strong></td>
+              <td>Sri Lanka separated by <strong>Palk Strait &amp; Gulf of Mannar</strong>; Maldives south of Lakshadweep</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Is N–S Distance Greater Than E–W Distance for the Same 30&deg; Span?</span>
+          <p>Latitudes are parallel circles separated by a constant ~111 km everywhere. Longitudes, however, <strong>converge toward the Poles</strong>—the spacing between meridians shrinks from 111 km at the Equator to ~96 km at India's mid-latitudes, compressing the 29&deg; E–W width to <strong>2,933 km</strong> versus <strong>3,214 km</strong> N–S!</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Time Calculation Between Arunachal &amp; Gujarat</span>
+          <p><strong>Question:</strong> Earth rotates 360&deg; in 24 hours (15&deg; per hour, or 4 minutes per 1&deg;). If sunrise occurs at 5:00 AM IST in Kibithu (97&deg;25' E), at what local solar time does it occur near Dwarka (68&deg;7' E)?</p>
+          <p><strong>Model Answer:</strong> Longitudinal difference = <span class="note-formula">97&deg;25' &minus; 68&deg;7' &approx; 29.3&deg;</span>. Time lag = <span class="note-formula">29.3 &times; 4 min &approx; 117 minutes</span> (~2 hours). Thus Dwarka sees sunrise around <strong>7:00 AM IST</strong> even though both states set their watches to the single 82&deg;30' E Standard Meridian!</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Why Does Kanyakumari Have Equal Day-Night While Kashmir Doesn't?</span>
+          <p><strong>Question:</strong> Account for the sharp difference in day-night duration variation between Kanyakumari (8&deg;N) and Ladakh (37&deg;N).</p>
+          <p><strong>Model Answer:</strong> Kanyakumari lies close to the Equator, where solar day length stays nearly 12 hours year-round (~45 min annual variation). Ladakh lies far into the subtropics, experiencing up to ~5 hours difference between summer and winter day lengths.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Subcontinent Identity</span>
+          <p>Protected in the north by the Himalayas, Hindukush, and Sulaiman ranges and flanked by seas on three sides, the <strong>Indian Subcontinent</strong> (India, Pakistan, Nepal, Bhutan, Bangladesh) evolved a distinct climatic and cultural entity.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>8 States on Tropic of Cancer (23&deg;30' N):</strong> Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram!</li>
+            <li><strong>India's 7 Land Neighbours:</strong> Pakistan, Afghanistan, China, Nepal, Bhutan, Myanmar, Bangladesh (Sri Lanka &amp; Maldives are maritime neighbours).</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "India Location — Coordinates, IST & 8 Tropic States Sheet",
+          description: "Rapid facts on India's lat/long extremes, 82 deg 30' E states, and border lengths.",
+          htmlContent: `
+            <h2>High-Yield Map Facts</h2>
+            <ul>
+              <li><strong>IST (82&deg;30' E) Passes Through 5 States:</strong> Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha, Andhra Pradesh.</li>
+              <li><strong>Longest Land Border:</strong> Bangladesh (4,096.7 km) &gt; China (3,488 km) &gt; Pakistan (3,323 km) &gt; Nepal (1,751 km) &gt; Myanmar (1,643 km) &gt; Bhutan (699 km) &gt; Afghanistan (106 km).</li>
+              <li><strong>Suez Canal Advantage (1869):</strong> Cut India–Europe sea route by ~7,000 km!</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which longitude has been selected as the Standard Meridian of India (IST = GMT + 5:30 hours)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "68 deg 7' E" },
+            { id: "b", text: "77 deg 30' E" },
+            { id: "c", text: "82 deg 30' E" },
+            { id: "d", text: "97 deg 25' E" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "82 deg 30' E (multiple of 7 deg 30') passes near Mirzapur (UP) and corresponds to 5 hours 30 minutes ahead of GMT.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is India's North-South extent (3,214 km) noticeably longer than its East-West extent (2,933 km) despite both spanning nearly 30 degrees?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Latitudes converge near the Equator" },
+            { id: "b", text: "Longitudes (meridians) converge toward the Poles, shrinking East-West spacing away from the Equator" },
+            { id: "c", text: "India lies entirely in the Southern Hemisphere" },
+            { id: "d", text: "Standard time reduces longitudinal distance" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Distance between parallel latitudes remains ~111 km everywhere, whereas distance between meridians decreases poleward.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL Indian states through which the Tropic of Cancer (23 deg 30' N) passes:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Gujarat and Madhya Pradesh" },
+            { id: "b", text: "Jharkhand and West Bengal" },
+            { id: "c", text: "Tripura and Mizoram" },
+            { id: "d", text: "Odisha and Maharashtra" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "The Tropic of Cancer passes through 8 states: GJ, RJ, MP, CG, JH, WB, TR, MZ — it does NOT pass through Odisha or Maharashtra.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Sri Lanka is separated from India by a narrow sea channel formed by the Palk Strait and the Gulf of Mannar.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. The Palk Strait and Gulf of Mannar separate Tamil Nadu from Sri Lanka.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Structure and Physiography",
+      description:
+        "Book 2, Ch. 17 — Peninsular Block, Himalayas & Indo-Ganga Plain; six physiographic divisions including Bhabar/Tarai/Khadar, Western vs Eastern Ghats, Coastal Plains & Islands.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Geological Backbone of India</h2>
+        <p>India's relief reflects a dramatic 3-billion-year clash between the ancient, rigid <strong>Peninsular Block</strong> (part of Gondwanaland) drifting northward and the Eurasian Plate—crumpling Tethys sea sediments into the towering young <strong>Himalayas</strong> while filling the foredeep trough with deep fertile river alluvium to form the <strong>Northern Plains</strong>.</p>
+        <ul>
+          <li>Contrast the three geological structures: <strong>Peninsular Block, Himalayas, Indo-Ganga-Brahmaputra Plain</strong>.</li>
+          <li>Master all six physiographic divisions and regional Himalayan subdivisions (Kashmir <em>Karewas</em>, <em>Duns</em>, <em>Purvachal</em>).</li>
+          <li>Differentiate <strong>Bhabar, Tarai, Bhangar, Khadar</strong> and <strong>Western vs Eastern Coastal Plains</strong>.</li>
+        </ul>
+
+        <h2>2. Six Physiographic Divisions &amp; Key Belts</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Division / Belt</th>
+              <th>Key Sub-Units &amp; Peaks</th>
+              <th>Distinctive Physical Features</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Northern &amp; NE Mountains</strong></td>
+              <td>Great Himalayas (<em>Himadri</em>), Lesser (<em>Himachal</em>), Outer (<em>Shiwalik</em>); <em>Purvachal</em> (Patkai, Naga, Mizo)</td>
+              <td>Young fold mountains with syntaxial bends; Kashmir <strong>Karewas</strong> (glacial deposits ideal for <em>Zafran</em> saffron); longitudinal valleys called <strong>Duns</strong> (Dehra Dun)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Northern Plains</strong></td>
+              <td><strong>Bhabar &rarr; Tarai &rarr; Alluvial Plains</strong> (Bhangar &amp; Khadar)</td>
+              <td><strong>Bhabar:</strong> 8–10 km pebble belt where streams vanish; <strong>Tarai:</strong> marshy re-emergence; <strong>Bhangar:</strong> old alluvium (kankar); <strong>Khadar:</strong> fertile flood-renewed silt</td>
+            </tr>
+            <tr>
+              <td><strong>3. Peninsular Plateau</strong></td>
+              <td>Deccan Plateau (<em>Anaimudi</em> 2,695 m), Central Highlands, Meghalaya Plateau</td>
+              <td>Oldest Precambrian block; Western Ghats (higher, continuous) vs Eastern Ghats (dissected, lower); <strong>Malda Fault</strong> separates Meghalaya plateau</td>
+            </tr>
+            <tr>
+              <td><strong>4. Indian Desert (Thar)</strong></td>
+              <td><em>Marusthali</em> (NW of Aravallis)</td>
+              <td>Mesozoic marine fossils (Wood Fossil Park, Akal); <em>barchans</em>, mushroom rocks, ephemeral <strong>Luni</strong> river, <em>playa</em> lakes (Sambhar)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Coastal Plains</strong></td>
+              <td>West: Konkan, Kannad, Malabar; East: N. Circars, Coromandel</td>
+              <td>West coast is <strong>submerged &amp; narrow</strong> (natural harbours, Kerala <em>Kayals</em>); East coast is <strong>emergent &amp; wide</strong> (large deltas)</td>
+            </tr>
+            <tr>
+              <td><strong>6. Islands</strong></td>
+              <td>Andaman &amp; Nicobar (572 islands); Lakshadweep (coral)</td>
+              <td><strong>10&deg; Channel</strong> splits Andaman &amp; Nicobar; <strong>Barren Island</strong> is India's only active volcano</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Does the West Coast Have Natural Ports While the East Coast Has Deltas?</span>
+          <p>The Western Coastal Plain is a <strong>submerged</strong> narrow belt—steep continental drop allows deep-water natural ports like Mumbai, Marmagao, and Kochi, and short swift streams form estuaries rather than deltas. Conversely, the broader <strong>emergent</strong> Eastern Coastal Plain gently slopes under shallow sea, allowing slow Mahanadi, Godavari, Krishna, and Kaveri rivers to deposit vast fertile deltas.</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — How Did the Meghalaya Plateau Separate from the Main Peninsula?</span>
+          <p><strong>Question:</strong> Why are the Garo, Khasi, and Jaintia Hills structurally part of the Peninsular Block despite lying in Northeast India?</p>
+          <p><strong>Model Answer:</strong> Originally continuous with the Chotanagpur Plateau, during the Himalayan collision a massive down-faulted trough (<strong>Malda / Garo–Rajmahal Gap</strong>) formed and was later buried by Ganga–Brahmaputra alluvium, leaving the ancient coal-rich Meghalaya plateau standing as an eastward outlier.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Western Ghats vs Eastern Ghats</span>
+          <p><strong>Question:</strong> Give three contrasting features of the Western and Eastern Ghats.</p>
+          <p><strong>Model Answer:</strong> (1) <em>Elevation:</em> Western Ghats average 900–1,600 m (highest peak <strong>Anaimudi</strong>, 2,695 m) vs Eastern Ghats ~600 m (Mahendragiri, 1,501 m); (2) <em>Continuity:</em> Western Ghats form a continuous wall crossed only via passes (Thal, Bhor, Pal Ghats), while Eastern Ghats are broken by east-flowing rivers; (3) <em>Meeting Point:</em> Both converge at the <strong>Nilgiri Hills</strong>.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Special Regional Features to Remember</span>
+          <p><strong>Kayals (Backwaters)</strong> in Kerala (famous for Nehru Trophy boat race at Punnamada), <strong>Bugyals</strong> (high-altitude summer pastures in Uttarakhand Himalayas), and <strong>Loktak Lake</strong> (freshwater lake in Manipur surrounded by hills).</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Bhabar vs Khadar Trap:</strong> Streams <em>disappear</em> underground in porous rocky <strong>Bhabar</strong> along Shiwalik foothills and re-emerge in swampy <strong>Tarai</strong>; <strong>Khadar</strong> is the newest, most fertile flood-plain silt.</li>
+            <li><strong>9&deg; vs 10&deg; Channels:</strong> <strong>10&deg; Channel</strong> separates Andaman from Nicobar; <strong>9&deg; Channel</strong> separates Minicoy from main Lakshadweep; <strong>8&deg; Channel</strong> separates Minicoy from Maldives.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Indian Physiography — Peaks, Passes, Belts & Channels Matrix",
+          description: "Quick summary of Anaimudi, Karewas, Bhabar-Tarai-Bhangar-Khadar, and Island channels.",
+          htmlContent: `
+            <h2>High-Yield Physiography Sheet</h2>
+            <ul>
+              <li><strong>Northern Plains Order (N to S):</strong> Shiwaliks &rarr; Bhabar (pebbles) &rarr; Tarai (marsh) &rarr; Bhangar (old) &rarr; Khadar (new).</li>
+              <li><strong>Peninsular Highest Peak:</strong> Anaimudi (2,695 m, Anaimalai Hills) &gt; Dodabetta (2,637 m, Nilgiris).</li>
+              <li><strong>Aravalli Highest Peak:</strong> Guru Shikhar (1,722 m, Mount Abu).</li>
+              <li><strong>Island Channels:</strong> 10&deg; (Andaman–Nicobar), 9&deg; (Lakshadweep–Minicoy), 8&deg; (Minicoy–Maldives).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which narrow, porous pebble-and-boulder belt runs along the Shiwalik foothills where Himalayan mountain streams abruptly disappear underground?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tarai" },
+            { id: "b", text: "Bhabar" },
+            { id: "c", text: "Khadar" },
+            { id: "d", text: "Bhangar" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Mountain rivers deposit coarse boulders in the 8–10 km wide Bhabar belt, sinking beneath the pebbles before re-emerging in the Tarai marsh.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which sea channel separates the Andaman group of islands from the Nicobar group of islands?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Eight Degree Channel" },
+            { id: "b", text: "Nine Degree Channel" },
+            { id: "c", text: "Ten Degree Channel" },
+            { id: "d", text: "Duncan Passage" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "The Ten Degree Channel (10 deg N latitude) separates Little Andaman from Car Nicobar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL statements that accurately describe India's Peninsular Plateau and Coastal Plains:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Karewas are thick Kashmir lacustrine deposits renowned for saffron (Zafran) cultivation" },
+            { id: "b", text: "The Western Coastal Plain is submerged and narrow, offering natural harbour sites" },
+            { id: "c", text: "The Meghalaya Plateau is structurally an eastward extension of the Peninsular Block separated by the Malda Fault" },
+            { id: "d", text: "The Eastern Ghats are higher and more continuous than the Western Ghats" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "The Western Ghats are significantly higher and more continuous than the heavily dissected Eastern Ghats.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Barren Island in the Andaman and Nicobar group is India's only active volcano.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Barren Island in the Andaman Sea is India's sole active volcano.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Drainage System",
+      description:
+        "Book 2, Ch. 18 — Drainage patterns, Himalayan (Indus, Ganga, Brahmaputra) vs Peninsular rivers (Godavari, Krishna, Kaveri, Narmada, Tapi), and river regimes.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Drainage Patterns</h2>
+        <p>India's river network splits sharply along the <strong>Indian Water Divide</strong> (Delhi Ridge &rarr; Aravallis &rarr; Sahyadris): roughly 77% of drainage discharges into the Bay of Bengal and 23% into the Arabian Sea. Rivers shape valleys according to rock slope and structure—forming <strong>Dendritic</strong> (tree-like, Northern Plains), <strong>Radial</strong> (outward from a dome, e.g., Amarkantak), <strong>Trellis</strong>, and <strong>Centripetal</strong> (inward into a lake) patterns.</p>
+        <ul>
+          <li>Compare youthful, perennial, antecedent <strong>Himalayan Rivers</strong> with mature, seasonal <strong>Peninsular Rivers</strong>.</li>
+          <li>Trace the tributaries and origins of the <strong>Indus, Ganga, and Brahmaputra</strong> systems.</li>
+          <li>Distinguish east-flowing deltaic Peninsular rivers from west-flowing rift-valley rivers (<strong>Narmada &amp; Tapi</strong>).</li>
+        </ul>
+
+        <h2>2. Himalayan vs Peninsular Rivers &amp; Major Basins</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Himalayan River Systems</th>
+              <th>Peninsular River Systems</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nature &amp; Water Source</strong></td>
+              <td><strong>Perennial</strong> — fed by both melting glaciers and monsoon rain</td>
+              <td><strong>Seasonal</strong> — dependent on monsoon rain (exception: Kaveri)</td>
+            </tr>
+            <tr>
+              <td><strong>Evolutionary Stage</strong></td>
+              <td>Youthful; cut deep V-gorges (<strong>Antecedent</strong>: Indus, Sutlej, Brahmaputra), shifting meanders</td>
+              <td>Mature/Old; broad shallow graded valleys with fixed courses (<em>Consequent</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>Indus System</strong></td>
+              <td>Origin: Bokhar Chu (Tibet); 5 Punjab tributaries: <strong>Jhelum, Chenab (largest), Ravi, Beas, Sutlej</strong></td>
+              <td>Indus Waters Treaty (1960): India gets 20% of total water (Ravi, Beas, Sutlej)</td>
+            </tr>
+            <tr>
+              <td><strong>Ganga &amp; Brahmaputra</strong></td>
+              <td>Bhagirathi + Alaknanda meet at <strong>Devprayag</strong>; Yamuna, Son, Ghaghara, Gandak, Kosi; Brahmaputra (<em>Tsangpo</em>) turns at Namcha Barwa</td>
+              <td><strong>East-flowing:</strong> Mahanadi, <strong>Godavari</strong> (<em>Dakshin Ganga</em>, 1,465 km), Krishna, Kaveri</td>
+            </tr>
+            <tr>
+              <td><strong>West-Flowing Rift Rivers</strong></td>
+              <td>&mdash;</td>
+              <td><strong>Narmada</strong> (Amarkantak, Marble Rocks) &amp; <strong>Tapi</strong> (Multai) flow through faulted rift troughs into estuaries</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Does Kaveri Stay Nearly Perennial Unlike Godavari or Krishna?</span>
+          <p>The <strong>Kaveri</strong> receives rainfall during <em>two</em> separate monsoon seasons: its upper catchment (Karnataka) receives <strong>South-West Monsoon</strong> rains (June–September), while its lower catchment (Tamil Nadu) receives <strong>North-East Retreating Monsoon</strong> rains (October–December)—giving Kaveri a remarkably steady year-round flow!</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Do Narmada and Tapi Flow Westward Without Forming Deltas?</span>
+          <p><strong>Question:</strong> Almost all major Peninsular rivers flow eastward to the Bay of Bengal. Account for the westward flow and estuaries of Narmada and Tapi.</p>
+          <p><strong>Model Answer:</strong> When the northern Peninsular flank buckled during Himalayan uplift, steep east–west fault troughs (<strong>rift valleys</strong> between Vindhyas, Satpuras, and Ajanta hills) tilted Narmada and Tapi westward. Flowing rapidly over hard igneous/metamorphic rocks with narrow coastal plains, they carry little silt and plunge straight into tidal <strong>estuaries</strong> in the Gulf of Khambhat.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — The Panch Prayag &amp; Origin of Ganga</span>
+          <p><strong>Question:</strong> Trace the headstreams forming the Ganga up to Devprayag.</p>
+          <p><strong>Model Answer:</strong> <strong>Bhagirathi</strong> (from Gangotri glacier at Gaumukh) meets <strong>Alaknanda</strong> (from Satopanth glacier above Badrinath) at <strong>Devprayag</strong> to become the Ganga. Along Alaknanda's descent lie four earlier confluences: Vishnuprayag (Dhauliganga), Nandaprayag (Nandakini), Karnaprayag (Pindar), and Rudraprayag (Mandakini).</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Memory Trick — Panch Prayag North to South</span>
+          <p><strong>V</strong>ishnu &rarr; <strong>N</strong>anda &rarr; <strong>K</strong>arna &rarr; <strong>R</strong>udra &rarr; <strong>D</strong>ev (<strong>V</strong>ery <strong>N</strong>ice <strong>K</strong>nowledge <strong>R</strong>eally <strong>D</strong>elights!): Devprayag is the final junction where Ganga gets its name!</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Sorrow of Bihar vs Sorrow of Bengal:</strong> Heavy sediment shifts give the <strong>Kosi</strong> the title "Sorrow of Bihar"; historically flood-prone <strong>Damodar</strong> was "Sorrow of Bengal".</li>
+            <li><strong>Mahi River Fact:</strong> Originating in Madhya Pradesh, the west-flowing <strong>Mahi</strong> is the only Indian river that crosses the Tropic of Cancer <em>twice</em>!</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Indian Rivers, Origins & Tributaries — Exam Matrix",
+          description: "Quick summary of Panch Prayag, Indus tributaries, Godavari/Krishna/Kaveri, and Narmada/Tapi.",
+          htmlContent: `
+            <h2>River Quick Facts</h2>
+            <ul>
+              <li><strong>Longest Peninsular River:</strong> Godavari (1,465 km; tributaries Penganga, Indravati, Pranhita, Manjra).</li>
+              <li><strong>Radial Drainage Example:</strong> Amarkantak Plateau radiates Narmada (west) and Son (north-east).</li>
+              <li><strong>Largest Inland Ephemeral River:</strong> Luni (west of Aravallis, vanishes in Rann of Kachchh).</li>
+              <li><strong>Brahmaputra Names:</strong> Tsangpo (Tibet) &rarr; Dihang/Siang (Arunachal) &rarr; Brahmaputra (Assam) &rarr; Jamuna (Bangladesh).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "At which confluence do the Bhagirathi and Alaknanda rivers merge to formally take the name 'Ganga'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rudraprayag" },
+            { id: "b", text: "Karnaprayag" },
+            { id: "c", text: "Devprayag" },
+            { id: "d", text: "Vishnuprayag" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Bhagirathi (from Gangotri) and Alaknanda (from Satopanth) unite at Devprayag to form the Ganga.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Peninsular river experiences a nearly year-round flow because its upper basin receives SW Monsoon rain and its lower basin receives NE Monsoon rain?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Narmada" },
+            { id: "b", text: "Kaveri" },
+            { id: "c", text: "Mahanadi" },
+            { id: "d", text: "Tapi" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Kaveri's upper Karnataka basin gets summer SW Monsoon rain while its lower Tamil Nadu basin gets winter NE Monsoon rain.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL west-flowing Peninsular rivers that drain into the Arabian Sea without forming large deltas:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Narmada" },
+            { id: "b", text: "Tapi" },
+            { id: "c", text: "Mahi" },
+            { id: "d", text: "Godavari" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Narmada, Tapi, and Mahi flow west into the Gulf of Khambhat (Arabian Sea); Godavari flows east into the Bay of Bengal forming a massive delta.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The Indus, Sutlej, and Brahmaputra are 'antecedent rivers' that maintained their paths by cutting deep gorges as the Himalayas rose.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. These trans-Himalayan rivers existed before Himalayan uplift and incised deep antecedent gorges across the rising ranges.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "Climate",
+      description:
+        "Book 2, Ch. 19 — India's Monsoon mechanism (ITCZ shift, Tibetan heating, Jet Streams, El Nino & IOD), four seasons, rainfall distribution, and Koeppen Indian regions.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Unity in India's Monsoon Climate</h2>
+        <p>Although India spans 29&deg; of latitude from equatorial islands to snowy Ladakh, the towering <strong>Himalayas</strong> trap warm tropical air inside the subcontinent and block frigid Siberian winds—giving India a unified <strong>Tropical Monsoon climate</strong> marked by dramatic seasonal wind reversal and sharp regional contrasts (over 1,000 cm rain in Mawsynram vs &lt;12 cm in Jaisalmer/Leh).</p>
+        <ul>
+          <li>Explain modern monsoon drivers: <strong>ITCZ northward shift</strong>, <strong>Jet Streams</strong>, <strong>El Ni&ntilde;o (ENSO)</strong>, and <strong>Indian Ocean Dipole</strong>.</li>
+          <li>Track India's four seasons: Cold Weather, Hot Weather, SW Monsoon, and Retreating Monsoon.</li>
+          <li>Locate India's rainfall zones and <strong>Koeppen climate types</strong> (especially <strong>As</strong> in Tamil Nadu).</li>
+        </ul>
+
+        <h2>2. Monsoon Mechanism &amp; Four Seasons of India</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Season / Mechanism</th>
+              <th>Months / Driver</th>
+              <th>Characteristic Weather &amp; Regional Rain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Cold Weather</strong></td>
+              <td>Dec – Feb</td>
+              <td>Clear skies, NE trade winds; <strong>Western Disturbances</strong> from Mediterranean bring winter rain/snow to Punjab, Haryana &amp; Himachal (vital for <em>Rabi</em> wheat)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Hot Weather</strong></td>
+              <td>Mar – May</td>
+              <td>ITCZ marches north; dry hot <strong>Loo</strong> over plains; pre-monsoon storms: <strong>Kalbaisakhi</strong> (Bengal/Assam), <strong>Mango Showers</strong> (Kerala/Karnataka), <strong>Blossom Showers</strong> (coffee)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Advancing SW Monsoon</strong></td>
+              <td>Jun – Sep</td>
+              <td>Monsoon <em>Burst</em> hits Kerala (~1 June); splits into <strong>Arabian Sea</strong> (Western Ghats) &amp; <strong>Bay of Bengal</strong> (NE hills/Ganga plain) branches; <em>Breaks</em> occur when monsoon trough shifts to foothills</td>
+            </tr>
+            <tr>
+              <td><strong>4. Retreating Monsoon</strong></td>
+              <td>Oct – Nov</td>
+              <td>High temp + moist soil cause oppressive <strong>October Heat</strong>; <strong>NE Monsoon</strong> picks moisture over Bay of Bengal to drench <strong>Coromandel Coast (Tamil Nadu)</strong>; severe Bay cyclones</td>
+            </tr>
+            <tr>
+              <td><strong>Jet Streams &amp; ENSO</strong></td>
+              <td>Upper-air &amp; ocean controls</td>
+              <td>Withdrawal of <strong>Subtropical Westerly Jet</strong> north of Himalayas + onset of <strong>Tropical Easterly Jet (14&deg;N)</strong> triggers burst; <strong>El Ni&ntilde;o</strong> weakens Indian monsoon</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Does Tamil Nadu Stay Dry in Summer (SW Monsoon) Yet Wet in Winter?</span>
+          <p>During June–September, Tamil Nadu lies parallel to the Bay of Bengal monsoon branch and sits inside the <strong>rain-shadow of the Western Ghats</strong> against the Arabian Sea branch. In October–December, retreating winds sweep across the warm Bay of Bengal as the <strong>North-East Monsoon</strong>, striking the Coromandel Coast to supply Tamil Nadu's peak rainfall (Koeppen <strong>As</strong>)!</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — El Ni&ntilde;o (ENSO) &amp; Monsoon Failure</span>
+          <p><strong>Question:</strong> Explain how an El Ni&ntilde;o event in the distant Pacific Ocean can trigger drought across India.</p>
+          <p><strong>Model Answer:</strong> Normally, cold upwelling off Peru creates high pressure in the east Pacific and low pressure over Indonesia/Indian Ocean. During <strong>El Ni&ntilde;o</strong> (warm equatorial current replacing cold Peru water every 2–7 years), pressure reverses (Southern Oscillation), weakening the Mascarene High and cross-equatorial trade winds—delaying monsoon onset and reducing Indian rainfall.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Why Does Rainfall Decrease Westward Across the Ganga Plain?</span>
+          <p><strong>Question:</strong> Explain why Kolkata receives ~119 cm rain, Patna ~105 cm, Allahabad ~76 cm, and Delhi ~56 cm during the SW Monsoon.</p>
+          <p><strong>Model Answer:</strong> Deflected westward along the Himalayan foothills by the Arakan Yoma hills and Ganga low-pressure trough, the <strong>Bay of Bengal branch</strong> steadily sheds its moisture from east to west—growing progressively drier by the time it reaches Delhi and Rajasthan.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Koeppen Codes Across India</span>
+          <p><strong>Amw:</strong> West Coast south of Goa; <strong>As:</strong> Coromandel Coast (dry summer); <strong>Aw:</strong> Most Peninsular Plateau; <strong>BWhw:</strong> Extreme West Rajasthan; <strong>Cwg:</strong> Vast Ganga Plain; <strong>Dfc:</strong> Arunachal; <strong>E:</strong> Himalayas.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Why Thar Is a Desert Despite Aravallis:</strong> The Aravalli Range runs <em>parallel</em> to the Arabian Sea SW Monsoon winds, failing to obstruct and lift them for orographic rain!</li>
+            <li><strong>ITCZ = Monsoon Trough:</strong> By July, the Inter-Tropical Convergence Zone shifts to <span class="note-formula">20&deg;–25&deg;N</span> over the Indo-Gangetic Plain, pulling SE Trade Winds across the Equator (deflected right by Coriolis into SW Monsoon!).</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Indian Monsoon & Pre-Monsoon Showers — Quick Cheat Sheet",
+          description: "High-yield summary of Western Disturbances, Jet Streams, Local Storms, and Koeppen Indian codes.",
+          htmlContent: `
+            <h2>Monsoon Rapid Sheet</h2>
+            <ul>
+              <li><strong>Local Storms:</strong> Loo (hot dry NW wind), Kalbaisakhi / Bardoli Chheerha (Bengal/Assam tea-rice-jute storms), Mango Showers (Kerala/Karnataka), Blossom Showers (Kerala coffee).</li>
+              <li><strong>Two Monsoon Branches Meet:</strong> Around Punjab–Haryana plains.</li>
+              <li><strong>Rainfall &gt; 200 cm:</strong> Western Coast, Western Ghats, Sub-Himalayan NE India (Mawsynram &amp; Cherrapunji in Khasi Hills).</li>
+              <li><strong>Rainfall &lt; 50 cm:</strong> Western Rajasthan, Kuchchh, Ladakh cold desert, Deccan Leeward interior.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which upper-air or synoptic feature brings valuable winter rainfall to North-West India (benefiting Rabi wheat crops) during January–February?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tropical Easterly Jet Stream" },
+            { id: "b", text: "Western Cyclonic Disturbances originating over the Mediterranean Sea" },
+            { id: "c", text: "Arabian Sea Monsoon Branch" },
+            { id: "d", text: "El Nino warm ocean current" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Temperate cyclones originating over the Mediterranean are carried eastward into NW India by the Subtropical Westerly Jet Stream.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why does the Aravalli Range fail to bring heavy monsoon rainfall to Western Rajasthan?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Its peaks exceed 8,000 m and block all clouds" },
+            { id: "b", text: "Its orientation lies almost parallel to the Arabian Sea SW Monsoon winds" },
+            { id: "c", text: "It lies south of the Equator" },
+            { id: "d", text: "It generates cold ocean currents" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Running SW–NE parallel to the Arabian Sea monsoon winds, the Aravallis offer no barrier to force orographic uplift.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding India's seasons and rainfall distribution:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Tamil Nadu receives its maximum rainfall from the retreating North-East Monsoon in Oct–Nov" },
+            { id: "b", text: "During July, the ITCZ shifts northward over the Ganga Plain (20 deg–25 deg N)" },
+            { id: "c", text: "Kalbaisakhi storms benefit tea, jute, and rice cultivation in Assam and West Bengal" },
+            { id: "d", text: "Monsoon rainfall increases steadily from Kolkata westward toward Jaisalmer" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Bay of Bengal monsoon rainfall decreases (not increases) from Kolkata westward across the Ganga Plain.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under Koeppen's classification for India, 'As' (Monsoon with dry summer) represents the Coromandel Coast of Tamil Nadu.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Tamil Nadu's Coromandel coast stays dry during the summer SW monsoon and receives rain in Oct–Dec.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "Natural Vegetation",
+      description:
+        "Book 2, Ch. 20 — Five Indian forest biomes (Tropical Evergreen, Deciduous, Thorn, Montane/Sholas, Mangroves), Forest Policy, Social Forestry, and Biosphere Reserves.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; India's Floral Diversity</h2>
+        <p>Blessed with varied climates, soils, and altitudes from coral coastlines to alpine snowlines, India hosts five distinct natural vegetation formations. Beyond supplying timber, fuel, and medicinal herbs, forests safeguard watersheds, anchor soils, and shelter flagship species such as the Bengal tiger, Asiatic lion, and one-horned rhino.</p>
+        <ul>
+          <li>Classify India's five forest types by <strong>annual rainfall</strong>, <strong>altitude</strong>, and characteristic tree species.</li>
+          <li>Contrast <strong>Moist vs Dry Deciduous</strong> (Monsoon) forests—India's most widespread forest biome.</li>
+          <li>Evaluate <strong>Forest Conservation Policy (1988)</strong>, <strong>Social Forestry</strong>, and India's <strong>Biosphere Reserves</strong>.</li>
+        </ul>
+
+        <h2>2. Five Major Forest Biomes of India</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Forest Type</th>
+              <th>Rainfall / Habitat</th>
+              <th>Signature Species &amp; Regions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tropical Evergreen &amp; Semi-Evergreen</strong></td>
+              <td><strong>&gt; 200 cm</strong> rain; warm &gt; 22&deg;C</td>
+              <td>Western Ghats, NE Hills, Andaman &amp; Nicobar; <strong>Rosewood, Mahogany, Ebony, Aini</strong>; multi-layered, no fixed leaf-shedding season</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tropical Deciduous (Monsoon)</strong></td>
+              <td><strong>Moist (100–200 cm)</strong> &amp; <strong>Dry (70–100 cm)</strong></td>
+              <td>Most widespread in India! Moist: <strong>Teak, Sal, Shisham, Sandalwood, Mahua</strong>; Dry: <strong>Tendu, Palas, Khair, Axlewood</strong> (shed leaves 6–8 weeks in dry summer)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tropical Thorn</strong></td>
+              <td><strong>&lt; 50 cm</strong> rain</td>
+              <td>Semi-arid Punjab, Haryana, Rajasthan, Deccan; <strong>Babool, Ber, Khejri, Neem, Wild Date Palm</strong>, tussocky grass</td>
+            </tr>
+            <tr>
+              <td><strong>4. Montane Forests</strong></td>
+              <td>Altitude zonation (N &amp; S India)</td>
+              <td>Himalayas: Deciduous &rarr; Oak/Chestnut (1,000–2,000 m) &rarr; <strong>Pine, Deodar, Silver Fir, Spruce</strong> (1,500–3,000 m) &rarr; Birch/Juniper; South India: <strong>Sholas</strong> (Nilgiris, Anaimalai)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Littoral &amp; Swamp (Mangroves)</strong></td>
+              <td>Tidal deltas &amp; salt marshes</td>
+              <td><strong>Sundarbans</strong> (<em>Sundari</em> trees), Mahanadi, Godavari, Krishna deltas, Andaman; India holds ~7% of world's mangroves</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">National Forest Policy (1952, Revised 1988) &amp; Social Forestry</span>
+          <p>India's Forest Policy targets bringing <strong>33% of total geographical area</strong> under forest cover (60% in hills, 25% in plains). To ease pressure on natural forests, the National Commission on Agriculture (1976) launched <strong>Social Forestry</strong> in three arms: <strong>Urban Forestry</strong> (parks/green belts), <strong>Rural Forestry</strong> (agro-forestry + community woodlots), and <strong>Farm Forestry</strong> (farmers planting trees on field bunds).</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Do Tropical Deciduous Trees Shed Leaves in Early Summer?</span>
+          <p><strong>Question:</strong> Account for the leafless appearance of Teak and Sal forests during March–May.</p>
+          <p><strong>Model Answer:</strong> Tropical Deciduous trees adapt to the sharp 4-to-6 month dry season preceding the monsoon by shedding leaves in spring/early summer to halt <strong>transpiration water loss</strong> while soil moisture dips—sprouting fresh green foliage immediately with pre-monsoon/monsoon rains.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — Northern vs Southern Montane Forests</span>
+          <p><strong>Question:</strong> How do Himalayan Montane forests differ from Peninsular Shola forests?</p>
+          <p><strong>Model Answer:</strong> The Himalayas span tropical foothills to permanent snowfields (&gt;4,000 m), exhibiting complete vertical belts from Sal to temperate conifers (Deodar, Chir Pine) and alpine tundra. The Nilgiris, Anaimalai, and Palani hills (~1,500–2,600 m) sit close to the Equator and lack a snowline—hosting stunted subtropical-temperate evergreen pockets called <strong>Sholas</strong> nestled within rolling grasslands (with Magnolia, Laurel, Cinchona).</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Biosphere Reserves &amp; Project Tiger</span>
+          <p>India has <strong>18 Biosphere Reserves</strong> (e.g., <strong>Nilgiri</strong> — first in 1986, Nanda Devi, Sundarbans, Gulf of Mannar). <strong>Project Tiger (1973)</strong> and <strong>Project Elephant (1992)</strong> protect umbrella flagship habitats.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Most Extensive Forest Type:</strong> <strong>Tropical Deciduous (Monsoon) Forests</strong> occupy the largest forest share in India—NOT Tropical Evergreen!</li>
+            <li><strong>Deodar Wood Value:</strong> Endemic to the Western Himalayas, <em>Deodar</em> yields highly durable timber prized for railway sleepers and construction.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Indian Forests, Trees & Biosphere Reserves — Rapid Matrix",
+          description: "Quick match-the-following sheet for tree species, rainfall thresholds, and biosphere reserves.",
+          htmlContent: `
+            <h2>Match-the-Following Tree Guide</h2>
+            <ul>
+              <li><strong>Evergreen (&gt;200 cm):</strong> Rosewood, Mahogany, Ebony, White Cedar, Hollock.</li>
+              <li><strong>Moist Deciduous (100–200 cm):</strong> Teak, Sal, Shisham, Hurra, Mahua, Amla, Semul, Kusum, Sandalwood.</li>
+              <li><strong>Dry Deciduous (70–100 cm):</strong> Tendu (bidi leaves), Palas, Amaltas, Bel, Khair, Axlewood.</li>
+              <li><strong>Thorn (&lt;50 cm):</strong> Babool, Ber, Khair, Neem, Khejri, Palas.</li>
+              <li><strong>Himalayan Conifers:</strong> Chir Pine, Deodar, Blue Pine, Spruce, Silver Fir; Alpine: Silver Fir, Junipers, Pines, Birch.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which natural vegetation type covers the largest geographical forest area in India?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tropical Evergreen Forests" },
+            { id: "b", text: "Tropical Deciduous (Monsoon) Forests" },
+            { id: "c", text: "Littoral and Mangrove Forests" },
+            { id: "d", text: "Alpine Tundra" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Tropical Deciduous forests (70–200 cm rainfall zone) are the most widespread forests across India.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which was the first Biosphere Reserve established in India (1986), spanning parts of Tamil Nadu, Kerala, and Karnataka?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sundarbans Biosphere Reserve" },
+            { id: "b", text: "Nilgiri Biosphere Reserve" },
+            { id: "c", text: "Nanda Devi Biosphere Reserve" },
+            { id: "d", text: "Manas Biosphere Reserve" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Nilgiri Biosphere Reserve was established in September 1986 as India's first biosphere reserve.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL tree species characteristic of Tropical Evergreen Forests (>200 cm rainfall) in India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Rosewood" },
+            { id: "b", text: "Mahogany" },
+            { id: "c", text: "Ebony" },
+            { id: "d", text: "Babool and Khejri" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Rosewood, Mahogany, and Ebony thrive in wet evergreen forests; Babool and Khejri are xerophytic thorn-forest species.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The temperate evergreen montane forests tucked in the high valleys of the Nilgiris, Anaimalai, and Palani hills are locally known as 'Sholas'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Sholas are southern Indian montane temperate forest patches embedded within highland grasslands.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Natural Hazards and Disasters",
+      description:
+        "Book 2, Ch. 21 — Hazard vs Disaster, Seismic Zones of India (II–V), Tsunamis, Tropical Cyclones, Floods, Droughts, Landslides, and NDMA Disaster Management.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Hazard vs Disaster</h2>
+        <p>An extreme geophysical event (an earthquake beneath an empty desert) is a <strong>Natural Hazard</strong>; it becomes a <strong>Natural Disaster</strong> only when it strikes vulnerable human populations, causing widespread loss of life, livelihoods, and infrastructure. Positioned at a dynamic tectonic plate boundary with fierce monsoon rains and a 7,516 km coastline, India is highly disaster-prone—making proactive mitigation vital.</p>
+        <ul>
+          <li>Differentiate <strong>Hazards</strong> from <strong>Disasters</strong> and classify Atmospheric, Terrestrial, Aquatic, and Biological events.</li>
+          <li>Map India's <strong>Earthquake Zones (Zones II–V)</strong>, <strong>Cyclone-prone East Coast</strong>, <strong>Flood Plains</strong>, and <strong>Drought Regions</strong>.</li>
+          <li>Apply the three-stage <strong>Disaster Management Cycle</strong> and <strong>Yokohama Strategy (1994)</strong> principles.</li>
+        </ul>
+
+        <h2>2. Major Indian Disasters, Vulnerable Zones &amp; Mitigation</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Disaster</th>
+              <th>Primary Trigger / Mechanism</th>
+              <th>High-Risk Indian Regions &amp; Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Earthquakes</strong></td>
+              <td>Indian Plate subducting/colliding into Eurasian Plate (~5 cm/yr)</td>
+              <td><strong>Zone V (Very High):</strong> NE India, J&amp;K/Ladakh, HP, Uttarakhand, North Bihar, Kachchh, A&amp;N Islands; seismic-resistant retrofitting</td>
+            </tr>
+            <tr>
+              <td><strong>Tsunamis</strong></td>
+              <td>Submarine earthquakes / seabed faulting (e.g., Dec 2004 Sumatra M9.1)</td>
+              <td>East &amp; West Coasts + A&amp;N Islands; early warning buoys (INCOIS), coastal mangrove/casuarina shelterbelts</td>
+            </tr>
+            <tr>
+              <td><strong>Tropical Cyclones</strong></td>
+              <td>Warm sea (&gt;27&deg;C), Coriolis spin, low wind shear (May–Jun &amp; Oct–Nov)</td>
+              <td><strong>Bay of Bengal</strong> (Odisha, AP, TN, WB) far more cyclone-prone than Arabian Sea; storm shelters &amp; Doppler radar</td>
+            </tr>
+            <tr>
+              <td><strong>Floods &amp; Droughts</strong></td>
+              <td>Monsoon variability, river silting (Kosi, Brahmaputra) vs rainfall deficit</td>
+              <td>Floods: Assam, Bihar, UP, WB (embankments, afforestation); Droughts: Marusthali, Kuchchh, Deccan rain-shadow (drip irrigation, watershed storage)</td>
+            </tr>
+            <tr>
+              <td><strong>Landslides</strong></td>
+              <td>Steep slopes, weak Shiwalik rocks, cloudbursts, road-cutting</td>
+              <td>Himalayas, NE Hills, Western Ghats &amp; Nilgiris; terrace farming, retaining walls, banning construction on unstable slopes</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Four Types of Drought Recognised in India</span>
+          <p><strong>1. Meteorological Drought:</strong> Prolonged rainfall deficiency (&gt;25% below normal); <strong>2. Agricultural Drought:</strong> Soil moisture fails to support crops; <strong>3. Hydrological Drought:</strong> Rivers, lakes, and aquifers fall far below normal; <strong>4. Ecological Drought:</strong> Ecosystem productivity collapses from water stress.</p>
+        </div>
+
+        <h2>3. Solved Board Questions &amp; Conceptual Analysis</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 1 — Why Is the East Coast (Bay of Bengal) More Cyclone-Prone Than the West Coast?</span>
+          <p><strong>Question:</strong> Explain why nearly four times as many destructive cyclones strike India's eastern coast compared to its western coast.</p>
+          <p><strong>Model Answer:</strong> (1) Enclosed and shallow, the <strong>Bay of Bengal</strong> stays warmer than the Arabian Sea and receives warm freshwater inflow that traps surface heat; (2) Remnant low-pressure typhoons from the South China Sea often cross Myanmar/Thailand into the Bay and re-intensify; (3) Easterly trade steering winds push Bay storms directly westward onto the flat, densely populated Odisha–Andhra–Tamil Nadu deltas, amplifying storm surges.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Example 2 — How Do Deep-Ocean Tsunami Waves Turn Destructive Near Shore?</span>
+          <p><strong>Question:</strong> Why are tsunami waves barely noticeable to ships in deep water yet rise up to 15+ metres on coastal beaches?</p>
+          <p><strong>Model Answer:</strong> Wave speed depends on water depth (<span class="note-formula">v &approx; &radic;(g &middot; d)</span>). In deep ocean (4,000 m), a tsunami travels &gt;700 km/h with huge wavelength (&gt;100 km) and tiny height (&lt;1 m). Entering shallow coastal waters, bottom friction slows the front while trailing water piles up, compressing wavelength and towering into a destructive wall of water.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Yokohama Strategy (1994) &amp; NDMA</span>
+          <p>The <strong>Yokohama World Conference (1994)</strong> shifted global focus from mere post-disaster relief to <strong>prevention, mitigation, and preparedness</strong>—institutionalised in India through the Disaster Management Act (2005) and <strong>NDMA</strong>.</p>
+        </div>
+
+        <h2>4. Common Misconceptions &amp; Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Caution &amp; High-Yield Facts</span>
+          <ul>
+            <li><strong>Five BIS Seismic Zones Simplified to Four:</strong> Zone I merged into Zone II—India today uses Zones <strong>II (Low), III (Moderate), IV (High), and V (Very High)</strong>; most of the stable Deccan Shield lies in Zone II/III!</li>
+            <li><strong>Human Amplification of Floods &amp; Landslides:</strong> Deforestation, wetland encroachment, and unplanned hill-road blasting convert moderate rains into catastrophic floods and landslides.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Indian Disasters, Seismic Zones & Droughts — Quick Sheet",
+          description: "Summary of BIS Seismic Zones II–V, 4 Drought types, Tsunami physics, and Mitigation cycle.",
+          htmlContent: `
+            <h2>Disaster Management Quick Reference</h2>
+            <ul>
+              <li><strong>Three Stages of Management:</strong> Pre-disaster (Preparedness, Hazard Mapping, Early Warning) &rarr; During Disaster (Evacuation, Rescue, Relief) &rarr; Post-disaster (Rehabilitation, Resilient Reconstruction).</li>
+              <li><strong>Earthquake Zone V:</strong> Whole of NE India, J&amp;K/Ladakh, Himachal, Uttarakhand, Rann of Kachchh, North Bihar, A&amp;N Islands.</li>
+              <li><strong>Chronic Drought Belt (19% of India):</strong> Western Rajasthan (Marusthali), Kachchh, and Deccan rain-shadow districts (Rayalaseema, Marathwada).</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which Indian region falls under Earthquake Zone V (Very High Damage Risk Zone) due to active tectonic collision?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Central Deccan Plateau (Telangana)" },
+            { id: "b", text: "North-Eastern States, Uttarakhand, and Rann of Kachchh" },
+            { id: "c", text: "Eastern Coastal Plains of Odisha" },
+            { id: "d", text: "Bundelkhand Plateau" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "NE India, Himalayan states (J&K, HP, Uttarakhand), North Bihar, Kachchh, and Andaman & Nicobar fall in Seismic Zone V.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which type of drought occurs when prolonged rainfall deficit reduces soil moisture below the level needed to sustain healthy crop growth?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Hydrological Drought" },
+            { id: "b", text: "Agricultural Drought" },
+            { id: "c", text: "Geological Drought" },
+            { id: "d", text: "Tectonic Drought" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation: "Agricultural drought (soil moisture drought) is characterised by inadequate soil moisture causing crop failure.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL effective mitigation measures against Landslides in mountainous regions like the Himalayas and Western Ghats:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Large-scale afforestation and terrace farming to bind slope soil" },
+            { id: "b", text: "Constructing retaining walls and surface drainage channels" },
+            { id: "c", text: "Restricting heavy building construction on steep unstable slopes" },
+            { id: "d", text: "Clear-cutting hill forests and blasting vertical road cuts indiscriminately" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation: "Afforestation, retaining walls, drainage, and land-use zoning mitigate landslides, whereas clear-cutting and blasting trigger them.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: As a tsunami travels from deep ocean into shallow coastal waters, its speed decreases dramatically while its wave height surges sharply.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "True. Shallow water slows the wave front while energy compresses upward, creating towering coastal waves.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+  ],
+};

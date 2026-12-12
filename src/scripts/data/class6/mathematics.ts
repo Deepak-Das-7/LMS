@@ -79,7 +79,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Number sequences (triangular, square, cube, Virahanka/Fibonacci, powers of 2) and visual shape relationships.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Mathematics is the science of <strong>patterns</strong>! From petals on a sunflower to stacks of cannonballs and Koch snowflakes, recognizing how numbers and shapes grow helps us predict the future without counting every single item one by one.</p>
+        <p>Mathematics is the science of <strong>patterns</strong>! From petals on a sunflower and honeycomb hexagons to stacks of spheres and Koch snowflakes, recognizing how numbers and shapes grow helps us predict distant terms without counting every single item one by one.</p>
+        <ul>
+          <li>Identify and extend famous number sequences: <strong>odd, even, square, triangular, cube, Virahanka (Fibonacci), and powers of 2</strong>.</li>
+          <li>Discover visual connections between geometric dot arrays and algebraic sums.</li>
+          <li>Apply symmetry and arithmetic shortcuts to solve pyramid and consecutive-odd sums mentally.</li>
+        </ul>
 
         <h2>2. Famous Number Sequences in Ganita Prakash</h2>
         <table>
@@ -88,6 +93,7 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
               <th>Sequence Name</th>
               <th>First 6 Terms</th>
               <th>Rule / Formula</th>
+              <th>Visual Shape Connection</th>
             </tr>
           </thead>
           <tbody>
@@ -95,55 +101,94 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
               <td>Odd Numbers</td>
               <td><span class="note-formula">1, 3, 5, 7, 9, 11</span></td>
               <td>Add 2 each time (<span class="note-formula">2n - 1</span>)</td>
+              <td>L-shaped gnomon borders around a dot</td>
             </tr>
             <tr>
               <td>Square Numbers</td>
               <td><span class="note-formula">1, 4, 9, 16, 25, 36</span></td>
               <td><span class="note-formula">n<sup>2</sup></span>; sum of first <em>n</em> odd numbers!</td>
+              <td><em>n &times; n</em> square grid of dots</td>
             </tr>
             <tr>
               <td>Triangular Numbers</td>
               <td><span class="note-formula">1, 3, 6, 10, 15, 21</span></td>
               <td><span class="note-formula">1 + 2 + ... + n = n(n+1)/2</span></td>
+              <td>Equilateral bowling-pin triangle stacks</td>
+            </tr>
+            <tr>
+              <td>Cube Numbers</td>
+              <td><span class="note-formula">1, 8, 27, 64, 125, 216</span></td>
+              <td><span class="note-formula">n &times; n &times; n = n<sup>3</sup></span></td>
+              <td>3D Rubik's-style blocks of side <em>n</em></td>
             </tr>
             <tr>
               <td>Virahanka (Fibonacci)</td>
               <td><span class="note-formula">1, 2, 3, 5, 8, 13</span></td>
               <td>Each term = sum of previous two terms!</td>
+              <td>Spiral shells, pinecones, sunflower seeds</td>
             </tr>
             <tr>
               <td>Powers of 2</td>
               <td><span class="note-formula">1, 2, 4, 8, 16, 32</span></td>
               <td>Double each previous term (<span class="note-formula">2<sup>n</sup></span>)</td>
+              <td>Binary branching &amp; Koch snowflake sides (<span class="note-formula">3 &times; 4<sup>n</sup></span>)</td>
             </tr>
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Visual Proofs Work</span>
+          <p>Draw a <span class="note-formula">4 &times; 4</span> square of 16 dots and peel off L-shaped outer layers from the corner: you peel <span class="note-formula">1 + 3 + 5 + 7 = 16</span>! Similarly, slicing a <span class="note-formula">4 &times; 4</span> square diagonally splits it into two triangular numbers: <span class="note-formula">6 + 10 = 16</span>!</p>
+        </div>
+
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Adding Consecutive Odd Numbers</span>
-          <p><strong>Problem:</strong> Without adding one by one, find <span class="note-formula">1 + 3 + 5 + 7 + 9 + 11 + 13</span>.</p>
-          <p><strong>Solution:</strong> Count how many odd numbers are here: there are <strong>7</strong> odd numbers. The sum of the first <em>n</em> odd numbers equals <span class="note-formula">n<sup>2</sup> = 7<sup>2</sup> = 49</span>!</p>
+          <p><strong>Problem:</strong> Without adding one by one, find <span class="note-formula">1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17</span>.</p>
+          <p><strong>Solution:</strong> Count how many odd numbers are here: there are <strong>9</strong> consecutive odd numbers starting from 1. The sum of the first <em>n</em> odd numbers equals <span class="note-formula">n<sup>2</sup> = 9<sup>2</sup> = 81</span>!</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Sum of Two Consecutive Triangular Numbers</span>
-          <p><strong>Problem:</strong> Add the 4th and 5th triangular numbers (<span class="note-formula">10 + 15</span>). What pattern do you notice?</p>
-          <p><strong>Solution:</strong> <span class="note-formula">10 + 15 = 25 = 5<sup>2</sup></span>! Adding any two consecutive triangular numbers always gives a <strong>square number</strong>!</p>
+          <p><strong>Problem:</strong> Add the 5th and 6th triangular numbers (<span class="note-formula">15 + 21</span>). Verify geometrically what number you obtain.</p>
+          <p><strong>Solution:</strong> <span class="note-formula">15 + 21 = 36 = 6<sup>2</sup></span>! Notice that <span class="note-formula">T<sub>n-1</sub> + T<sub>n</sub> = n<sup>2</sup></span> because two right-angled dot triangles fit together to form a complete <span class="note-formula">n &times; n</span> square!</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Up-and-Down Pyramid Sum</span>
-          <p><strong>Problem:</strong> Evaluate <span class="note-formula">1 + 2 + 3 + 4 + 5 + 4 + 3 + 2 + 1</span>.</p>
-          <p><strong>Solution:</strong> The peak number is <strong>5</strong>. A symmetric mountain sum <span class="note-formula">1 + 2 + ... + k + ... + 1</span> always equals <span class="note-formula">k<sup>2</sup> = 5<sup>2</sup> = 25</span>!</p>
+          <span class="note-box-title">Solved Example 3 — Up-and-Down Pyramid Sum &amp; Hexagonal Numbers</span>
+          <p><strong>Problem:</strong> Evaluate <span class="note-formula">1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1</span>, and find the 4th centred hexagonal number (<span class="note-formula">1, 7, 19, ?</span>).</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>The peak number is <strong>6</strong>. Any symmetric pyramid sum <span class="note-formula">1 + 2 + ... + k + ... + 1 = k<sup>2</sup> = 6<sup>2</sup> = 36</span>.</li>
+            <li>For centred hexagonal numbers: differences are <span class="note-formula">+6, +12, +18</span> &rarr; <span class="note-formula">19 + 18 = 37</span>!</li>
+          </ul>
         </div>
 
-        <h2>4. Common Mistakes & Revision</h2>
+        <h2>4. Common Misconceptions & Quick Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Virahanka Numbers Predate Fibonacci!</span>
-          <p>Indian scholar <strong>Virahanka</strong> described the rhythm sequence <span class="note-formula">1, 2, 3, 5, 8, 13, 21...</span> in Sanskrit poetry metres centuries before Fibonacci in Europe.</p>
+          <span class="note-box-title">Common Mistakes & Historical Insight</span>
+          <ul>
+            <li><strong>Virahanka Numbers Predate Fibonacci:</strong> Indian scholar <strong>Virahanka</strong> described <span class="note-formula">1, 2, 3, 5, 8, 13, 21...</span> in Sanskrit poetry metres (counting short 1-beat and long 2-beat syllables) centuries before Fibonacci in Europe.</li>
+            <li><strong>Watch the Starting Term:</strong> The shortcut <span class="note-formula">sum = n<sup>2</sup></span> ONLY works when consecutive odd numbers start from <strong>1</strong>! For <span class="note-formula">5 + 7 + 9</span>, compute <span class="note-formula">5<sup>2</sup> - 2<sup>2</sup> = 25 - 4 = 21</span>.</li>
+          </ul>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Patterns in Mathematics — Formula & Dot-Shape Sheet",
+          description: "Quick reference for Square, Triangular, Cube, Virahanka, and Powers of 2 sequences.",
+          htmlContent: `
+            <h2>Chapter 1 Rapid Formula Sheet</h2>
+            <ul>
+              <li><strong>Sum of first <em>n</em> odd numbers:</strong> <span class="note-formula">1 + 3 + ... + (2n-1) = n<sup>2</sup></span></li>
+              <li><strong><em>n</em>th Triangular Number:</strong> <span class="note-formula">T<sub>n</sub> = n(n+1)/2</span> (<span class="note-formula">1, 3, 6, 10, 15, 21, 28, 36...</span>)</li>
+              <li><strong>Consecutive Triangular Sum:</strong> <span class="note-formula">T<sub>n-1</sub> + T<sub>n</sub> = n<sup>2</sup></span></li>
+              <li><strong>Mountain Sum:</strong> <span class="note-formula">1 + 2 + ... + k + ... + 1 = k<sup>2</sup></span></li>
+              <li><strong>Hexagonal Numbers:</strong> <span class="note-formula">1, 7, 19, 37, 61</span> (add multiples of 6)</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What is the sum of the first 8 odd numbers (1 + 3 + 5 + 7 + 9 + 11 + 13 + 15)?",
@@ -215,7 +260,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Points, lines, rays, line segments, types of angles (acute, right, obtuse, straight, reflex), and protractor measurement.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Geometry starts with a single dot—a <strong>Point</strong>—and builds up into straight paths, rays of light, corners, and polygons. Chapter 2 clarifies the exact geometric distinctions between a <strong>Line, Line Segment, and Ray</strong>, and teaches accurate angle classification and measurement with a protractor.</p>
+        <p>Geometry starts with a single dot—a <strong>Point</strong>—and builds up into straight paths, rays of light, corners, and polygons. Chapter 2 clarifies the exact geometric distinctions between a <strong>Line, Line Segment, and Ray</strong>, teaches how angles measure turn (amount of rotation), and builds precision in reading and drawing angles with a protractor.</p>
+        <ul>
+          <li>Distinguish between a <strong>point, line segment, ray, and line</strong> using endpoints and notation.</li>
+          <li>Classify angles by degree measure: <strong>acute, right, obtuse, straight, reflex, and complete</strong>.</li>
+          <li>Measure and construct angles accurately using the inner and outer scales of a protractor.</li>
+        </ul>
 
         <h2>2. Basic Geometric Figures & Angle Types</h2>
         <table>
@@ -256,38 +306,64 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         </table>
 
         <div class="note-box note-box-blue">
-          <span class="note-box-title">Complete Angle Classification</span>
+          <span class="note-box-title">Complete Angle Classification &amp; Degree Measure</span>
+          <p>One full circle of rotation is divided into <span class="note-formula">360&deg;</span> (360 degrees):</p>
           <ul>
-            <li><strong>Acute:</strong> <span class="note-formula">0&deg; &lt; &theta; &lt; 90&deg;</span> | <strong>Right:</strong> <span class="note-formula">90&deg;</span></li>
-            <li><strong>Obtuse:</strong> <span class="note-formula">90&deg; &lt; &theta; &lt; 180&deg;</span> | <strong>Straight:</strong> <span class="note-formula">180&deg;</span></li>
-            <li><strong>Reflex:</strong> <span class="note-formula">180&deg; &lt; &theta; &lt; 360&deg;</span> | <strong>Complete:</strong> <span class="note-formula">360&deg;</span></li>
+            <li><strong>Zero Angle:</strong> <span class="note-formula">0&deg;</span> (both arms overlap without turning)</li>
+            <li><strong>Acute Angle:</strong> <span class="note-formula">0&deg; &lt; &theta; &lt; 90&deg;</span> (sharper than a square corner)</li>
+            <li><strong>Right Angle:</strong> <span class="note-formula">90&deg;</span> (one-quarter turn; exact L-corner)</li>
+            <li><strong>Obtuse Angle:</strong> <span class="note-formula">90&deg; &lt; &theta; &lt; 180&deg;</span> (wider than a square corner, less than a straight line)</li>
+            <li><strong>Straight Angle:</strong> <span class="note-formula">180&deg;</span> (half turn; two rays pointing in opposite directions)</li>
+            <li><strong>Reflex Angle:</strong> <span class="note-formula">180&deg; &lt; &theta; &lt; 360&deg;</span> | <strong>Complete Angle:</strong> <span class="note-formula">360&deg;</span></li>
           </ul>
         </div>
 
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Naming an Angle</span>
+          <span class="note-box-title">Solved Example 1 — Naming an Angle Correctly</span>
           <p><strong>Problem:</strong> Rays <span class="note-formula">BA&rarr;</span> and <span class="note-formula">BC&rarr;</span> meet at point B. Write the two valid 3-letter names for this angle.</p>
-          <p><strong>Solution:</strong> The vertex (<strong>B</strong>) MUST always go in the middle &rarr; <span class="note-formula">&ang;ABC</span> or <span class="note-formula">&ang;CBA</span> (never &ang;BAC!).</p>
+          <p><strong>Solution:</strong> The common starting point (vertex <strong>B</strong>) MUST always go in the middle &rarr; <span class="note-formula">&ang;ABC</span> or <span class="note-formula">&ang;CBA</span> (never &ang;BAC, which would mean vertex A!).</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Finding a Reflex Angle</span>
-          <p><strong>Problem:</strong> The interior angle between two rays is <span class="note-formula">110&deg;</span>. Find the corresponding reflex angle outside.</p>
-          <p><strong>Solution:</strong> A full circle around the vertex is <span class="note-formula">360&deg;</span> &rarr; Reflex angle = <span class="note-formula">360&deg; - 110&deg; = 250&deg;</span>.</p>
+          <span class="note-box-title">Solved Example 2 — Finding a Reflex Angle &amp; Clock Angles</span>
+          <p><strong>Problem:</strong> (a) The interior angle between two rays is <span class="note-formula">110&deg;</span>; find the reflex angle outside. (b) What angle do clock hands make at <strong>4:00</strong>?</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>(a) Full turn = <span class="note-formula">360&deg;</span> &rarr; Reflex angle = <span class="note-formula">360&deg; - 110&deg; = 250&deg;</span>.</li>
+            <li>(b) A clock has 12 equal hours around <span class="note-formula">360&deg;</span>, so each hour gap = <span class="note-formula">360&deg; &divide; 12 = 30&deg;</span>. At 4:00, hands are 4 spaces apart &rarr; <span class="note-formula">4 &times; 30&deg; = 120&deg;</span> (Obtuse)!</li>
+          </ul>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Reading Inner vs Outer Scale on a Protractor</span>
-          <p><strong>Rule:</strong> Place the protractor centre on the vertex. Read from the scale whose <strong>0&deg;</strong> mark lies directly on the baseline ray!</p>
+          <p><strong>Rule:</strong> Place the protractor centre mark directly on the vertex and align its baseline with one arm. Always read from the scale whose <strong>0&deg;</strong> mark lies directly on that baseline arm! (For instance, if your arm points left, use the outer scale starting at 0&deg; on the left; if it points right, use the inner scale starting at 0&deg; on the right.)</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Misconceptions & Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Ray Naming Order Matters!</span>
-          <p>Ray <span class="note-formula">AB&rarr;</span> (starts at A, goes through B) is <strong>different</strong> from ray <span class="note-formula">BA&rarr;</span> (starts at B, goes through A)!</p>
+          <span class="note-box-title">Watch Out for These Common Errors!</span>
+          <ul>
+            <li><strong>Ray Naming Order Matters:</strong> Ray <span class="note-formula">AB&rarr;</span> (starts at A, goes through B) is <strong>different</strong> from ray <span class="note-formula">BA&rarr;</span> (starts at B, goes through A)!</li>
+            <li><strong>Arm Length Does NOT Change Angle Size:</strong> Extending the arms of a <span class="note-formula">40&deg;</span> angle makes the drawing larger, not the angle measure! Angle depends only on the amount of turn between the two rays.</li>
+          </ul>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Lines and Angles — Protractor & Angle Classification Sheet",
+          description: "Quick guide to line/ray/segment notation, degree ranges, and clock-hand angles.",
+          htmlContent: `
+            <h2>Lines &amp; Angles Quick Sheet</h2>
+            <ul>
+              <li><strong>Segment AB:</strong> 2 endpoints (fixed length) | <strong>Ray AB:</strong> 1 endpoint (A) | <strong>Line AB:</strong> 0 endpoints (infinite both ways).</li>
+              <li><strong>Angles:</strong> Acute (&lt;90&deg;) | Right (90&deg;) | Obtuse (90&deg;–180&deg;) | Straight (180&deg;) | Reflex (180&deg;–360&deg;).</li>
+              <li><strong>Clock Shortcut:</strong> Each hour mark on a clock = <span class="note-formula">30&deg;</span>.</li>
+              <li><strong>Protractor Rule:</strong> Always count up from the <strong>0&deg;</strong> mark touching your baseline arm!</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Which geometric figure has exactly ONE starting endpoint and extends endlessly in one direction?",
@@ -359,9 +435,14 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Number puzzles, supercells, palindromic numbers, Kaprekar's magic constant 6174, Collatz sequences, and digit-sum tricks.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p><strong>"Number Play"</strong> turns arithmetic into thrilling detective work! Discover <strong>palindromes</strong>, <strong>supercells</strong> (numbers larger than all their neighbours), <strong>Kaprekar's Constant (6174)</strong> discovered by Indian mathematician D. R. Kaprekar, and the mysterious <strong>Collatz Conjecture</strong>.</p>
+        <p><strong>"Number Play"</strong> turns arithmetic into thrilling detective work! Discover how digits behave in <strong>palindromes</strong>, <strong>supercells</strong> (numbers strictly larger than all their neighbours), <strong>Kaprekar's Constant (6174)</strong> discovered by Indian mathematician D. R. Kaprekar, digit-sum invariants, and the mysterious <strong>Collatz Conjecture</strong>.</p>
+        <ul>
+          <li>Identify supercells in 1D rows and 2D number grids.</li>
+          <li>Generate palindromes and apply <strong>Kaprekar's routine</strong> to 4-digit numbers.</li>
+          <li>Trace Collatz sequences and explore mental-estimation number tricks.</li>
+        </ul>
 
-        <h2>2. Amazing Number Ideas</h2>
+        <h2>2. Amazing Number Ideas & Exploration Rules</h2>
         <table>
           <thead>
             <tr>
@@ -373,12 +454,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Palindrome</strong></td>
-              <td>Reads the same forwards and backwards</td>
+              <td>Reads the same forwards and backwards (symmetric digits)</td>
               <td><span class="note-formula">121, 4884, 73037</span></td>
             </tr>
             <tr>
               <td><strong>Supercell</strong></td>
-              <td>Cell in a grid strictly larger than every adjacent cell</td>
+              <td>Cell in a row/table strictly larger than every adjacent cell (left, right, up, down)</td>
               <td>In <span class="note-formula">[45, 72, 61]</span>, <strong>72</strong> is a supercell</td>
             </tr>
             <tr>
@@ -394,6 +475,14 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Palindromes &amp; Supercells Have Rules</span>
+          <ul>
+            <li><strong>Max Supercells in a Row:</strong> In a 1D list of <em>n</em> cells, two neighbouring cells can NEVER both be supercells—so at most <span class="note-formula">ceil(n/2)</span> supercells can exist in a row of length <em>n</em>!</li>
+            <li><strong>Clock &amp; Calendar Palindromes:</strong> Times like <span class="note-formula">12:21</span> or dates like <span class="note-formula">20/02/2020</span> are real-world palindromes!</li>
+          </ul>
+        </div>
+
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Kaprekar's Magic Number 6174</span>
@@ -408,9 +497,13 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Generating a Palindrome</span>
-          <p><strong>Problem:</strong> Start with <span class="note-formula">48</span>. Reverse its digits and add until you get a palindrome.</p>
-          <p><strong>Solution:</strong> <span class="note-formula">48 + 84 = 132</span> (not palindrome) &rarr; <span class="note-formula">132 + 231 = 363</span> (Palindrome!).</p>
+          <span class="note-box-title">Solved Example 2 — Generating a Palindrome &amp; Digit-Sum Check</span>
+          <p><strong>Problem:</strong> Start with <span class="note-formula">48</span>. Reverse its digits and add until you get a palindrome. Also find the smallest 5-digit number whose digits sum to 20.</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li><span class="note-formula">48 + 84 = 132</span> &rarr; <span class="note-formula">132 + 231 = 363</span> (Palindrome in 2 steps!).</li>
+            <li>Smallest 5-digit number with digit sum 20: put 1 in ten-thousands place, pack 9s at the right &rarr; <span class="note-formula">10,199</span> (<span class="note-formula">1+0+1+9+9 = 20</span>)!</li>
+          </ul>
         </div>
 
         <div class="note-box note-box-emerald">
@@ -419,12 +512,27 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           <p><strong>Solution:</strong> <strong>410</strong> (&gt;250 and &gt;390) and <strong>610</strong> (&gt;520). Note: 520 is NOT a supercell because its neighbour is equal (520), not strictly smaller!</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Mistakes & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Kaprekar Condition</span>
-          <p>Kaprekar's 6174 rule works for any 4-digit number where <strong>not all four digits are the same</strong> (numbers like 1111 give 0000).</p>
+          <span class="note-box-title">Kaprekar Condition &amp; Leading Zeros</span>
+          <p>Kaprekar's 6174 rule works for any 4-digit number where <strong>not all four digits are the same</strong> (numbers like 1111 give 0000). Remember to keep leading zeros when forming the smallest 4-digit arrangement (e.g., for digits 8,7,3,0, smallest is <span class="note-formula">0378</span>, not 378!).</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Number Play — Kaprekar 6174, Collatz & Palindromes Sheet",
+          description: "Quick rules for Kaprekar constant, supercells, Collatz steps, and digit puzzles.",
+          htmlContent: `
+            <h2>Number Play Quick Reference</h2>
+            <ul>
+              <li><strong>Kaprekar Constant (4-digit):</strong> <span class="note-formula">6174</span> (and for 3-digit numbers with non-identical digits, it is <span class="note-formula">495</span>!).</li>
+              <li><strong>Supercell Rule:</strong> Strictly greater than ALL immediate neighbours (horizontal/vertical).</li>
+              <li><strong>Collatz Rule:</strong> Even &rarr; <span class="note-formula">n/2</span>; Odd &rarr; <span class="note-formula">3n + 1</span> (always reaches 4 &rarr; 2 &rarr; 1!).</li>
+              <li><strong>3-digit Palindromes:</strong> Form <span class="note-formula">ABA</span> (90 such numbers between 101 and 999).</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Which 4-digit number is known as Kaprekar's Constant?",
@@ -496,47 +604,97 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Collecting data, frequency tables with tally marks, pictographs, and drawing/interpreting bar graphs with proper scales.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Raw lists of survey responses are hard to read until we organize them! Chapter 4 covers organizing raw observations into <strong>frequency tables</strong>, displaying them in <strong>pictographs</strong> and <strong>bar graphs</strong>, and choosing clean scales.</p>
+        <p>Raw lists of survey responses, rainfall logs, or test marks are hard to read until we organize them! Chapter 4 covers organizing raw observations into <strong>frequency tables using tally marks</strong>, displaying them visually in <strong>pictographs</strong> and <strong>bar graphs</strong>, and selecting clean, honest scales to avoid visual distortion.</p>
+        <ul>
+          <li>Collect and tabulate raw data quickly using <strong>bundles of 5 tally marks</strong>.</li>
+          <li>Read and construct <strong>pictographs</strong> (including half-icons) and <strong>horizontal/vertical bar graphs</strong>.</li>
+          <li>Identify misleading graphs and compare categories accurately.</li>
+        </ul>
 
-        <h2>2. Rules for Accurate Bar Graphs</h2>
+        <h2>2. Comparing Data Representation Tools</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool / Graph</th>
+              <th>Best Used When</th>
+              <th>Key Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tally Frequency Table</strong></td>
+              <td>Collecting live counts during a class or traffic survey</td>
+              <td>4 vertical strokes + 1 diagonal slash = <strong>5</strong> (<span class="note-formula">||||</span> crossed)</td>
+            </tr>
+            <tr>
+              <td><strong>Pictograph</strong></td>
+              <td>Numbers are clean multiples of a neat symbol key (e.g., 1 icon = 10 or 50)</td>
+              <td>Always write the <strong>Key / Scale</strong> clearly; half-symbol = half value</td>
+            </tr>
+            <tr>
+              <td><strong>Bar Graph</strong></td>
+              <td>Comparing large or uneven numbers accurately (e.g., 37, 42, 59)</td>
+              <td>Equal bar width, equal gaps, numerical axis starts at <strong>0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
         <div class="note-box note-box-blue">
-          <span class="note-box-title">Bar Graph Checklist</span>
+          <span class="note-box-title">Bar Graph Quality Checklist</span>
           <ul>
-            <li>Every bar must have the <strong>same width</strong>.</li>
+            <li>Every bar must have the <strong>exact same width</strong>.</li>
             <li>Spacing (gaps) between bars must be <strong>equal</strong>.</li>
-            <li>Start the numerical axis at <strong>0</strong> and pick a clear uniform scale (e.g., <span class="note-formula">1 unit = 5</span> or <span class="note-formula">10 students</span>).</li>
-            <li>Label both axes and add a descriptive title!</li>
+            <li>Start the numerical axis at <strong>0</strong> and pick a clear uniform scale (e.g., <span class="note-formula">1 unit = 5</span>, <span class="note-formula">10</span>, or <span class="note-formula">20</span>).</li>
+            <li>Label both horizontal and vertical axes, include units, and write a clear title!</li>
           </ul>
         </div>
 
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Frequency Table & Mode</span>
+          <span class="note-box-title">Solved Example 1 — Frequency Table &amp; Most Common Value</span>
           <p><strong>Problem:</strong> Shoe sizes of 12 students: <span class="note-formula">5, 6, 5, 7, 6, 6, 5, 8, 6, 7, 6, 5</span>. Make a frequency summary and find the most common shoe size.</p>
           <p><strong>Solution:</strong></p>
           <ul>
             <li>Size 5: <strong>4 students</strong> | Size 6: <strong>5 students</strong> | Size 7: <strong>2 students</strong> | Size 8: <strong>1 student</strong>.</li>
-            <li>Check total: <span class="note-formula">4 + 5 + 2 + 1 = 12</span>. Most common size (Mode) = <strong>Size 6</strong>.</li>
+            <li>Check total: <span class="note-formula">4 + 5 + 2 + 1 = 12</span> (matches 12 observations!). Most common size = <strong>Size 6</strong>.</li>
           </ul>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Bar Height from Scale</span>
-          <p><strong>Problem:</strong> On a bar graph, the y-axis scale is <span class="note-formula">1 cm = 15 trees</span>. How tall should the bar be for <span class="note-formula">60 trees</span>?</p>
-          <p><strong>Solution:</strong> <span class="note-formula">60 &divide; 15 = 4 cm</span> tall.</p>
+          <span class="note-box-title">Solved Example 2 — Pictograph Key &amp; Bar Height Math</span>
+          <p><strong>Problem:</strong> (a) In a pictograph, 1 tree icon = <span class="note-formula">20 saplings</span>. How many icons represent <span class="note-formula">70 saplings</span>? (b) On a bar graph, the y-axis scale is <span class="note-formula">1 cm = 15 trees</span>. How tall is the bar for <span class="note-formula">60 trees</span>?</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>(a) <span class="note-formula">70 &divide; 20 = 3.5</span> &rarr; draw <strong>3 full tree icons + 1 half tree icon</strong>!</li>
+            <li>(b) <span class="note-formula">60 &divide; 15 = 4 cm</span> tall.</li>
+          </ul>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Choosing Pictograph vs Bar Graph</span>
-          <p>When data has numbers like 37, 42, and 59, a <strong>bar graph</strong> is much easier and more accurate to draw than slicing icons into 37/10ths in a pictograph!</p>
+          <p>When data has numbers like 37, 42, and 59, a <strong>bar graph</strong> is much easier and more accurate to draw than slicing icons into 37/10ths in a pictograph! Pictographs are best for visually engaging posters with clean round counts.</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Mistakes & Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Watch the Axis Scale!</span>
-          <p>Never make bar widths uneven or skip axis intervals unevenly (like 0, 10, 15, 30)—every grid step must add the exact same amount!</p>
+          <span class="note-box-title">Watch the Axis Scale &amp; Zero Baseline!</span>
+          <p>Never make bar widths uneven or skip axis intervals unevenly (like 0, 10, 15, 30)—every grid step must add the exact same amount! Starting a bar graph above 0 exaggerates small differences and misleads readers.</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Data Handling — Tally, Pictograph & Bar Graph Checklist",
+          description: "Quick reference for scale calculation, tally bundles, and bar graph rules.",
+          htmlContent: `
+            <h2>Data Handling Quick Checklist</h2>
+            <ul>
+              <li><strong>Bar Height Formula:</strong> <span class="note-formula">Bar Height = Data Value &divide; Scale per Unit</span>.</li>
+              <li><strong>Tally Count:</strong> Count full 5-bundles first, then add remaining strokes.</li>
+              <li><strong>Bar Graph Rules:</strong> Uniform width + uniform gap + 0-based uniform scale + labelled axes + title.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "On a bar graph with scale '1 unit length = 20 bicycles', how many units tall is a bar representing 110 bicycles?",
@@ -608,16 +766,22 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Prime & composite numbers, Sieve of Eratosthenes, co-primes, divisibility rules, prime factorisation, HCF, and LCM.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Just as every molecule is built from atoms, every whole number greater than 1 is built from <strong>Prime Numbers</strong>! <strong>"Prime Time"</strong> explores factors, primes, divisibility shortcuts, co-prime pairs, and Prime Factorisation.</p>
+        <p>Just as every molecule is built from atoms, every whole number greater than 1 is built from <strong>Prime Numbers</strong>! <strong>"Prime Time"</strong> explores factors, multiples, the <strong>Sieve of Eratosthenes</strong>, divisibility shortcuts, co-prime pairs, and Prime Factorisation for HCF &amp; LCM.</p>
+        <ul>
+          <li>Classify numbers into <strong>prime, composite, and 1 (neither)</strong>, and identify <strong>co-prime</strong> pairs.</li>
+          <li>Apply divisibility tests for <span class="note-formula">2, 3, 4, 5, 6, 8, 9, 10, 11</span> without long division.</li>
+          <li>Compute <strong>HCF</strong> and <strong>LCM</strong> cleanly using prime factor trees.</li>
+        </ul>
 
         <h2>2. Primes, Co-Primes & Divisibility Rules</h2>
         <div class="note-box note-box-blue">
-          <span class="note-box-title">Special Number Facts</span>
+          <span class="note-box-title">Special Number Facts &amp; Sieve of Eratosthenes</span>
           <ul>
             <li><strong>Prime Number:</strong> Has <strong>exactly 2 distinct factors</strong> (1 and itself), e.g., <span class="note-formula">2, 3, 5, 7, 11, 13, 17, 19, 23...</span></li>
             <li><strong>1 is NEITHER prime nor composite!</strong> (It has only 1 factor.)</li>
             <li><strong>2</strong> is the <strong>smallest prime</strong> and the <strong>only even prime</strong>!</li>
             <li><strong>Co-prime numbers:</strong> Two numbers whose only common factor is <strong>1</strong> (e.g., 8 and 15—even though neither is prime!).</li>
+            <li><strong>Twin Primes:</strong> Pairs of primes differing by 2, such as <span class="note-formula">(3, 5), (5, 7), (11, 13), (17, 19)</span>.</li>
           </ul>
         </div>
 
@@ -651,6 +815,16 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
               <td>735 (yes)</td>
             </tr>
             <tr>
+              <td>6</td>
+              <td>Divisible by <strong>both 2 and 3</strong></td>
+              <td>432 (even, 4+3+2=9 &rarr; yes!)</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Last 3 digits form a number divisible by 8</td>
+              <td>5,160 &rarr; 160 &divide; 8 = 20 (yes)</td>
+            </tr>
+            <tr>
               <td>9</td>
               <td>Sum of all digits is divisible by 9</td>
               <td>729 &rarr; 7+2+9=18 (yes)</td>
@@ -659,6 +833,11 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
               <td>10</td>
               <td>Last digit is 0</td>
               <td>540 (yes)</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Difference between sums of alternate-place digits is 0 or multiple of 11</td>
+              <td>1,331 &rarr; (1+3) - (3+1) = 0 (yes)</td>
             </tr>
           </tbody>
         </table>
@@ -776,15 +955,20 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Perimeters of regular polygons, areas of rectangles, squares, triangles on grids, and composite L-shaped figures.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Whether fencing a rectangular playground, tiling a kitchen floor, or estimating the area of an irregular leaf on graph paper, <strong>"Perimeter and Area"</strong> extends your mensuration skills to composite shapes, regular polygons, and triangular halves of rectangles!</p>
+        <p>Whether fencing a rectangular playground, tiling a kitchen floor, or estimating the area of an irregular leaf on graph paper, <strong>"Perimeter and Area"</strong> extends your mensuration skills to composite figures, regular polygons, unit conversions, and triangular halves of rectangles!</p>
+        <ul>
+          <li>Compute perimeters of rectangles, squares, regular polygons, and irregular paths.</li>
+          <li>Calculate areas of rectangles, squares, right triangles, and L-shaped composite figures.</li>
+          <li>Convert accurately between <span class="note-formula">m</span> and <span class="note-formula">cm</span> (and <span class="note-formula">sq. m</span> vs <span class="note-formula">sq. cm</span>).</li>
+        </ul>
 
         <h2>2. Formula Summary Table</h2>
         <table>
           <thead>
             <tr>
               <th>Shape</th>
-              <th>Perimeter</th>
-              <th>Area</th>
+              <th>Perimeter (Boundary Length)</th>
+              <th>Area (Surface Covered)</th>
             </tr>
           </thead>
           <tbody>
@@ -796,24 +980,29 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             <tr>
               <td>Square (side s)</td>
               <td><span class="note-formula">4 &times; s</span></td>
-              <td><span class="note-formula">s &times; s</span></td>
+              <td><span class="note-formula">s &times; s = s<sup>2</sup></span></td>
             </tr>
             <tr>
               <td>Regular Polygon (<em>n</em> equal sides of length <em>s</em>)</td>
-              <td><span class="note-formula">n &times; s</span></td>
-              <td>Depends on shape</td>
+              <td><span class="note-formula">n &times; s</span> (Side = <span class="note-formula">Perimeter &divide; n</span>)</td>
+              <td>Split into rectangles/triangles</td>
             </tr>
             <tr>
-              <td>Right / Grid Triangle inside Rectangle</td>
-              <td>Sum of 3 sides</td>
+              <td>Triangle inside Rectangle</td>
+              <td>Sum of 3 sides (<span class="note-formula">a + b + c</span>)</td>
               <td><span class="note-formula">(1/2) &times; Base &times; Height</span></td>
             </tr>
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Same Perimeter Does NOT Mean Same Area!</span>
+          <p>A <span class="note-formula">9 cm &times; 1 cm</span> strip and a <span class="note-formula">5 cm &times; 5 cm</span> square BOTH have perimeter <span class="note-formula">20 cm</span>, yet their areas are <span class="note-formula">9 sq. cm</span> vs <span class="note-formula">25 sq. cm</span>! Among all rectangles with a fixed perimeter, the <strong>square</strong> encloses the maximum area.</p>
+        </div>
+
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Fencing Multiple Rounds & Cost</span>
+          <span class="note-box-title">Solved Example 1 — Fencing Multiple Rounds &amp; Cost</span>
           <p><strong>Problem:</strong> A rectangular park is <span class="note-formula">60 m</span> long and <span class="note-formula">40 m</span> wide. Find the cost of putting <strong>3 rounds</strong> of wire fencing around it at <span class="note-formula">&#8377;25 per metre</span>.</p>
           <p><strong>Solution:</strong></p>
           <ol>
@@ -830,17 +1019,35 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Composite L-Shape Area</span>
-          <p><strong>Problem:</strong> Split an L-shaped terrace into a <span class="note-formula">10 m &times; 4 m</span> rectangle and a <span class="note-formula">6 m &times; 3 m</span> rectangle. Find total area.</p>
-          <p><strong>Solution:</strong> <span class="note-formula">(10 &times; 4) + (6 &times; 3) = 40 + 18 = 58 sq. m</span>.</p>
+          <span class="note-box-title">Solved Example 3 — Composite L-Shape Area &amp; Triangle Half</span>
+          <p><strong>Problem:</strong> (a) Split an L-shaped terrace into a <span class="note-formula">10 m &times; 4 m</span> rectangle and a <span class="note-formula">6 m &times; 3 m</span> rectangle. Find total area. (b) Find the area of a right triangle inside an <span class="note-formula">8 cm &times; 5 cm</span> rectangle.</p>
+          <p><strong>Solution:</strong> (a) <span class="note-formula">(10 &times; 4) + (6 &times; 3) = 40 + 18 = 58 sq. m</span>. (b) Diagonal splits rectangle into two equal halves &rarr; <span class="note-formula">(8 &times; 5) / 2 = 20 sq. cm</span>.</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Mistakes & Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Match Units Before Multiplying!</span>
-          <p>Never multiply metres by centimetres directly! Always convert both dimensions to the <strong>same unit</strong> first.</p>
+          <span class="note-box-title">Match Units &amp; Watch Doubling Effect!</span>
+          <ul>
+            <li>Never multiply metres by centimetres directly! Remember <span class="note-formula">1 sq. m = 100 cm &times; 100 cm = 10,000 sq. cm</span>.</li>
+            <li>If the side of a square doubles (<span class="note-formula">2s</span>), its perimeter doubles (<span class="note-formula">2&times;</span>) while its area <strong>quadruples (<span class="note-formula">4&times;</span>)</strong>!</li>
+          </ul>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Perimeter and Area — Mensuration Formula & Unit Sheet",
+          description: "All perimeter/area formulas, tiling formula, and square-unit conversions.",
+          htmlContent: `
+            <h2>Mensuration Quick Formula Sheet</h2>
+            <ul>
+              <li><strong>Rectangle:</strong> <span class="note-formula">P = 2(L + B)</span>, <span class="note-formula">A = L &times; B</span>, <span class="note-formula">L = A &divide; B</span>.</li>
+              <li><strong>Square:</strong> <span class="note-formula">P = 4s</span>, <span class="note-formula">s = P &divide; 4</span>, <span class="note-formula">A = s<sup>2</sup></span>.</li>
+              <li><strong>Tiles Needed:</strong> <span class="note-formula">Floor Area &divide; 1 Tile Area</span> (in same units!).</li>
+              <li><strong>Area Unit Conversion:</strong> <span class="note-formula">1 sq. m = 10,000 sq. cm</span>.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "A regular pentagon (5 equal sides) has a perimeter of 65 cm. What is the length of one side?",
@@ -912,12 +1119,49 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Fractional units on the number line, equivalent & simplest form, mixed-improper conversions, and Brahmagupta's method for adding/subtracting unlike fractions.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Building on Class 5, Chapter 7 of <em>Ganita Prakash</em> explores fractions on the number line, <strong>mixed and improper fractions</strong>, reducing fractions to <strong>lowest (simplest) form</strong>, and <strong>adding/subtracting unlike fractions</strong> using common denominators (as taught by ancient Indian mathematician <strong>Brahmagupta</strong>).</p>
+        <p>Building on Class 5, Chapter 7 of <em>Ganita Prakash</em> explores fractional units on the number line, <strong>proper, improper, and mixed fractions</strong>, reducing fractions to <strong>lowest (simplest) form</strong>, comparing fractions cleanly, and <strong>adding/subtracting unlike fractions</strong> using common denominators (as taught by ancient Indian mathematician <strong>Brahmagupta</strong>).</p>
+        <ul>
+          <li>Represent fractions accurately on a number line and convert between improper and mixed forms.</li>
+          <li>Generate equivalent fractions and simplify any fraction by dividing by its <strong>HCF</strong>.</li>
+          <li>Compare, add, and subtract unlike fractions via <strong>Brahmagupta's common-denominator method</strong>.</li>
+        </ul>
 
-        <h2>2. Fraction Conversions & Rules</h2>
+        <h2>2. Fraction Types & Brahmagupta's Method</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fraction Type</th>
+              <th>Condition</th>
+              <th>Examples &amp; Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Proper Fraction</strong></td>
+              <td>Numerator &lt; Denominator</td>
+              <td><span class="note-formula">3/4, 5/8</span> (always &lt; 1)</td>
+            </tr>
+            <tr>
+              <td><strong>Improper Fraction</strong></td>
+              <td>Numerator &ge; Denominator</td>
+              <td><span class="note-formula">7/4, 19/4, 5/5</span> (always &ge; 1)</td>
+            </tr>
+            <tr>
+              <td><strong>Mixed Fraction</strong></td>
+              <td>Whole number + Proper fraction</td>
+              <td><span class="note-formula">4 3/4, 3 2/5</span></td>
+            </tr>
+            <tr>
+              <td><strong>Equivalent Fractions</strong></td>
+              <td>Multiply/divide top &amp; bottom by same non-zero number</td>
+              <td><span class="note-formula">2/3 = 4/6 = 6/9 = 8/12</span></td>
+            </tr>
+          </tbody>
+        </table>
+
         <div class="note-box note-box-blue">
-          <span class="note-box-title">Adding Unlike Fractions (Brahmagupta's Method)</span>
-          <p>Convert both fractions to <strong>equivalent fractions with a common denominator</strong> (ideally the LCM of the denominators), then add or subtract numerators:</p>
+          <span class="note-box-title">Adding &amp; Subtracting Unlike Fractions (Brahmagupta's Method)</span>
+          <p>Convert both fractions to <strong>equivalent fractions with a common denominator</strong> (ideally the LCM of the denominators), then add or subtract numerators while keeping the common denominator unchanged:</p>
           <p><span class="note-formula">a/b + c/d = (a&middot;d + c&middot;b) / (b&middot;d)</span> or using <span class="note-formula">LCM(b, d)</span>.</p>
         </div>
 
@@ -933,23 +1177,45 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Adding Unlike Fractions</span>
-          <p><strong>Problem:</strong> Evaluate <span class="note-formula">2/3 + 3/4</span>.</p>
-          <p><strong>Solution:</strong> LCM of 3 and 4 is <span class="note-formula">12</span>. Convert: <span class="note-formula">2/3 = 8/12</span> and <span class="note-formula">3/4 = 9/12</span>. Sum = <span class="note-formula">8/12 + 9/12 = 17/12 = 1 5/12</span>.</p>
+          <span class="note-box-title">Solved Example 2 — Adding &amp; Subtracting Unlike Fractions</span>
+          <p><strong>Problem:</strong> Evaluate (a) <span class="note-formula">2/3 + 3/4</span> and (b) <span class="note-formula">5/6 - 1/4</span>.</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>(a) LCM of 3 and 4 is <span class="note-formula">12</span>. Convert: <span class="note-formula">2/3 = 8/12</span> and <span class="note-formula">3/4 = 9/12</span> &rarr; Sum = <span class="note-formula">17/12 = 1 5/12</span>.</li>
+            <li>(b) LCM of 6 and 4 is <span class="note-formula">12</span>. Convert: <span class="note-formula">5/6 = 10/12</span> and <span class="note-formula">1/4 = 3/12</span> &rarr; Difference = <span class="note-formula">7/12</span>.</li>
+          </ul>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Simplest Form using HCF</span>
-          <p><strong>Problem:</strong> Reduce <span class="note-formula">36/48</span> to lowest terms.</p>
-          <p><strong>Solution:</strong> HCF(36, 48) = 12. Divide numerator & denominator by 12 &rarr; <span class="note-formula">(36&divide;12)/(48&divide;12) = 3/4</span>.</p>
+          <span class="note-box-title">Solved Example 3 — Simplest Form &amp; Comparing Fractions</span>
+          <p><strong>Problem:</strong> (a) Reduce <span class="note-formula">36/48</span> to lowest terms. (b) Compare <span class="note-formula">5/8</span> and <span class="note-formula">7/12</span>.</p>
+          <p><strong>Solution:</strong> (a) HCF(36, 48) = 12 &rarr; <span class="note-formula">(36&divide;12)/(48&divide;12) = 3/4</span>. (b) Using LCM = 24: <span class="note-formula">5/8 = 15/24</span> and <span class="note-formula">7/12 = 14/24</span>, so <span class="note-formula">5/8 &gt; 7/12</span>!</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Mistakes & Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Cross-Check Mixed Numbers</span>
-          <p>Never multiply only the whole part by the fraction denominator! Always compute <span class="note-formula">(Whole &times; Denominator) + Numerator</span> over the Denominator.</p>
+          <span class="note-box-title">Never Add Denominators Directly!</span>
+          <ul>
+            <li>A classic trap is writing <span class="note-formula">1/2 + 1/3 = 2/5</span>—<strong>WRONG!</strong> (<span class="note-formula">2/5</span> is even smaller than <span class="note-formula">1/2</span>!) Always find a common denominator first (<span class="note-formula">3/6 + 2/6 = 5/6</span>).</li>
+            <li>For mixed conversions, always compute <span class="note-formula">(Whole &times; Denominator) + Numerator</span> over the Denominator.</li>
+          </ul>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Fractions — Brahmagupta Rules & Comparison Sheet",
+          description: "Quick rules for mixed conversions, simplest form via HCF, and adding/subtracting unlike fractions.",
+          htmlContent: `
+            <h2>Fractions Quick Reference</h2>
+            <ul>
+              <li><strong>Mixed &rarr; Improper:</strong> <span class="note-formula">w a/b = (w &times; b + a) / b</span>.</li>
+              <li><strong>Simplest Form:</strong> Divide numerator &amp; denominator by <span class="note-formula">HCF(num, den)</span>.</li>
+              <li><strong>Unlike Addition:</strong> Convert to common denominator (<span class="note-formula">LCM</span>), then add numerators ONLY!</li>
+              <li><strong>Halfway Benchmark:</strong> Compare to <span class="note-formula">1/2</span> by checking if numerator &gt; half of denominator.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What is 2/5 + 1/3?",
@@ -1021,12 +1287,49 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Drawing circles, artworks, squares, rectangles, diagonals, and perpendicular/equidistant arcs accurately using ruler and compass.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Before computers existed, architects drew mandalas, arches, and floor plans using just a <strong>straightedge (ruler)</strong> and a <strong>compass</strong>! Chapter 8 builds precision hand-skill in constructing circles, rectangles, squares, and compass-based points equidistant from two endpoints.</p>
+        <p>Before computers existed, architects drew mandalas, arches, and temple plans using just a <strong>straightedge (ruler)</strong> and a <strong>compass</strong>! Chapter 8 builds precision hand-skill in constructing circles, wavy patterns, rectangles, squares, diagonals, and compass-based points equidistant from two endpoints.</p>
+        <ul>
+          <li>Draw circles, concentric rings, and decorative geometric motifs using a compass.</li>
+          <li>Construct squares and rectangles accurately with <span class="note-formula">90&deg;</span> corners and equal diagonals.</li>
+          <li>Locate equidistant points and construct triangles of given side lengths using intersecting arcs.</li>
+        </ul>
 
-        <h2>2. Compass & Construction Principles</h2>
+        <h2>2. Geometry Box Toolkit & Shape Properties</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Instrument / Property</th>
+              <th>Purpose in Constructions</th>
+              <th>Key Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Compass</strong></td>
+              <td>Draws circles/arcs and transfers exact distances</td>
+              <td>Opening = Radius (<span class="note-formula">r</span>); <span class="note-formula">Diameter = 2r</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ruler &amp; Set Square</strong></td>
+              <td>Draws straight segments and checks <span class="note-formula">90&deg;</span> perpendiculars</td>
+              <td>Align edge cleanly; sharpen pencil tip</td>
+            </tr>
+            <tr>
+              <td><strong>Rectangle</strong></td>
+              <td>4 right angles (<span class="note-formula">90&deg;</span>); opposite sides equal &amp; parallel</td>
+              <td>Both diagonals are equal and bisect each other</td>
+            </tr>
+            <tr>
+              <td><strong>Square</strong></td>
+              <td>All 4 sides equal; all 4 corners <span class="note-formula">90&deg;</span></td>
+              <td>Diagonals are equal AND intersect at <span class="note-formula">90&deg;</span></td>
+            </tr>
+          </tbody>
+        </table>
+
         <div class="note-box note-box-blue">
           <span class="note-box-title">Why a Compass Is So Powerful</span>
-          <p>Every point on a circle drawn with centre <span class="note-formula">O</span> and compass opening <span class="note-formula">r</span> is at the <strong>exact same distance <em>r</em></strong> from <span class="note-formula">O</span>! And <span class="note-formula">Diameter = 2 &times; Radius</span>.</p>
+          <p>Every point on a circle drawn with centre <span class="note-formula">O</span> and compass opening <span class="note-formula">r</span> is at the <strong>exact same distance <em>r</em></strong> from <span class="note-formula">O</span>! Where two arcs cross, the intersection point satisfies BOTH distance conditions simultaneously!</p>
         </div>
 
         <h2>3. Step-by-Step Solved Constructions</h2>
@@ -1038,27 +1341,42 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             <li>Draw segment <span class="note-formula">AB = 6 cm</span> with a ruler.</li>
             <li>Open the compass to <span class="note-formula">5 cm</span>. With centre A, draw an arc above AB.</li>
             <li>Keep the same <span class="note-formula">5 cm</span> opening. With centre B, draw an arc cutting the first arc at <span class="note-formula">P</span>.</li>
-            <li>Verify: <span class="note-formula">PA = PB = 5 cm</span> (forming an isosceles triangle PAB!).</li>
+            <li>Join PA and PB &rarr; verify <span class="note-formula">PA = PB = 5 cm</span> (forming an isosceles triangle PAB!).</li>
           </ol>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Construction 2 — Rotating/Checking a Square vs Rectangle</span>
-          <p><strong>Key Property:</strong> In both a square and a rectangle, all four corner angles equal <span class="note-formula">90&deg;</span> and both diagonals have equal length. In a <strong>square</strong>, all 4 sides are equal and the diagonals cross at <span class="note-formula">90&deg;</span>!</p>
+          <span class="note-box-title">Solved Construction 2 — Constructing a Rectangle &amp; Checking Diagonals</span>
+          <p><strong>Problem:</strong> Construct rectangle <span class="note-formula">PQRS</span> with <span class="note-formula">PQ = 7 cm</span> and <span class="note-formula">QR = 4 cm</span>.</p>
+          <p><strong>Steps:</strong> Draw base <span class="note-formula">PQ = 7 cm</span>; raise <span class="note-formula">90&deg;</span> perpendicular rays at P and Q using a protractor/set square; cut <span class="note-formula">PS = 4 cm</span> and <span class="note-formula">QR = 4 cm</span> with a compass; join S and R. Measure diagonals PR and QS—they are equal!</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Circle Diameter & Concentric Circles</span>
+          <span class="note-box-title">Solved Example 3 — Circle Diameter &amp; Concentric Ring Width</span>
           <p><strong>Problem:</strong> Two concentric circles (same centre) have radii <span class="note-formula">3.5 cm</span> and <span class="note-formula">5 cm</span>. Find the diameter of the larger circle and width of the ring between them.</p>
           <p><strong>Solution:</strong> Larger diameter = <span class="note-formula">2 &times; 5 = 10 cm</span>. Ring width = <span class="note-formula">5 - 3.5 = 1.5 cm</span>.</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Mistakes & Revision</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Hold the Compass at the Top Hinge!</span>
-          <p>Never squeeze the two legs of the compass while spinning an arc—that changes the radius! Hold only the top knob firmly.</p>
+          <p>Never squeeze the two legs of the compass while spinning an arc—that changes the radius mid-circle! Hold only the top knob firmly, and make sure the pencil point and metal needle tip align evenly when closed.</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Playing with Constructions — Compass & Quadrilateral Sheet",
+          description: "Step-by-step arc intersection rules, circle formulas, and square vs rectangle diagonal checks.",
+          htmlContent: `
+            <h2>Constructions Quick Sheet</h2>
+            <ul>
+              <li><strong>Circle:</strong> <span class="note-formula">Diameter = 2 &times; Radius</span>; concentric circles share the same centre.</li>
+              <li><strong>Equidistant Point:</strong> Intersect equal-radius arcs from A and B!</li>
+              <li><strong>Diagonal Check:</strong> Both rectangles and squares have equal diagonals; ONLY a square's diagonals meet at <span class="note-formula">90&deg;</span>.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "If you open a compass to 4.5 cm and draw a full circle, what is the diameter of the circle?",
@@ -1130,7 +1448,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Reflection (line) symmetry, paper-cutout designs, rotational symmetry, angles of symmetry, and symmetrical polygons.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>Chapter 9 deepens our exploration of <strong>Symmetry</strong>: how folding shapes along mirror lines produces identical halves (<strong>Reflection / Line Symmetry</strong>), and how turning shapes around a fixed centre makes them overlap themselves (<strong>Rotational Symmetry</strong>).</p>
+        <p>Chapter 9 deepens our exploration of <strong>Symmetry</strong>: how folding shapes along mirror lines produces identical halves (<strong>Reflection / Line Symmetry</strong>), how ink-blot and paper-cutout designs work, and how turning shapes around a fixed centre makes them overlap themselves (<strong>Rotational Symmetry</strong>).</p>
+        <ul>
+          <li>Draw all lines of mirror symmetry for triangles, quadrilaterals, regular polygons, and alphabets.</li>
+          <li>Find the <strong>smallest angle</strong> and <strong>order of rotational symmetry</strong> for geometric shapes and pinwheels.</li>
+          <li>Verify why the smallest angle of rotational symmetry must always divide <span class="note-formula">360&deg;</span> evenly.</li>
+        </ul>
 
         <h2>2. Reflection vs Rotational Symmetry Chart</h2>
         <table>
@@ -1156,6 +1479,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
               <td>90&deg;, 180&deg;, 270&deg;, 360&deg; (Order 4)</td>
             </tr>
             <tr>
+              <td>Rectangle (non-square)</td>
+              <td>2 (midline folds, NOT diagonals!)</td>
+              <td><span class="note-formula">180&deg;</span></td>
+              <td>180&deg;, 360&deg; (Order 2)</td>
+            </tr>
+            <tr>
               <td>Regular Hexagon</td>
               <td>6</td>
               <td><span class="note-formula">60&deg;</span></td>
@@ -1163,12 +1492,17 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             </tr>
             <tr>
               <td>Circle</td>
-              <td>Infinitely many</td>
+              <td>Infinitely many (any diameter)</td>
               <td>Every angle!</td>
               <td>Any angle</td>
             </tr>
           </tbody>
         </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Golden Formula for Regular Polygons</span>
+          <p>For any regular <em>n</em>-sided polygon: Number of lines of symmetry = <span class="note-formula">n</span>, and Smallest angle of rotational symmetry = <span class="note-formula">360&deg; &divide; n</span>.</p>
+        </div>
 
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">
@@ -1179,20 +1513,34 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Valid Angles of Symmetry Rule</span>
-          <p><strong>Rule:</strong> The smallest angle of rotational symmetry of any figure MUST be a <strong>factor of 360&deg;</strong>! So a shape CANNOT have smallest rotational symmetry angle 50&deg; (since 360 &divide; 50 is not a whole number).</p>
+          <p><strong>Rule:</strong> The smallest angle of rotational symmetry of any figure MUST be a <strong>factor of 360&deg;</strong>! So a shape CANNOT have smallest rotational symmetry angle 50&deg; (since <span class="note-formula">360 &divide; 50 = 7.2</span> is not a whole number).</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Scalene vs Isosceles Triangle</span>
-          <p>An <strong>isosceles</strong> triangle (2 equal sides) has <strong>1</strong> line of symmetry; a <strong>scalene</strong> triangle (all 3 sides different) has <strong>0</strong> lines of symmetry.</p>
+          <span class="note-box-title">Solved Example 3 — Triangles &amp; Diagonal Trap</span>
+          <p>An <strong>isosceles</strong> triangle (2 equal sides) has <strong>1</strong> line of symmetry; a <strong>scalene</strong> triangle (all 3 sides different) has <strong>0</strong> lines of symmetry. Also, folding a non-square <strong>rectangle along its diagonal</strong> does NOT make the corners meet—so a rectangle's diagonals are NOT lines of symmetry!</p>
         </div>
 
-        <h2>4. Common Mistakes</h2>
+        <h2>4. Common Mistakes & Revision</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Rotational Symmetry Without Line Symmetry</span>
-          <p>A pinwheel or parallelogram has rotational symmetry (<span class="note-formula">180&deg;</span> for parallelogram) even though it has <strong>0 lines of mirror symmetry</strong>!</p>
+          <p>A pinwheel, ceiling fan, or parallelogram has rotational symmetry (<span class="note-formula">180&deg;</span> for a parallelogram; <span class="note-formula">120&deg;</span> for a 3-blade fan) even though it has <strong>0 lines of mirror symmetry</strong>!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Symmetry — Lines & Angles of Rotation Reference Sheet",
+          description: "Quick chart of reflection lines and rotational angles for triangles, quadrilaterals, and polygons.",
+          htmlContent: `
+            <h2>Symmetry Quick Chart</h2>
+            <ul>
+              <li><strong>Regular <em>n</em>-gon:</strong> <span class="note-formula">n</span> mirror lines; smallest rotation = <span class="note-formula">360&deg; / n</span>.</li>
+              <li><strong>Divisor Rule:</strong> Every valid smallest rotational angle must divide <span class="note-formula">360&deg;</span> evenly!</li>
+              <li><strong>Watch Out:</strong> Rectangle has <strong>2</strong> lines (NOT diagonals); Parallelogram has <strong>0</strong> mirror lines but <strong>180&deg;</strong> rotational symmetry!</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "How many lines of symmetry does a regular hexagon (6 equal sides and 6 equal angles) have?",
@@ -1264,7 +1612,12 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
         "Positive and negative numbers, number line ordering, Bela's building of fun (floors below ground), temperature, and adding/subtracting integers.",
       htmlContent: `
         <h2>1. Learning Objectives & Introduction</h2>
-        <p>What happens when you step into a lift at Ground Floor (0) and press <strong>-2</strong> for the basement? Or when winter temperatures in Leh drop to <strong>-12&deg;C</strong>? Chapter 10 introduces the world on <em>the other side of zero</em>: <strong>Negative Numbers and Integers</strong>!</p>
+        <p>What happens when you step into a lift at Ground Floor (0) and press <strong>-2</strong> for the basement? Or when winter temperatures in Leh drop to <strong>-12&deg;C</strong>? Chapter 10 introduces the world on <em>the other side of zero</em>: <strong>Negative Numbers and Integers</strong>, inspired by <em>Bela's Building of Fun</em> and Brahmagupta's ancient rules for positive ("fortunes") and negative ("debts") numbers!</p>
+        <ul>
+          <li>Locate and compare positive integers, zero, and negative integers on horizontal &amp; vertical number lines.</li>
+          <li>Add and subtract integers using number-line jumps and <strong>zero-pair tokens</strong> (<span class="note-formula">+1 + (-1) = 0</span>).</li>
+          <li>Solve real-world problems on elevations, bank balances, lifts, and sub-zero temperatures.</li>
+        </ul>
 
         <h2>2. The Integer Number Line & Ordering</h2>
         <div class="note-box note-box-blue">
@@ -1273,9 +1626,40 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           <ul>
             <li><strong>Moving Right / Up</strong> makes numbers <strong>GREATER</strong> (<span class="note-formula">-2 &gt; -8</span> because -2 is warmer / higher than -8!).</li>
             <li><strong>0</strong> is neither positive nor negative, and is greater than every negative integer!</li>
-            <li><strong>Additive Inverse:</strong> Opposite numbers add to 0: <span class="note-formula">(+7) + (-7) = 0</span>.</li>
+            <li><strong>Additive Inverse (Zero Pair):</strong> Opposite numbers add to 0: <span class="note-formula">(+7) + (-7) = 0</span>.</li>
           </ul>
         </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Real-World Context</th>
+              <th>Positive (<span class="note-formula">+</span>)</th>
+              <th>Zero (<span class="note-formula">0</span>)</th>
+              <th>Negative (<span class="note-formula">-</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lift / Building</strong></td>
+              <td>Floors above ground (<span class="note-formula">+1, +2, +3</span>)</td>
+              <td>Ground Floor (<span class="note-formula">0</span>)</td>
+              <td>Basement levels (<span class="note-formula">-1, -2</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperature</strong></td>
+              <td>Above freezing (<span class="note-formula">+25&deg;C</span>)</td>
+              <td>Freezing point of water (<span class="note-formula">0&deg;C</span>)</td>
+              <td>Below freezing (<span class="note-formula">-14&deg;C</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>Elevation</strong></td>
+              <td>Height above sea level (<span class="note-formula">+8,848 m</span>)</td>
+              <td>Mean Sea Level (<span class="note-formula">0 m</span>)</td>
+              <td>Depth below sea level (<span class="note-formula">-400 m</span>)</td>
+            </tr>
+          </tbody>
+        </table>
 
         <h2>3. Step-by-Step Solved Examples</h2>
         <div class="note-box note-box-emerald">

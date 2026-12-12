@@ -6,6 +6,7 @@ import { CLASS9_MATHEMATICS } from "./data/class9/mathematics";
 import { CLASS9_SCIENCE } from "./data/class9/science";
 import { CLASS9_SOCIAL_SCIENCE } from "./data/class9/social-science";
 import { CLASS9_SANSKRIT } from "./data/class9/sanskrit";
+import { CLASS9_COMPUTER_AI } from "./data/class9/computer-ai";
 
 async function main() {
   await runClassSeed({
@@ -13,7 +14,7 @@ async function main() {
     classSlug: "class-9",
     order: 9,
     description:
-      "Secondary stage (NCERT 2026–27 NCF-SE) — English (Kaveri), Hindi (Ganga), Mathematics (Ganita Manjari), Science (Exploration), Social Science (Understanding Society: India & Beyond), Sanskrit (Sharda), and General Knowledge.",
+      "Secondary stage (NCERT 2026–27 NCF-SE) — English (Kaveri), Hindi (Ganga), Mathematics (Ganita Manjari), Science (Exploration), Social Science (Understanding Society: India & Beyond), Sanskrit (Sharda), Computer Applications & Artificial Intelligence (CBSE 165/417), and General Knowledge.",
     subjects: [
       CLASS9_ENGLISH,
       CLASS9_HINDI,
@@ -21,8 +22,17 @@ async function main() {
       CLASS9_SCIENCE,
       CLASS9_SOCIAL_SCIENCE,
       CLASS9_SANSKRIT,
+      CLASS9_COMPUTER_AI,
     ],
-    unpublishLegacyChaptersForSubjects: ["social-science"],
+    unpublishLegacyChaptersForSubjects: [
+      "english",
+      "hindi",
+      "mathematics",
+      "science",
+      "social-science",
+      "sanskrit",
+      "computer-applications-artificial-intelligence",
+    ],
     gkSubjectDescription:
       "Class 9 General Knowledge & Awareness — Indian Constitution, Scientific Milestones, Space Exploration (ISRO), Cultural Heritage, Environment, and World Sports.",
     gkTestTitle: "Class 9 General Knowledge — India, Science, Constitution & Sports Mastery",

@@ -4,14 +4,22 @@ import { CLASS3_ENGLISH } from "./data/class3/english";
 import { CLASS3_MATHEMATICS } from "./data/class3/mathematics";
 import { CLASS3_HINDI } from "./data/class3/hindi";
 import { CLASS3_EVS } from "./data/class3/evs";
+import { CLASS3_COMPUTER } from "./data/class3/computer";
 
 runClassSeed({
   className: "Class 3",
   classSlug: "class-3",
   order: 3,
   description:
-    "NCERT Class 3 Foundation Curriculum — Santoor (English), Maths Mela (Mathematics), Veena (Hindi), Our Wondrous World (EVS), and General Knowledge.",
-  subjects: [CLASS3_ENGLISH, CLASS3_MATHEMATICS, CLASS3_HINDI, CLASS3_EVS],
+    "NCERT Class 3 Foundation Curriculum — Santoor (English), Maths Mela (Mathematics), Veena (Hindi), Our Wondrous World (EVS), Computer & Digital Skills, and General Knowledge.",
+  subjects: [CLASS3_ENGLISH, CLASS3_MATHEMATICS, CLASS3_HINDI, CLASS3_EVS, CLASS3_COMPUTER],
+  unpublishLegacyChaptersForSubjects: [
+    "english",
+    "mathematics",
+    "hindi",
+    "evs",
+    "computer-digital-skills",
+  ],
   gkSubjectDescription:
     "Class 3 General Knowledge — India, space, nature, national symbols, festivals, and everyday awareness.",
   gkTestTitle: "Class 3 General Knowledge — Awareness & Discovery Quiz",

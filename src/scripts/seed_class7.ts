@@ -6,6 +6,7 @@ import { CLASS7_MATHEMATICS } from "./data/class7/mathematics";
 import { CLASS7_SCIENCE } from "./data/class7/science";
 import { CLASS7_SOCIAL_SCIENCE } from "./data/class7/social-science";
 import { CLASS7_SANSKRIT } from "./data/class7/sanskrit";
+import { CLASS7_COMPUTER_VOCATIONAL } from "./data/class7/computer-vocational";
 
 async function main() {
   await runClassSeed({
@@ -13,7 +14,7 @@ async function main() {
     classSlug: "class-7",
     order: 7,
     description:
-      "Middle stage (NCF-SE / NCERT 2025–26) — English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash Parts I & II), Science (Curiosity), Social Science (Exploring Society: India and Beyond), Sanskrit (Deepakam), and General Knowledge.",
+      "Middle stage (NCF-SE / NCERT 2025–26) — English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash Parts I & II), Science (Curiosity), Social Science (Exploring Society: India and Beyond), Sanskrit (Deepakam), Computer Science & Vocational Skills (Kaushal Bodh), and General Knowledge.",
     subjects: [
       CLASS7_ENGLISH,
       CLASS7_HINDI,
@@ -21,6 +22,16 @@ async function main() {
       CLASS7_SCIENCE,
       CLASS7_SOCIAL_SCIENCE,
       CLASS7_SANSKRIT,
+      CLASS7_COMPUTER_VOCATIONAL,
+    ],
+    unpublishLegacyChaptersForSubjects: [
+      "english",
+      "hindi",
+      "mathematics",
+      "science",
+      "social-science",
+      "sanskrit",
+      "computer-science-vocational-skills",
     ],
     gkSubjectDescription:
       "Class 7 General Knowledge — Indian Heritage, Constitution, Science & Space, Geography, Sports, and Everyday Awareness.",

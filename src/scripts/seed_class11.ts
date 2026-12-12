@@ -10,6 +10,15 @@ import {
   CLASS11_BUSINESS_STUDIES,
   CLASS11_ECONOMICS,
 } from "./data/class11/commerce";
+import {
+  CLASS11_HISTORY,
+  CLASS11_POLITICAL_SCIENCE,
+  CLASS11_GEOGRAPHY,
+} from "./data/class11/humanities";
+import {
+  CLASS11_COMPUTER_SCIENCE,
+  CLASS11_PHYSICAL_EDUCATION,
+} from "./data/class11/cs-pe";
 
 async function seedClass11() {
   await runClassSeed({
@@ -17,7 +26,7 @@ async function seedClass11() {
     classSlug: "class-11",
     order: 11,
     description:
-      "Class 11 Senior Secondary (CBSE / NCERT 2026–27) — Complete Science, Commerce & Language curriculum across Physics, Chemistry, Mathematics, Biology, English, Hindi, Sanskrit, Accountancy, Business Studies, Economics, and General Knowledge.",
+      "Class 11 Senior Secondary (CBSE / NCERT 2026–27) — Complete Science, Commerce, Humanities, Language & Elective curriculum across Physics, Chemistry, Mathematics, Biology, English, Hindi, Sanskrit, Accountancy, Business Studies, Economics, History, Political Science, Geography, Computer Science, Physical Education, and General Knowledge.",
     subjects: [
       CLASS11_PHYSICS,
       CLASS11_CHEMISTRY,
@@ -29,6 +38,28 @@ async function seedClass11() {
       CLASS11_ACCOUNTANCY,
       CLASS11_BUSINESS_STUDIES,
       CLASS11_ECONOMICS,
+      CLASS11_HISTORY,
+      CLASS11_POLITICAL_SCIENCE,
+      CLASS11_GEOGRAPHY,
+      CLASS11_COMPUTER_SCIENCE,
+      CLASS11_PHYSICAL_EDUCATION,
+    ],
+    unpublishLegacyChaptersForSubjects: [
+      "physics",
+      "chemistry",
+      "mathematics",
+      "biology",
+      "english",
+      "hindi",
+      "sanskrit",
+      "accountancy",
+      "business-studies",
+      "economics",
+      "history",
+      "political-science",
+      "geography",
+      "computer-science",
+      "physical-education",
     ],
     gkSubjectDescription:
       "Class 11 General Knowledge & Academic Awareness — Fundamental Physics Constants, Economic Institutions, Indian Heritage, and Competitive Exam Facts.",
@@ -146,16 +177,16 @@ async function seedClass11() {
     notifications: [
       {
         type: NOTIFICATION_TYPES.NOTE,
-        title: "Class 11 Senior Secondary Notes Live Across Science, Commerce & Languages",
+        title: "Class 11 Senior Secondary Notes Live Across Science, Commerce, Humanities & Electives",
         message:
-          "Explore full NCERT derivations, organic mechanisms, calculus problems, biology cycles, accounting ledgers, and language study guides.",
+          "Explore full NCERT derivations, organic mechanisms, calculus, biology, accounting, world history, polity, geography, Python programming, physical education, and language guides.",
         link: "/student/notes",
       },
       {
         type: NOTIFICATION_TYPES.BOOK,
         title: "Class 11 Comprehensive Reference Handbooks (PDF) Available",
         message:
-          "Download formula sheets and revision companions for Physics, Chemistry, Maths, Biology, Accountancy, Business Studies, Economics, English, Hindi & Sanskrit.",
+          "Download formula sheets and revision companions across all 15 Class 11 CBSE subjects including Computer Science, Physical Education, History, Political Science & Geography.",
         link: "/student/books",
       },
       {

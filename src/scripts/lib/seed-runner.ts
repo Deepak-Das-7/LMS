@@ -127,6 +127,11 @@ export interface SeedClassConfig {
    * NCERT syllabus) should be unpublished (`isPublished: false`) cleanly on re-seed.
    */
   unpublishLegacyChaptersForSubjects?: string[];
+  /**
+   * Optional list of legacy combined subject slugs replaced by finer-grained subjects
+   * (e.g., `english` -> `english-first-flight` + `english-footprints-without-feet`).
+   */
+  archiveLegacySubjectSlugs?: string[];
 }
 
 async function getApexContext() {
@@ -251,6 +256,44 @@ export async function runClassSeed(config: SeedClassConfig): Promise<void> {
       totalMarks: number;
     } | null = null;
     let firstNoteId: mongoose.Types.ObjectId | null = null;
+
+    // Optionally deactivate legacy combined subjects replaced by dedicated subject specs
+    if (config.archiveLegacySubjectSlugs?.length) {
+      const legacySubjects = await Subject.find({
+        organizationId: org._id,
+        classId: clsDoc._id,
+        slug: { $in: config.archiveLegacySubjectSlugs },
+      }).select("_id");
+      const legacySubjectIds = legacySubjects.map((s) => s._id);
+      if (legacySubjectIds.length > 0) {
+        await Promise.all([
+          Subject.updateMany(
+            { _id: { $in: legacySubjectIds } },
+            { $set: { status: ENTITY_STATUS.INACTIVE } }
+          ),
+          Chapter.updateMany(
+            { organizationId: org._id, subjectId: { $in: legacySubjectIds } },
+            { $set: { isPublished: false } }
+          ),
+          Note.updateMany(
+            { organizationId: org._id, subjectId: { $in: legacySubjectIds } },
+            { $set: { isPublished: false } }
+          ),
+          Book.updateMany(
+            { organizationId: org._id, subjectId: { $in: legacySubjectIds } },
+            { $set: { isPublished: false } }
+          ),
+          Video.updateMany(
+            { organizationId: org._id, subjectId: { $in: legacySubjectIds } },
+            { $set: { isPublished: false } }
+          ),
+          Test.updateMany(
+            { organizationId: org._id, subjectId: { $in: legacySubjectIds } },
+            { $set: { status: TEST_STATUS.ARCHIVED } }
+          ),
+        ]);
+      }
+    }
 
     // 3. Subjects & Chapters
     for (let sIdx = 0; sIdx < config.subjects.length; sIdx++) {

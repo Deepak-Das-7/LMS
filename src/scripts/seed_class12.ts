@@ -14,6 +14,15 @@ import {
   CLASS12_BUSINESS_STUDIES,
   CLASS12_ECONOMICS,
 } from "./data/class12/commerce";
+import {
+  CLASS12_HISTORY,
+  CLASS12_POLITICAL_SCIENCE,
+  CLASS12_GEOGRAPHY,
+} from "./data/class12/humanities";
+import {
+  CLASS12_COMPUTER_SCIENCE,
+  CLASS12_PHYSICAL_EDUCATION,
+} from "./data/class12/cs-pe";
 
 async function main() {
   await runClassSeed({
@@ -21,7 +30,7 @@ async function main() {
     classSlug: "class-12",
     order: 12,
     description:
-      "Senior Secondary Board & Entrance Stage (CBSE / NCERT 2026–27) — Complete mastery across Science (Physics, Chemistry, Mathematics, Biology), Languages (English Core, Hindi Core, Sanskrit Bhaswati), Commerce & Economics (Accountancy, Business Studies, Macroeconomics & IED), and General Knowledge.",
+      "Senior Secondary Board & Entrance Stage (CBSE / NCERT 2026–27) — Complete mastery across Science (Physics, Chemistry, Mathematics, Biology), Languages (English Core, Hindi Core, Sanskrit Bhaswati), Commerce & Economics (Accountancy, Business Studies, Macroeconomics & IED), Humanities (History, Political Science, Geography), Computer Science (083), Physical Education (048), and General Knowledge.",
     subjects: [
       CLASS12_PHYSICS,
       CLASS12_CHEMISTRY,
@@ -33,6 +42,11 @@ async function main() {
       CLASS12_ACCOUNTANCY,
       CLASS12_BUSINESS_STUDIES,
       CLASS12_ECONOMICS,
+      CLASS12_HISTORY,
+      CLASS12_POLITICAL_SCIENCE,
+      CLASS12_GEOGRAPHY,
+      CLASS12_COMPUTER_SCIENCE,
+      CLASS12_PHYSICAL_EDUCATION,
     ],
     unpublishLegacyChaptersForSubjects: [
       "physics",
@@ -45,6 +59,11 @@ async function main() {
       "accountancy",
       "business-studies",
       "economics",
+      "history",
+      "political-science",
+      "geography",
+      "computer-science",
+      "physical-education",
     ],
     gkSubjectDescription:
       "Class 12 General Knowledge & Current Affairs — Indian Polity & Constitutional Amendments, Space & Deep-Tech (ISRO/Gaganyaan/Aditya-L1), Macroeconomics & Global Institutions, Environment Treaties, and Scientific Milestones.",
@@ -214,21 +233,21 @@ async function main() {
         type: NOTIFICATION_TYPES.NOTE,
         title: "Class 12 Complete 2026–27 CBSE/NCERT Curriculum Live",
         message:
-          "All 10 Class 12 subjects—Physics, Chemistry, Mathematics, Biology, English, Hindi, Sanskrit, Accountancy, Business Studies, and Economics—are now live with textbook-grade HTML notes, solved numericals, and downloadable PDF handbooks.",
+          "All 15 Class 12 subjects—Physics, Chemistry, Maths, Biology, English, Hindi, Sanskrit, Accountancy, Business Studies, Economics, History, Political Science, Geography, Computer Science, and Physical Education—are now live with textbook-grade HTML notes, solved examples, and downloadable PDF handbooks.",
         link: "/student/notes",
       },
       {
         type: NOTIFICATION_TYPES.TEST,
         title: "Class 12 Unit Exams & Board Practice Quizzes Published",
         message:
-          "Practice chapter-wise quizzes and full unit exams across Science, Commerce, Languages, and Class 12 GK & Current Affairs.",
+          "Practice chapter-wise quizzes and full unit exams across Science, Commerce, Humanities, Computer Science, Physical Education, Languages, and Class 12 GK & Current Affairs.",
         link: "/student/tests",
       },
       {
         type: NOTIFICATION_TYPES.BOOK,
         title: "Downloadable Class 12 Formula & Revision PDF Compendiums",
         message:
-          "Visit the Library to download complete Class 12 study handbooks for Physics, Chemistry, Maths, Biology, English, Hindi, Sanskrit, Accountancy, Business Studies, and Economics.",
+          "Visit the Library to download complete Class 12 study handbooks across all 15 Science, Commerce, Humanities, Languages, CS, and PE subjects.",
         link: "/student/books",
       },
     ],

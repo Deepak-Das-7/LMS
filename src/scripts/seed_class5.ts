@@ -4,19 +4,27 @@ import { CLASS5_ENGLISH } from "./data/class5/english";
 import { CLASS5_HINDI } from "./data/class5/hindi";
 import { CLASS5_MATHEMATICS } from "./data/class5/mathematics";
 import { CLASS5_EVS } from "./data/class5/evs";
+import { CLASS5_COMPUTER } from "./data/class5/computer";
 
 runClassSeed({
   className: "Class 5",
   classSlug: "class-5",
   order: 5,
   description:
-    "Preparatory stage (NCERT NCF-SE 2025–26) — English (Santoor), Hindi (Veena), Mathematics (Maths Mela), EVS (Our Wondrous World), and General Knowledge.",
-  unpublishLegacyChaptersForSubjects: ["english", "hindi", "mathematics", "evs"],
+    "Preparatory stage (NCERT NCF-SE 2025–26) — English (Santoor), Hindi (Veena), Mathematics (Maths Mela), EVS (Our Wondrous World), Computer & Digital Skills, and General Knowledge.",
+  unpublishLegacyChaptersForSubjects: [
+    "english",
+    "hindi",
+    "mathematics",
+    "evs",
+    "computer-digital-skills",
+  ],
   subjects: [
     CLASS5_ENGLISH,
     CLASS5_HINDI,
     CLASS5_MATHEMATICS,
     CLASS5_EVS,
+    CLASS5_COMPUTER,
   ],
   gkSubjectDescription:
     "Class 5 General Awareness — India, Nature, Science Facts, Symbols, and Everyday Wisdom.",

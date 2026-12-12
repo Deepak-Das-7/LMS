@@ -89,17 +89,17 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 1 – Fables and Folk Tales. Rama Natha learns that honest hard work, not magic shortcuts, brings lasting prosperity.",
       htmlContent: `
         <h2>1. Learning Objectives & Story Introduction</h2>
-        <p><strong>"A Bottle of Dew"</strong> by Sudha Murty opens <em>Poorvi</em> Unit 1 with a memorable lesson. Rama Natha, the son of a rich landlord, wastes years looking for a magic potion to turn objects into gold until wise sage Mahipati gives him an unusual task—collecting five litres of morning dew from banana plants he tends himself!</p>
+        <p><strong>"A Bottle of Dew"</strong> by Sudha Murty opens <em>Poorvi</em> Unit 1 with a memorable lesson. Rama Natha, the son of a rich landlord, wastes years looking for a magic potion to turn objects into gold until wise sage Mahipati gives him an unusual task—collecting five litres of morning dew from banana plants he tends himself! Through six patient years of planting, watering, and harvesting, Rama Natha discovers that hard work—not magic—creates lasting prosperity.</p>
         <ul>
-          <li>Understand the theme that <strong>hard work is the real magic</strong> behind prosperity.</li>
-          <li>Master <strong>homophones</strong> (<span class="note-formula">dew / due</span>, <span class="note-formula">won / one</span>, <span class="note-formula">son / sun</span>).</li>
-          <li>Use sequencing and compound sentences effectively.</li>
+          <li>Understand the central theme that <strong>honest labour and perseverance</strong> are the real magic behind wealth.</li>
+          <li>Master <strong>homophones</strong> (<span class="note-formula">dew / due</span>, <span class="note-formula">won / one</span>, <span class="note-formula">son / sun</span>, <span class="note-formula">see / sea</span>) in context.</li>
+          <li>Practise sequencing plot events and writing compound sentences with conjunctions.</li>
         </ul>
 
         <h2>2. Story Analysis & Character Journey</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">How the Sage's "Trick" Worked</span>
-          <p>Sage Mahipati knew no potion could turn copper to gold. By asking Rama Natha to plant and water banana trees himself to gather five litres of morning dew, the sage turned Rama Natha and his wife Madhumati into hardworking farmers! Over six years, they grew lush banana plantations and sold baskets of fruit in the market—earning chests of real gold coins through their own labour.</p>
+          <p>Sage Mahipati knew no potion could turn copper to gold. By asking Rama Natha to plant and water banana trees himself to gather five litres of morning dew, the sage gently redirected Rama Natha's energy into productive farming! Over six years, Rama Natha cleared wasteland and grew lush banana rows while his wife <strong>Madhumati</strong> gathered and sold abundant baskets of fruit in the market—turning honest effort into trunks of real gold coins.</p>
         </div>
 
         <table>
@@ -113,18 +113,18 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Rama Natha</strong></td>
-              <td>Lazy daydreamer hunting magic potions</td>
-              <td>Becomes a diligent, proud farmer</td>
+              <td>Lazy daydreamer hunting magic potions; neglected inherited land</td>
+              <td>Becomes a diligent, proud, self-reliant farmer</td>
             </tr>
             <tr>
               <td><strong>Madhumati</strong></td>
-              <td>Practical, supportive wife</td>
-              <td>Sells the bananas wisely at the market</td>
+              <td>Practical, patient, supportive wife</td>
+              <td>Turns the harvest into steady income at the market</td>
             </tr>
             <tr>
               <td><strong>Sage Mahipati</strong></td>
-              <td>Wise, patient mentor</td>
-              <td>Teaches the dignity of labour without scolding</td>
+              <td>Wise, compassionate mentor</td>
+              <td>Teaches the dignity of labour through action rather than scolding</td>
             </tr>
           </tbody>
         </table>
@@ -133,26 +133,40 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Explaining the Turning Point</span>
           <p><strong>Question:</strong> Why did Sage Mahipati drop a few drops of dew onto a copper vessel that did NOT turn to gold?</p>
-          <p><strong>Answer:</strong> To shock Rama Natha out of believing in shortcuts, then reveal that the gold coins Madhumati held were already created by their six years of honest farming!</p>
+          <p><strong>Answer:</strong> To shock Rama Natha out of believing in shortcuts! Before Rama Natha could feel cheated, Madhumati brought in chests of gold coins—and the sage revealed that <em>their own six years of farming</em> had created the "magic" gold!</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Homophones Practice</span>
-          <p><strong>Problem:</strong> Choose the right word: (a) Morning (dew / due) glistened on the leaves. (b) Their hard work (won / one) great rewards.</p>
-          <p><strong>Solution:</strong> (a) <strong>dew</strong> (tiny water drops); (b) <strong>won</strong> (past of win).</p>
+          <p><strong>Problem:</strong> Choose the right word: (a) Morning (dew / due) glistened on the leaves. (b) Their hard work (won / one) great rewards. (c) The landlord's (son / sun) loved magic.</p>
+          <p><strong>Solution:</strong> (a) <strong>dew</strong> (tiny morning water drops); (b) <strong>won</strong> (past of win); (c) <strong>son</strong> (male child).</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Vocabulary & Antonyms</span>
-          <p><strong>potion</strong> (magical liquid) | <strong>diligent</strong> (hardworking &harr; lazy) | <strong>wisely</strong> (sensibly &harr; foolishly).</p>
+          <span class="note-box-title">Solved Example 3 — Vocabulary &amp; Antonyms</span>
+          <p><strong>potion</strong> (magical liquid) | <strong>tract</strong> (stretch of land) | <strong>diligent</strong> (hardworking &harr; lazy) | <strong>wisely</strong> (sensibly &harr; foolishly) | <strong>prosperity</strong> (wealth &amp; well-being &harr; poverty).</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Key Moral</span>
-          <p>There is <strong>no shortcut to success</strong>; patience, planning, and honest labour turn ordinary effort into "gold."</p>
+          <span class="note-box-title">Key Moral &amp; Grammar Watch</span>
+          <p>There is <strong>no shortcut to success</strong>; patience, planning, and honest labour turn ordinary effort into "gold." In exams, double-check homophones by reading the full sentence meaning (<span class="note-formula">dew</span> = moisture; <span class="note-formula">due</span> = owed/expected).</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "A Bottle of Dew — Character, Homophones & Moral Sheet",
+          description: "Quick revision of Sudha Murty's story, character traits, and homophone pairs.",
+          htmlContent: `
+            <h2>A Bottle of Dew Quick Sheet</h2>
+            <ul>
+              <li><strong>Author:</strong> Sudha Murty | <strong>Characters:</strong> Rama Natha, Madhumati, Sage Mahipati.</li>
+              <li><strong>Core Lesson:</strong> Hard work &amp; perseverance—not magic potions—create real wealth.</li>
+              <li><strong>Homophones:</strong> <span class="note-formula">dew/due</span>, <span class="note-formula">won/one</span>, <span class="note-formula">son/sun</span>, <span class="note-formula">right/write</span>.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What task did Sage Mahipati give Rama Natha so he could supposedly make a magic potion?",
@@ -224,12 +238,17 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 1 – Fables and Folk Tales. Classic verse fable by Jean de La Fontaine warning against flattery and false pride.",
       htmlContent: `
         <h2>1. Learning Objectives & Poem Introduction</h2>
-        <p>Retold in verse from <strong>Jean de La Fontaine's</strong> classic fable, <strong>"The Raven and the Fox"</strong> shows a proud Raven holding a morsel of food in his beak while a cunning Fox praises his shiny feathers and begs to hear him sing—just to make him open his beak!</p>
+        <p>Retold in sparkling verse from <strong>Jean de La Fontaine's</strong> classic fable, <strong>"The Raven and the Fox"</strong> shows a proud Raven perched high on a tree limb holding a tasty morsel in his beak while cunning Reynard the Fox gazes up—flattering his glossy feathers and begging to hear him sing, solely to make him open his beak!</p>
+        <ul>
+          <li>Identify the moral warning against <strong>false praise (flattery) and foolish vanity</strong>.</li>
+          <li>Recognise poetic devices: <strong>personification, alliteration, rhyme scheme, and irony</strong>.</li>
+          <li>Distinguish between sincere appreciation and manipulative flattery.</li>
+        </ul>
 
         <h2>2. Fable Analysis & Poetic Devices</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">Central Moral</span>
-          <p><strong>Beware of sweet flattery!</strong> Pride can blind us to another person's true motive. A flatterer often praises us just to take something valuable away.</p>
+          <p><strong>Beware of sweet flattery!</strong> Pride can blind us to another person's true motive. A flatterer often praises us extravagantly just to trick us into giving up something valuable.</p>
         </div>
 
         <table>
@@ -243,18 +262,23 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Personification</strong></td>
-              <td>Giving human traits (speech, vanity) to animals</td>
+              <td>Giving human traits (speech, vanity, titles) to animals</td>
               <td>Fox flattering "Sir Raven" and Raven feeling proud</td>
             </tr>
             <tr>
               <td><strong>Alliteration</strong></td>
-              <td>Repeating starting consonant sounds</td>
+              <td>Repeating starting consonant sounds in nearby words</td>
               <td><em>"Sir Raven sat...", "foolish pride"</em></td>
             </tr>
             <tr>
               <td><strong>Irony</strong></td>
-              <td>Outcome opposite to what was expected</td>
-              <td>Fox calls the croaking crow a "King" of birds, then laughs when the food drops</td>
+              <td>Outcome opposite to what is said or expected</td>
+              <td>Fox calls the croaking bird "King" of the woods, then laughs when the food drops</td>
+            </tr>
+            <tr>
+              <td><strong>Rhyme Scheme</strong></td>
+              <td>Pattern of end rhymes in stanzas</td>
+              <td>AABB (<span class="note-formula">beak/speak</span>, <span class="note-formula">bird/word</span>, <span class="note-formula">sing/King</span>)</td>
             </tr>
           </tbody>
         </table>
@@ -263,25 +287,39 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — How the Fox Tricked the Raven</span>
           <p><strong>Question:</strong> Why did Reynard the Fox call the Raven handsome and ask him to sing?</p>
-          <p><strong>Answer:</strong> Because the Raven's beak was clamped shut on a tasty morsel; flattery made the Raven puff up with pride and open his beak to "sing," dropping the morsel right into the Fox's paws!</p>
+          <p><strong>Answer:</strong> Because the Raven's beak was clamped shut on a tasty morsel; exaggerated flattery made the Raven puff up with pride and open his beak to "sing" (croak!), dropping the morsel straight into the Fox's waiting paws!</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Rhyme Scheme & Rhyming Words</span>
-          <p><strong>Examples:</strong> <span class="note-formula">beak / speak</span>, <span class="note-formula">bird / word</span>, <span class="note-formula">sing / King</span>, <span class="note-formula">glow / know</span>.</p>
+          <span class="note-box-title">Solved Example 2 — Sincere Praise vs Flattery</span>
+          <p><strong>Comparison:</strong> A real friend praises honest effort to encourage you; a flatterer exaggerates ("you are a King among birds!") right before asking for or taking something from you.</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Antonyms & Character Adjectives</span>
-          <p><strong>Fox:</strong> cunning, sly, smooth-talking | <strong>Raven:</strong> vain, gullible, foolish (at that moment). Antonym of <em>pride</em> = <strong>humility</strong>; <em>sweet</em> = <strong>bitter</strong>.</p>
+          <span class="note-box-title">Solved Example 3 — Vocabulary &amp; Character Adjectives</span>
+          <p><strong>Fox:</strong> cunning, sly, smooth-talking | <strong>Raven:</strong> vain, gullible, boastful (at that moment). Antonym of <em>pride</em> = <strong>humility</strong>; <em>sweet</em> = <strong>bitter</strong>; <em>admire</em> = <strong>despise</strong>.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Poet & Moral</span>
-          <p>Always remember the concluding warning: <em>"Ignore sweet words that make you glow, and pride, my friend, is rather unwise!"</em></p>
+          <span class="note-box-title">Poet &amp; Moral Quote</span>
+          <p>Always remember La Fontaine's concluding warning: <em>"Ignore sweet words that make you glow, and pride, my friend, is rather unwise!"</em> Also note that ravens/crows naturally croak rather than sing melodically—making the Fox's praise clearly dishonest!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "The Raven and the Fox — Poetic Devices & Moral Sheet",
+          description: "Quick guide to personification, alliteration, irony, rhyme pairs, and moral.",
+          htmlContent: `
+            <h2>The Raven &amp; the Fox Quick Sheet</h2>
+            <ul>
+              <li><strong>Original Fabulist:</strong> Jean de La Fontaine | <strong>Characters:</strong> Sir Raven &amp; Reynard the Fox.</li>
+              <li><strong>Devices:</strong> Personification (talking animals), Alliteration (<em>Sir Raven sat</em>), Irony (calling a crow a singing "King").</li>
+              <li><strong>Moral:</strong> Never let vanity blind you to sweet-sounding flattery.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What did the Fox want from the Raven perched on the tree branch?",
@@ -353,7 +391,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 1 – Fables and Folk Tales. Comic-style tale of a clever couple who alert kotwal Rama using quick wit when a thief breaks in.",
       htmlContent: `
         <h2>1. Learning Objectives & Story Overview</h2>
-        <p><strong>"Rama to the Rescue"</strong> is a witty folk tale presented in comic-strip dialogue. When a thief sneaks into a peaceful home at night, the husband and wife do not panic—instead, they pretend to argue aloud about what name to give their future baby: <strong>"Rama!"</strong> Their loud cries of <em>"Rama! Rama!"</em> reach the village watchman (<em>kotwal</em>) named Rama, who rushes in and catches the thief!</p>
+        <p><strong>"Rama to the Rescue"</strong> is a witty Indian folk tale presented in lively comic-strip dialogue. When a thief sneaks into a peaceful home at night, the husband and wife do not panic—instead, they whisper a clever plan and pretend to argue aloud about what name to give their future baby: <strong>"Rama!"</strong> Their escalating cries of <em>"Rama! Rama!"</em> reach the village watchman (<em>kotwal</em>) named Rama, who rushes in and catches the thief red-handed!</p>
+        <ul>
+          <li>Appreciate how <strong>presence of mind, calm teamwork, and quick wit</strong> overcome danger.</li>
+          <li>Read graphic-story features: <strong>speech bubbles, thought bubbles, and sound-effect captions</strong>.</li>
+          <li>Use punctuation marks (exclamation marks, question marks, quotation marks) expressively.</li>
+        </ul>
 
         <h2>2. Story Elements & Comic Conventions</h2>
         <table>
@@ -370,39 +413,62 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             </tr>
             <tr>
               <td><strong>Speech Bubbles</strong></td>
-              <td>Used in graphic stories to show spoken dialogue</td>
+              <td>Smooth rounded bubbles with tails pointing to the speaker—show spoken dialogue</td>
             </tr>
             <tr>
               <td><strong>Thought Bubbles</strong></td>
-              <td>Cloud-shaped bubbles showing unspoken plans or feelings</td>
+              <td>Cloud-shaped bubbles with small trailing dots—show silent unspoken thoughts or plans</td>
+            </tr>
+            <tr>
+              <td><strong>Escalation Trick</strong></td>
+              <td>Calling "Rama" softly ("if he's in the house"), medium ("in the yard"), then loudly ("in the street!")</td>
             </tr>
           </tbody>
         </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Character Qualities</span>
+          <p><strong>The Wife &amp; Husband:</strong> Alert, calm under pressure, cooperative, quick-witted. <strong>Kotwal Rama:</strong> Duty-conscious, vigilant, prompt to protect villagers. <strong>The Thief:</strong> Overconfident and easily fooled by the couple's fake argument!</p>
+        </div>
 
         <h2>3. Solved Exercises & Grammar</h2>
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Why the Trick Worked</span>
           <p><strong>Question:</strong> Why did the husband shout "Rama" loudly instead of shouting "Thief! Thief!"?</p>
-          <p><strong>Answer:</strong> Shouting "Thief!" might have startled the intruder into attacking or fleeing with stolen goods; pretending to argue over naming a baby kept the thief calm until Kotwal Rama arrived at the door!</p>
+          <p><strong>Answer:</strong> Shouting "Thief!" might have startled the intruder into attacking or fleeing with stolen valuables; pretending to argue innocently over naming a future baby kept the thief waiting calmly until Kotwal Rama arrived at the door!</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Exclamation & Question Marks in Dialogue</span>
-          <p><strong>Problem:</strong> Identify why exclamation marks appear so often: <em>"Rama! Rama, come quickly!"</em></p>
-          <p><strong>Solution:</strong> Exclamation marks show urgency, volume, and strong emotion in speech.</p>
+          <span class="note-box-title">Solved Example 2 — Exclamation &amp; Question Marks in Dialogue</span>
+          <p><strong>Problem:</strong> Identify why exclamation marks appear so often: <em>"Rama! Rama, come quickly!"</em> vs <em>"What shall we name our son?"</em></p>
+          <p><strong>Solution:</strong> Exclamation marks show urgency, volume, and strong emotion; question marks indicate direct inquiry.</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Vocabulary: "Kotwal" & "Alert"</span>
-          <p><strong>Kotwal:</strong> A village/town police officer or night watchman | <strong>Alert:</strong> Watchful and quick to respond.</p>
+          <span class="note-box-title">Solved Example 3 — Vocabulary: "Kotwal", "Alert" &amp; "Rescue"</span>
+          <p><strong>Kotwal:</strong> A village/town police officer or night watchman | <strong>Alert:</strong> Watchful and quick to respond | <strong>Rescue:</strong> Save someone from danger or harm.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Quick Recap</span>
-          <p>The couple called out <em>"Rama"</em> softly first, then louder and louder ("if he is in the yard... if he is in the street...") so the thief stayed fooled while help was summoned!</p>
+          <span class="note-box-title">Quick Recap: Speech vs Thought Bubble</span>
+          <p>Do not confuse a <strong>speech bubble</strong> (spoken words heard by everyone) with a <strong>thought bubble</strong> (cloud shape showing private thoughts inside a character's head)!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Rama to the Rescue — Graphic Story & Grammar Sheet",
+          description: "Quick review of comic bubble types, kotwal trick escalation, and punctuation.",
+          htmlContent: `
+            <h2>Rama to the Rescue Quick Sheet</h2>
+            <ul>
+              <li><strong>Plot Trick:</strong> Husband &amp; wife pretend to choose a baby name ("Rama") at rising volumes to alert village <em>kotwal</em> Rama.</li>
+              <li><strong>Comic Bubbles:</strong> Solid tail = <strong>Speech</strong> | Cloud + dots = <strong>Thought</strong>.</li>
+              <li><strong>Theme:</strong> Calmness + quick wit beats panic in an emergency.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Who was Rama in the story 'Rama to the Rescue'?",
@@ -474,12 +540,17 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 2 – Friendship. Subba Rao's heartwarming story of Gajaraj the royal elephant and Buntee the stray dog.",
       htmlContent: `
         <h2>1. Learning Objectives & Story Overview</h2>
-        <p>Can a mighty royal elephant and a tiny stray dog become inseparable companions? <strong>"The Unlikely Best Friends"</strong> tells the touching story of <strong>Gajaraj</strong>, a lonely elephant in a king's stable, and <strong>Buntee</strong>, a friendly stray dog who wanders in—proving that true friendship looks past size, status, or differences.</p>
+        <p>Can a mighty royal elephant and a tiny stray dog become inseparable companions? <strong>"The Unlikely Best Friends"</strong> by Subba Rao tells the touching story of <strong>Gajaraj</strong>, a lonely elephant in a king's stable, and <strong>Buntee</strong>, a friendly stray dog who wanders in—proving that genuine friendship looks past size, status, or differences.</p>
+        <ul>
+          <li>Trace how companionship transforms loneliness into joy for both Gajaraj and Buntee.</li>
+          <li>Identify <strong>abstract nouns</strong> (<span class="note-formula">friendship, loneliness, affection</span>) and negative prefixes (<span class="note-formula">un-, dis-, in-</span>).</li>
+          <li>Understand empathy towards animals and how caretakers read animal emotions.</li>
+        </ul>
 
         <h2>2. Story Arc & Friendship Analysis</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">Gajaraj & Buntee's Bond</span>
-          <p>Gajaraj had royal food and a grand shelter, yet no real friend until Buntee arrived. They shared meals, splashed together at bath time, and played joyfully. When Buntee's original owner (a farmer) took Buntee back home, both animals refused to eat out of sadness—until the compassionate farmer and mahout reunited them so they could stay best friends forever!</p>
+          <p>Gajaraj had royal food and a grand shelter, yet no real friend until Buntee arrived. Gajaraj shared his food with the hungry dog, and Buntee playfully rode on Gajaraj's back and splashed with him at bath time. When Buntee's original owner (a farmer) took Buntee back home, both animals refused to eat out of deep sorrow—until the compassionate farmer and mahout realised their bond and reunited them forever!</p>
         </div>
 
         <table>
@@ -504,7 +575,7 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             <tr>
               <td><strong>Mahout &amp; Farmer</strong></td>
               <td>Caretakers</td>
-              <td>Understand the animals' deep emotional bond and reunite them</td>
+              <td>Notice the animals' grief and kindly reunite them so neither suffers</td>
             </tr>
           </tbody>
         </table>
@@ -513,25 +584,39 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Why Was Gajaraj Sad at First?</span>
           <p><strong>Question:</strong> Why did Gajaraj feel lonely despite living in a royal stable?</p>
-          <p><strong>Answer:</strong> Even though the mahout fed him well, Gajaraj had no playmate or companion of his own until Buntee walked in.</p>
+          <p><strong>Answer:</strong> Even though the mahout fed and bathed him well, Gajaraj had no playmate or companion of his own until Buntee wandered in—showing that emotional connection matters as much as physical comfort!</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Collective & Abstract Nouns</span>
-          <p><strong>Abstract Nouns:</strong> <em>friendship, loneliness, joy, affection, hunger</em> (feelings/qualities we cannot touch physically).</p>
+          <span class="note-box-title">Solved Example 2 — Abstract vs Concrete Nouns</span>
+          <p><strong>Abstract Nouns:</strong> <em>friendship, loneliness, joy, affection, hunger</em> (feelings/qualities we cannot see or touch). <strong>Concrete Nouns:</strong> <em>elephant, stable, pond, rope</em>.</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Opposite Words (Prefixes)</span>
-          <p>likely &harr; <strong>unlikely</strong> | comfortable &harr; <strong>uncomfortable</strong> | happy &harr; <strong>unhappy</strong>.</p>
+          <span class="note-box-title">Solved Example 3 — Opposite Words Using Prefixes</span>
+          <p>likely &harr; <strong>unlikely</strong> | comfortable &harr; <strong>uncomfortable</strong> | happy &harr; <strong>unhappy</strong> | appear &harr; <strong>disappear</strong>.</p>
         </div>
 
-        <h2>4. Quick Revision</h2>
+        <h2>4. Common Misconceptions & Quick Revision</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Remember Names!</span>
-          <p>Elephant = <strong>Gajaraj</strong>; Dog = <strong>Buntee</strong>; Elephant's caretaker = <strong>Mahout</strong>.</p>
+          <span class="note-box-title">Remember Names &amp; Terms!</span>
+          <p>Elephant = <strong>Gajaraj</strong>; Dog = <strong>Buntee</strong>; Elephant's caretaker = <strong>Mahout</strong>. Notice that Buntee was not unwanted—the farmer searched for him fondly, yet selflessly let him stay with Gajaraj when he saw how much they needed each other!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "The Unlikely Best Friends — Grammar & Character Sheet",
+          description: "Quick review of Gajaraj & Buntee's bond, abstract nouns, and prefix antonyms.",
+          htmlContent: `
+            <h2>Unlikely Best Friends Quick Sheet</h2>
+            <ul>
+              <li><strong>Key Characters:</strong> Gajaraj (elephant), Buntee (dog), Mahout, Farmer.</li>
+              <li><strong>Abstract Nouns:</strong> friendship, loneliness, affection, sorrow, joy.</li>
+              <li><strong>Prefix Opposites:</strong> <span class="note-formula">un-</span> (unlikely, unhappy), <span class="note-formula">dis-</span> (disappear).</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What was the name of the royal elephant in 'The Unlikely Best Friends'?",
@@ -603,25 +688,30 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 2 – Friendship. Warm poem by Jill Wolf expressing selfless wishes, empathy, and appreciation for true friends.",
       htmlContent: `
         <h2>1. Learning Objectives & Poem Overview</h2>
-        <p><strong>"A Friend's Prayer"</strong> by <strong>Jill Wolf</strong> is a heartfelt poem in which the speaker prays not for expensive gifts, but for the strength to be a loyal, understanding, and caring friend who sees the good in others and stands beside them in every season.</p>
+        <p><strong>"A Friend's Prayer"</strong> by <strong>Jill Wolf</strong> is a heartfelt lyric poem in which the speaker prays not for expensive gifts or personal fame, but for the strength and grace to be a loyal, understanding, and caring friend who sees the good in others and stands beside them in every season.</p>
+        <ul>
+          <li>Understand how true friendship centres on <strong>empathy, encouragement, and unconditional acceptance</strong>.</li>
+          <li>Identify poetic structure, tone, rhyme pairs, and suffix word formation (<span class="note-formula">-ship</span>).</li>
+          <li>Compose short sincere messages or prayers expressing gratitude for friends.</li>
+        </ul>
 
         <h2>2. Poem Themes & Vocabulary</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">Core Message</span>
-          <p>True friendship is shown not by grand promises, but by daily kindness—listening patiently, forgiving faults, sharing joy, and wishing that our friends achieve their brightest hopes.</p>
+          <p>True friendship is shown not by grand boasts, but by daily kindness—listening patiently, sharing hopes and plans, forgiving faults, and wishing wholeheartedly that our friends realise their brightest dreams.</p>
         </div>
 
         <table>
           <thead>
             <tr>
               <th>Line / Idea</th>
-              <th>Meaning</th>
+              <th>Meaning &amp; Value</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>"Realise my friends' dreams"</td>
-              <td>Help and encourage friends to achieve their goals</td>
+              <td>Encourage and support friends to achieve their goals</td>
             </tr>
             <tr>
               <td>"Share their hopes and plans"</td>
@@ -629,7 +719,11 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             </tr>
             <tr>
               <td>"Care for who they are"</td>
-              <td>Accept friends without judging or demanding perfection</td>
+              <td>Accept friends sincerely without judging or demanding perfection</td>
+            </tr>
+            <tr>
+              <td>"No greater blessing than a friend"</td>
+              <td>Gratitude for companionship as life's richest treasure</td>
             </tr>
           </tbody>
         </table>
@@ -638,25 +732,39 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Selflessness in the Poem</span>
           <p><strong>Question:</strong> Why is this poem titled "A Friend's Prayer"? What does the speaker ask for?</p>
-          <p><strong>Answer:</strong> It reads like a sincere wish from the heart. Instead of asking for things for oneself, the speaker asks to be blessed with the ability to appreciate, uplift, and care for friends.</p>
+          <p><strong>Answer:</strong> It reads like a sincere wish spoken from the heart. Instead of asking for material possessions for oneself, the speaker asks to be blessed with the sensitivity to appreciate, uplift, and genuinely care for friends.</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Rhyming Pairs & Tone</span>
-          <p><strong>Rhymes:</strong> <span class="note-formula">be / see</span>, <span class="note-formula">do / you</span>, <span class="note-formula">heart / part</span>. Tone: gentle, sincere, hopeful.</p>
+          <span class="note-box-title">Solved Example 2 — Rhyming Pairs &amp; Tone</span>
+          <p><strong>Rhymes:</strong> <span class="note-formula">be / see</span>, <span class="note-formula">do / you</span>, <span class="note-formula">heart / part</span>, <span class="note-formula">share / care</span>. Tone: gentle, sincere, warm, and hopeful.</p>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Building '-ship' Abstract Nouns</span>
-          <p>friend + ship = <strong>friendship</strong> | partner + ship = <strong>partnership</strong> | scholar + ship = <strong>scholarship</strong>.</p>
+          <p>friend + ship = <strong>friendship</strong> | partner + ship = <strong>partnership</strong> | scholar + ship = <strong>scholarship</strong> | leader + ship = <strong>leadership</strong>.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Quote-Ready Idea</span>
-          <p>Remember: A good friend wishes for their friend's happiness and accepts them unconditionally.</p>
+          <p>Remember: A good friend rejoices in their friend's success without jealousy and accepts them unconditionally for who they truly are.</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "A Friend's Prayer — Theme, Rhyme & Suffixes Sheet",
+          description: "Quick summary of Jill Wolf's poem, rhymes, and -ship noun formation.",
+          htmlContent: `
+            <h2>A Friend's Prayer Quick Sheet</h2>
+            <ul>
+              <li><strong>Poet:</strong> Jill Wolf | <strong>Theme:</strong> Selfless gratitude, empathy, and helping friends achieve dreams.</li>
+              <li><strong>Suffix '-ship':</strong> friendship, partnership, scholarship, companionship.</li>
+              <li><strong>Tone:</strong> Sincere, warm, reflective.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What is the speaker's main wish in 'A Friend's Prayer'?",
@@ -728,12 +836,17 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 2 – Friendship. Story of Mario and his grandfather's invisible magic chair that reveals true friends versus fair-weather friends.",
       htmlContent: `
         <h2>1. Learning Objectives & Story Overview</h2>
-        <p>Mario boasted to his grandfather that he had dozens of friends at school. To help Mario test who truly cared for him, his grandfather gave him a special <strong>invisible chair</strong>! Only true friends would catch Mario or support him when he tried to sit on thin air—while false friends would laugh when he tumbled!</p>
+        <p>Mario boasted to his grandfather that he had dozens of friends at school. To help Mario test who truly cared for him, his grandfather gave him a special <strong>invisible chair</strong>! Only true friends would catch Mario or support him when he tried to sit on thin air—while false friends would laugh when he tumbled! After three attempts, Mario learns a priceless lesson about loyal friendship.</p>
+        <ul>
+          <li>Distinguish <strong>dependable true friends</strong> from <strong>fair-weather acquaintances</strong>.</li>
+          <li>Use the <strong>Past Continuous Tense</strong> (<span class="note-formula">was/were + verb-ing</span>) accurately in narratives.</li>
+          <li>Explain idioms and character motivations with textual evidence.</li>
+        </ul>
 
         <h2>2. Story Analysis & Moral</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">True Friends vs Fair-Weather Friends</span>
-          <p>When Mario tried to sit on the invisible chair at school, he fell flat on the ground and almost everyone burst out laughing—except <strong>Gopi, Asif, and Maya</strong>, who rushed forward and held him up so he wouldn't fall! They formed a "human chair" of real friendship, proving that <strong>a handful of loyal friends is worth far more than a crowd of acquaintances</strong>.</p>
+          <p>When Mario tried to sit on the invisible chair at school, he fell flat on the ground and almost everyone burst out laughing—except <strong>Gopi, Asif, and Maya</strong>, who rushed forward and held him up firmly so he wouldn't fall! They formed a "human chair" of real friendship, proving that <strong>a handful of loyal friends is worth far more than a crowd of acquaintances</strong>.</p>
         </div>
 
         <table>
@@ -748,12 +861,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             <tr>
               <td>Most classmates</td>
               <td>Laughed and mocked him</td>
-              <td>Not true friends when help was needed</td>
+              <td>Not true friends when support was needed</td>
             </tr>
             <tr>
               <td><strong>Gopi, Asif, and Maya</strong></td>
               <td>Caught him firmly and didn't let him fall</td>
-              <td>True, dependable friends!</td>
+              <td>True, dependable friends who stood by him!</td>
             </tr>
           </tbody>
         </table>
@@ -767,20 +880,34 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Idiom: "Fair-Weather Friend"</span>
-          <p><strong>Meaning:</strong> Someone who is friendly only when times are easy or fun, but disappears when you face trouble.</p>
+          <p><strong>Meaning:</strong> Someone who is friendly only when times are easy or fun, but disappears when you face trouble or embarrassment.</p>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Past Continuous Tense</span>
-          <p><strong>Example:</strong> <em>"While the others <u>were laughing</u>, Gopi and Maya <u>were holding</u> Mario up."</em> (<span class="note-formula">was/were + verb-ing</span>).</p>
+          <p><strong>Example:</strong> <em>"While the others <u>were laughing</u>, Gopi, Asif, and Maya <u>were holding</u> Mario up."</em> (<span class="note-formula">was/were + verb-ing</span> for ongoing past actions).</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Key Detail</span>
-          <p>Remember the three true friends who caught Mario: <strong>Gopi, Asif, and Maya</strong>.</p>
+          <span class="note-box-title">Key Detail &amp; Lesson</span>
+          <p>Remember the three true friends who caught Mario: <strong>Gopi, Asif, and Maya</strong>. Having 100 casual followers means little compared to three real friends who catch you when you fall!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "The Chair — Character Test & Past Continuous Sheet",
+          description: "Quick summary of Grandfather's test, Gopi/Asif/Maya, and Past Continuous rules.",
+          htmlContent: `
+            <h2>The Chair Quick Reference</h2>
+            <ul>
+              <li><strong>True Friends:</strong> Gopi, Asif, and Maya (formed a "human chair" to hold Mario up).</li>
+              <li><strong>Idiom:</strong> <em>Fair-weather friend</em> = friend only in easy times.</li>
+              <li><strong>Grammar:</strong> Past Continuous = <span class="note-formula">was / were + present participle (-ing)</span>.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What was special about the chair Mario's grandfather gave him?",
@@ -852,7 +979,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 3 – Nurturing Nature. Informative dialogue between Amber and an ancient Neem tree about its healing and eco-friendly gifts.",
       htmlContent: `
         <h2>1. Learning Objectives & Chapter Introduction</h2>
-        <p>In <strong>"Neem Baba"</strong>, young Amber chats with a wise old neem tree in her courtyard and learns why scientists and Ayurveda alike honour the neem tree (<em>Azadirachta indica</em>) as "the village pharmacy" and "magic tree" for its remarkable medicinal and agricultural uses.</p>
+        <p>In <strong>"Neem Baba"</strong>, young Amber sits in the cool shade of an ancient courtyard neem tree and chats with him—discovering why scientists, farmers, and Ayurveda alike honour the neem tree (<em>Azadirachta indica</em>) as "the village pharmacy," "magic tree," and "<em>Sarva Roga Nivarini</em>" for its remarkable medicinal and agricultural gifts.</p>
+        <ul>
+          <li>List traditional and modern uses of neem <strong>twigs, leaves, bark, flowers, and seeds</strong>.</li>
+          <li>Explain how neem protects stored grains and crops naturally without chemical harm.</li>
+          <li>Form and split <strong>compound words</strong> (<span class="note-formula">courtyard, toothbrush, sunlight</span>).</li>
+        </ul>
 
         <h2>2. Every Part of Neem Has a Purpose!</h2>
         <table>
@@ -869,42 +1001,61 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             </tr>
             <tr>
               <td><strong>Leaves</strong></td>
-              <td>Protects stored grains/clothes from pests; relieves skin itching &amp; measles discomfort; purifies air</td>
+              <td>Protects stored grains/woollen clothes from pests; relieves skin itching &amp; measles discomfort; purifies air</td>
             </tr>
             <tr>
               <td><strong>Bark</strong></td>
-              <td>Boiled in traditional remedies for mild fevers</td>
+              <td>Boiled in traditional remedies for mild fevers and skin care</td>
             </tr>
             <tr>
               <td><strong>Seed Oil &amp; Cake</strong></td>
-              <td>Natural eco-friendly pesticide (protects crops without harming soil) and mosquito repellent</td>
+              <td>Natural eco-friendly pesticide (protects crops without harming soil), soap ingredient, and mosquito repellent</td>
             </tr>
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Neem Is Eco-Friendly</span>
+          <p>Unlike harsh synthetic sprays that poison earthworms, bees, and groundwater, <strong>neem seed powder and neem-coated urea</strong> repel crop pests naturally while keeping soil organisms safe!</p>
+        </div>
+
         <h2>3. Solved Exercises & Grammar</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Eco-Friendly Farming</span>
-          <p><strong>Question:</strong> Why do farmers mix neem seed powder or neem-coated urea in crop fields?</p>
-          <p><strong>Answer:</strong> Neem keeps harmful crop-eating insects (like locusts and termites) away naturally without poisoning soil earthworms or groundwater.</p>
+          <span class="note-box-title">Solved Example 1 — Eco-Friendly Farming &amp; Storage</span>
+          <p><strong>Question:</strong> Why do farmers mix neem seed powder in fields, and why do households keep dried neem leaves in rice tins?</p>
+          <p><strong>Answer:</strong> Neem keeps harmful insects (like locusts, termites, and grain weevils) away naturally without adding toxic chemicals to food or soil!</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Compound Words</span>
-          <p><strong>Examples:</strong> <span class="note-formula">courtyard</span> (court + yard), <span class="note-formula">grandfather</span>, <span class="note-formula">mosquito-repellent</span>, <span class="note-formula">toothbrush</span>.</p>
+          <p><strong>Examples:</strong> <span class="note-formula">courtyard</span> (court + yard), <span class="note-formula">grandfather</span> (grand + father), <span class="note-formula">toothbrush</span> (tooth + brush), <span class="note-formula">sunlight</span> (sun + light).</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Why Shade Trees Matter</span>
-          <p>Neem trees cast dense cool shade in hot Indian summers and shelter birds and squirrels.</p>
+          <span class="note-box-title">Solved Example 3 — Why Shade Trees Matter in Towns</span>
+          <p>Neem trees cast dense cool shade in hot Indian summers, shelter birds and squirrels, and improve local air quality.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Remember "Sarva Roga Nivarini"</span>
-          <p>Neem is revered in India as the "curer of all ailments" because leaves, bark, twigs, flowers, and seeds are all useful!</p>
+          <p>Neem is revered in India as the "curer of all ailments" because leaves, bark, twigs, flowers, and seeds are all useful—and it is native to India/South Asia!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Neem Baba — Tree Parts, Uses & Compound Words Sheet",
+          description: "Quick match of neem tree parts to uses plus compound word examples.",
+          htmlContent: `
+            <h2>Neem Baba Quick Reference</h2>
+            <ul>
+              <li><strong>Twigs:</strong> <em>Datun</em> (teeth/gums) | <strong>Leaves:</strong> grain/clothes pest protection, skin care | <strong>Seeds:</strong> neem oil (pesticide, soap, repellent).</li>
+              <li><strong>Title:</strong> <em>Sarva Roga Nivarini</em> (curer of all ailments).</li>
+              <li><strong>Compound Words:</strong> courtyard, toothbrush, sunlight, grandfather.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Why are dried neem leaves often placed inside containers of stored rice or wheat?",
@@ -976,7 +1127,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 3 – Nurturing Nature. Charming poem tracing a little bird's changing view of the world from eggshell to open sky.",
       htmlContent: `
         <h2>1. Learning Objectives & Poem Introduction</h2>
-        <p>How big does the world seem when you have never left your room? In <strong>"What a Bird Thought"</strong>, a young bird describes its four stages of growth—each time believing its current home is the whole wide world, until it finally spreads its wings and discovers the vast sky!</p>
+        <p>How big does the world seem when you have never left your room? In <strong>"What a Bird Thought"</strong>, a young bird describes its four stages of growth—each time believing its current home is the whole wide world, until it finally spreads its wings above the trees and realises how vast and wonderful the world truly is!</p>
+        <ul>
+          <li>Trace the bird's four expanding perspectives from <strong>eggshell &rarr; nest &rarr; leaves &rarr; open sky</strong>.</li>
+          <li>Analyse poetic imagery, stanza structure, and <strong>AABB rhyme scheme</strong>.</li>
+          <li>Reflect on how curiosity and learning expand our own worldview.</li>
+        </ul>
 
         <h2>2. Four Stages of Discovery</h2>
         <table>
@@ -1011,29 +1167,47 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">The Metaphor of Growing Up</span>
+          <p>Just like the baby bird, humans first see only their home, then their school and neighbourhood, and later discover cities, continents, and space—learning humility because there is always more to explore!</p>
+        </div>
+
         <h2>3. Solved Exercises & Poetic Analysis</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Symbolism of Growing Up</span>
+          <span class="note-box-title">Solved Example 1 — Symbolism of Expanding Horizons</span>
           <p><strong>Question:</strong> What deeper lesson does the bird's journey teach young learners?</p>
-          <p><strong>Answer:</strong> As we grow, read, travel, and ask questions, our "world" expands! Never assume what we see right now is all there is to learn.</p>
+          <p><strong>Answer:</strong> As we grow, read, travel, and ask questions, our "world" expands! Never assume that what we currently see is all there is to know.</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Rhyme Scheme</span>
-          <p><strong>Pattern:</strong> Each stanza uses <strong>AABB</strong> rhyme (<span class="note-formula">well / shell</span>, <span class="note-formula">all / small</span>; <span class="note-formula">next / nest</span>, <span class="note-formula">straw / mother?</span> &rarr; <span class="note-formula">nest / rest</span>, <span class="note-formula">straw / saw</span>).</p>
+          <p><strong>Pattern:</strong> Each 4-line stanza uses <strong>AABB</strong> rhyme (<span class="note-formula">well / shell</span>, <span class="note-formula">all / small</span>; <span class="note-formula">nest / rest</span>, <span class="note-formula">straw / saw</span>; <span class="note-formula">leaves / trees? &rarr; find / blind</span>).</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Imagery</span>
+          <span class="note-box-title">Solved Example 3 — Sensory Imagery</span>
           <p>Notice sensory details: <em>pale blue shell</em> (sight/colour), <em>covered by my mother</em> (warm touch), <em>fluttered from the nest</em> (movement).</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Sequence Question Alert!</span>
-          <p>Remember the exact order of the bird's worldviews: <strong>1. Pale blue shell &rarr; 2. Straw nest &rarr; 3. Green leaves &rarr; 4. Vast open world</strong>.</p>
+          <p>Remember the exact order of the bird's worldviews: <strong>1. Pale blue shell &rarr; 2. Straw nest &rarr; 3. Green leaves &rarr; 4. Vast open world</strong> (do not swap shell and nest!).</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "What a Bird Thought — 4 Stages & Rhyme Sheet",
+          description: "Exact 4-stage progression, symbolism, and AABB rhyme scheme.",
+          htmlContent: `
+            <h2>What a Bird Thought Quick Sheet</h2>
+            <ol>
+              <li><strong>Shell</strong> (small, round, pale blue) &rarr; <strong>Nest</strong> (straw) &rarr; <strong>Branches</strong> (green leaves) &rarr; <strong>Sky</strong> (vast, boundless world).</li>
+              <li><strong>Rhyme Scheme:</strong> AABB (<span class="note-formula">well/shell, all/small</span>).</li>
+            </ol>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What did the little bird first think the entire world was made of?",
@@ -1105,7 +1279,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 3 – Nurturing Nature. Letter from Grandmother introducing India's healing kitchen spices—turmeric, ginger, clove, cumin, cardamom, and fenugreek.",
       htmlContent: `
         <h2>1. Learning Objectives & Chapter Introduction</h2>
-        <p>Indian kitchens are treasure chests of natural wellness! Written as a warm <strong>informal letter from Daadi (Grandmother)</strong> to Vikram and Vaibhavi, <strong>"Spices that Heal Us"</strong> introduces everyday spices used for centuries in home remedies and Ayurveda.</p>
+        <p>Indian kitchens are treasure chests of natural wellness! Written as a warm <strong>informal letter from Daadi (Grandmother)</strong> to Vikram and Vaibhavi, <strong>"Spices that Heal Us"</strong> introduces everyday spices used for centuries in home remedies and Ayurveda—and models how to write a clear, affectionate personal letter.</p>
+        <ul>
+          <li>Match common Indian spices (<em>haldi, adrak, laung, jeera, saunf, methi, dalchini, kali mirch</em>) to their traditional health benefits.</li>
+          <li>Master the <strong>5-part format of an informal letter</strong>.</li>
+          <li>Use imperative verbs cleanly when writing simple home-remedy recipes or instructions.</li>
+        </ul>
 
         <h2>2. Daadi's Healing Spices Table</h2>
         <table>
@@ -1118,7 +1297,7 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Turmeric (Haldi)</strong></td>
-              <td>Improves energy, relieves body pain &amp; wounds (antiseptic), boosts immunity</td>
+              <td>Improves energy, relieves body pain &amp; wounds (natural antiseptic), boosts immunity</td>
             </tr>
             <tr>
               <td><strong>Ginger (Adrak)</strong></td>
@@ -1140,32 +1319,49 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
               <td><strong>Black Pepper (Kali Mirch) &amp; Cinnamon (Dalchini)</strong></td>
               <td>Eases cold/cough and relieves body aches</td>
             </tr>
+            <tr>
+              <td><strong>Cardamom (Elaichi) &amp; Asafoetida (Hing)</strong></td>
+              <td>Refreshes breath, eases gas/indigestion, and calms coughs</td>
+            </tr>
           </tbody>
         </table>
 
         <h2>3. Solved Exercises & Letter Writing Format</h2>
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Informal Letter Structure</span>
-          <p><strong>Parts of a Letter to Grandparents:</strong> (1) Sender's address &amp; date &rarr; (2) Salutation (<em>Dear Daadi,</em>) &rarr; (3) Body paragraphs &rarr; (4) Closing (<em>With love,</em>) &rarr; (5) Name.</p>
+          <p><strong>Parts of a Letter to Grandparents:</strong> (1) Sender's address &amp; date &rarr; (2) Salutation (<em>Dear Daadi,</em>) &rarr; (3) Body paragraphs (greeting + main message) &rarr; (4) Closing (<em>With love, / Yours affectionately,</em>) &rarr; (5) Sender's name.</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Matching Ailment to Spice</span>
           <p><strong>Problem:</strong> Which spice from Daadi's letter helps with (a) toothache, (b) sore throat/cough, and (c) indigestion?</p>
-          <p><strong>Solution:</strong> (a) <strong>Clove</strong>; (b) <strong>Ginger / Black pepper</strong>; (c) <strong>Cumin (jeera) / Fennel (saunf)</strong>.</p>
+          <p><strong>Solution:</strong> (a) <strong>Clove (laung)</strong>; (b) <strong>Ginger (adrak) / Black pepper</strong>; (c) <strong>Cumin (jeera) / Fennel (saunf) / Hing</strong>.</p>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Safety Note on Home Remedies</span>
-          <p>Spices support everyday wellness in moderate cooking quantities, though persistent or high fevers always need a qualified doctor's care.</p>
+          <p>Spices support everyday wellness in moderate cooking quantities, though persistent or high fevers, severe tooth infections, or allergies always require a qualified doctor's examination!</p>
         </div>
 
-        <h2>4. Quick Revision</h2>
+        <h2>4. Common Misconceptions & Quick Revision</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">India: Land of Spices</span>
-          <p>Remember <strong>Haldi = Turmeric</strong>, <strong>Laung = Clove</strong>, <strong>Methi = Fenugreek</strong>, <strong>Saunf = Fennel</strong>, <strong>Dalchini = Cinnamon</strong>.</p>
+          <p>Remember <strong>Haldi = Turmeric</strong>, <strong>Laung = Clove</strong>, <strong>Methi = Fenugreek</strong>, <strong>Saunf = Fennel</strong>, <strong>Dalchini = Cinnamon</strong>, <strong>Jeera = Cumin</strong>. Never confuse <em>informal letters</em> (to family/friends, warm closing) with <em>formal letters</em> (to Principal/Editor, subject line + "Yours sincerely")!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Spices that Heal Us — Spice Benefits & Letter Format Sheet",
+          description: "English-Hindi spice glossary, health uses, and 5-part informal letter template.",
+          htmlContent: `
+            <h2>Spices &amp; Letter Writing Quick Sheet</h2>
+            <ul>
+              <li><strong>Glossary:</strong> Haldi (Turmeric), Laung (Clove), Adrak (Ginger), Jeera (Cumin), Saunf (Fennel), Methi (Fenugreek).</li>
+              <li><strong>Informal Letter 5 Parts:</strong> Address &amp; Date &rarr; Salutation &rarr; Body &rarr; Loving Closing &rarr; Name.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Which spice is traditionally placed near an aching tooth to ease toothache?",
@@ -1237,7 +1433,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 4 – Sports and Wellness. Prabhat learns from cheerful new student Surya that enjoying sports matters far more than fearing defeat.",
       htmlContent: `
         <h2>1. Learning Objectives & Story Overview</h2>
-        <p><strong>Prabhat</strong> hated losing so badly that he refused to play any game unless he was sure of winning—and even bent the rules to win! Then <strong>Surya</strong> joined his school, playing badminton joyfully whether winning or losing. Watching Surya play taught Prabhat a life-changing lesson about true sportsmanship.</p>
+        <p><strong>Prabhat</strong> hated losing so badly that he refused to play any game unless he was sure of winning—and even bent the rules to win! Then <strong>Surya</strong> joined his school, playing badminton joyfully whether ahead or behind. Watching Surya play with carefree enthusiasm taught Prabhat a life-changing lesson about integrity and true sportsmanship.</p>
+        <ul>
+          <li>Contrast win-at-all-costs anxiety (Prabhat) with joyful sportsmanship (Surya).</li>
+          <li>Explain the idiom <strong>"a change of heart"</strong> and sports vocabulary in context.</li>
+          <li>Reflect on honesty, resilience, and learning from defeat.</li>
+        </ul>
 
         <h2>2. Contrasting Attitudes in Sports</h2>
         <table>
@@ -1251,18 +1452,18 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td>View of Winning/Losing</td>
-              <td>Couldn't bear defeat; felt miserable</td>
-              <td>Played for fun, fitness, and friendship</td>
+              <td>Couldn't bear defeat; avoided tough opponents; felt miserable</td>
+              <td>Played for fun, fitness, and friendship; smiled every game</td>
             </tr>
             <tr>
               <td>Honesty in Play</td>
-              <td>Cheated on the badminton scoreboard</td>
-              <td>Didn't fret over points; smiled through every rally</td>
+              <td>Secretly cheated on the badminton scoreboard while Surya wasn't looking</td>
+              <td>Didn't fret over points; congratulated Prabhat warmly</td>
             </tr>
             <tr>
-              <td>Result</td>
-              <td>Felt guilty even after "winning"</td>
-              <td>Loved by everyone; always cheerful</td>
+              <td>Emotional Result</td>
+              <td>Felt guilty and sleepless even after "winning"</td>
+              <td>Loved by everyone; always cheerful on the court</td>
             </tr>
           </tbody>
         </table>
@@ -1271,25 +1472,39 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Why Prabhat Couldn't Sleep After Winning</span>
           <p><strong>Question:</strong> Why did Prabhat feel uneasy even though he beat Surya by changing the score?</p>
-          <p><strong>Answer:</strong> Deep down Prabhat knew he had cheated, while Surya hadn't cared about the score at all and congratulated him warmly. Guilt robbed Prabhat of joy—triggering his "change of heart."</p>
+          <p><strong>Answer:</strong> Deep down Prabhat knew his victory was fake, while Surya hadn't cared about the scoreboard at all and still praised his game. Watching Surya enjoy basketball the very next day just as happily made Prabhat ashamed of cheating—triggering his "change of heart."</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Idiom: "A Change of Heart"</span>
-          <p><strong>Meaning:</strong> A complete shift in a person's attitude, feelings, or decision towards something better.</p>
+          <p><strong>Meaning:</strong> A complete shift in a person's attitude, feelings, or decision towards something kinder or fairer (e.g., Prabhat deciding to play honestly for fun).</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Sports Vocabulary</span>
-          <p><strong>shuttlecock</strong>, <strong>rally</strong>, <strong>scoreboard</strong>, <strong>sportsmanship</strong>, <strong>fair play</strong>.</p>
+          <span class="note-box-title">Solved Example 3 — Sports Vocabulary &amp; Past Tense Verbs</span>
+          <p><strong>shuttlecock</strong>, <strong>rally</strong>, <strong>scoreboard</strong>, <strong>sportsmanship</strong>, <strong>fair play</strong>. Irregular verbs: <em>win &rarr; won</em>, <em>lose &rarr; lost</em>, <em>keep &rarr; kept</em>, <em>feel &rarr; felt</em>.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Core Takeaway</span>
-          <p>Every game teaches us resilience—winning fairly feels sweet, and losing fairly teaches us how to improve!</p>
+          <p>True champions value <strong>honest effort</strong> over fake points: winning fairly feels sweet, and losing fairly teaches us where to practise next!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Change of Heart — Character Contrast & Sportsmanship Sheet",
+          description: "Quick comparison of Prabhat vs Surya, idiom meaning, and irregular verbs.",
+          htmlContent: `
+            <h2>Change of Heart Quick Sheet</h2>
+            <ul>
+              <li><strong>Prabhat's Lesson:</strong> Enjoying the game &amp; playing fairly matter far more than cheating to win.</li>
+              <li><strong>Idiom:</strong> <em>Change of heart</em> = shift in mindset/feelings for the better.</li>
+              <li><strong>Irregular Verbs:</strong> win/won, lose/lost, sleep/slept, keep/kept.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Why did Prabhat feel unhappy even after 'winning' the badminton match against Surya?",
@@ -1361,12 +1576,17 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 4 – Sports and Wellness. Short energetic poem by Georgia Heard celebrating evening outdoor play until night wins.",
       htmlContent: `
         <h2>1. Learning Objectives & Poem Introduction</h2>
-        <p><strong>"The Winner"</strong> by <strong>Georgia Heard</strong> captures the breathless excitement of children playing ball in the cool evening breeze near a creek. They run so fast they can hardly catch their breath—until darkness slowly creeps across the grass and <em>"Night wins!"</em></p>
+        <p><strong>"The Winner"</strong> by <strong>Georgia Heard</strong> captures the breathless excitement of children playing ball in the cool evening breeze near a creek. They run so fast across cooling grass they can hardly catch their breath—until deep twilight turns to black, shadowy trees step closer, and <em>"Night wins!"</em></p>
+        <ul>
+          <li>Identify <strong>personification</strong> (<span class="note-formula">trees creep close</span>, <span class="note-formula">Night wins!</span>) and sensory imagery.</li>
+          <li>Explain how short line lengths mirror fast movement and breathlessness.</li>
+          <li>Appreciate outdoor evening play and nature's transition from dusk to night.</li>
+        </ul>
 
         <h2>2. Poetic Imagery & Personification</h2>
         <div class="note-box note-box-blue">
           <span class="note-box-title">Who Is "The Winner" in the Poem?</span>
-          <p>Interestingly, neither team of children is crowned the winner—<strong>Night</strong> is! Through <strong>personification</strong>, darkness creeps over the field like an unbeatable player, ending the evening game when it gets too dark to see the ball.</p>
+          <p>Interestingly, neither team of children is crowned the winner—<strong>Night</strong> is! Through <strong>personification</strong>, darkness creeps over the field like an unbeatable player, gently ending the evening game when players can no longer see the ball.</p>
         </div>
 
         <table>
@@ -1379,15 +1599,19 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td>"Evenings, we play ball"</td>
-              <td>Setting: dusk / twilight outdoor play</td>
+              <td>Setting: dusk / twilight outdoor play beside a neighbour's creek</td>
             </tr>
             <tr>
               <td>"We run so fast I can't even catch my breath"</td>
-              <td>High energy, excitement, motion</td>
+              <td>High energy, excitement, fast kinesthetic motion</td>
+            </tr>
+            <tr>
+              <td>"Cold grass makes feet ache"</td>
+              <td>Tactile/temperature imagery of evening dew cooling bare or tired feet</td>
             </tr>
             <tr>
               <td>"Blue dark turns to black, trees creep close"</td>
-              <td>Visual imagery &amp; personification of gathering dusk</td>
+              <td>Visual colour shift &amp; personification of gathering dusk</td>
             </tr>
             <tr>
               <td>"Night wins!"</td>
@@ -1400,25 +1624,39 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Explaining "Trees Creep Close"</span>
           <p><strong>Question:</strong> Why does the poet say the trees "creep close" at dusk?</p>
-          <p><strong>Answer:</strong> As evening fades from deep blue into black shadow, trees along the edge of the field seem to merge into darkness and step closer around the players.</p>
+          <p><strong>Answer:</strong> As evening fades from deep blue into black shadow, trees along the edge of the field seem to merge into darkness and silently close in around the players like a giant playing tag!</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Sound & Pace</span>
-          <p>Notice the short, fast-paced lines—they mirror children running breathless across cool grass before bedtime.</p>
+          <span class="note-box-title">Solved Example 2 — Sound, Pace &amp; Free Verse</span>
+          <p>Notice the short, fast-paced lines with no rigid end-rhyme—this <strong>free-verse rhythm</strong> mirrors children sprinting breathless across cool grass right before bedtime.</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Vocabulary: "Creek" & "Ache"</span>
-          <p><strong>Creek:</strong> a small stream | <strong>Ache:</strong> a dull pain (from cold evening grass touching bare feet).</p>
+          <span class="note-box-title">Solved Example 3 — Vocabulary: "Creek" &amp; "Ache"</span>
+          <p><strong>Creek:</strong> a small stream or brook | <strong>Ache:</strong> a dull, continuous pain (from cold evening grass touching tired feet).</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">Remember!</span>
-          <p>In Georgia Heard's <em>"The Winner"</em>, <strong>Night</strong> wins the game because darkness ends playtime!</p>
+          <p>In Georgia Heard's <em>"The Winner"</em>, <strong>Night</strong> wins the game because darkness—not a referee's whistle—ends playtime!</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "The Winner — Imagery & Personification Sheet",
+          description: "Quick notes on Georgia Heard's poem, personification, and key vocabulary.",
+          htmlContent: `
+            <h2>The Winner Quick Reference</h2>
+            <ul>
+              <li><strong>Poet:</strong> Georgia Heard | <strong>Winner:</strong> Night (darkness ends the evening game).</li>
+              <li><strong>Devices:</strong> Personification (<em>trees creep close</em>, <em>Night wins</em>), Sensory Imagery (cold grass, blue dark to black).</li>
+              <li><strong>Word Meanings:</strong> <em>creek</em> = small stream; <em>ache</em> = dull pain.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "At the end of Georgia Heard's poem 'The Winner', who is declared the winner?",
@@ -1490,7 +1728,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 4 – Sports and Wellness. Introduction to Yoga, Patanjali, asanas, pranayama, mindfulness, and International Day of Yoga (21 June).",
       htmlContent: `
         <h2>1. Learning Objectives & Chapter Introduction</h2>
-        <p>The word <strong>Yoga</strong> comes from the Sanskrit root <strong>'Yuj'</strong>, meaning <em>"to join" or "to unite"</em>—uniting body, breath, and mind in harmony! <strong>"Yoga—A Way of Life"</strong> introduces Sage Patanjali's tradition, simple postures (<em>asanas</em>), breathing exercises (<em>pranayama</em>), and global recognition on <strong>21 June (International Day of Yoga)</strong>.</p>
+        <p>The word <strong>Yoga</strong> comes from the Sanskrit root <strong>'Yuj'</strong>, meaning <em>"to join" or "to unite"</em>—uniting body, breath, and mind in harmony! <strong>"Yoga—A Way of Life"</strong> introduces Sage Patanjali's ancient tradition, simple physical postures (<em>asanas</em>), breathing practices (<em>pranayama</em>), WHO's global recognition of yoga for holistic health, and the <strong>International Day of Yoga (21 June)</strong>.</p>
+        <ul>
+          <li>Explain the meaning of Yoga (<strong>'Yuj'</strong>) and Maharishi Patanjali's contribution.</li>
+          <li>Distinguish between <strong>asanas (postures), pranayama (breath control), and dhyana (meditation)</strong>.</li>
+          <li>Apply safe, mindful daily habits for focus, posture, and emotional balance.</li>
+        </ul>
 
         <h2>2. Pillars & Benefits of Yoga</h2>
         <table>
@@ -1504,8 +1747,8 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Asanas</strong></td>
-              <td>Steady, comfortable physical postures (e.g., Tadasana, Vrikshasana, Bhujangasana)</td>
-              <td>Improves flexibility, posture, balance, and strength</td>
+              <td>Steady, comfortable physical postures (e.g., <em>Tadasana</em>, <em>Vrikshasana</em>, <em>Bhujangasana</em>)</td>
+              <td>Improves flexibility, posture, balance, and muscular strength</td>
             </tr>
             <tr>
               <td><strong>Pranayama</strong></td>
@@ -1514,35 +1757,54 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             </tr>
             <tr>
               <td><strong>Dhyana (Meditation)</strong></td>
-              <td>Quiet, focused awareness</td>
+              <td>Quiet, focused awareness on breath or stillness</td>
               <td>Reduces stress, builds emotional balance and memory</td>
             </tr>
           </tbody>
         </table>
 
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">WHO &amp; Global Recognition</span>
+          <p>The World Health Organisation (WHO) promotes yoga as a safe, accessible physical activity that supports both mental well-being and healthy heart/lung fitness for learners of every age—and even launched the <em>mYoga</em> app for guided practice!</p>
+        </div>
+
         <h2>3. Solved Exercises & Inquiry</h2>
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 1 — Root Word & Meaning</span>
+          <span class="note-box-title">Solved Example 1 — Root Word &amp; Meaning</span>
           <p><strong>Question:</strong> What does the Sanskrit root 'Yuj' mean, and why is it fitting for Yoga?</p>
           <p><strong>Answer:</strong> 'Yuj' means <em>to unite or join</em>. Yoga unites physical movement, calm breathing, and focused thoughts so we feel balanced inside and out.</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — International Day of Yoga</span>
-          <p><strong>Fact:</strong> The United Nations declared <strong>21 June</strong> (the longest day of the year in the Northern Hemisphere) as the <strong>International Day of Yoga</strong>, celebrated worldwide every year since 2015.</p>
+          <span class="note-box-title">Solved Example 2 — International Day of Yoga (21 June)</span>
+          <p><strong>Fact:</strong> The United Nations declared <strong>21 June</strong> (the longest day of the year / summer solstice in the Northern Hemisphere) as the <strong>International Day of Yoga</strong>, celebrated worldwide every year since 2015.</p>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Safe Yoga Rules</span>
-          <p>Practise on a flat mat in fresh air, wear comfortable clothes, never force a stretch past pain, and practise ideally on an empty or light stomach.</p>
+          <p>Practise on a flat mat in fresh air, wear loose comfortable clothes, breathe smoothly without holding breath unnecessarily, never force a stretch past pain, and practise ideally on a light or empty stomach.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Sage Patanjali</span>
-          <p>Remember: <strong>Maharishi Patanjali</strong> systematised yoga philosophy in the classic <em>Yoga Sutras</em>, and <strong>21 June</strong> is International Day of Yoga.</p>
+          <span class="note-box-title">Yoga Is More Than Gymnastics!</span>
+          <p>Yoga is NOT about forcing extreme acrobatics—it is calm awareness of body and breath! Remember: <strong>Maharishi Patanjali</strong> systematised yoga philosophy in the classic <em>Yoga Sutras</em>, and <strong>21 June</strong> is International Day of Yoga.</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Yoga—A Way of Life — Key Terms & Dates Sheet",
+          description: "Quick review of Sanskrit root Yuj, Patanjali, 21 June, and Asanas/Pranayama/Dhyana.",
+          htmlContent: `
+            <h2>Yoga Quick Sheet</h2>
+            <ul>
+              <li><strong>Root Word:</strong> Sanskrit <em>'Yuj'</em> = to unite/join (mind, body, breath).</li>
+              <li><strong>Sage:</strong> Maharishi Patanjali (<em>Yoga Sutras</em>) | <strong>Global Day:</strong> <strong>21 June</strong>.</li>
+              <li><strong>3 Practices:</strong> Asanas (postures), Pranayama (breathing), Dhyana (meditation).</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "From which Sanskrit root is the word 'Yoga' derived, and what does it mean?",
@@ -1614,7 +1876,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 5 – Culture and Tradition. Celebrating 'Ek Bharat, Shreshtha Bharat' through regional folk arts: Aipan, Dhokra, Coconut shell craft, and Kondapalli toys.",
       htmlContent: `
         <h2>1. Learning Objectives & Chapter Introduction</h2>
-        <p>In <strong>"Hamara Bharat—Incredible India!"</strong>, students from across India share exquisite traditional crafts under the spirit of <strong>"Ek Bharat, Shreshtha Bharat"</strong>—discovering how each region's geography and heritage shine through handmade art!</p>
+        <p>In <strong>"Hamara Bharat—Incredible India!"</strong>, students from across India present exquisite traditional crafts under the national spirit of <strong>"Ek Bharat, Shreshtha Bharat"</strong>—discovering how each state's geography, trees, soil, and cultural heritage shine through eco-friendly handmade art!</p>
+        <ul>
+          <li>Match four iconic regional arts—<strong>Aipan, Dhokra, Coconut Shell Craft, and Kondapalli Toys</strong>—to their states and materials.</li>
+          <li>Explain how traditional Indian handicrafts rely on <strong>sustainable, biodegradable local resources</strong>.</li>
+          <li>Appreciate the vision of cultural exchange behind <strong>Ek Bharat, Shreshtha Bharat</strong>.</li>
+        </ul>
 
         <h2>2. Regional Crafts Featured in the Chapter</h2>
         <table>
@@ -1634,7 +1901,7 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             <tr>
               <td><strong>Dhokra Metal Craft</strong></td>
               <td>Odisha / Chhattisgarh / Eastern India</td>
-              <td>4,000-year-old lost-wax brass/bronze casting creating tribal figurines and lamps</td>
+              <td>4,000-year-old lost-wax brass/bronze casting creating tribal figurines, bells, and lamps</td>
             </tr>
             <tr>
               <td><strong>Coconut Shell Craft</strong></td>
@@ -1653,25 +1920,40 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Eco-Friendly Nature of Traditional Crafts</span>
           <p><strong>Question:</strong> Why are crafts like Aipan, Kondapalli toys, and Coconut shell carvings considered environmentally sustainable?</p>
-          <p><strong>Answer:</strong> They use biodegradable natural materials—rice flour, red earth, soft local wood, vegetable dyes, and recycled coconut shells—instead of toxic plastics.</p>
+          <p><strong>Answer:</strong> They use biodegradable, locally sourced natural materials—rice flour, red earth, soft local wood, vegetable dyes, and upcycled coconut shells—instead of polluting plastics or toxic chemical paints.</p>
         </div>
 
         <div class="note-box note-box-violet">
           <span class="note-box-title">Solved Example 2 — Meaning of "Ek Bharat, Shreshtha Bharat"</span>
-          <p><strong>Meaning:</strong> "One India, Great India"—celebrating cultural exchange among states so we appreciate our shared diversity and unity.</p>
+          <p><strong>Meaning:</strong> "One India, Great India"—celebrating cultural exchange among Indian states so students appreciate regional diversity alongside national unity.</p>
         </div>
 
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 3 — Linking Geography to Art</span>
-          <p>Coconut groves thrive along Kerala's coast (inspiring coconut-shell craft), while forests of Andhra yield soft Poniki wood (inspiring Kondapalli toys).</p>
+          <p>Coconut groves thrive along Kerala's coast (inspiring coconut-shell craft), while forests of Andhra yield soft <em>Tella Poniki</em> wood (inspiring Kondapalli toys), and mineral-rich eastern India nurtured Dhokra metal casting!</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
           <span class="note-box-title">State-to-Craft Match</span>
-          <p><strong>Aipan</strong> &rarr; Uttarakhand | <strong>Kondapalli</strong> &rarr; Andhra Pradesh | <strong>Coconut Shell Craft</strong> &rarr; Kerala | <strong>Dhokra</strong> &rarr; Odisha/Chhattisgarh.</p>
+          <p><strong>Aipan</strong> &rarr; Uttarakhand | <strong>Kondapalli</strong> &rarr; Andhra Pradesh | <strong>Coconut Shell Craft</strong> &rarr; Kerala | <strong>Dhokra</strong> &rarr; Odisha/Chhattisgarh (4,000-year-old lost-wax metal casting, NOT plastic!). Supporting local artisans keeps living heritage alive.</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "Hamara Bharat — State-to-Craft & Materials Sheet",
+          description: "Quick state, material, and technique reference for Aipan, Dhokra, Coconut Craft, and Kondapalli.",
+          htmlContent: `
+            <h2>Hamara Bharat Quick Sheet</h2>
+            <ul>
+              <li><strong>Aipan (Uttarakhand):</strong> White rice paste on red clay/geru.</li>
+              <li><strong>Dhokra (Odisha/Chhattisgarh):</strong> 4,000-year-old lost-wax brass/bronze casting.</li>
+              <li><strong>Coconut Shell Craft (Kerala):</strong> Upcycled bowls, lamps, ladles.</li>
+              <li><strong>Kondapalli Toys (Andhra Pradesh):</strong> Soft <em>Tella Poniki</em> wood + vegetable dyes.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "Aipan is a traditional white-rice-paste folk art form from which Indian state?",
@@ -1743,7 +2025,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 5 – Culture and Tradition. Daphne Lister's imaginative poem comparing colourful kites to paper birds soaring on the wind.",
       htmlContent: `
         <h2>1. Learning Objectives & Poem Introduction</h2>
-        <p><strong>"The Kites"</strong> by <strong>Daphne Lister</strong> captures the pure joy of watching colourful kites climb high into the wind-filled sky. The poet wishes she were small and light enough to ride upon the wings of a paper kite and look down over parks and rooftops like a bird!</p>
+        <p><strong>"The Kites"</strong> by <strong>Daphne Lister</strong> captures the pure wonder of watching colourful kites climb high into the wind-whipped sky. The speaker wishes she were small and light as air so she could climb onto the paper wings of a kite, ride the breeze, and look down over parks and rooftops like a soaring bird!</p>
+        <ul>
+          <li>Identify poetic devices: <strong>simile, metaphor, alliteration, and visual imagery</strong>.</li>
+          <li>Practise safe, bird-friendly kite flying habits (open grounds, cotton thread, away from power lines).</li>
+          <li>Connect kite flying to joyful Indian cultural festivals like <strong>Makar Sankranti / Uttarayan</strong>.</li>
+        </ul>
 
         <h2>2. Poetic Devices & Imagery</h2>
         <table>
@@ -1756,15 +2043,19 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           <tbody>
             <tr>
               <td><strong>Simile</strong></td>
-              <td><em>"Like coloured birds in the wind-whipped sky"</em> — comparing kites to bright birds</td>
+              <td><em>"Like coloured birds in the wind-whipped sky"</em> — explicit comparison using <em>like</em></td>
             </tr>
             <tr>
-              <td><strong>Personification / Metaphor</strong></td>
-              <td>Kites have <em>"paper wings"</em> and ride the breeze</td>
+              <td><strong>Metaphor / Personification</strong></td>
+              <td>Kites have <em>"paper wings"</em> and <em>"drift upon the air"</em> like living birds</td>
             </tr>
             <tr>
               <td><strong>Alliteration</strong></td>
-              <td><em>"wind-whipped", "high... high"</em></td>
+              <td><em>"wind-whipped", "high... high", "small... sky"</em></td>
+            </tr>
+            <tr>
+              <td><strong>Sensory Imagery</strong></td>
+              <td>Sight (bright colours in blue sky), sound (wind rushing), height (rooftops &amp; parks far below)</td>
             </tr>
           </tbody>
         </table>
@@ -1773,25 +2064,38 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         <div class="note-box note-box-emerald">
           <span class="note-box-title">Solved Example 1 — Child's Imagination</span>
           <p><strong>Question:</strong> Why does the poet wish to be small and light as air?</p>
-          <p><strong>Answer:</strong> So she could climb onto the wings of a kite, ride the breeze high above rooftops and parks, and feel the freedom of a soaring bird!</p>
+          <p><strong>Answer:</strong> So she could climb onto the wings of a kite, drift high on the breeze above rooftops and parks, and experience the freedom of a soaring bird!</p>
         </div>
 
         <div class="note-box note-box-violet">
-          <span class="note-box-title">Solved Example 2 — Kite-Flying Safety</span>
-          <p>Always fly kites on open grounds (never near overhead electric wires or busy roads), and use safe cotton thread instead of sharp glass-coated <em>manjha</em> that harms birds.</p>
+          <span class="note-box-title">Solved Example 2 — Kite-Flying Safety &amp; Protecting Birds</span>
+          <p>Always fly kites on open grounds (never near overhead electric lines, rooftops without railings, or busy roads), and use plain cotton thread instead of sharp glass-coated <em>manjha</em> that cuts birds' wings and hurts passers-by!</p>
         </div>
 
         <div class="note-box note-box-emerald">
-          <span class="note-box-title">Solved Example 3 — Rhyme & Vocabulary</span>
-          <p><strong>sky / fly</strong>, <strong>air / there</strong>, <strong>blow / below</strong>. <em>Wind-whipped</em> = swept strongly by wind.</p>
+          <span class="note-box-title">Solved Example 3 — Rhyme &amp; Vocabulary</span>
+          <p><strong>Rhymes:</strong> <span class="note-formula">sky / fly</span>, <span class="note-formula">air / there</span>, <span class="note-formula">blow / below</span>. <em>Wind-whipped</em> = swept strongly by gusts of wind; <em>drift</em> = float gently on air currents.</p>
         </div>
 
-        <h2>4. Exam Tip</h2>
+        <h2>4. Common Misconceptions & Exam Tip</h2>
         <div class="note-box note-box-amber">
-          <span class="note-box-title">Indian Kite Festivals</span>
-          <p>Across Gujarat and North India, colourful kites fill the sky during <strong>Makar Sankranti / Uttarayan</strong> (14 January)!</p>
+          <span class="note-box-title">Simile vs Metaphor &amp; Indian Kite Festivals</span>
+          <p>Notice <em>"like coloured birds"</em> is a <strong>Simile</strong> (uses <em>like</em>), while <em>"paper wings"</em> is a <strong>Metaphor</strong>! Across Gujarat and North India, colourful kites fill the sky during <strong>Makar Sankranti / Uttarayan</strong> (14 January).</p>
         </div>
       `,
+      extraNotes: [
+        {
+          title: "The Kites — Poetic Devices & Safety Sheet",
+          description: "Quick review of Daphne Lister's poem, simile vs metaphor, rhymes, and bird-safe flying.",
+          htmlContent: `
+            <h2>The Kites Quick Reference</h2>
+            <ul>
+              <li><strong>Poet:</strong> Daphne Lister | <strong>Simile:</strong> <em>like coloured birds</em> | <strong>Metaphor:</strong> <em>paper wings</em>.</li>
+              <li><strong>Safety:</strong> Open grounds, plain cotton thread (NO glass <em>manjha</em>), far from power lines.</li>
+            </ul>
+          `,
+        },
+      ],
       questions: [
         {
           text: "What does the poet compare the colourful kites to in 'The Kites'?",
@@ -1863,7 +2167,12 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
         "Unit 5 – Culture and Tradition. Inspiring real-life story of Kathiawar embroidery artist Ila Sachani who overcame physical limitation with courage.",
       htmlContent: `
         <h2>1. Learning Objectives & Biography Overview</h2>
-        <p><strong>"Ila Sachani: Embroidering Dreams with her Feet"</strong> tells the extraordinary true story of <strong>Ila Sachani</strong> from Bhavnagar/Amreli district in Gujarat. Born with hands that could not hang straight or hold tools easily, Ila refused to give up—with her mother's and grandmother's encouragement, she trained her <strong>feet</strong> to thread needles and create breathtaking <strong>Kathiawar embroidery</strong>!</p>
+        <p><strong>"Ila Sachani: Embroidering Dreams with her Feet"</strong> tells the extraordinary true biography of <strong>Ila Sachani</strong> from Amreli/Bhavnagar district in Gujarat. Born with hands that could not hang straight or hold tools easily, Ila refused to accept helplessness—with her mother's and grandmother's patient encouragement, she trained her <strong>feet</strong> to thread needles and create breathtaking <strong>Kathiawar embroidery</strong>!</p>
+        <ul>
+          <li>Trace how determination, family belief, and patient practice helped Ila achieve national recognition.</li>
+          <li>Learn key biographical and craft vocabulary: <strong>perseverance, resilience, Kathiawar embroidery, abhla (mirror work)</strong>.</li>
+          <li>Reflect on inclusion, respect for differently-abled artists, and financial independence.</li>
+        </ul>
 
         <h2>2. Challenges, Support & Triumph</h2>
         <table>
@@ -1892,6 +2201,11 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             </tr>
           </tbody>
         </table>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Beyond Kathiawar: Learning Multiple Styles!</span>
+          <p>Ila did not stop at one stitch—she went on to master <em>Kachchhi, Kashmiri, Lucknawi</em>, and many other regional Indian embroidery traditions, earning admiration and steady financial independence!</p>
+        </div>
 
         <h2>3. Solved Exercises & Vocabulary</h2>
         <div class="note-box note-box-emerald">
