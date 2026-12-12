@@ -3670,3 +3670,818 @@ export const CLASS2_HINDI: SeedSubjectSpec = {
             <p><span class="note-formula">सामने = पूरब</span> | <span class="note-formula">पीछे = पश्चिम</span> | <span class="note-formula">बाएँ = उत्तर</span> | <span class="note-formula">दाएँ = दक्षिण</span></p>
           `,
         },
+      ],
+      questions: [
+        {
+          text: "सूरज सुबह किस दिशा में उगता (निकलता) है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पश्चिम" },
+            { id: "b", text: "पूरब (पूर्व)" },
+            { id: "c", text: "उत्तर" },
+            { id: "d", text: "दक्षिण" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूर्य हमेशा पूरब दिशा में उगता है और पश्चिम में अस्त होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "यदि आप उगते सूरज (पूरब) की तरफ मुँह करके खड़े हों, तो आपकी पीठ के पीछे कौन-सी दिशा होगी?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "उत्तर" },
+            { id: "b", text: "दक्षिण" },
+            { id: "c", text: "पश्चिम" },
+            { id: "d", text: "पूरब" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पूरब के ठीक विपरीत दिशा पश्चिम होती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "भारत के मानचित्र में हिमालय उत्तर दिशा में है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "नक्शे में ऊपर की ओर उत्तर दिशा होती है, जहाँ हिमालय पर्वत स्थित है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "इनमें से चारों मुख्य दिशाओं के सही नाम चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "पूरब" },
+            { id: "b", text: "पश्चिम" },
+            { id: "c", text: "उत्तर" },
+            { id: "d", text: "दक्षिण" },
+          ],
+          correctAnswers: ["a", "b", "c", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "पूरब, पश्चिम, उत्तर और दक्षिण चारों मुख्य दिशाएँ हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "शाम के समय सूरज किस दिशा में डूबता (अस्त होता) है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पूरब" },
+            { id: "b", text: "पश्चिम" },
+            { id: "c", text: "उत्तर" },
+            { id: "d", text: "दक्षिण" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूरज सुबह पूरब (East) में उगता है और शाम को पश्चिम (West) में डूबता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अगर आपका मुँह सुबह उगते सूरज (पूरब) की ओर है, तो आपके दाएँ (Right) हाथ की तरफ कौन-सी दिशा होगी?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "उत्तर (North)" },
+            { id: "b", text: "दक्षिण (South)" },
+            { id: "c", text: "पश्चिम (West)" },
+            { id: "d", text: "पूरब (East)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "पूरब की ओर मुँह करने पर: सामने पूरब, पीछे पश्चिम, बाएँ हाथ की तरफ उत्तर और दाएँ हाथ की तरफ दक्षिण होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'उत्तर' और 'पूरब' दिशाओं के ठीक विपरीत (उलटी) दिशाएँ क्रमशः कौन-सी हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दक्षिण और पश्चिम" },
+            { id: "b", text: "पश्चिम और दक्षिण" },
+            { id: "c", text: "पूरब और उत्तर" },
+            { id: "d", text: "दक्षिण और उत्तर" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "उत्तर का विपरीत दक्षिण (North <-> South) और पूरब का विपरीत पश्चिम (East <-> West) होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "यदि आप उगते सूरज (पूरब) की ओर मुँह करके खड़े हैं, तो आपके बाएँ (Left) हाथ की तरफ उत्तर दिशा होगी।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही" },
+            { id: "false", text: "गलत" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सही! उगते सूरज (पूरब) की ओर मुँह करने पर बाएँ हाथ की तरफ हमेशा उत्तर (North) दिशा होती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "भारत के मानचित्र (नक्शे) और दिशाओं से जुड़े सही कथन चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "उत्तर दिशा नक्शे में सबसे ऊपर (हिमालय की ओर) होती है" },
+            { id: "b", text: "दक्षिण दिशा नक्शे में नीचे (समुद्र की ओर) होती है" },
+            { id: "c", text: "सुबह सूरज पूरब दिशा से निकलता है" },
+            { id: "d", text: "शाम को सूरज उत्तर दिशा में डूबता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "नक्शे में ऊपर उत्तर, नीचे दक्षिण होता है और सूरज पूरब में उगकर पश्चिम में डूबता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "चंदा मामा",
+      description:
+        "पाठ 23 — रात के आसमान में चमकते चंदा मामा की प्यारी कविता, तारों का साथ और बचपन की मीठी कल्पनाएँ।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>जब रात को चाँदनी छिटकती है तो बच्चे छत या आँगन में बैठकर <strong>चंदा मामा</strong> को निहारते हैं! यह प्यारी कविता बताती है कि चंदा मामा सबके साथ समान रूप से अपनी शीतल रोशनी बाँटते हैं और हर बच्चे को अपने पास लगते हैं।</p>
+        <ul>
+          <li>चाँद व तारों की कविता का सस्वर पाठ करना।</li>
+          <li><strong>चाँद</strong> के पर्यायवाची (<span class="note-formula">चंदा, चंद्रमा, शशि</span>) सीखना।</li>
+        </ul>
+        <h2>2. कविता का भाव</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">सबके प्यारे चंदा मामा</span>
+          <p>हम जहाँ भी चलते हैं, ऐसा लगता है मानो चंदा मामा भी हमारे साथ-साथ चल रहे हैं! वे बिना किसी भेदभाव के गाँव, शहर, झोपड़ी और महल सब पर एक जैसी ठंडी चाँदनी बिखेरते हैं।</p>
+        </div>
+        <h2>3. शब्द-अर्थ व पर्यायवाची तालिका</h2>
+        <table>
+          <thead><tr><th>शब्द</th><th>अर्थ / पर्यायवाची</th><th>उदाहरण</th></tr></thead>
+          <tbody>
+            <tr><td><strong>चंदा</strong></td><td>चाँद, चंद्रमा, शशि</td><td>चंदा मामा चमक रहे हैं।</td></tr>
+            <tr><td><strong>चाँदनी</strong></td><td>चाँद की शीतल रोशनी</td><td>चाँदनी रात सुहानी लगती है।</td></tr>
+            <tr><td><strong>आसमान</strong></td><td>आकाश, नभ, गगन</td><td>आसमान में तारे टिमटिमाते हैं।</td></tr>
+          </tbody>
+        </table>
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 1 — चाँद की रोशनी</span><p><strong>प्रश्न:</strong> चाँद की ठंडी रोशनी को क्या कहते हैं?</p><p><strong>उत्तर:</strong> <strong>चाँदनी</strong>! (और सूरज की रोशनी को <strong>धूप</strong> कहते हैं)।</p></div>
+        <div class="note-box note-box-violet"><span class="note-box-title">उदाहरण 2 — पर्यायवाची शब्द</span><p><strong>प्रश्न:</strong> 'चाँद' और 'आसमान' के दो-दो पर्यायवाची लिखो।</p><p><strong>उत्तर:</strong> चाँद &rarr; <strong>चंद्रमा, शशि</strong> | आसमान &rarr; <strong>आकाश, गगन</strong>।</p></div>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 3 — शीतल बनाम गर्म</span><p><strong>प्रश्न:</strong> सूरज और चाँद की रोशनी में क्या फर्क महसूस होता है?</p><p><strong>उत्तर:</strong> सूरज की धूप गर्म और तेज़ होती है, जबकि चाँद की चाँदनी ठंडी (शीतल) और सुकून भरी होती है।</p></div>
+        <h2>5. सीख</h2>
+        <div class="note-box note-box-amber"><span class="note-box-title">संदेश</span><p>चंदा मामा की तरह हमें भी बिना भेदभाव के सबके साथ प्यार और खुशी बाँटनी चाहिए।</p></div>
+      `,
+      questions: [
+        {
+          text: "चाँद की ठंडी और सफेद रोशनी को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "धूप" },
+            { id: "b", text: "चाँदनी" },
+            { id: "c", text: "भाप" },
+            { id: "d", text: "बिजली" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूरज की रोशनी धूप और चाँद की रोशनी चाँदनी कहलाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से 'चाँद' का पर्यायवाची शब्द कौन-सा है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सूर्य" },
+            { id: "b", text: "चंद्रमा" },
+            { id: "c", text: "पवन" },
+            { id: "d", text: "जल" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "चंद्रमा, चंदा और शशि चाँद के पर्यायवाची हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "रात में चाँद के साथ-साथ आसमान में तारे भी चमकते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "रात के साफ आसमान में चाँद और तारे दोनों चमकते दिखाई देते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'आसमान' के सही पर्यायवाची शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आकाश" },
+            { id: "b", text: "गगन" },
+            { id: "c", text: "नभ" },
+            { id: "d", text: "धरती" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "आकाश, गगन और नभ आसमान के पर्यायवाची हैं। धरती ज़मीन को कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "सूरज की गर्म और तेज़ रोशनी को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चाँदनी" },
+            { id: "b", text: "धूप" },
+            { id: "c", text: "छाँव" },
+            { id: "d", text: "ओस" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूरज की रोशनी को 'धूप' कहते हैं, जबकि चाँद की ठंडी रोशनी को 'चाँदनी' कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "चंदा मामा गाँव, शहर, झोपड़ी और महल सब पर कैसी चाँदनी बिखेरते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सिर्फ महलों पर ज़्यादा रोशनी" },
+            { id: "b", text: "बिना किसी भेदभाव के सब पर एक जैसी ठंडी चाँदनी" },
+            { id: "c", text: "सिर्फ शहरों में रोशनी" },
+            { id: "d", text: "केवल दोपहर के समय रोशनी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "चंदा मामा बिना किसी भेदभाव के अमीर-गरीब, गाँव-शहर, झोपड़ी और महल सब पर समान शीतल चाँदनी बाँटते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'चंदा मामा' कविता से हमें अपने जीवन में कौन-सी सुंदर सीख मिलती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सिर्फ अपने लिए चीज़ें बचाकर रखनी चाहिए" },
+            { id: "b", text: "चंदा मामा की तरह हमें भी बिना भेदभाव के सबके साथ प्यार और खुशी बाँटनी चाहिए" },
+            { id: "c", text: "रात को छत से कूदना चाहिए" },
+            { id: "d", text: "दिन में कभी बाहर नहीं निकलना चाहिए" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "जिस तरह चंदा मामा सबको समान चाँदनी देते हैं, वैसे ही हमें भी बिना भेदभाव सबके साथ प्यार बाँटना चाहिए।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "चाँद और सूरज दोनों की रोशनी एक जैसी तेज़ और गर्म होती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही" },
+            { id: "false", text: "गलत" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "गलत! सूरज की धूप तेज़ और गर्म होती है, जबकि चाँद की चाँदनी ठंडी (शीतल) और सुकून भरी होती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'चाँद' के सभी सही पर्यायवाची (समान अर्थ) शब्द चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "चंदा" },
+            { id: "b", text: "चंद्रमा" },
+            { id: "c", text: "शशि" },
+            { id: "d", text: "दिवाकर" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "चंदा, चंद्रमा और शशि चाँद के पर्यायवाची हैं; 'दिवाकर' सूरज का पर्यायवाची है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "गिरे ताल में चंदा मामा",
+      description:
+        "पाठ 24 — तालाब के पानी में चाँद की परछाईं (प्रतिबिंब) देखने का कौतुक और मज़ेदार लोककथा/कविता।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>अरे देखो! क्या चंदा मामा सचमुच आकाश से फिसलकर पानी के तालाब में गिर पड़े?! <strong>गिरे ताल में चंदा मामा</strong> एक बड़ी प्यारी कथा-कविता है जहाँ तालाब के शांत पानी में चमकते चाँद की <strong>परछाईं (प्रतिबिंब)</strong> देखकर बच्चे व जानवर हैरान रह जाते हैं—और पानी हिलते ही चाँद टुकड़ों में बिखरता लगता है!</p>
+        <ul>
+          <li>पानी या आईने में बनने वाले <strong>प्रतिबिंब (Reflection)</strong> को समझना।</li>
+          <li><strong>ताल / तालाब</strong> और <strong>लहरों</strong> से जुड़े शब्द सीखना।</li>
+        </ul>
+        <h2>2. तालाब में चाँद का जादू</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">पानी का आईना!</span>
+          <p>जब तालाब का पानी बिल्कुल शांत होता है, तो वह आईने (दर्पण) जैसा काम करता है और ऊपर चमकता चाँद पानी में दिखाई देता है। लेकिन जैसे ही कोई मछली या कंकड़ पानी में लहर बनाता है, चाँद की वह परछाईं हिलकर नाचती-सी लगती है!</p>
+        </div>
+        <h2>3. शब्द-अर्थ तालिका</h2>
+        <table>
+          <thead><tr><th>शब्द</th><th>अर्थ</th><th>वाक्य</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ताल</strong></td><td>तालाब, सरोवर</td><td>ताल में चाँद दिख रहा था।</td></tr>
+            <tr><td><strong>परछाईं / प्रतिबिंब</strong></td><td>पानी या शीशे में दिखने वाला अक्स</td><td>पानी में मेरी परछाईं दिखी।</td></tr>
+            <tr><td><strong>लहरें</strong></td><td>पानी में उठने वाली हलचल</td><td>हवा से ताल में लहरें उठीं।</td></tr>
+          </tbody>
+        </table>
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 1 — पानी में क्या था?</span><p><strong>प्रश्न:</strong> क्या चंदा मामा सचमुच तालाब में गिरे थे? तालाब में क्या दिख रहा था?</p><p><strong>उत्तर:</strong> नहीं, चंदा मामा आसमान में ही थे—तालाब के शांत पानी में उनकी <strong>परछाईं (प्रतिबिंब)</strong> दिख रही थी।</p></div>
+        <div class="note-box note-box-violet"><span class="note-box-title">उदाहरण 2 — चाँद हिलता क्यों दिखा?</span><p><strong>प्रश्न:</strong> पानी में कंकड़ फेंकने या लहर उठने पर चाँद टूटता या नाचता क्यों दिखा?</p><p><strong>उत्तर:</strong> क्योंकि पानी में <strong>लहरें</strong> उठने से उस पर बनने वाली परछाईं हिल गई।</p></div>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 3 — समानार्थक शब्द</span><p><strong>प्रश्न:</strong> 'ताल' के दो और हिंदी शब्द बताओ।</p><p><strong>उत्तर:</strong> <strong>तालाब</strong> और <strong>सरोवर</strong>।</p></div>
+        <h2>5. विज्ञान से जुड़ा मज़ेदार तथ्य</h2>
+        <div class="note-box note-box-amber"><span class="note-box-title">करके देखो!</span><p>एक कटोरी में साफ पानी भरकर उसमें अपना चेहरा देखिए—जब पानी शांत हो तो चेहरा साफ दिखेगा, और हिलाने पर हिलता दिखेगा!</p></div>
+      `,
+      questions: [
+        {
+          text: "तालाब के पानी में असल में क्या दिखाई दे रहा था?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "आसमान के चाँद की परछाईं (प्रतिबिंब)" },
+            { id: "b", text: "चाँदी की थाली" },
+            { id: "c", text: "एक गोल पत्थर" },
+            { id: "d", text: "बिजली का बल्ब" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "शांत तालाब का पानी दर्पण की तरह काम करता है, जिसमें आसमान के चाँद का प्रतिबिंब दिखता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'ताल' शब्द का सही अर्थ क्या है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "तालाब (सरोवर)" },
+            { id: "b", text: "पेड़" },
+            { id: "c", text: "सड़क" },
+            { id: "d", text: "घर" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "ताल, तालाब और सरोवर समान अर्थ वाले शब्द हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "पानी में लहरें उठने पर उसमें दिखने वाली परछाईं भी हिलने लगती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "शांत पानी में परछाईं स्थिर दिखती है, और लहरें उठने पर हिलती हुई दिखती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "इनमें से किन चीज़ों में हम अपनी परछाईं (अक्स) देख सकते हैं?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "शीशा (आईना)" },
+            { id: "b", text: "शांत तालाब का साफ पानी" },
+            { id: "c", text: "चमकती स्टील की नई थाली" },
+            { id: "d", text: "मिट्टी की दीवार" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "शीशा, शांत पानी और चमकदार स्टील सतह प्रकाश को परावर्तित कर परछाईं दिखाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "जब तालाब का पानी बिल्कुल शांत होता है, तो वह किसकी तरह काम करता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "लकड़ी के बक्से की तरह" },
+            { id: "b", text: "आईने (दर्पण) की तरह" },
+            { id: "c", text: "सड़क की तरह" },
+            { id: "d", text: "मिट्टी की दीवार की तरह" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "शांत और साफ पानी आईने (दर्पण) की तरह काम करता है और ऊपर चमकते चाँद की परछाईं दिखाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "पानी में कंकड़ फेंकने पर चाँद की परछाईं टूटती या नाचती हुई क्यों दिखाई देती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "क्योंकि चाँद सचमुच टूट गया" },
+            { id: "b", text: "क्योंकि पानी में लहरें उठने से उसमें बनने वाली परछाईं हिलने लगती है" },
+            { id: "c", text: "क्योंकि कंकड़ आसमान तक पहुँच गया" },
+            { id: "d", text: "क्योंकि हवा बंद हो गई" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "तालाब के शांत पानी में कंकड़ या मछली से लहरें उठते ही प्रतिबिंब (परछाईं) हिलकर बिखरता हुआ लगता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'लहरें' शब्द का सही अर्थ क्या है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पेड़ की सूखी टहनियाँ" },
+            { id: "b", text: "पानी में हवा या कंकड़ से उठने वाली हलचल" },
+            { id: "c", text: "आसमान के छोटे तारे" },
+            { id: "d", text: "मिट्टी के बर्तन" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "हवा या किसी चीज़ के गिरने से पानी की सतह पर उठने वाली हलचल को 'लहरें' कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "चंदा मामा सचमुच आकाश से फिसलकर तालाब के पानी में गिर पड़े थे।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही" },
+            { id: "false", text: "गलत" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "गलत! चंदा मामा आसमान में ही थे; तालाब के पानी में तो केवल उनकी परछाईं (प्रतिबिंब) दिखाई दे रही थी।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'ताल' शब्द के सभी सही समान अर्थ (पर्यायवाची) चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "तालाब" },
+            { id: "b", text: "सरोवर" },
+            { id: "c", text: "जलाशय" },
+            { id: "d", text: "पहाड़" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "तालाब, सरोवर और जलाशय 'ताल' के समान अर्थ वाले शब्द हैं; 'पहाड़' पर्वत को कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "सबसे बड़ा छाता",
+      description:
+        "पाठ 25 — मूसलाधार बारिश में छाते के नीचे सबको जगह देने की प्यारी कहानी, उदारता, साझा करना और आकार (छोटा-बड़ा)।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>तेज़ बारिश हो रही है! एक बच्चे के पास छोटा नीला छाता है—पर बारिश से बचने के लिए पहले बिल्ली आती है, फिर पिल्ला, फिर खरगोश और कई दोस्त! धीरे-धीरे छाता कैसे <strong>सबसे बड़ा छाता</strong> बन जाता है जो सबको पनाह देता है—यह पाठ हमें <strong>दया, साझा करने और उदारता</strong> की अद्भुत सीख देता है!</p>
+        <ul>
+          <li>आकार तुलना सीखना: <strong>छोटा &rarr; बड़ा &rarr; सबसे बड़ा</strong>।</li>
+          <li>ज़रूरत के समय दूसरों की मदद करने का गुण अपनाना।</li>
+        </ul>
+        <h2>2. छाते के नीचे प्यार की जगह</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">दिल बड़ा हो तो जगह कम नहीं पड़ती!</span>
+          <p>जब भी कोई बारिश में भीगता हुआ आया, बच्चे ने "न" नहीं कहा—उसने प्यार से कहा, "आ जाओ, मेरे छाते में आ जाओ!" सचमुच, जब हम दूसरों के साथ अपनी चीज़ें बाँटते हैं, तो छोटी-सी चीज़ भी सबके लिए बड़ी हो जाती है।</p>
+        </div>
+        <h2>3. विशेषण की तीन अवस्थाएँ (आकार तुलना) तालिका</h2>
+        <table>
+          <thead><tr><th>सामान्य</th><th>तुलना</th><th>सबसे अधिक</th></tr></thead>
+          <tbody>
+            <tr><td>बड़ा</td><td>उससे बड़ा</td><td><strong>सबसे बड़ा</strong></td></tr>
+            <tr><td>छोटा</td><td>उससे छोटा</td><td><strong>सबसे छोटा</strong></td></tr>
+            <tr><td>ऊँचा</td><td>उससे ऊँचा</td><td><strong>सबसे ऊँचा</strong></td></tr>
+          </tbody>
+        </table>
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 1 — छाते का उपयोग</span><p><strong>प्रश्न:</strong> हम छाते का उपयोग किन दो मौसमों में करते हैं?</p><p><strong>उत्तर:</strong> <strong>बारिश (वर्षा)</strong> में भीगने से बचने के लिए और <strong>तेज़ धूप (गर्मी)</strong> से बचने के लिए।</p></div>
+        <div class="note-box note-box-violet"><span class="note-box-title">उदाहरण 2 — विलोम शब्द</span><p><strong>प्रश्न:</strong> 'सबसे बड़ा' और 'भीगा' के उलटे शब्द लिखो।</p><p><strong>उत्तर:</strong> सबसे बड़ा &harr; <strong>सबसे छोटा</strong> | भीगा (गीला) &harr; <strong>सूखा</strong>।</p></div>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 3 — साझा करना</span><p><strong>प्रश्न:</strong> यदि स्कूल की छुट्टी के समय बारिश हो रही हो और आपके दोस्त के पास छाता न हो, तो आप क्या करेंगे?</p><p><strong>उत्तर:</strong> हम अपने छाते के नीचे दोस्त को भी लेकर साथ चलेंगे!</p></div>
+        <h2>5. नैतिक शिक्षा</h2>
+        <div class="note-box note-box-amber"><span class="note-box-title">याद रखें</span><p>बाँटने से खुशी कभी कम नहीं होती—हमेशा बढ़ती है!</p></div>
+      `,
+      questions: [
+        {
+          text: "'सबसे बड़ा छाता' कहानी हमें कौन-सा सुंदर मूल्य सिखाती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दूसरों की मदद करना और अपनी चीज़ें बाँटना" },
+            { id: "b", text: "किसी को अपने पास न आने देना" },
+            { id: "c", text: "केवल अपने बारे में सोचना" },
+            { id: "d", text: "छाता तोड़ देना" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बारिश में सबको छाते के नीचे जगह देना उदारता, दया और साझा करने की भावना सिखाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'गीला' शब्द का सही विलोम (उलटा) शब्द क्या है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ठंडा" },
+            { id: "b", text: "सूखा" },
+            { id: "c", text: "भारी" },
+            { id: "d", text: "काला" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "गीला का विलोम 'सूखा' होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "छाता हमें बारिश के पानी और तेज़ धूप दोनों से बचा सकता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "छाते का उपयोग मानसून में बारिश और गर्मियों में धूप से बचाव के लिए किया जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बारिश में भीगने से बचाने वाली सभी वस्तुएँ चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "छाता" },
+            { id: "b", text: "रेनकोट (बरसाती)" },
+            { id: "c", text: "गमबूट" },
+            { id: "d", text: "सूती रुमाल" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "छाता, रेनकोट और गमबूट बारिश से बचाते हैं। सूती रुमाल पानी सोखकर भीग जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "तेज़ बारिश में बच्चे के छोटे नीले छाते के नीचे बारिश से बचने के लिए कौन-कौन से दोस्त आए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "बिल्ली, पिल्ला और खरगोश जैसे दोस्त" },
+            { id: "b", text: "केवल मछलियाँ और मेंढक" },
+            { id: "c", text: "सिर्फ कारें और बसें" },
+            { id: "d", text: "कोई भी नहीं आया" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बारिश से बचने के लिए पहले बिल्ली, फिर पिल्ला, खरगोश और कई दोस्त छाते के नीचे आए और बच्चे ने सबको प्यार से जगह दी!",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "आकार बढ़ने के अनुसार विशेषण की तीन अवस्थाओं का सही क्रम कौन-सा है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सबसे बड़ा -> बड़ा -> छोटा" },
+            { id: "b", text: "छोटा -> बड़ा -> सबसे बड़ा" },
+            { id: "c", text: "बड़ा -> छोटा -> सबसे छोटा" },
+            { id: "d", text: "छोटा -> सबसे बड़ा -> बड़ा" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "आकार बढ़ने का सही क्रम है: छोटा -> बड़ा -> सबसे बड़ा।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "यदि स्कूल की छुट्टी के समय बारिश हो रही हो और आपके दोस्त के पास छाता न हो, तो कहानी के अनुसार हमें क्या करना चाहिए?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दोस्त को बारिश में भीगने देना चाहिए" },
+            { id: "b", text: "अपने छाते के नीचे दोस्त को भी लेकर साथ चलना चाहिए" },
+            { id: "c", text: "अपना छाता छिपाकर भाग जाना चाहिए" },
+            { id: "d", text: "छाते को उलटा पकड़ लेना चाहिए" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बाँटने से खुशी बढ़ती है! अपने छाते में दोस्त को साथ लेकर चलना उदारता और सच्ची मित्रता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'सबसे बड़ा' शब्द का सही विलोम (उलटा) 'सबसे छोटा' होता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही" },
+            { id: "false", text: "गलत" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सही! 'सबसे बड़ा' का ठीक उलटा 'सबसे छोटा' होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "कहानी 'सबसे बड़ा छाता' से हमें कौन-से अच्छे गुण सीखने को मिलते हैं?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "दयालुता और उदारता" },
+            { id: "b", text: "ज़रूरत के समय दूसरों की मदद करना" },
+            { id: "c", text: "अपनी चीज़ें खुशी से साझा करना (बाँटना)" },
+            { id: "d", text: "स्वार्थी बनकर किसी की मदद न करना" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "यह कहानी दया, सहायता और उदारता से अपनी चीज़ें साझा करने का सुंदर मूल्य सिखाती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "बादल",
+      description:
+        "पाठ 26 — काले-सफेद बादलों की सुंदर कविता, बिजली, गर्जन, बारिश और धरती पर हरियाली लाने वाले बादलों का वर्णन।",
+      htmlContent: `
+        <h2>1. पाठ परिचय और सीखने के उद्देश्य</h2>
+        <p>सारंगी कक्षा 2 का अंतिम पाठ <strong>बादल</strong> हमें आसमान में सैर करने वाले प्यारे बादलों से मिलाता है! कभी सफेद रूई जैसे हल्के, कभी काले पहाड़ जैसे घने—बादल हवा के रथ पर बैठकर दूर-दूर से पानी लाते हैं और प्यासी धरती की प्यास बुझाते हैं!</p>
+        <ul>
+          <li>बादल कैसे बनते और बरसते हैं—सरल समझ बनाना।</li>
+          <li><strong>बादल</strong> के पर्यायवाची (<span class="note-formula">मेघ, घन, जलधर</span>) सीखना।</li>
+        </ul>
+        <h2>2. बादलों का कमाल</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">कैसे आते हैं बादल?</span>
+          <p>सूरज की गर्मी से समुद्र और नदियों का पानी भाप बनकर ऊपर उठता है। ऊपर जाकर वही भाप ठंडी होकर छोटे-छोटे पानी के कणों के रूप में <strong>बादल</strong> बन जाती है! जब बादल भारी हो जाते हैं, तब वे झमाझम बारिश बनकर धरती पर लौट आते हैं।</p>
+        </div>
+        <h2>3. बादल शब्द-अर्थ व पर्यायवाची तालिका</h2>
+        <table>
+          <thead><tr><th>शब्द</th><th>अर्थ / पर्यायवाची</th><th>कविता से जुड़ाव</th></tr></thead>
+          <tbody>
+            <tr><td><strong>बादल</strong></td><td>मेघ, घन, जलधर</td><td>आसमान में तैरकर बारिश लाते हैं।</td></tr>
+            <tr><td><strong>गर्जन</strong></td><td>बादलों के टकराने की गड़गड़ाहट</td><td>गरज-गरज कर बरसे बादल।</td></tr>
+            <tr><td><strong>हरियाली</strong></td><td>पेड़-पौधों का हरा-भरा होना</td><td>बारिश से चारों ओर हरियाली छाती है।</td></tr>
+          </tbody>
+        </table>
+        <h2>4. हल किए गए प्रश्न-उत्तर</h2>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 1 — बादल क्या लाते हैं?</span><p><strong>प्रश्न:</strong> काले बादल धरती के लिए क्या अमूल्य उपहार लाते हैं?</p><p><strong>उत्तर:</strong> <strong>बारिश (पानी)</strong>, जिससे फसलें, पेड़-पौधे और नदियाँ फिर से जीवंत हो उठती हैं!</p></div>
+        <div class="note-box note-box-violet"><span class="note-box-title">उदाहरण 2 — पर्यायवाची शब्द</span><p><strong>प्रश्न:</strong> 'बादल' के दो अन्य नाम लिखो।</p><p><strong>उत्तर:</strong> <strong>मेघ</strong> और <strong>घन</strong> (या जलधर)।</p></div>
+        <div class="note-box note-box-emerald"><span class="note-box-title">उदाहरण 3 — सफेद बनाम काले बादल</span><p><strong>प्रश्न:</strong> किस रंग के बादल अधिक बारिश लाते हैं?</p><p><strong>उत्तर:</strong> घने और गहरे <strong>काले/सलेटी बादल</strong>! वे पानी की भारी बूँदों से भरे होते हैं।</p></div>
+        <h2>5. सीख</h2>
+        <div class="note-box note-box-amber"><span class="note-box-title">धन्यवाद प्रकृति!</span><p>बादलों की तरह दूसरों की प्यास बुझाने व मदद करने वाला स्वभाव अपनाएँ—और बारिश के पानी को व्यर्थ न बहने दें!</p></div>
+      `,
+      extraNotes: [
+        {
+          title: "सारंगी कक्षा 2 — संपूर्ण व्याकरण व पर्यायवाची संग्रह",
+          description: "कक्षा 2 के सभी मुख्य पर्यायवाची, विलोम और वचन नियम।",
+          htmlContent: `
+            <h2>कक्षा 2 त्वरित व्याकरण</h2>
+            <ul>
+              <li><strong>पर्यायवाची:</strong> घर=गृह | माँ=जननी | हाथी=गज | चाँद=चंद्रमा | बादल=मेघ | तालाब=सरोवर | पानी=जल</li>
+              <li><strong>विलोम:</strong> धूप&harr;छाँव | सोना&harr;जागना | जीत&harr;हार | आज़ाद&harr;कैद | गीला&harr;सूखा | पूरब&harr;पश्चिम</li>
+              <li><strong>वचन:</strong> कहानी&rarr;कहानियाँ | बात&rarr;बातें | कपड़ा&rarr;कपड़े | पौधा&rarr;पौधे</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "इनमें से 'बादल' शब्द का पर्यायवाची (समान अर्थ) कौन-सा है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "मेघ" },
+            { id: "b", text: "सूरज" },
+            { id: "c", text: "पहाड़" },
+            { id: "d", text: "धरती" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "मेघ, घन और जलधर बादल के पर्यायवाची शब्द हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "आसमान में बादल मुख्य रूप से किससे बनते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ऊपर उठी जलवाष्प (पानी के छोटे कणों) से" },
+            { id: "b", text: "रुई के गोलों से" },
+            { id: "c", text: "कागज के टुकड़ों से" },
+            { id: "d", text: "चीनी से" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूरज की गर्मी से पानी भाप बनकर ऊपर उठता है और ठंडा होकर बादल बनाता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "बादलों के बरसने से खेतों और जंगलों में हरियाली आती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बारिश का पानी पेड़-पौधों व फसलों को सींचकर चारों ओर हरियाली लाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बारिश और बादलों से जुड़े सभी सही कथन चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "घने काले बादल बारिश लाते हैं।" },
+            { id: "b", text: "बादल आसमान में हवा के साथ चलते हैं।" },
+            { id: "c", text: "बारिश से नदियाँ और तालाब भरते हैं।" },
+            { id: "d", text: "बादल पत्थर के बने होते हैं।" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "घने बादल हवा के साथ चलते हैं और बारिश लाकर नदियों-तालाबों को भरते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "सूरज की गर्मी से समुद्र और नदियों का पानी क्या बनकर ऊपर आसमान में उठता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पत्थर" },
+            { id: "b", text: "भाप" },
+            { id: "c", text: "मिट्टी" },
+            { id: "d", text: "कोयला" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सूरज की गर्मी से पानी भाप बनकर ऊपर उठता है और ठंडा होकर छोटे-छोटे पानी के कणों के रूप में बादल बनता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "बादलों के टकराने से होने वाली तेज़ गड़गड़ाहट को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "हरियाली" },
+            { id: "b", text: "गर्जन" },
+            { id: "c", text: "चाँदनी" },
+            { id: "d", text: "सिंचाई" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "बादलों के टकराने पर आने वाली गड़गड़ाहट की आवाज़ को 'गर्जन' कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "किस तरह के बादल पानी की भारी बूँदों से भरे होने के कारण अधिक बारिश लाते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "हल्के रुई जैसे छोटे सफेद बादल" },
+            { id: "b", text: "घने और गहरे काले/सलेटी बादल" },
+            { id: "c", text: "गुलाबी कागज़ के बादल" },
+            { id: "d", text: "बिल्कुल खाली आसमान" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "घने और गहरे काले/सलेटी बादल पानी की भारी बूँदों से भरे होते हैं, इसलिए वे झमाझम बारिश बरसाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "बादल धरती पर बारिश लाकर फसलों, पेड़-पौधों और नदियों को फिर से जीवंत कर देते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही" },
+            { id: "false", text: "गलत" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation: "सही! बारिश से प्यासी धरती की प्यास बुझती है और चारों ओर हरियाली छा जाती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'बादल' शब्द के सभी सही पर्यायवाची (समान अर्थ) चुनें:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "मेघ" },
+            { id: "b", text: "घन" },
+            { id: "c", text: "जलधर" },
+            { id: "d", text: "अग्नि" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation: "मेघ, घन और जलधर बादल के पर्यायवाची हैं; 'अग्नि' का अर्थ आग होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+  ],
+};

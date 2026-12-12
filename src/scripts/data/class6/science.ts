@@ -232,6 +232,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Curiosity, honest evidence recording, and collaboration drive science forward.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In Ritu's fair test to see whether tomato plants grow faster in sunlight or shade, which factor MUST she vary between the two potted plants?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only the exposure to sunlight" },
+            { id: "b", text: "Both soil type and watering amount" },
+            { id: "c", text: "Plant species and pot size" },
+            { id: "d", text: "Every condition at once" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "In a fair test, only the single variable under investigation (sunlight) should differ while species, pot size, soil, and water remain identical.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When you pump air into a flat bicycle tyre tube and dip it in a tub of water to spot rising bubbles, which step of the scientific method are you carrying out?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ignoring evidence" },
+            { id: "b", text: "Testing/experimenting and observing to locate the pinhole" },
+            { id: "c", text: "Memorising textbook laws without checking" },
+            { id: "d", text: "Publishing a conclusion before checking the tube" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Dipping the inflated tube in water is a practical test that produces observable air bubbles to confirm where the leak is located.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is a hypothesis that turns out to be wrong during an experiment still valuable to scientists?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It rules out a false explanation using evidence and guides them to test a better hypothesis" },
+            { id: "b", text: "It proves science does not require experiments" },
+            { id: "c", text: "It allows scientists to hide unfavourable measurements" },
+            { id: "d", text: "It turns the hypothesis into an unchangeable law immediately" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Disproving a testable guess provides concrete evidence that narrows down the true cause and improves the next experiment.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Repeating experiments and sharing measurements with other scientists helps verify accuracy and reliability.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Peer verification and repeatability ensure scientific findings are trustworthy and not accidental.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL conditions that must be kept CONSTANT in a fair test comparing plant growth in sunlight versus shade:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Same plant species" },
+            { id: "b", text: "Equal volume of water given to each pot" },
+            { id: "c", text: "Same pot size and soil type" },
+            { id: "d", text: "Putting rich compost in one pot and pure gravel in the other" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Keeping species (a), water volume (b), and soil/pot size (c) identical ensures any growth difference comes solely from sunlight.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -391,6 +469,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Dicots feature two seed leaves (cotyledons), net-like reticulate venation, and a taproot.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Plants with weak stems that coil upward using tendrils or support (like pea and money plant) are called _____, whereas those spreading along the ground (like pumpkin) are called _____.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shrubs; herbs" },
+            { id: "b", text: "Climbers; creepers" },
+            { id: "c", text: "Trees; shrubs" },
+            { id: "d", text: "Monocots; dicots" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Climbers grow upward by clinging to a support, while creepers spread horizontally across the ground.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A student examines a fallen peepal leaf and sees a net-like web of veins (reticulate venation). Which root system and seed type does the peepal tree have?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fibrous root and monocot seed" },
+            { id: "b", text: "Taproot system and dicotyledonous (two-part) seed" },
+            { id: "c", text: "No roots and spore-only reproduction" },
+            { id: "d", text: "Fibrous root and no cotyledons" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Remember R-T-D: Reticulate venation corresponds to a Taproot system and Dicot seeds (two cotyledons).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does a cold-desert camel in Ladakh differ in adaptation from a hot-desert camel in Rajasthan?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ladakh camels have shorter legs and thick double winter coats, while hot-desert camels have long legs to keep bodies away from hot sand" },
+            { id: "b", text: "Ladakh camels have gills for underwater swimming" },
+            { id: "c", text: "Hot-desert camels shed snow using conical needles" },
+            { id: "d", text: "Both camels have identical short hair and zero body fat" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Hot-desert camels have long legs and broad padded feet for hot sand, whereas Ladakh's cold-desert Bactrian camels have shorter legs, two humps, and thick double coats for freezing winters.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Mountain deodar trees have a conical shape and sloping needle-like leaves so heavy snow slides off easily without breaking branches.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Conical crowns and sloping needle leaves prevent heavy snow accumulation in cold mountain habitats.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate habitat adaptations in plants and animals:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Streamlined bodies, fins, and gills help fish swim and breathe in water" },
+            { id: "b", text: "Lotus leaves have a waxy waterproof coating so water rolls off" },
+            { id: "c", text: "Mountain goats have strong hooves for climbing rocky slopes" },
+            { id: "d", text: "Broad floating lotus leaves are adapted for waterless Sahara sand dunes" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Fish (a), lotus (b), and mountain goats (c) show true habitat adaptations; lotus is an aquatic plant, not a desert plant.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -555,6 +711,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Vitamin A (night blindness), Vitamin C (scurvy), and Iron (anaemia) are correct. Vitamin B1 deficiency causes Beriberi; Iodine deficiency causes Goitre.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "When a crushed pulse paste is mixed with copper sulphate and caustic soda solutions and turns violet, which nutrient is present?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Starch" },
+            { id: "b", text: "Fat" },
+            { id: "c", text: "Protein" },
+            { id: "d", text: "Dietary fibre" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A violet colour with copper sulphate (CuSO4) and caustic soda (NaOH) confirms the presence of proteins.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What do 'food miles' measure, and why are locally grown seasonal millets (like ragi, jowar, and bajra) encouraged?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The distance food travels from farm to plate; local millets cut transport pollution and supply iron, calcium, and fibre" },
+            { id: "b", text: "The number of calories burned while jogging one mile" },
+            { id: "c", text: "The height of grain stalks on a farm" },
+            { id: "d", text: "Only the price of imported packaged snacks" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Shorter farm-to-plate food miles lower fuel pollution and preserve freshness, while Indian millets (Shri Anna) provide rich minerals and fibre.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why should whole vegetables be washed BEFORE peeling and cutting, and why should prolonged boiling of citrus/Vitamin-C foods be avoided?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Washing after cutting washes away water-soluble vitamins, and Vitamin C is destroyed by prolonged heat" },
+            { id: "b", text: "Washing whole vegetables turns starch into fat" },
+            { id: "c", text: "Boiling vegetables creates extra Vitamin C automatically" },
+            { id: "d", text: "Peeling removes all carbohydrates from potatoes" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Water-soluble vitamins leach out when cut pieces are rinsed or soaked, and Vitamin C easily breaks down under prolonged high heat.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Dietary fibre (roughage) supplies large amounts of direct energy to our muscles, just like carbohydrates and fats.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Roughage provides no direct energy or nutrients, yet adds bulk that helps food move smoothly through the gut and prevents constipation.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL nutrient-rich foods that help prevent Scurvy (Vitamin C deficiency) or Anaemia (Iron deficiency):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Amla and citrus fruits (lemon, orange) for Vitamin C" },
+            { id: "b", text: "Spinach, jaggery, and ragi for Iron" },
+            { id: "c", text: "Guava for Vitamin C" },
+            { id: "d", text: "Refined white sugar candies for both Vitamin C and Iron" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Amla, citrus fruits, and guava supply Vitamin C (preventing Scurvy), while spinach, jaggery, and ragi supply Iron (preventing Anaemia).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -712,6 +946,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Heat, hammering, and heavy impacts disturb magnetic alignment inside a magnet; soft-iron keepers preserve it.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "When a bar magnet is suspended freely by a thread away from other magnets or iron, along which geographic direction does it align?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "East–West" },
+            { id: "b", text: "North–South" },
+            { id: "c", text: "Northeast–Southwest" },
+            { id: "d", text: "Straight vertically upward" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A freely suspended magnet always settles along Earth's geographic North–South direction, which is the working principle of a magnetic compass.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "To magnetise an iron sewing needle for a homemade floating compass, how should you stroke it with a bar magnet?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rub back and forth rapidly using both poles" },
+            { id: "b", text: "Stroke 30–40 times in one single direction with one pole, lifting the magnet in the air between strokes" },
+            { id: "c", text: "Boil the needle in salted water" },
+            { id: "d", text: "Hammer the needle on a wooden table" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Stroking repeatedly in one direction with the same pole aligns magnetic domains inside the iron needle; rubbing back-and-forth cancels the alignment.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student places a steel paperclip inside a plastic cup on a wooden desk and slides a magnet underneath the desk—the paperclip moves! What does this prove?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Magnetic force passes through non-magnetic barriers like plastic and wood" },
+            { id: "b", text: "Plastic and wood are strongly magnetic metals" },
+            { id: "c", text: "Magnets only work underwater" },
+            { id: "d", text: "Steel is a non-magnetic insulator" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Magnetic fields pass cleanly through non-magnetic materials such as paper, glass, plastic, wood, and water.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Every metal—including copper, aluminium, silver, and gold—is strongly attracted by a bar magnet.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Copper, aluminium, silver, and gold are metals yet are non-magnetic; only iron, nickel, cobalt, and their magnetic alloys like steel are strongly attracted.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about magnetic poles and safe storage:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Iron filings cluster most thickly near the two ends (poles) of a bar magnet" },
+            { id: "b", text: "Like poles (N–N or S–S) repel each other, while unlike poles (N–S) attract" },
+            { id: "c", text: "Bar magnets should be stored in pairs with unlike poles side by side and soft-iron keepers across the ends" },
+            { id: "d", text: "The middle of a bar magnet has stronger attraction than its poles" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; a bar magnet's attractive force is strongest near its two ends and weakest in the middle.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -863,6 +1175,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "A pendulum, park swing, and vibrating sitar string repeat their motion after fixed intervals (periodic); a falling apple shows rectilinear motion.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The zero mark of a ruler is broken. A pencil starts at 2.0 cm and ends at 15.7 cm. What is its true length in millimetres (mm)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "13.7 mm" },
+            { id: "b", text: "137 mm" },
+            { id: "c", text: "157 mm" },
+            { id: "d", text: "177 mm" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Length in cm = 15.7 - 2.0 = 13.7 cm. Since 1 cm = 10 mm, 13.7 × 10 = 137 mm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which notation follows the scientifically correct SI convention for writing a length?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5cms." },
+            { id: "b", text: "5 cm" },
+            { id: "c", text: "5 cm." },
+            { id: "d", text: "5Cms" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "SI symbols never take a plural 's' or a trailing full stop, and leave a space after the number: 5 cm.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When a bicycle moves straight forward along a road, what two types of motion do its wheels perform simultaneously?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rectilinear motion forward and circular/rotational motion around their axles" },
+            { id: "b", text: "Only periodic motion without moving forward" },
+            { id: "c", text: "Random zig-zag motion only" },
+            { id: "d", text: "Zero motion because the road is stationary" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "A rolling wheel advances in a straight line (rectilinear motion) while simultaneously rotating around its central axle (circular motion).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "To measure the length of a curved line accurately, you can lay a non-stretchy cotton thread along the curve and then measure the straightened thread against a metre scale.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Because rigid scales cannot bend along curves, a non-elastic thread transfers the curved path length accurately onto a straight scale.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about length units and types of motion:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "1 km = 1,000 m and 1 m = 100 cm" },
+            { id: "b", text: "An object is in motion when its position changes with time relative to a fixed reference point" },
+            { id: "c", text: "The tip of a clock hand shows circular motion" },
+            { id: "d", text: "Soldiers marching straight ahead show oscillatory motion" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are accurate; soldiers marching in a straight line exhibit rectilinear motion.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1018,6 +1408,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "A brick and a sponge of the exact same volume have very different masses because iron/brick is much denser than sponge.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Convert a volume of 2.5 litres (L) into millilitres (mL) and cubic centimetres (cm³):",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "250 mL and 250 cm³" },
+            { id: "b", text: "2,500 mL and 2,500 cm³" },
+            { id: "c", text: "25 mL and 250 cm³" },
+            { id: "d", text: "25,000 mL and 2,500 cm³" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Since 1 L = 1,000 mL and 1 mL = 1 cm³, 2.5 L = 2.5 × 1,000 = 2,500 mL = 2,500 cm³.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do freshly cut metals like copper or iron lose their lustre (shine) after exposure to outdoor air and moisture?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Air and moisture react with the surface to form a dull oxide or rust layer" },
+            { id: "b", text: "Sunlight turns copper into transparent glass" },
+            { id: "c", text: "Metals absorb chalk powder from rain" },
+            { id: "d", text: "Their mass drops to zero" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Reaction with oxygen and moisture coats exposed metal surfaces with a dull oxide/rust film; rubbing with sandpaper reveals the shiny metal beneath.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If you push an 'empty' dry glass tumbler straight upside down into a bucket of water, water barely enters inside. What does this demonstrate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The tumbler is actually filled with air, which occupies space (volume) and is matter" },
+            { id: "b", text: "Glass repels water magnetically" },
+            { id: "c", text: "Water has zero volume" },
+            { id: "d", text: "Air is completely weightless and occupies no space" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Anything that occupies space and has mass is matter—trapped air inside the tumbler prevents water from rushing in.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Coconut oil and river sand dissolve completely in water when stirred vigorously.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Sand is insoluble in water and settles at the bottom, while coconut oil is immiscible and forms a separate floating layer.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about material properties:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sugar, salt, and oxygen gas can dissolve in water" },
+            { id: "b", text: "Sponge and wax are soft materials, whereas iron and stone are hard" },
+            { id: "c", text: "Aerated soft drinks contain dissolved carbon dioxide gas" },
+            { id: "d", text: "Opaque materials allow blurred outlines of objects to be seen through them" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; blurred vision happens through translucent materials, whereas opaque materials block light completely.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1175,6 +1643,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Boiling water (100°C) far exceeds the 42°C limit of a clinical thermometer and can break it.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Using the relation T(K) = t(°C) + 273.15, what is normal human body temperature (37°C) on the Kelvin scale?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "236.15 K" },
+            { id: "b", text: "273.15 K" },
+            { id: "c", text: "310.15 K" },
+            { id: "d", text: "373.15 K" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "37 + 273.15 = 310.15 K.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "On a laboratory thermometer, there are 5 equal small divisions between the 10°C mark and the 20°C mark. What temperature change does 1 small division represent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.5°C" },
+            { id: "b", text: "1°C" },
+            { id: "c", text: "2°C" },
+            { id: "d", text: "5°C" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Least count = (20°C - 10°C) / 5 divisions = 10°C / 5 = 2°C per division.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If you dip your left hand in ice water and your right hand in warm water, then place both into lukewarm water, the lukewarm water feels warm to your left hand and cool to your right hand. Why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Human touch senses relative temperature change rather than absolute temperature, proving we need thermometers" },
+            { id: "b", text: "The left half of the bowl is always hotter than the right half" },
+            { id: "c", text: "Lukewarm water changes temperature every millisecond" },
+            { id: "d", text: "Human skin measures temperature in Kelvin only" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Our sense of touch adapts to prior temperatures and gives unreliable relative judgments, so calibrated thermometers are essential.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In scientific writing, Kelvin temperatures are correctly written with a degree symbol, such as 300°K.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Unlike °C and °F, the SI unit Kelvin never uses a degree symbol; it is written simply as 300 K.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about temperature benchmarks and thermometer use:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pure ice melts at 0°C and water boils at 100°C at standard pressure" },
+            { id: "b", text: "Normal human body temperature 37.0°C equals 98.6°F" },
+            { id: "c", text: "A clinical thermometer has a kink or digital hold so it can be read after removing from the mouth" },
+            { id: "d", text: "A laboratory thermometer bulb should be pressed firmly against the hot bottom of the beaker" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; a lab thermometer must stay upright without touching the beaker walls or bottom.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1330,6 +1876,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Larger surface area, warmer temperatures, and faster winds accelerate evaporation; higher humidity slows it.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does a clay earthen pot (matka) keep drinking water refreshingly cool without electricity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Water seeps through tiny clay pores and evaporates, absorbing heat from the pot and water inside" },
+            { id: "b", text: "Clay freezes water into ice at 30°C" },
+            { id: "c", text: "Condensation pushes warm air inside the pot" },
+            { id: "d", text: "Clay blocks evaporation completely" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Continuous slow evaporation through the matka's microscopic pores draws latent heat out of the water, cooling it naturally.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do clouds form high in the atmosphere during the natural water cycle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rising warm moist air cools, and water vapour condenses around tiny dust particles into microscopic droplets" },
+            { id: "b", text: "Solid ice blocks float straight up from oceans" },
+            { id: "c", text: "Plant roots pump clouds directly into space" },
+            { id: "d", text: "Seawater boils at 100°C across the whole ocean" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Warm air carrying water vapour rises and cools at high altitudes; vapour condenses on dust nuclei to form tiny floating droplets (clouds).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the white misty cloud visible just above the spout of a boiling kettle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Invisible pure water vapour gas" },
+            { id: "b", text: "Tiny condensed liquid water droplets formed as hot vapour meets cooler air" },
+            { id: "c", text: "Smoke from burning water" },
+            { id: "d", text: "Frozen dry ice" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "True gaseous water vapour is completely invisible; the visible white mist is formed when hot vapour cools and condenses into tiny liquid droplets.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Unlike boiling—which occurs rapidly throughout a liquid at 100°C—evaporation takes place slowly from the surface at any temperature.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Wet clothes dry and puddles vanish even at 25°C because evaporation is a surface phenomenon occurring at all temperatures.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL phase-change processes in which water ABSORBS heat from its surroundings:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Melting of solid ice into liquid water" },
+            { id: "b", text: "Evaporation of sweat from human skin" },
+            { id: "c", text: "Evaporation of lake water under sunlight" },
+            { id: "d", text: "Condensation of water vapour into morning dew" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Melting and evaporation absorb heat from surroundings; condensation releases heat as gas cools into liquid.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1509,6 +2133,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Churning separates butter, sieving removes pebbles from sand, and evaporation recovers sea salt. Iron pins are separated using a magnet.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which process do farmers use to loosen wheat or paddy grains from dried harvested stalks by beating them before winnowing?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Threshing" },
+            { id: "b", text: "Filtration" },
+            { id: "c", text: "Decantation" },
+            { id: "d", text: "Churning" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Threshing beats dried stalks to detach the grains; winnowing then uses wind to blow away the lighter husk.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "During laboratory filtration, what are the trapped solid left on the filter paper and the clear liquid passing through called respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Filtrate and Residue" },
+            { id: "b", text: "Residue and Filtrate" },
+            { id: "c", text: "Chaff and Sediment" },
+            { id: "d", text: "Vapour and Solute" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The insoluble solid remaining on the filter paper is the residue, while the clear liquid collected below is the filtrate.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which 3-step sequence cleanly separates a dry mixture of iron filings, sand, and common salt?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Magnetic separation -> Dissolving in water & Filtration -> Evaporation" },
+            { id: "b", text: "Evaporation -> Winnowing -> Handpicking" },
+            { id: "c", text: "Churning -> Threshing -> Sieving" },
+            { id: "d", text: "Decantation -> Magnetic separation -> Sieving" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "First pull out iron filings with a magnet; next stir sand+salt in water and filter out the insoluble sand; finally evaporate the salty filtrate to recover pure salt.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A coarse kitchen tea strainer can trap and separate microscopic muddy silt particles from muddy pond water just as well as lab filter paper.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A tea strainer's mesh pores are much wider than fine suspended silt particles, so fine filter paper (or folded cloth) is needed.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about physical separation principles:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sedimentation and decantation rely on heavy insoluble solids settling at the bottom" },
+            { id: "b", text: "Sieving separates components based on differences in particle size" },
+            { id: "c", text: "Handpicking works well when unwanted impurities differ visibly in size/colour and are in small quantity" },
+            { id: "d", text: "Winnowing works best in a completely airless room with zero breeze" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; winnowing requires moving air (wind or a fan) to carry away the lighter husk.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1679,6 +2381,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
             "Seeds sprout with water, air, and warmth; sunlight becomes essential only after green shoots emerge above soil.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "When a potted seedling is laid sideways for a few days, its root (radicle) curves downward toward gravity while its shoot (plumule) bends upward toward light. Which living traits does this prove?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Growth movement and response to external stimuli" },
+            { id: "b", text: "Magnetic attraction" },
+            { id: "c", text: "Only non-living evaporation" },
+            { id: "d", text: "Excretion of solid rocks" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Roots responding to gravity and shoots bending toward light show that plants actively sense stimuli and exhibit growth movements.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How does a tadpole breathe underwater compared to an adult frog?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A tadpole breathes through gills, whereas an adult frog breathes through lungs and moist skin" },
+            { id: "b", text: "Both breathe only through leaf stomata" },
+            { id: "c", text: "A tadpole has dry lungs and no tail" },
+            { id: "d", text: "Adult frogs breathe only through gills underwater" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "During metamorphosis, an aquatic gill-breathing tadpole transforms into an amphibious adult frog with lungs and moist skin.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does completely submerging a bean seed underwater stop it from germinating, and why is a dry bean seed still classified as living?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Submerging blocks oxygen needed for respiration; dry seeds contain a dormant living embryo that respires slowly and sprouts when conditions turn favourable" },
+            { id: "b", text: "Seeds hate moisture and need zero water to sprout" },
+            { id: "c", text: "Dry seeds are non-living pebbles until sunlight paints them green" },
+            { id: "d", text: "Water dissolves the entire embryo immediately" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Germinating seeds need air (oxygen) alongside moisture and warmth; overwatering drowns them. Dry seeds hold a living dormant embryo.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Plants perform photosynthesis during the daytime and only begin respiring at night.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Living plant cells require energy continuously, so plants respire 24 hours a day (day and night) through stomata.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about living characteristics and life cycles:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Plants excrete wastes such as excess water vapour, gums, resins, and fallen leaves" },
+            { id: "b", text: "Draining stagnant water or adding a thin drop of oil suffocates mosquito larvae and pupae" },
+            { id: "c", text: "All living organisms grow, reproduce, and need nutrition" },
+            { id: "d", text: "A battery-powered toy robot is living because it moves and beeps" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; a toy robot cannot grow, respire, excrete, or reproduce, so it is non-living.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1823,6 +2603,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Forests anchor soil, release oxygen, shelter biodiversity, and promote rainwater infiltration.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the approximate composition of Nitrogen, Oxygen, and other gases in clean dry air?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "21% Nitrogen, 78% Oxygen, 1% others" },
+            { id: "b", text: "78% Nitrogen, 21% Oxygen, 1% Argon/CO2/water vapour" },
+            { id: "c", text: "50% Nitrogen, 50% Oxygen" },
+            { id: "d", text: "78% Carbon dioxide, 21% Oxygen, 1% Nitrogen" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Earth's atmosphere consists of about 78% Nitrogen, 21% Oxygen, and 1% Argon, Carbon dioxide, water vapour, and trace dust.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What are traditional Bawadis (or Vavs), and during which month is Van Mahotsav celebrated across India to plant saplings?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Traditional water-conserving stepwells; celebrated in July" },
+            { id: "b", text: "Coal mining pits; celebrated in December" },
+            { id: "c", text: "Solar wind turbines; celebrated in March" },
+            { id: "d", text: "Plastic factories; celebrated in January" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Bawadis/Vavs are traditional stepwells built to store water in arid regions, and Van Mahotsav is India's annual July tree-planting festival.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Even though about 71% of Earth's surface is covered with water, why do communities still experience freshwater scarcity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Over 97% of Earth's water is salty ocean water, leaving less than 1% easily accessible freshwater" },
+            { id: "b", text: "All river water is hotter than 100°C" },
+            { id: "c", text: "Rainwater harvesting removes freshwater from Earth" },
+            { id: "d", text: "Oceans contain only solid ice and zero liquid" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Most of Earth's water is saline seawater or locked in glaciers/ice caps, making accessible freshwater extremely precious.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Fossil fuels like coal, petroleum, and natural gas can be naturally replaced within a few decades if forests are watered regularly.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Coal, petroleum, and natural gas took millions of years to form from buried ancient organisms and are non-renewable.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about natural resources and conservation:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Soil forms slowly by weathering of rocks through sun, rain, wind, frost, and plant roots" },
+            { id: "b", text: "Solar panels and solar cookers harness renewable sunlight without fossil-fuel smoke" },
+            { id: "c", text: "Gaura Devi and Sunderlal Bahuguna helped lead the 1970s Chipko Movement" },
+            { id: "d", text: "Metallic minerals and CNG are endlessly renewable within a week" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; metallic minerals and CNG (natural gas) are non-renewable finite resources.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1971,6 +2829,84 @@ export const CLASS6_SCIENCE: SeedSubjectSpec = {
           explanation:
             "We live in the Milky Way galaxy, Saptarishi corresponds to the Big Dipper/Ursa Major, and Jupiter is the largest planet. The Moon shines by reflecting sunlight.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which star—the brightest star visible in Earth's night sky—belongs to the constellation Canis Major near Orion?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Polaris" },
+            { id: "b", text: "Sirius" },
+            { id: "c", text: "Venus" },
+            { id: "d", text: "Jupiter" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Sirius (in Canis Major) is the brightest star in the night sky; Venus and Jupiter are planets, not stars.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which grouping correctly lists the 4 Inner Rocky planets and 4 Outer Giant planets in order from the Sun?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Inner: Mercury, Venus, Earth, Mars | Outer: Jupiter, Saturn, Uranus, Neptune" },
+            { id: "b", text: "Inner: Venus, Mercury, Mars, Earth | Outer: Saturn, Jupiter, Neptune, Uranus" },
+            { id: "c", text: "Inner: Earth, Mars, Jupiter, Saturn | Outer: Mercury, Venus, Uranus, Neptune" },
+            { id: "d", text: "Inner: Mercury, Mars, Earth, Pluto | Outer: Jupiter, Saturn, Uranus, Moon" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "From the Sun outward: Mercury, Venus, Earth, Mars (inner rocky planets), followed by Jupiter, Saturn, Uranus, Neptune (outer gas/ice giants).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do distant stars appear to twinkle strongly in the night sky while planets like Venus and Jupiter shine with a steady glow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Stars are distant pinpoints whose light bends through Earth's turbulent air, while closer planets appear as tiny discs whose light averages out" },
+            { id: "b", text: "Stars switch their nuclear fusion off and on every second" },
+            { id: "c", text: "Planets are closer than clouds inside Earth's troposphere" },
+            { id: "d", text: "Stars reflect moonlight while planets emit their own fusion light" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Atmospheric turbulence bends pinpoint starlight noticeably (twinkling), whereas planets are much closer so their wider apparent discs steady the light.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Comets are rocky bodies orbiting exclusively in the Asteroid Belt between Mars and Jupiter and never form glowing tails.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Rocky asteroids occupy the belt between Mars and Jupiter, whereas comets are icy visitors that develop long glowing tails when approaching the Sun.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about night-sky navigation and Indian space missions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Extending a line through the two front pointer stars of Ursa Major helps locate Polaris (Dhruva Tara)" },
+            { id: "b", text: "ISRO's Chandrayaan-3 achieved a historic soft landing near the Moon's South Pole in 2023" },
+            { id: "c", text: "ISRO's Aditya-L1 mission was launched to study the Sun" },
+            { id: "d", text: "The Moon takes about 270 days to complete one orbit around Earth" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; the Moon takes approximately 27 days (not 270 days) to orbit Earth.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

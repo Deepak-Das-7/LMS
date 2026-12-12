@@ -252,6 +252,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "T5 = 1+2+3+4+5 = 15; peak 4^2 = 16; 36 = 6^2 = T8 (1+2+...+8). Powers of 2 multiply by 2 each step, not add 2.",
           difficulty: DIFFICULTY_LEVELS.HARD,
         },
+        {
+          text: "Which ancient Indian scholar described the sequence 1, 2, 3, 5, 8, 13, 21... in Sanskrit poetry metres centuries before Fibonacci?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Virahanka" },
+            { id: "b", text: "Bhaskara II" },
+            { id: "c", text: "Aryabhata" },
+            { id: "d", text: "Kaprekar" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Virahanka studied combinations of short (1-beat) and long (2-beat) syllables in Sanskrit metres and gave the recursive rule that generates 1, 2, 3, 5, 8, 13, 21...",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Using the square-difference shortcut, evaluate the odd-number sum 5 + 7 + 9 + 11 + 13:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "36" },
+            { id: "b", text: "45" },
+            { id: "c", text: "49" },
+            { id: "d", text: "55" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "1 + 3 + 5 + 7 + 9 + 11 + 13 is the sum of the first 7 odd numbers (7^2 = 49), and 1 + 3 is the first 2 odd numbers (2^2 = 4). Thus 5 + 7 + 9 + 11 + 13 = 7^2 - 2^2 = 49 - 4 = 45.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the centred hexagonal number sequence 1, 7, 19, ___, what is the 4th term?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "31" },
+            { id: "b", text: "36" },
+            { id: "c", text: "37" },
+            { id: "d", text: "43" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The differences between consecutive centred hexagonal numbers increase by multiples of 6 (+6, +12, +18). So 19 + 18 = 37.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The shortcut sum = n^2 works for adding any n consecutive odd numbers, even if the sum starts at 7 instead of 1.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The shortcut sum = n^2 applies only when the consecutive odd numbers start from 1 (1 + 3 + 5 + ...).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL number sequences whose 4th term is 10 or greater:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Triangular numbers (1, 3, 6, ...)" },
+            { id: "b", text: "Cube numbers (1, 8, 27, ...)" },
+            { id: "c", text: "Square numbers (1, 4, 9, ...)" },
+            { id: "d", text: "Powers of 2 starting from 1 (1, 2, 4, ...)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The 4th terms are: Triangular = 10, Cube = 64, Square = 16 (all >= 10), whereas the 4th term of 1, 2, 4, ... is 8 (< 10).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -427,6 +505,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "Line segments have fixed length, 180° is a straight angle, and infinitely many lines pass through a single point. Ray AB starts at A while Ray BA starts at B, so they are different.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What is the smaller angle between the hour hand and minute hand of a clock at 5:00?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "120°" },
+            { id: "b", text: "135°" },
+            { id: "c", text: "150°" },
+            { id: "d", text: "180°" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Each hour gap on a 12-hour clock measures 360° ÷ 12 = 30°. At 5:00, the hands are 5 gaps apart, so 5 × 30° = 150° (an obtuse angle).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If the interior angle between two rays at a vertex is 125°, what is the measure of the reflex angle on the outside?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "55°" },
+            { id: "b", text: "225°" },
+            { id: "c", text: "235°" },
+            { id: "d", text: "245°" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "A full rotation around a point is 360°, so Reflex angle = 360° - 125° = 235°.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When measuring an angle on a protractor whose baseline arm points to the left, which scale must you read?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The scale whose 0° mark lies directly on that baseline arm (the outer scale)" },
+            { id: "b", text: "The scale starting at 180° on that baseline arm" },
+            { id: "c", text: "Always the inner scale regardless of arm direction" },
+            { id: "d", text: "Subtract 90° from the outer scale reading" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Always count up from the 0° mark aligned with your baseline ray; when the baseline points left, 0° is on the outer scale.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Extending the drawn length of the two arms of a 40° angle increases its degree measure beyond 40°.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. An angle measures the amount of turn between two rays, not the length of its arms.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL correct matches between angle types and their degree measures:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Acute angle: strictly between 0° and 90°" },
+            { id: "b", text: "Right angle: exactly 90°" },
+            { id: "c", text: "Reflex angle: strictly between 180° and 360°" },
+            { id: "d", text: "Complete angle: 180°" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Acute (0°–90°), Right (90°), and Reflex (180°–360°) are correct; a complete angle is 360°, whereas 180° is a straight angle.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -596,6 +752,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "909, 1221, and 565 read the same forward and backward; 1231 reversed is 1321.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Apply one step of Kaprekar's routine (largest 4-digit arrangement minus smallest 4-digit arrangement) to the number 3087:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "8352" },
+            { id: "b", text: "7992" },
+            { id: "c", text: "6174" },
+            { id: "d", text: "8342" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "From digits 3, 0, 8, 7, largest = 8730 and smallest = 0378 (keeping the leading zero). 8730 - 0378 = 8352.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the SMALLEST 5-digit number whose digits add up to 20?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10,099" },
+            { id: "b", text: "10,199" },
+            { id: "c", text: "11,099" },
+            { id: "d", text: "20,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "To minimize a 5-digit number, place the smallest non-zero digit 1 in the ten-thousands place and pack 9s at the rightmost places: 1 + 0 + 1 + 9 + 9 = 20, giving 10,199.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the row [250, 410, 390, 520, 520, 610], which numbers are supercells?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "410 and 610" },
+            { id: "b", text: "410, 520, and 610" },
+            { id: "c", text: "Only 610" },
+            { id: "d", text: "250 and 410" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "A supercell must be strictly greater than every immediate neighbour. 410 > 250 and 410 > 390, and 610 > 520; the two 520s are equal to each other so neither is a supercell.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a 1D row of 7 cells, it is possible for 5 cells to be supercells at the same time.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Two adjacent cells can never both be supercells, so in a row of 7 cells at most ceil(7/2) = 4 cells can be supercells.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Number Play concepts:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The 3-digit Kaprekar constant for numbers with non-identical digits is 495" },
+            { id: "b", text: "Reversing and adding 48 gives 48 + 84 = 132, then 132 + 231 = 363 (a palindrome)" },
+            { id: "c", text: "Clock time 12:21 and date 20/02/2020 are palindromes" },
+            { id: "d", text: "Applying Kaprekar's 4-digit routine to 1111 reaches 6174" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; 1111 has four identical digits so 1111 - 1111 = 0000 and never reaches 6174.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -757,6 +991,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "Title, uniform zero-based scale, and labelled axes are required; bar widths must be uniform, not random.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a pictograph, 1 full book icon represents 16 books. How should 56 books be represented?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 full icons and 1 half icon" },
+            { id: "b", text: "4 full icons" },
+            { id: "c", text: "3 full icons" },
+            { id: "d", text: "5 full icons and 1 half icon" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "56 ÷ 16 = 3.5, which requires 3 full book icons (48 books) plus 1 half book icon (8 books).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The shoe sizes of 10 students are: 5, 6, 5, 7, 6, 6, 5, 8, 6, 7. Which shoe size has the highest frequency, and what is that frequency?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Size 5 with frequency 3" },
+            { id: "b", text: "Size 6 with frequency 4" },
+            { id: "c", text: "Size 7 with frequency 3" },
+            { id: "d", text: "Size 8 with frequency 2" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Counting occurrences: Size 5 = 3, Size 6 = 4, Size 7 = 2, Size 8 = 1 (total 10). Thus Size 6 appears most often (4 times).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is a bar graph preferred over a pictograph when presenting irregular counts such as 37, 42, and 59?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bar graphs measure exact heights along a uniform numerical scale without needing awkward fractions of icons" },
+            { id: "b", text: "Pictographs cannot display any numbers larger than 20" },
+            { id: "c", text: "Bar graphs do not need axis labels or titles" },
+            { id: "d", text: "Bar graphs allow each bar to use a different scale" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "When counts are not clean multiples of a symbol key, bar graphs allow precise comparison along a continuous uniform numerical axis.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Starting the numerical axis of a bar graph at 50 instead of 0 is recommended because it makes comparisons more accurate.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Starting a bar graph axis above 0 exaggerates small differences between bars and creates a misleading visual impression.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Tally Marks and Bar Graphs:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Four vertical strokes crossed by one diagonal slash represent a group of 5" },
+            { id: "b", text: "Bar Height equals Data Value divided by Scale per Unit" },
+            { id: "c", text: "Intervals on the numerical axis must increase by equal steps such as 0, 10, 20, 30" },
+            { id: "d", text: "Gaps between adjacent bars may be varied freely to fit more labels" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are core rules of data presentation; gaps between bars in a bar graph must remain equal.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -947,6 +1259,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "45 (4+5=9, ends in 5), 105 (1+0+5=6, ends in 5), and 300 (3+0+0=3, ends in 0) are divisible by both 3 and 5. 85 has digit sum 13, not divisible by 3.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What are the HCF and LCM of 24 and 36 respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "HCF = 6, LCM = 72" },
+            { id: "b", text: "HCF = 12, LCM = 72" },
+            { id: "c", text: "HCF = 12, LCM = 144" },
+            { id: "d", text: "HCF = 8, LCM = 108" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. Shared factors give HCF = 2 × 2 × 3 = 12; highest powers give LCM = 2 × 2 × 2 × 3 × 3 = 72 (and 12 × 72 = 864 = 24 × 36).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Find the single digit x so that the 4-digit number 4x71 is divisible by 9:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4" },
+            { id: "b", text: "5" },
+            { id: "c", text: "6" },
+            { id: "d", text: "8" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "For divisibility by 9, the digit sum 4 + x + 7 + 1 = 12 + x must be a multiple of 9. The next multiple of 9 after 12 is 18, so x = 18 - 12 = 6 (giving 4671).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which rule correctly tests whether a number is divisible by 11?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The last two digits are 11" },
+            { id: "b", text: "The sum of all digits is divisible by 11" },
+            { id: "c", text: "The difference between the sums of alternate-place digits is 0 or a multiple of 11" },
+            { id: "d", text: "The number is both odd and ends in 1" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "A number is divisible by 11 when the difference between the sum of digits at odd places and even places is 0 or a multiple of 11 (e.g., 1331: (1+3)-(3+1) = 0).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The number 1 is considered the smallest prime number because it is divisible by itself.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A prime number must have exactly TWO distinct factors (1 and itself). The number 1 has only one factor, so it is neither prime nor composite.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL pairs of numbers that are CO-PRIME (HCF = 1):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "8 and 15" },
+            { id: "b", text: "9 and 16" },
+            { id: "c", text: "14 and 21" },
+            { id: "d", text: "25 and 36" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "8 and 15, 9 and 16, and 25 and 36 share no common factor other than 1 (HCF = 1). Meanwhile, 14 and 21 share factor 7 so they are not co-prime.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1110,6 +1500,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "Area = 9x4 = 36 sq. cm (same as 6x6 square); Perimeter = 2(9+4) = 26 cm (whereas 6x6 square perimeter is 24 cm).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A rectangular park is 60 m long and 40 m wide. What is the cost of putting 3 rounds of wire fencing around it at ₹25 per metre?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹5,000" },
+            { id: "b", text: "₹10,000" },
+            { id: "c", text: "₹15,000" },
+            { id: "d", text: "₹60,000" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "One round (Perimeter) = 2 × (60 + 40) = 200 m. Three rounds = 3 × 200 = 600 m. Cost = 600 × ₹25 = ₹15,000.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "An L-shaped terrace is divided into two non-overlapping rectangles of 10 m × 4 m and 6 m × 3 m. What is the total area of the terrace?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "46 sq. m" },
+            { id: "b", text: "58 sq. m" },
+            { id: "c", text: "64 sq. m" },
+            { id: "d", text: "72 sq. m" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Area = (10 × 4) + (6 × 3) = 40 + 18 = 58 sq. m.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A 9 cm × 1 cm rectangular strip and a 5 cm × 5 cm square both have a perimeter of 20 cm. Which shape has the larger area, and by how much?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The 5 cm × 5 cm square, by 16 sq. cm" },
+            { id: "b", text: "The 9 cm × 1 cm strip, by 16 sq. cm" },
+            { id: "c", text: "Both have the exact same area of 20 sq. cm" },
+            { id: "d", text: "The 5 cm × 5 cm square, by 5 sq. cm" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.25,
+          explanation:
+            "Area of 5×5 square = 25 sq. cm; area of 9×1 strip = 9 sq. cm. Difference = 25 - 9 = 16 sq. cm. Among rectangles of equal perimeter, the square encloses the largest area.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Any two rectangles that have the exact same perimeter must also have the exact same area.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. For example, a 9 cm × 1 cm rectangle and a 5 cm × 5 cm square both have perimeter 20 cm, yet their areas are 9 sq. cm and 25 sq. cm.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about Perimeter, Area, and Unit Conversions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "1 sq. m equals 10,000 sq. cm" },
+            { id: "b", text: "Cutting an 8 cm × 5 cm rectangle along its diagonal produces two right triangles of area 20 sq. cm each" },
+            { id: "c", text: "Among all rectangles with a fixed perimeter, a square encloses the maximum area" },
+            { id: "d", text: "1 sq. m equals 100 sq. cm" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "1 m = 100 cm so 1 sq. m = 100 × 100 = 10,000 sq. cm; half of an 8×5 rectangle is 40/2 = 20 sq. cm; and a square maximizes area for a fixed perimeter.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1279,6 +1747,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "Half of 8 is 4 (5>4); half of 7 is 3.5 (4>3.5); half of 12 is 6 (7>6). Half of 10 is 5, so 3/10 < 1/2.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Using Brahmagupta's common-denominator method, evaluate 5/6 - 1/4:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4/2" },
+            { id: "b", text: "7/12" },
+            { id: "c", text: "1/3" },
+            { id: "d", text: "5/12" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "LCM of 6 and 4 is 12. Convert both: 5/6 = 10/12 and 1/4 = 3/12. Then 10/12 - 3/12 = 7/12.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Convert the mixed fraction 4 3/7 into an improper fraction:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "14/7" },
+            { id: "b", text: "25/7" },
+            { id: "c", text: "31/7" },
+            { id: "d", text: "43/7" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Improper numerator = (Whole × Denominator) + Numerator = (4 × 7) + 3 = 31, keeping denominator 7 -> 31/7.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which fraction is greater between 5/8 and 7/12, and by what difference?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5/8 is greater by 1/24" },
+            { id: "b", text: "7/12 is greater by 1/24" },
+            { id: "c", text: "5/8 is greater by 2/4" },
+            { id: "d", text: "Both fractions are equal" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.25,
+          explanation:
+            "Using LCM(8, 12) = 24: 5/8 = 15/24 and 7/12 = 14/24. Thus 5/8 > 7/12 by 15/24 - 14/24 = 1/24.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When adding two unlike fractions such as 1/2 + 1/3, you can add numerators and denominators directly to get 2/5.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. You must convert unlike fractions to a common denominator first: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 (whereas 2/5 is even smaller than 1/2!).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL fractions that are equivalent to 3/4:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "6/8" },
+            { id: "b", text: "15/20" },
+            { id: "c", text: "27/36" },
+            { id: "d", text: "9/16" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "3/4 × 2/2 = 6/8, 3/4 × 5/5 = 15/20, and 3/4 × 9/9 = 27/36. 9/16 multiplies numerator by 3 and denominator by 4, so it is not equivalent.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1439,6 +1985,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "A square has 4 equal sides, four 90° angles, equal perpendicular diagonals, and parallel opposite sides.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Two concentric circles share the same centre and have radii 3.5 cm and 5 cm. What is the width of the circular ring between them?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1.5 cm" },
+            { id: "b", text: "3 cm" },
+            { id: "c", text: "8.5 cm" },
+            { id: "d", text: "10 cm" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The ring width between two concentric circles is the difference of their radii: 5 cm - 3.5 cm = 1.5 cm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Given segment AB = 6 cm, a student opens a compass to 5 cm and draws arcs from A and B intersecting at P. What kind of triangle is PAB?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Equilateral triangle" },
+            { id: "b", text: "Isosceles triangle (with PA = PB = 5 cm)" },
+            { id: "c", text: "Scalene triangle" },
+            { id: "d", text: "Cannot form a triangle" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Because both arcs used the same 5 cm radius, PA = PB = 5 cm while AB = 6 cm, creating an isosceles triangle.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "During geometric constructions, which diagonal property distinguishes a square from a non-square rectangle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only a square has equal-length diagonals" },
+            { id: "b", text: "Both have equal diagonals, but only a square's diagonals intersect at 90°" },
+            { id: "c", text: "A rectangle has no diagonals" },
+            { id: "d", text: "A square's diagonals never bisect each other" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.25,
+          explanation:
+            "Both rectangles and squares have equal diagonals that bisect each other, but only in a square (and rhombus) do the diagonals meet at 90°.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When rotating a compass to draw a circle, squeezing the two legs firmly keeps the radius more accurate.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Squeezing the legs shifts the compass opening mid-arc; always hold the compass by its top hinge/knob.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about circles and quadrilateral constructions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Concentric circles share the exact same centre" },
+            { id: "b", text: "Two intersecting arcs of equal radius from A and B locate a point equidistant from A and B" },
+            { id: "c", text: "A rectangle has four 90° corners and equal opposite sides" },
+            { id: "d", text: "The diameter of a circle is half of its radius" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; diameter is twice the radius (2r), not half.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1604,6 +2228,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
             "Rectangle (2), Square (4), and Equilateral triangle (3) have 2+ lines; a scalene triangle has 0.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A pinwheel has 5 identical curved blades around its centre. What is its smallest angle of rotational symmetry?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "60°" },
+            { id: "b", text: "72°" },
+            { id: "c", text: "90°" },
+            { id: "d", text: "108°" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Divide a full 360° turn by 5 identical blades: 360° ÷ 5 = 72°.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How many lines of mirror symmetry does a non-square rectangle have, and are its diagonals lines of symmetry?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 lines (midline folds); diagonals are NOT lines of symmetry" },
+            { id: "b", text: "4 lines (2 midlines + 2 diagonals)" },
+            { id: "c", text: "2 lines (only its 2 diagonals)" },
+            { id: "d", text: "0 lines of symmetry" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Folding a non-square rectangle along a diagonal does not align the opposite corners, so only its 2 midline folds are lines of symmetry.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which figure has rotational symmetry (180°) yet has ZERO lines of mirror symmetry?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Square" },
+            { id: "b", text: "General parallelogram (with unequal adjacent sides and non-90° angles)" },
+            { id: "c", text: "Equilateral triangle" },
+            { id: "d", text: "Circle" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.25,
+          explanation:
+            "A general parallelogram maps onto itself after a 180° turn (order 2 rotational symmetry), yet has 0 lines of mirror reflection symmetry.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "An isosceles triangle (with two equal sides and one unequal base) has 3 lines of mirror symmetry.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. An isosceles triangle has only 1 line of symmetry (from the vertex between the equal sides to the midpoint of the base); an equilateral triangle has 3.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL angles below that CAN be the smallest angle of rotational symmetry of a valid shape (exact factors of 360°):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "45°" },
+            { id: "b", text: "72°" },
+            { id: "c", text: "120°" },
+            { id: "d", text: "55°" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "360 ÷ 45 = 8, 360 ÷ 72 = 5, and 360 ÷ 120 = 3 (all exact integers). Since 360 ÷ 55 is not an integer, 55° cannot be a smallest angle of rotational symmetry.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1767,6 +2469,84 @@ export const CLASS6_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "Opposite pairs (+15)+(-15)=0 and (-8)+(+8)=0, and (+6)+(-2)+(-4) = 6-6 = 0. Meanwhile (-4)+(-4) = -8.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "At 6 a.m., Leh is at -9°C and Kargil is at -14°C. Which city is colder, and by how many degrees?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kargil is colder by 5°C" },
+            { id: "b", text: "Leh is colder by 5°C" },
+            { id: "c", text: "Kargil is colder by 23°C" },
+            { id: "d", text: "Leh is colder by 23°C" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Since -14 < -9, Kargil is colder. The temperature difference is (-9) - (-14) = -9 + 14 = 5°C.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Evaluate (-8) + (+5) + (-4):",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-17" },
+            { id: "b", text: "-7" },
+            { id: "c", text: "+1" },
+            { id: "d", text: "+7" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(-8) + (+5) = -3; then (-3) + (-4) = -7.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Taking Mean Sea Level as 0 m, a submarine is at an elevation of -400 m and rises upward by 150 m. What is its new elevation?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-550 m" },
+            { id: "b", text: "-250 m" },
+            { id: "c", text: "+250 m" },
+            { id: "d", text: "-150 m" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Rising upward adds +150 to -400: (-400) + (+150) = -250 m (still 250 m below sea level).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Because 10 is greater than 2, the integer -10 is also greater than -2.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. On the horizontal number line, -10 lies far to the left of -2, so -10 < -2 (just as -10°C is colder than -2°C).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about integers:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "0 is neither a positive integer nor a negative integer" },
+            { id: "b", text: "Moving right on a horizontal number line always gives larger integers" },
+            { id: "c", text: "(-6) + (-4) = -10" },
+            { id: "d", text: "-5 is greater than +1" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; every positive integer (+1) is greater than every negative integer (-5).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

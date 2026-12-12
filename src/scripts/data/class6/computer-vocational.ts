@@ -250,6 +250,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Drainage holes (a), composting (b), and neem oil (c) support plant health; midday flooding (d) wastes water and rots roots.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Your class needs 32 kg of potting mix in the ratio Garden Soil : Sand : Vermicompost = 2 : 1 : 1. How many kilograms of Garden Soil are required?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "8 kg" },
+            { id: "b", text: "12 kg" },
+            { id: "c", text: "16 kg" },
+            { id: "d", text: "24 kg" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Total parts = 2 + 1 + 1 = 4 parts. One part = 32 / 4 = 8 kg. Garden Soil takes 2 parts = 2 × 8 = 16 kg (with 8 kg Sand and 8 kg Vermicompost).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "During the 'Jar Settling Test' for soil texture, which soil component settles at the very bottom within 1 minute?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fine clay particles" },
+            { id: "b", text: "Heavy sand particles" },
+            { id: "c", text: "Floating dry leaves" },
+            { id: "d", text: "Dissolved nitrogen gas" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Heavy sand particles sink fastest to the bottom within 1 minute, silt forms the middle layer after ~2 hours, and tiny clay particles stay suspended longest near the top.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why should tiny seeds like coriander or methi be sown shallowly (about 2 × seed diameter) and tomato seedlings transplanted in the evening?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Deeply buried tiny seeds exhaust stored food before reaching sunlight, and evening transplanting reduces heat shock" },
+            { id: "b", text: "Tiny seeds only germinate in complete darkness 15 cm underground" },
+            { id: "c", text: "Transplanting at hot noon dries leaves faster so plants grow taller" },
+            { id: "d", text: "Evening air turns clay soil into pure sand overnight" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Tiny seeds have minimal stored food and cannot push through thick soil layers; transplanting delicate seedlings in cool evening hours lets roots settle before midday sun.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a kitchen garden, burying tiny fenugreek (methi) seeds 8 cm deep helps them sprout faster and stronger.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Small seeds should be sown at a depth of about 2 × seed diameter (less than 1 cm); burying them too deep prevents sprouts from reaching light.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate facts about plant nutrients and kitchen garden care:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Phosphorus (P) strengthens roots, flowers, and seed formation" },
+            { id: "b", text: "Potassium (K) improves fruit quality and drought resistance" },
+            { id: "c", text: "Pale yellow older lower leaves can signal Nitrogen deficiency or waterlogged roots" },
+            { id: "d", text: "A kitchen garden thrives best in zero sunlight inside a closed cupboard" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Phosphorus (a), Potassium (b), and yellow-leaf Nitrogen diagnostics (c) are key gardening concepts; vegetables need 5–6 hours of direct daily sunlight.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -430,6 +508,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Low-voltage cells (a), cutting main power first (b), and dry hands (c) prevent shocks; inserting metal into wall sockets (d) is life-threatening.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which four essential parts must form a closed conductive loop in a working simple torch or LED circuit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Power source, conducting path, load, and switch" },
+            { id: "b", text: "Wall socket, plastic spoon, wooden stick, and magnet" },
+            { id: "c", text: "Rubber glove, fuse box, wooden table, and tape" },
+            { id: "d", text: "Copper wire, glass bottle, sand, and dry leaf" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A complete simple circuit connects a power source (battery), conducting wires, a load (LED/bulb), and a switch to open or close the loop.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Indian household appliance cables, what are the standard wire colours for Live (Phase), Neutral, and Earth respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Green/Yellow = Live; White = Neutral; Red = Earth" },
+            { id: "b", text: "Red/Brown = Live; Black/Blue = Neutral; Green/Yellow = Earth" },
+            { id: "c", text: "Blue = Live; Green = Neutral; Black = Earth" },
+            { id: "d", text: "All three wires must be plain white" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Standard Indian colour coding uses Red/Brown for Live (Phase), Black/Blue for Neutral, and Green/Yellow for Earth to prevent dangerous wiring mistakes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student connects a 3 V battery, an LED, and two test probes to build a continuity tester, then touches the probes across a steel spoon—yet the LED does not glow. What is the most likely mistake?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Steel is a pure insulator that blocks all current" },
+            { id: "b", text: "The LED is polarized and its longer leg (anode +) was connected to the battery's negative (-) terminal" },
+            { id: "c", text: "A 3 V battery is too weak to power any LED" },
+            { id: "d", text: "Copper wires only conduct electricity when wet" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Steel is a conductor, so if the LED stays off, the most common reason is reversed LED polarity: the longer anode (+) leg must connect toward the battery's positive terminal.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a series circuit of three bulbs, if one bulb fuses and breaks the path, the remaining two bulbs continue glowing at full brightness.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. In a series circuit, current follows a single path; when one bulb breaks the loop, the entire circuit opens and all bulbs turn off.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL correct emergency steps if someone gets an electric shock from a faulty appliance and cannot let go:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Immediately switch off the main power supply or trip the MCB" },
+            { id: "b", text: "Stand on dry wood or rubber and push the wire away with a dry wooden stick" },
+            { id: "c", text: "Never grab the person directly with bare hands while current is still live" },
+            { id: "d", text: "Pour tap water over the appliance to cool the electricity down" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Cutting main power (a), using dry non-conducting tools (b), and avoiding bare-hand contact (c) save lives; pouring tap water (d) conducts electricity and worsens the shock.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -620,6 +776,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are accurate; binary only ever uses digits 0 and 1 (never 2 or 9).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the decimal value of the binary number (11010)₂?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "22" },
+            { id: "b", text: "24" },
+            { id: "c", text: "26" },
+            { id: "d", text: "28" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(11010)₂ = (1 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (0 × 1) = 16 + 8 + 0 + 2 + 0 = 26.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How is the decimal number 45 represented in binary (Base 2)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "101101" },
+            { id: "b", text: "101110" },
+            { id: "c", text: "110101" },
+            { id: "d", text: "100111" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Repeated division by 2: 45÷2=22 R1, 22÷2=11 R0, 11÷2=5 R1, 5÷2=2 R1, 2÷2=1 R0, 1÷2=0 R1. Reading remainders bottom-to-top gives 101101 (32 + 8 + 4 + 1 = 45).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "How many bits form one Nibble, and how many distinct values (0 to 255) can one 8-bit Byte represent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 bits; 64 values" },
+            { id: "b", text: "4 bits; 256 values" },
+            { id: "c", text: "8 bits; 512 values" },
+            { id: "d", text: "16 bits; 1024 values" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A nibble is a group of 4 bits (like 1011), while an 8-bit byte can represent 2^8 = 256 distinct values from 0 to 255.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When converting a decimal number to binary by repeated division by 2, you must read the remainders from top to bottom.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The first remainder is the Least Significant Bit (rightmost), so remainders must be read from bottom to top.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL binary numbers below that equal an EVEN decimal number greater than 10:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "(1100)₂" },
+            { id: "b", text: "(10110)₂" },
+            { id: "c", text: "(1001)₂" },
+            { id: "d", text: "(1110)₂" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "(1100)₂ = 12, (10110)₂ = 22, and (1110)₂ = 14—all are even and greater than 10; (1001)₂ = 9, which is odd and less than 10.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -815,6 +1049,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Terminators (a), directional arrows (b), and labelled decision branches (c) ensure clarity; unlabelled random lines (d) violate flowchart standards.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Focusing only on station names and route connections on a metro map while hiding street clutter is an example of which computational thinking pillar?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Abstraction" },
+            { id: "b", text: "Infinite looping" },
+            { id: "c", text: "Binary division" },
+            { id: "d", text: "Hardware assembly" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Abstraction keeps essential information while hiding unnecessary details so a problem becomes easier to understand and solve.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Trace this loop flowchart: start with N = 1 and Sum = 0. While N <= 5, compute Sum = Sum + N and N = N + 1. What final value of Sum is printed when the loop exits?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10" },
+            { id: "b", text: "12" },
+            { id: "c", text: "15" },
+            { id: "d", text: "21" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Tracing N from 1 to 5 adds 1 + 2 + 3 + 4 + 5 = 15. When N becomes 6, N <= 5 is No, so the loop exits and prints 15.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Inside which flowchart symbol should the step 'Area = Length * Breadth' be placed, and what happens if a loop counter is never updated?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rectangle; forgetting to update the counter creates an infinite loop" },
+            { id: "b", text: "Parallelogram; the flowchart automatically guesses the answer" },
+            { id: "c", text: "Oval; the calculation skips to STOP" },
+            { id: "d", text: "Diamond; it draws a pie chart" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Arithmetic assignments and processing steps belong in a Rectangle, and failing to increment/update a loop counter causes the exit condition to stay false forever (an infinite loop).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A Decision diamond in a standard flowchart should have one incoming arrow and two clearly labelled outgoing branches such as Yes and No.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Every decision symbol evaluates a binary condition and branches cleanly into Yes/No (or True/False) paths.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL characteristics of a well-written, valid algorithm:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Contains a finite, ordered sequence of steps that eventually stops" },
+            { id: "b", text: "Uses clear, unambiguous instructions such as 'Add 2 grams of salt and stir for 30 seconds'" },
+            { id: "c", text: "Takes valid inputs and produces the expected output" },
+            { id: "d", text: "Uses vague phrases like 'add a little bit if you feel like it'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Algorithms must be finite (a), unambiguous (b), and map inputs to outputs (c); vague guesswork (d) breaks algorithmic precision.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1005,6 +1317,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "(a), (b), and (c) use valid leading = signs, colons for ranges, and * for multiplication.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Cells B2, C2, D2, and E2 contain the scores 80, 90, 70, and 100. What values do =AVERAGE(B2:E2) and =MIN(B2:E2) return respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "85 and 70" },
+            { id: "b", text: "80 and 100" },
+            { id: "c", text: "340 and 70" },
+            { id: "d", text: "85 and 80" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "AVERAGE adds 80 + 90 + 70 + 100 = 340 and divides by 4 to get 85; MIN returns the smallest number in the range, which is 70.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which spreadsheet function counts how many cells in the range B2:B20 contain numeric values?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "=SUM(B2:B20)" },
+            { id: "b", text: "=COUNT(B2:B20)" },
+            { id: "c", text: "=MAX(B2:B20)" },
+            { id: "d", text: "=TOTAL(B2:B20)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "=COUNT(range) counts only cells containing numbers, whereas =SUM adds their values and =MAX finds the largest value.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In an invoice table, cell D2 contains =B2*C2. If you drag the Fill Handle (+) down to D3, what happens, and why should you select all columns before sorting a marksheet?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "D3 automatically adjusts to =B3*C3 via relative referencing, and selecting all columns keeps each student's name matched to their own marks" },
+            { id: "b", text: "D3 stays frozen at =B2*C2, and sorting one column automatically moves adjacent columns" },
+            { id: "c", text: "Dragging the Fill Handle deletes Column B" },
+            { id: "d", text: "Sorting a single column converts formulas into pie charts" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "The Fill Handle uses relative cell referencing so row 2 shifts to row 3 (=B3*C3); selecting the entire multi-column table prevents scrambling names against the wrong scores.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A Pie Chart is the most appropriate chart type for showing percentage shares of a single total monthly budget (100%).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Pie charts visually divide a whole (100%) into proportional slices, whereas Column charts compare separate categories and Line charts track time trends.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about spreadsheet operators and cell referencing:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Use / for division and * for multiplication inside formulas" },
+            { id: "b", text: "Using =SUM(B2:F2) is better than =84+90+76+88+92 because totals update automatically if marks change" },
+            { id: "c", text: "A colon (:) writes a rectangular cell range such as B2:B8" },
+            { id: "d", text: "Typing SUM(B2:B8) without = still computes the sum automatically" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are core spreadsheet rules; omitting = (d) causes the cell to display plain text instead of calculating.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1194,6 +1584,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Initializing Score (a), starting position (b), and left-right rotation (c) prevent bugs when replaying a game.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What are the total width and height of the Scratch Stage in pixels, and what is the horizontal X-axis span?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "480 pixels wide × 360 pixels tall; X spans from -240 to +240" },
+            { id: "b", text: "100 pixels wide × 100 pixels tall; X spans from 0 to 100" },
+            { id: "c", text: "360 pixels wide × 480 pixels tall; X spans from -180 to +180" },
+            { id: "d", text: "1000 pixels wide × 500 pixels tall; X spans from -500 to +500" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The Scratch Stage is a 480 × 360 Cartesian grid centred at (0, 0), with X from -240 to +240 and Y from -180 to +180.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which Motion block moves a Scratch sprite 12 pixels directly to the LEFT on the Stage?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "change x by 12" },
+            { id: "b", text: "change x by -12" },
+            { id: "c", text: "change y by -12" },
+            { id: "d", text: "change y by 12" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The X-axis controls horizontal position: negative X moves left toward -240, while positive X moves right toward +240.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a Catch-the-Apple game, a student builds the forever collision loop with 'change [Score] by 1' but forgets 'set [Score] to 0' under 'when green flag clicked'. What bug occurs?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The score from the previous game carries over instead of resetting to 0 on replay" },
+            { id: "b", text: "The apple sprite vanishes permanently from Scratch" },
+            { id: "c", text: "The Stage coordinates double to 960 × 720" },
+            { id: "d", text: "Keyboard arrow keys stop working forever" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Variables remember their previous value between runs unless explicitly initialized with 'set [Score] to 0' when the green flag starts a new game.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Scratch, purple Looks blocks control speech bubbles, costumes, and backdrops, whereas yellow Events blocks trigger scripts like 'when green flag clicked'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Scratch colour-codes block categories so learners quickly distinguish Events (yellow), Motion (blue), Looks (purple), Control (orange), and Sensing (cyan).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Scratch coordinates and blocks:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The bottom edge of the Scratch Stage lies at y = -180" },
+            { id: "b", text: "'change y by -10' moves a sprite downward" },
+            { id: "c", text: "'ask \"Your name?\" and wait' belongs to the Sensing category" },
+            { id: "d", text: "The point (x = 300, y = 250) lies inside the visible Scratch Stage" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; (300, 250) lies outside the Stage bounds (-240..240 and -180..180).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1392,6 +1860,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "(a), (b), and (c) are accurate HTML5 rules; browser tabs display the content inside <title> (located within <head>).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who invented HTML in 1991, and how do container tags differ from empty (void) tags?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tim Berners-Lee; container tags wrap content with opening/closing pairs (<p>...</p>), while void tags (<br>, <hr>) have no closing tag" },
+            { id: "b", text: "Charles Babbage; void tags always contain two closing slashes" },
+            { id: "c", text: "Ada Lovelace; container tags can only be used inside <head>" },
+            { id: "d", text: "Alan Turing; empty tags erase all text on the webpage" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Tim Berners-Lee created HTML in 1991. Container tags come in pairs (<p>...</p>), whereas empty/void tags such as <br> and <hr> stand alone.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which HTML snippet follows the proper 'Last Opened, First Closed' tag nesting rule?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "<p><strong>Save Water!</strong></p>" },
+            { id: "b", text: "<p><strong>Save Water!</p></strong>" },
+            { id: "c", text: "<strong><p>Save Water!</strong></p>" },
+            { id: "d", text: "<p>Save Water!<strong></p>" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Since <strong> was opened inside <p>, </strong> must be closed first before closing </p>.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If you press the Enter key five times between two words inside a <p>...</p> element without adding <br>, how does a web browser render that text?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It leaves five blank lines between the two words" },
+            { id: "b", text: "It collapses the extra spaces and line breaks into a single space" },
+            { id: "c", text: "It refuses to open the HTML file" },
+            { id: "d", text: "It converts the paragraph into an <h1> heading" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "HTML collapses multiple consecutive spaces and newlines into one single space; you must use <br> or separate <p> tags to force visible line breaks.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In an HTML5 file, the <title> element sits inside <head> and displays its text on the browser tab rather than inside the main page canvas.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. <head> stores page metadata including <title>, which browsers show in the tab title bar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid HTML tags used for structuring or formatting webpage text:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "<em> for emphasized italic text" },
+            { id: "b", text: "<hr> for a horizontal divider line" },
+            { id: "c", text: "<strong> for important bold text" },
+            { id: "d", text: "<h8> for the smallest standard HTML heading" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "<em>, <hr>, and <strong> are standard HTML tags; HTML headings only run from <h1> to <h6> (there is no <h8>).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1572,6 +2118,84 @@ export const CLASS6_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Panic urgency (a), missing sources (b), and contradiction by verified portals (c) are classic hallmarks of misinformation.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In the T-H-I-N-K filter used before posting anything online, what do the five letters stand for?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "True, Helpful, Inspiring, Necessary, Kind" },
+            { id: "b", text: "Trendy, Hasty, Instant, Noisy, Keen" },
+            { id: "c", text: "Technical, Hidden, Informal, Neutral, Known" },
+            { id: "d", text: "Timed, Heavy, Immediate, New, Kept" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "T-H-I-N-K reminds students to check whether a post is True, Helpful, Inspiring (respectful), Necessary, and Kind before sharing.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A stranger in an online game chat sends a shortened link promising 10,000 free coins if you enter your school email password. What is this threat called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Lateral reading" },
+            { id: "b", text: "A phishing trap designed to steal your account" },
+            { id: "c", text: "Creative Commons licensing" },
+            { id: "d", text: "Decomposition" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Phishing tricks users with fake rewards or urgent warnings into handing over passwords or personal data on fraudulent websites.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When adding an online volcano photograph to your school science slides, which practice respects copyright and academic honesty?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Filter for Creative Commons (CC) or public-domain images and add a credit line underneath" },
+            { id: "b", text: "Crop out the artist's watermark and claim you photographed it yourself" },
+            { id: "c", text: "Copy paid artwork without permission because it appeared in search results" },
+            { id: "d", text: "Share your friend's private password to unlock paid stock photos" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Using Creative Commons or public-domain media (like Wikimedia Commons) with proper attribution avoids plagiarism and copyright infringement.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Forwarding an embarrassing edited meme of a classmate to another chat group without adding a caption makes you part of the cyberbullying rather than a harmless bystander.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Sharing humiliating content spreads the harm further; an upstander refuses to forward, supports the target, saves proof, and alerts a trusted adult.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL responsible Digital Citizenship practices:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Keeping home address, school timetable, phone number, and passwords private" },
+            { id: "b", text: "Verifying viral scientific or government claims on .gov.in, ISRO, or PIB Fact Check portals" },
+            { id: "c", text: "Being an upstander by supporting targets of bullying and reporting to a trusted adult" },
+            { id: "d", text: "Replying angrily with insults whenever someone trolls you online" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0,
+          explanation:
+            "Protecting privacy (a), verifying via official sources (b), and acting as an upstander (c) build safe digital spaces; angry retaliation (d) escalates bullying.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

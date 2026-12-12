@@ -309,6 +309,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "अ, इ, उ, ऋ, ऌ ह्रस्व (एकमात्रिक) स्वर हैं, जबकि 'ओ' दीर्घ (द्विमात्रिक) स्वर है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "व्यञ्जन-वर्गीकरणानुसारं 'च-वर्गस्य' (च्, छ्, ज्, झ्, ञ्) तथा 'त-वर्गस्य' (त्, थ्, द्, ध्, न्) उच्चारण-स्थाने क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कण्ठः तथा ओष्ठौ" },
+            { id: "b", text: "तालु तथा दन्ताः" },
+            { id: "c", text: "मूर्धा तथा नासिका" },
+            { id: "d", text: "दन्ताः तथा कण्ठः" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "च-वर्ग का उच्चारण-स्थान तालु (तालव्य) और त-वर्ग का उच्चारण-स्थान दन्त (दन्त्य) होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'प् + उ + स् + त् + अ + क् + अ + म्' — वर्ण-संयोजनेन कः शुद्धः शब्दः भवति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पुस्तकः" },
+            { id: "b", text: "पुस्तकम्" },
+            { id: "c", text: "पुष्पम्" },
+            { id: "d", text: "पुस्तका" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "स् + त् + अ = स्त तथा क् + अ + म् = कम्; अतः संयोजन से 'पुस्तकम्' शब्द बनता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'मृगः' पदस्य शुद्धः वर्ण-विच्छेदः कः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "म् + र् + इ + ग् + अः" },
+            { id: "b", text: "म् + ऋ + ग् + अः" },
+            { id: "c", text: "मृ + ग + अः" },
+            { id: "d", text: "म् + ऋ + ग् + अ + ह्" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'मृ' में स्वर 'ऋ' जुड़ा है और विसर्ग (ः) अंतिम स्वर 'अ' के साथ जुड़कर 'अः' बनता है: म् + ऋ + ग् + अः।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "य्, र्, ल्, व् — एते चत्वारः वर्णाः 'स्पर्श-व्यञ्जनानि' कथ्यन्ते।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। य्, र्, ल्, व् 'अन्तःस्थ-व्यञ्जनानि' कहलाते हैं; क-वर्ग से प-वर्ग तक के 25 वर्ण स्पर्श-व्यञ्जन होते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "अधोलिखितेषु के वर्णाः 'दीर्घ-स्वराः' सन्ति? (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आ" },
+            { id: "b", text: "ई" },
+            { id: "c", text: "औ" },
+            { id: "d", text: "ऋ" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "आ, ई, ऊ, ॠ, ए, ऐ, ओ, औ ये 8 दीर्घ स्वर हैं; 'ऋ' ह्रस्व स्वर है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -486,6 +564,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "(a), (b) और (c) शुद्ध हैं; (d) अशुद्ध है क्योंकि क्ष = क् + ष् + अ होता है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "अधोलिखितेषु कस्मिन् पदे 'पदेन-र्' (नीचे लगने वाला र-कारः) प्रयुक्तः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सूर्यः" },
+            { id: "b", text: "पर्वतः" },
+            { id: "c", text: "चक्रम्" },
+            { id: "d", text: "कर्म" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'चक्रम्' में 'क्' स्वर-रहित है और 'र्' बाद में आता है (क् + र् + अ = क्र), अतः यहाँ पदेन र-कार है; शेष तीनों में रेफ (ऊपर र्) है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'मित्रम्' पदस्य शुद्धः वर्ण-विच्छेदः कः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "म् + इ + त् + र् + अ + म्" },
+            { id: "b", text: "म् + ई + त्र + म्" },
+            { id: "c", text: "म् + इ + त् + अ + र् + म्" },
+            { id: "d", text: "मि + त् + र् + अम्" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "संयुक्ताक्षर त्र = त् + र् + अ होता है, अतः मित्रम् = म् + इ + त् + र् + अ + म्।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'द्वारम्', 'आश्रमः' तथा 'अद्य' पदेषु क्रमशः कौ संयुक्ताक्षरौ स्तः तथा 'अद्य' पदस्य कः अर्थः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'द्व' व 'श्र'; 'अद्य' = आज (Today)" },
+            { id: "b", text: "'द्य' व 'त्र'; 'अद्य' = कल (Tomorrow)" },
+            { id: "c", text: "'क्ष' व 'ज्ञ'; 'अद्य' = द्वार (Door)" },
+            { id: "d", text: "'क्त' व 'स्त'; 'अद्य' = मित्र (Friend)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "द्वारम् में 'द्व' (द्+व्+अ), आश्रमः में 'श्र' (श्+र्+अ), तथा 'अद्य' (अ+द्+य्+अ) का अर्थ 'आज' (Today) होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'सूर्यः' तथा 'पर्वतः' शब्दयोः ऊपरि स्थितः 'र्' (रेफः) स्वर-सहितः (पूर्णः) भवति।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। रेफ वाला 'र्' स्वयं स्वर-रहित (हलन्त्/आधा) होता है और अगले वर्ण के ऊपर लगता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "अधोलिखितेषु 'पदेन र-कार' युक्तानि शुद्धानि पदानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "चक्रम्" },
+            { id: "b", text: "प्राणः" },
+            { id: "c", text: "राष्ट्रम्" },
+            { id: "d", text: "पर्वतः" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "चक्रम् (क्+र्), प्राणः (प्+र्), और राष्ट्रम् (ट्+र्) में पदेन र-कार है; 'पर्वतः' में ऊपर रेफ (र्) है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -658,6 +814,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "(a), (b), (c) सही मेल हैं; 'पुस्तकम्' नपुंसकलिंग है, अतः उसके साथ 'एतत्' आना चाहिए।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'चषकः', 'सौचिकः' तथा 'खनित्रम्' पदानां क्रमशः शुद्धानि अर्थानि कानि सन्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गिलास, दर्जी, कुदाल" },
+            { id: "b", text: "घड़ी, मेज़, छाता" },
+            { id: "c", text: "तोता, झूला, पंखा" },
+            { id: "d", text: "कमल, पुस्तक, वृक्ष" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "चषकः = गिलास (Glass), सौचिकः = दर्जी (Tailor), और खनित्रम् = कुदाल (Spade)।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'एषः बालकः' तथा 'एतत् फलम्' पदयोः शुद्धे बहुवचन-रूपे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "एते बालकाः तथा एतानि फलानि" },
+            { id: "b", text: "एताः बालकाः तथा एते फलानि" },
+            { id: "c", text: "एषः बालकौ तथा एतानि फले" },
+            { id: "d", text: "ते बालकाः तथा ताः फलानि" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "निकटवाचक पुल्लिंग बहुवचन में 'एते बालकाः' और नपुंसकलिंग बहुवचन में 'एतानि फलानि' होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'सा कोकिला।' तथा 'सः कृषकः।' वाक्ययोः कृते क्रमशः शुद्धौ प्रश्नौ कौ स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'सा का ?' तथा 'सः कः ?'" },
+            { id: "b", text: "'सा किम् ?' तथा 'सः का ?'" },
+            { id: "c", text: "'एषा कः ?' तथा 'तत् किम् ?'" },
+            { id: "d", text: "'ताः काः ?' तथा 'ते के ?'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "स्त्रीलिंग एकवचन प्रश्न के लिए 'का ?' (सा का ?) और पुल्लिंग एकवचन के लिए 'कः ?' (सः कः ?) प्रयुक्त होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "संस्कृते वस्तुनां लिङ्गं केवलं तस्य सजीव-निर्जीव-भावेन एव निश्चीयते, न तु शब्द-रूपेण।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। संस्कृत में लिंग शब्द के रूप/प्रकृति से तय होता है—जैसे निर्जीव 'चषकः' पुल्लिंग है और 'घटिका' स्त्रीलिंग।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "अधोलिखितेषु 'नपुंसकलिंग' (अम्-अन्त) शब्दान् चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "छत्रम् (छाता)" },
+            { id: "b", text: "व्यजनम् (पंखा)" },
+            { id: "c", text: "खनित्रम् (कुदाल)" },
+            { id: "d", text: "उत्पीठिका (मेज़)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "छत्रम्, व्यजनम् और खनित्रम् नपुंसकलिंग शब्द हैं; 'उत्पीठिका' आ-कारान्त स्त्रीलिंग शब्द है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -840,6 +1074,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "(a), (b) और (c) शुद्ध हैं; (d) में 'अहम्' के साथ 'खेलति' नहीं, बल्कि 'खेलामि' होना चाहिए।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "'वयं गीतं ___।' (गाते हैं) तथा 'युवां ___।' (लिखते हो) — रिक्तस्थानयोः शुद्धे क्रियापदे के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गायामि तथा लिखथ" },
+            { id: "b", text: "गायामः तथा लिखथः" },
+            { id: "c", text: "गायति तथा लिखसि" },
+            { id: "d", text: "गायावः तथा लिखथः" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'वयम्' (उत्तमपुरुष बहुवचन) के साथ 'गायामः' और 'युवाम्' (मध्यमपुरुष द्विवचन) के साथ 'लिखथः' क्रियापद प्रयुक्त होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'हम दोनों खेलते हैं।' — अस्य वाक्यस्य शुद्धः संस्कृत-अनुवादः कः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "अहं क्रीडामि।" },
+            { id: "b", text: "आवां क्रीडावः।" },
+            { id: "c", text: "वयं क्रीडामः।" },
+            { id: "d", text: "युवां क्रीडथः।" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'हम दोनों' के लिए 'आवाम्' (उत्तमपुरुष द्विवचन) तथा क्रिया 'क्रीडावः' का प्रयोग होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'अहं नृत्यं पश्यामि।' इति वाक्यस्य शुद्धं बहुवचन-परिवर्तनं किम् भविष्यति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "वयं नृत्यं पश्यामः।" },
+            { id: "b", text: "आवां नृत्यं पश्यावः।" },
+            { id: "c", text: "यूयं नृत्यं पश्यथ।" },
+            { id: "d", text: "ते नृत्यं पश्यन्ति।" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'अहम्' का बहुवचन 'वयम्' और 'पश्यामि' का बहुवचन 'पश्यामः' होता है: वयं नृत्यं पश्यामः।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'त्वम्' कर्ता के साथ लट् लकार में क्रिया के अन्त में '-मि' जुड़ता है (यथा 'त्वं पठामि')।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'त्वम्' मध्यमपुरुष एकवचन है, अतः इसके साथ सदा '-सि' जुड़ता है (त्वं पठसि); '-मि' केवल 'अहम्' के साथ आता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'अस्' (होना) धातोः लट् लकारस्य शुद्धानि कर्ता-क्रिया-युग्मानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "अहम् अस्मि" },
+            { id: "b", text: "त्वम् असि" },
+            { id: "c", text: "वयं स्मः" },
+            { id: "d", text: "यूयम् अस्ति" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "अहम् अस्मि, त्वम् असि और वयं स्मः शुद्ध हैं; 'यूयम्' के साथ 'स्थ' आता है, 'अस्ति' नहीं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -1000,6 +1312,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "(a), (b), (c) इस पाठ की मुख्य शिक्षाएँ हैं; केवल इच्छाओं (मनोरथैः) से कार्य सिद्ध नहीं होते।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'श्वः कार्यमद्य कुर्वीत पूर्वाह्णे चापराह्णिकम्' श्लोकांशे कः मुख्यः उपदेशः दत्तः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "समय का सदुपयोग करते हुए कल का कार्य आज ही कर लेना चाहिए" },
+            { id: "b", text: "आज का काम सदा अगले वर्ष पर टाल देना चाहिए" },
+            { id: "c", text: "केवल दोपहर के बाद ही विश्राम करना चाहिए" },
+            { id: "d", text: "मृत्यु सभी की प्रतीक्षा करती है" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "क्योंकि समय/मृत्यु किसी की प्रतीक्षा नहीं करती, अतः आवश्यक कार्यों को टालने के बजाय समय पर पूरा कर लेना चाहिए।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'नावसीदति' तथा 'नास्त्युद्यमसमः' पदयोः शुद्धौ सन्धि-विच्छेदौ कौ स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "न + अवसीदति तथा न + अस्ति + उद्यमसमः" },
+            { id: "b", text: "ना + वसीदति तथा नास्ति + उद्यमसमः" },
+            { id: "c", text: "न + आवसीदति तथा न + आस्ति + समः" },
+            { id: "d", text: "नाव + सीदति तथा न + स्ति + उद्यमः" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "न + अवसीदति = नावसीदति (दीर्घ सन्धि) और न + अस्ति + उद्यमसमः = नास्त्युद्यमसमः (दीर्घ + यण् सन्धि)।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "श्लोके प्रयुक्तयोः 'मनुष्याणाम्' तथा 'उद्यमेन' पदयोः क्रमशः का विभक्तिः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "षष्ठी विभक्तिः तथा तृतीया विभक्तिः" },
+            { id: "b", text: "प्रथमा विभक्तिः तथा द्वितीया विभक्तिः" },
+            { id: "c", text: "सप्तमी विभक्तिः तथा पञ्चमी विभक्तिः" },
+            { id: "d", text: "चतुर्थी विभक्तिः तथा प्रथमा विभक्तिः" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'मनुष्याणाम्' (मनुष्यों का) षष्ठी बहुवचन है और 'उद्यमेन' (परिश्रम से/द्वारा) तृतीया एकवचन है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "सुभाषित के अनुसार केवल मन में इच्छा (मनोरथ) करने मात्र से ही सारे कार्य स्वयं पूरे हो जाते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः'—अर्थात् कार्य परिश्रम से पूरे होते हैं, केवल इच्छाओं से नहीं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अस्मिन् पाठे प्रयुक्तानि शुद्धानि शब्दार्थ-विलोम-युग्मानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "शरीरस्थः = शरीर में स्थित" },
+            { id: "b", text: "मनोरथैः = केवल इच्छाओं से" },
+            { id: "c", text: "सुप्तस्य ↔ जाग्रतस्य (विलोम)" },
+            { id: "d", text: "अवसीदति = अत्यन्त प्रसन्न होता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), और (c) सही हैं; 'अवसीदति' का अर्थ दुःखी/निराश होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1168,6 +1558,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "नेत्रे, कर्णौ और हस्तौ द्विवचन रूप हैं, जबकि 'नासिका' एकवचन रूप है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'वयं काभ्यां शृणुमः, कया च जिघ्रामः ?' (हम किनसे सुनते और किससे सूँघते हैं?) — शुद्धम् उत्तरं चिनुत:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "नेत्राभ्याम्, हस्ताभ्याम् च" },
+            { id: "b", text: "कर्णाभ्याम्, नासिकया च" },
+            { id: "c", text: "पादाभ्याम्, शिरसा च" },
+            { id: "d", text: "हस्ताभ्याम्, जिह्वया च" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "हम दोनों कानों से (कर्णाभ्याम्) सुनते हैं और नाक से (नासिकया) सूँघते हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "आकारान्त-स्त्रीलिंग 'रमा' शब्दस्य षष्ठी विभक्ति एकवचन-रूपं किम् अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रमस्य" },
+            { id: "b", text: "रमायाः" },
+            { id: "c", text: "रमाम्" },
+            { id: "d", text: "रमया" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "आ-कारान्त स्त्रीलिंग शब्दों की षष्ठी एकवचन में '-याः' जुड़ता है: रमायाः, सीतायाः, लतायाः।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'शिरः', 'नासिका' तथा 'पादौ' पदानां लिङ्ग-वचनानि क्रमशः कानि सन्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "नपुंसकलिंग एकवचनम्, स्त्रीलिंग एकवचनम्, पुल्लिंग द्विवचनम्" },
+            { id: "b", text: "पुल्लिंग एकवचनम्, नपुंसकलिंग द्विवचनम्, स्त्रीलिंग बहुवचनम्" },
+            { id: "c", text: "तीनों पुल्लिंग बहुवचनम्" },
+            { id: "d", text: "तीनों नपुंसकलिंग एकवचनम्" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "शिरः (नपुं. एक.), नासिका (स्त्री. एक.), और पादौ (पुं. द्वि.) सही लिंग-वचन हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "पाठे माधवः केवलं 'मुखम्' एव स्वस्य प्रियतमम् अङ्गम् अमन्यत, अन्यानि अङ्गानि च व्यर्थानि अवदत्।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। माधव ने समझाया कि शरीर के सभी अंग परस्पर सहयोग से कार्य करते हैं, अतः सभी समान रूप से प्रिय हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अधोलिखितेषु 'षष्ठी विभक्तिः एकवचनम्' युक्त-पदानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "बालकस्य" },
+            { id: "b", text: "सीतायाः" },
+            { id: "c", text: "मित्रस्य" },
+            { id: "d", text: "नासिकया" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "बालकस्य, सीतायाः और मित्रस्य षष्ठी एकवचन हैं; 'नासिकया' तृतीया विभक्ति एकवचन (नाक से) है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1391,6 +1859,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "अहम्, त्वम् और एषा सर्वनाम शब्द हैं, जबकि 'हिमालयः' व्यक्तिवाचक संज्ञा है।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "'___ नमः।' (गणेश) तथा 'रामः ___ सह गच्छति।' (मित्र) — रिक्तस्थानयोः शुद्धे पदे के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गणेशाय तथा मित्रेण" },
+            { id: "b", text: "गणेशस्य तथा मित्राय" },
+            { id: "c", text: "गणेशम् तथा मित्रात्" },
+            { id: "d", text: "गणेशे तथा मित्रस्य" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'नमः' के योग में चतुर्थी विभक्ति (गणेशाय) तथा 'सह' के योग में तृतीया विभक्ति (मित्रेण) प्रयुक्त होती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'वृक्षात् पत्राणि पतन्ति।' — अत्र 'वृक्षात्' पदे का विभक्तिः कश्च कारकः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चतुर्थी विभक्तिः (सम्प्रदान कारकः)" },
+            { id: "b", text: "पञ्चमी विभक्तिः (अपादान कारकः)" },
+            { id: "c", text: "तृतीया विभक्तिः (करण कारकः)" },
+            { id: "d", text: "षष्ठी विभक्तिः (सम्बन्धः)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "किसी स्थान से अलग होने (वृक्ष से पत्तों के गिरने) के अर्थ में अपादान कारक अर्थात् पञ्चमी विभक्ति ('वृक्षात्') होती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "आकारान्त-स्त्रीलिंग 'बालिका' शब्दस्य तृतीया एकवचन तथा षष्ठी एकवचन रूपे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "बालिकया तथा बालिकायाः" },
+            { id: "b", text: "बालिकायाः तथा बालिकया" },
+            { id: "c", text: "बालिकेन तथा बालिकस्य" },
+            { id: "d", text: "बालिकायै तथा बालिकाम्" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'बालिका' के तृतीया एकवचन में 'बालिकया' और षष्ठी एकवचन में 'बालिकायाः' रूप बनता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'सप्तमी विभक्तिः' (अधिकरण कारकः) का हिन्दी चिह्न 'के लिए' होता है, यथा 'बालकाय'।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'के लिए' चतुर्थी (सम्प्रदान) का चिह्न है; सप्तमी (अधिकरण) का चिह्न 'में / पर' होता है (जैसे बालके, बालकेषु)।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अधोलिखितेषु 'संज्ञा-पदानि' चिनुत (सर्वनामानि न): (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "लता" },
+            { id: "b", text: "पुस्तकम्" },
+            { id: "c", text: "विद्या" },
+            { id: "d", text: "तम्" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "लता, पुस्तकम् और विद्या संज्ञा शब्द हैं; 'तम्' सर्वनाम ('तद्' द्वितीया एकवचन) है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -1574,6 +2120,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "पुष्पम्, मित्रम् और पत्रम् नपुंसकलिंग शब्द हैं, जबकि 'वृक्षः' पुल्लिंग है।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "'लिखामः' तथा 'गच्छतः' क्रियापदयोः पुरुष-वचने क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "उत्तमपुरुषः बहुवचनम् तथा प्रथमपुरुषः द्विवचनम्" },
+            { id: "b", text: "प्रथमपुरुषः एकवचनम् तथा मध्यमपुरुषः द्विवचनम्" },
+            { id: "c", text: "मध्यमपुरुषः बहुवचनम् तथा उत्तमपुरुषः द्विवचनम्" },
+            { id: "d", text: "उत्तमपुरुषः एकवचनम् तथा प्रथमपुरुषः बहुवचनम्" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'लिखामः' (-आमः प्रत्यय) उत्तमपुरुष बहुवचन है, और 'गच्छतः' (-तः प्रत्यय) प्रथमपुरुष द्विवचन है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'बालिका गायति।' इति वाक्यस्य द्विवचन एवं बहुवचन रूपे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "बालिके गायतः तथा बालिकाः गायन्ति" },
+            { id: "b", text: "बालिकौ गायतः तथा बालिकाः गायन्ति" },
+            { id: "c", text: "बालिके गायन्ति तथा बालिकाः गायतः" },
+            { id: "d", text: "बालिकाम् गायसि तथा बालिकाः गायामः" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "स्त्रीलिंग 'बालिका' के वचन बालिका, बालिके, बालिकाः हैं; क्रिया रूप गायति, गायतः, गायन्ति हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "संस्कृत-व्याकरणे 'प्रथमपुरुषः' (Prathama Purusha) कस्य कृते प्रयुज्यते?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "यस्य विषये वार्ता क्रियते (अन्य पुरुष / 3rd Person, यथा सः, सा, बालकः)" },
+            { id: "b", text: "केवलं वक्ता (I / We) कृते" },
+            { id: "c", text: "केवलं श्रोता (You) कृते" },
+            { id: "d", text: "केवलं संख्यावाचक-शब्दानां कृते" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "अंग्रेज़ी के विपरीत, संस्कृत में वक्ता (अहम्/वयम्) को उत्तमपुरुष, श्रोता (त्वम्/यूयम्) को मध्यमपुरुष, तथा अन्य (सः/सा/बालकः) को प्रथमपुरुष कहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'पुष्पम्' (नपुंसकलिंग) शब्दस्य द्विवचन एवं बहुवचन रूपे क्रमशः 'पुष्पे' तथा 'पुष्पाः' भवतः।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'पुष्पम्' नपुंसकलिंग का बहुवचन रूप 'पुष्पाणि' होता है (पुष्पम्, पुष्पे, पुष्पाणि), न कि 'पुष्पाः'।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'पठ्' धातोः लट् लकारे 'मध्यमपुरुषस्य' शुद्धानि त्रीणि रूपाणि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "पठसि" },
+            { id: "b", text: "पठथः" },
+            { id: "c", text: "पठथ" },
+            { id: "d", text: "पठन्ति" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "मध्यमपुरुष के रूप हैं: पठसि (एकवचन), पठथः (द्विवचन), पठथ (बहुवचन); 'पठन्ति' प्रथमपुरुष बहुवचन है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -1728,6 +2352,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
             "वृक्ष प्राणवायु, छाया, फल-फूल और पक्षियों को आश्रय देते हैं; वे प्रदूषण और सूखे को कम करते हैं, बढ़ाते नहीं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "'फलान्यपि' तथा 'स्वयमातपे' पदयोः शुद्धौ सन्धि-विच्छेदौ कौ स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "फलानि + अपि तथा स्वयम् + आतपे" },
+            { id: "b", text: "फला + न्यपि तथा स्वयं + तपे" },
+            { id: "c", text: "फलान् + यपि तथा स्व + यमातपे" },
+            { id: "d", text: "फलानि + यपि तथा स्वया + आतपे" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "फलानि + अपि में यण् सन्धि (इ -> य्) से 'फलान्यपि' और स्वयम् + आतपे के संयोग से 'स्वयमातपे' बनता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "श्लोके पाठे च प्रयुक्तयोः 'आतपे' तथा 'नीड़ानि' पदयोः क्रमशः कौ अर्थौ स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "धूप में तथा घोंसले" },
+            { id: "b", text: "छाया में तथा फल" },
+            { id: "c", text: "रात्रि में तथा जड़ें" },
+            { id: "d", text: "जल में तथा पत्तियाँ" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'आतपे' (सप्तमी एकवचन) का अर्थ 'धूप में' और 'नीड़ानि' (नपुंसकलिंग बहुवचन) का अर्थ 'घोंसले' होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'वृक्षाः सत्पुरुषाः इव' इति कथनं कथं सार्थकम् अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "यथा सत्पुरुषाः स्वयं कष्टं सहित्वा परोपकारं कुर्वन्ति, तथा वृक्षाः स्वयम् आतपे स्थित्वा अन्येभ्यः छाया-फलानि यच्छन्ति" },
+            { id: "b", text: "क्योंकि वृक्ष मनुष्यों की तरह बात करते हैं" },
+            { id: "c", text: "क्योंकि वृक्ष अपने फल स्वयं खा लेते हैं" },
+            { id: "d", text: "क्योंकि सज्जन लोग वन में जाकर लकड़ी काटते हैं" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "स्वयं कष्ट (धूप) सहकर दूसरों को शीतल छाया और मधुर फल देना वृक्षों और सज्जनों का समान परोपकारी स्वभाव है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "पाठे वर्णितम् अस्ति यत् खगाः वृक्षेषु नीड़ानि न रचयन्ति तथा वृक्षाः मेघान् दूरीकुर्वन्ति।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। खगाः वृक्षेषु नीड़ानि रचयन्ति (पक्षी पेड़ों पर घोंसले बनाते हैं) और वृक्षाः मेघान् आकर्षयन्ति वर्षां च कारयन्ति।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अस्मिन् पाठे प्रयुक्तानि शुद्धानि व्याकरण-तथ्यानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'अपि' एक अव्यय पद है जिसका अर्थ 'भी' होता है" },
+            { id: "b", text: "'इव' अव्यय तीनों लिंगों और वचनों में अपरिवर्तनीय रहता है" },
+            { id: "c", text: "'परार्थाय' पद में चतुर्थी विभक्ति प्रयुक्त है" },
+            { id: "d", text: "'सत्पुरुषाः' का अर्थ 'दुष्ट लोग' होता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), और (c) सही हैं; 'सत्पुरुषाः' (सत् + पुरुषाः) का अर्थ 'सज्जन लोग' होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
 
@@ -1876,6 +2578,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "अतिथि को प्रणाम, आसन, जल और मधुर वचनों से सम्मानित करना भारतीय संस्कृति का आदर्श है।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "आदर प्रकट करने के लिए 'त्वम्' के स्थान पर किस शब्द का प्रयोग होता है, और उसके साथ क्रिया किस पुरुष में रहती है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "भवान् / भवती; क्रिया सदा प्रथमपुरुष में रहती है" },
+            { id: "b", text: "अहम्; क्रिया सदा उत्तमपुरुष में रहती है" },
+            { id: "c", text: "त्वम्; क्रिया सदा मध्यमपुरुष में रहती है" },
+            { id: "d", text: "ते; क्रिया सदा लङ् लकार में रहती है" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'भवान्' (पुल्लिंग) तथा 'भवती' (स्त्रीलिंग) आदरसूचक शब्द हैं और इनके साथ क्रिया सदा प्रथमपुरुष में प्रयुक्त होती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'पठति' तथा 'खादति' (लट् लकार) पदयोः लोट् लकारे प्रथमपुरुष एकवचन रूपे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "पठतु तथा खादतु" },
+            { id: "b", text: "पठसि तथा खादसि" },
+            { id: "c", text: "पठामि तथा खादामि" },
+            { id: "d", text: "अपठत् तथा अखादत्" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "लोट् लकार (आज्ञार्थक/विनम्र अनुरोध) प्रथमपुरुष एकवचन में '-तु' प्रत्यय जुड़ता है: पठतु, खादतु, पिबतु।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'अतिथिदेवो भव' में प्रयुक्त 'भव' तथा 'सुस्वागतम्' पदयोः क्रमशः व्याकरणिक-परिचयः कः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'भव' — भू धातुः लोट् लकारः मध्यमपुरुषः एकवचनम्; 'सुस्वागतम्' — सु + स्वागतम् (उपसर्ग-युक्त पदम्)" },
+            { id: "b", text: "'भव' — लङ् लकारः बहुवचनम्; 'सुस्वागतम्' — सर्वनामम्" },
+            { id: "c", text: "'भव' — षष्ठी विभक्तिः; 'सुस्वागतम्' — क्रियापदम्" },
+            { id: "d", text: "दोनों नपुंसकलिंग विशेषण हैं" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'भव' (हो जाओ) भू धातु लोट् लकार मध्यमपुरुष एकवचन है, और 'सुस्वागतम्' में 'सु' उपसर्ग जुड़ा है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'भवान्' शब्द के साथ मध्यमपुरुष की क्रिया (जैसे 'भवान् पठ') का प्रयोग करना व्याकरण की दृष्टि से शुद्ध है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'भवान्' के साथ सदा प्रथमपुरुष की क्रिया का प्रयोग होता है — जैसे 'भवान् पठतु', न कि 'भवान् पठ'।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "लोट् लकार में प्रयुक्त शुद्ध शिष्टाचार-वाक्यानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "आगच्छतु, उपविशतु।" },
+            { id: "b", text: "भवान् इदं शीतलं जलं पिबतु।" },
+            { id: "c", text: "भवान् जलपानं करोतु।" },
+            { id: "d", text: "भवान् कृपया अत्र गच्छसि।" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), और (c) शुद्ध हैं; (d) अशुद्ध है क्योंकि 'भवान्' के साथ 'गच्छसि' नहीं, 'गच्छतु' होना चाहिए।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2050,6 +2830,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "मम, तव और अस्माकम् षष्ठी विभक्ति के रूप हैं, जबकि 'अहम्' प्रथमा विभक्ति एकवचन है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "संस्कृत-क्रीडाशब्दावल्यानुसारं 'पादकन्दुकम्', 'हस्तकन्दुकम्' तथा 'चतुरङ्गम्' केषां क्रीडानां नामानि सन्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "क्रमशः फुटबॉल, वॉलीबॉल और शतरंज" },
+            { id: "b", text: "क्रमशः क्रिकेट, कबड्डी और दौड़" },
+            { id: "c", text: "क्रमशः हॉकी, तैराकी और कुश्ती" },
+            { id: "d", text: "क्रमशः बैडमिंटन, लूडो और खो-खो" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "पादकन्दुकम् = Football, हस्तकन्दुकम् = Volleyball, तथा चतुरङ्गम् = Chess (शतरंज)।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'खेलति' (लट् लकार) पदस्य लृट् लकारे (भविष्यत् काल) एकवचन एवं बहुवचन रूपे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "खेलिष्यति तथा खेलिष्यन्ति" },
+            { id: "b", text: "अखेलत् तथा अखेलन्" },
+            { id: "c", text: "खेलतु तथा खेलन्तु" },
+            { id: "d", text: "खेलिष्यसि तथा खेलिष्यथ" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "लृट् लकार (भविष्यत् काल) प्रथमपुरुष में 'खेलिष्यति' (एकवचन) और 'खेलिष्यन्ति' (बहुवचन) रूप बनते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "'क्रीडास्पर्धा' पाठे नेत्रहीन-विद्यार्थी रामचरणः कया रीत्या खेलति तथा एषः प्रसंगः किं सन्देशं ददाति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "विशेष ध्वनि-युत कन्दुकेन सहपाठिभिः सह खेलति — यत् समावेशितायाः (Inclusivity) एवं दल-भावनायाः सन्देशं ददाति" },
+            { id: "b", text: "सः केवलं दर्शकः भूत्वा बाहर तिष्ठति" },
+            { id: "c", text: "सः खेल-नियमान् न पालयति" },
+            { id: "d", text: "केवलं धावन-प्रतियोगितायां एकाकी धावति" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "रामचरण का ध्वनि-युक्त गेंद से मित्रों के साथ खेलना दिव्यांग-सशक्तिकरण और समावेशिता (Inclusivity) का सुंदर उदाहरण है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "'अस्माकम्' तथा 'युष्माकम्' पदयोः अन्ते विसर्गः (ः) भवति (यथा 'अस्माकः')।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। 'अस्माकम्' (हमारा) और 'युष्माकम्' (तुम्हारा) के अन्त में हलन्त् 'म्' आता है, विसर्ग नहीं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'अस्मद्' व 'युष्मद्' सर्वनाम-रूपेषु शुद्धानि युग्मानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "मम — तव (षष्ठी एकवचन)" },
+            { id: "b", text: "आवयोः — युवयोः (षष्ठी द्विवचन)" },
+            { id: "c", text: "अस्माकम् — युष्माकम् (षष्ठी बहुवचन)" },
+            { id: "d", text: "वयम् — सः (उत्तम-मध्यम जोड़ा)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), और (c) अस्मद्-युष्मद् की षष्ठी विभक्ति के शुद्ध जोड़े हैं; 'सः' तद् सर्वनाम (प्रथमपुरुष) का रूप है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2248,6 +3106,84 @@ export const CLASS6_SANSKRIT: SeedSubjectSpec = {
           explanation:
             "पञ्च (5), सप्त (7), दश (10) शुद्ध हैं; 'चत्वारः' का अर्थ 4 होता है, 5 नहीं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "'___ पुस्तकानि' (4) तथा '___ नेत्रे' (2) — नपुंसकलिंगानुसारं शुद्धे संख्यापदे क्रमशः के स्तः?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चत्वारः तथा द्वौ" },
+            { id: "b", text: "चत्वारि तथा द्वे" },
+            { id: "c", text: "चतस्रः तथा द्वे" },
+            { id: "d", text: "चत्वारि तथा द्वौ" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'पुस्तकानि' व 'नेत्रे' नपुंसकलिंग पद हैं, अतः नपुंसकलिंग में 4 के लिए 'चत्वारि' और 2 के लिए 'द्वे' प्रयुक्त होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "कथायां प्रयुक्तानि 'अगच्छन्', 'अपश्यत्' तथा 'अवदत्' क्रियापदानि कस्य लकारस्य (कालस्य) सन्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "लट् लकारस्य (वर्तमान काल)" },
+            { id: "b", text: "लङ् लकारस्य (भूतकाल / Past Tense)" },
+            { id: "c", text: "लृट् लकारस्य (भविष्यत् काल)" },
+            { id: "d", text: "लोट् लकारस्य (आज्ञार्थक)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "जिन क्रियापदों के आरम्भ में 'अ-' लगा होता है (अगच्छन्, अपश्यत्, अवदत्), वे लङ् लकार (भूतकाल) के रूप होते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "संस्कृत-भाषायां संख्यापदानां लिङ्ग-परिवर्तनस्य शुद्धः नियमः कः अस्ति?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "केवल 1 से 4 (एक, द्वि, त्रि, चतुर्) तक की संख्याएँ लिंग के अनुसार बदलती हैं; 5 (पञ्च) से आगे तीनों लिंगों में समान रहती हैं" },
+            { id: "b", text: "1 से 10 तक सभी संख्याएँ हर लिंग में बदलती हैं" },
+            { id: "c", text: "कोई भी संस्कृत संख्या लिंग के अनुसार नहीं बदलती" },
+            { id: "d", text: "केवल 5 से 10 तक की संख्याएँ लिंग के अनुसार बदलती हैं" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "एक, द्वि, त्रि, चतुर् के रूप पुल्लिंग, स्त्रीलिंग व नपुंसकलिंग में भिन्न होते हैं, जबकि पञ्च (5) से आगे रूप समान रहते हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "नदीं तीर्त्वा वस्तुतः एकः बालकः नद्यां मग्नः अभवत्, अतः अन्ते केवलं नव बालकाः एव अवशिष्टाः।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सत्यम् (True)" },
+            { id: "false", text: "असत्यम् (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "असत्यम्। कोई भी बालक नहीं डूबा था—नायक स्वयं को गिनना भूल रहा था, जिसे बुद्धिमान पथिक ने 'दशमः त्वम् असि' कहकर समझाया।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "अधोलिखितेषु शुद्धानि क्रमवाचक-संख्यापदानि एवं 11-20 संख्यापदानि चिनुत: (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "दशमः = 10th (दसवाँ)" },
+            { id: "b", text: "द्वादश = 12" },
+            { id: "c", text: "षोडश = 16" },
+            { id: "d", text: "पञ्चदश = 5" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), और (c) शुद्ध हैं; 'पञ्चदश' का अर्थ 15 होता है (5 का अर्थ 'पञ्च' होता है)।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

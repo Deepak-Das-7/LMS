@@ -236,6 +236,84 @@ export const CLASS10_COMPUTER_AI: SeedSubjectSpec = {
             "TCP ensures reliable, ordered packet delivery and retransmission of lost packets, while IP handles packet addressing and routing.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which protocol secures web communication between a browser and a web server using SSL/TLS encryption (indicated by a padlock icon)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "HTTP" },
+            { id: "b", text: "HTTPS" },
+            { id: "c", text: "FTP" },
+            { id: "d", text: "Telnet" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "HTTPS (HyperText Transfer Protocol Secure) wraps HTTP traffic inside SSL/TLS encryption so sensitive form data and passwords cannot be eavesdropped in transit.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: Ananya checks her email across her laptop, smartphone, and tablet, and needs her inbox folders and read/unread statuses to stay synchronised on the mail server. Which incoming email protocol should she configure instead of POP3?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "SMTP" },
+            { id: "b", text: "IMAP (Internet Message Access Protocol)" },
+            { id: "c", text: "FTP" },
+            { id: "d", text: "SSH" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "IMAP keeps messages and folder states synchronised on the mail server across multiple devices, whereas POP3 typically downloads emails to a single local device.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the Internet fundamentally differ from the World Wide Web (WWW)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Internet is a single web browser, while WWW is a search engine" },
+            { id: "b", text: "The Internet is the global physical network of interconnected computers using TCP/IP, whereas WWW is a service of interlinked hypertext pages accessed via HTTP/HTTPS" },
+            { id: "c", text: "WWW invented TCP/IP hardware routers in 1969" },
+            { id: "d", text: "They are two completely unrelated networks that never interact" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The Internet is the global infrastructure (cables, routers, servers, TCP/IP), while the WWW (invented by Tim Berners-Lee) is one application-layer service running over the Internet alongside email and file transfer.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: The 'Digital Divide' refers to the gap between individuals or regions that have ready access to computers and reliable Internet and those that do not.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Bridging the Digital Divide involves expanding affordable broadband, digital literacy, and device access to underserved communities.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which practices protect users against cyber threats such as phishing, malware, and identity theft?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Verifying sender domains and URLs before clicking urgent login links" },
+            { id: "b", text: "Using strong unique passwords combined with Two-Factor Authentication (2FA)" },
+            { id: "c", text: "Keeping operating systems, browsers, and antivirus patches updated" },
+            { id: "d", text: "Sharing one-time passwords (OTPs) over phone calls with unverified callers" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Checking URLs, enabling 2FA, and installing security updates defend against phishing and exploits; OTPs must never be shared with anyone.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -417,6 +495,84 @@ export const CLASS10_COMPUTER_AI: SeedSubjectSpec = {
             "<h1> is the largest top-level heading and <h6> is the smallest. Statements a, b, and c are standard HTML5 behaviour.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which attribute inside an HTML5 <img> tag supplies descriptive fallback text for screen readers and displays when the image fails to load?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "src" },
+            { id: "b", text: "alt" },
+            { id: "c", text: "href" },
+            { id: "d", text: "caption" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The alt (alternative text) attribute improves web accessibility for visually impaired users and acts as fallback text when the image URL cannot be loaded.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: A student writes <a href=\"https://ncert.nic.in\" target=\"_blank\">NCERT Portal</a> in her project page. What is the effect of target=\"_blank\"?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It downloads the website automatically as a blank PDF" },
+            { id: "b", text: "It opens the linked page in a new browser tab or window" },
+            { id: "c", text: "It hides the hyperlink text from users" },
+            { id: "d", text: "It disables the link permanently" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Setting target=\"_blank\" instructs the browser to open the destination URL in a separate new tab or window, keeping the current page open.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In an HTML5 <form>, why should a login form use method=\"POST\" instead of method=\"GET\"?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "GET appends form inputs visibly into the URL query string, exposing passwords in browser history" },
+            { id: "b", text: "GET cannot send any text fields at all" },
+            { id: "c", text: "POST automatically converts HTML tables into CSS grids" },
+            { id: "d", text: "POST bypasses server validation completely" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "method=\"GET\" exposes submitted fields in the URL bar (e.g., ?user=a&pass=123), whereas method=\"POST\" sends form data inside the HTTP request body.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In HTML5, a description list (<dl>) uses <dt> to define the term and <dd> to provide its description.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. HTML5 supports unordered lists (<ul>), ordered lists (<ol>), and description lists (<dl> with <dt> and <dd> pairs).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which HTML5 tags are semantic structural elements introduced to clearly describe page regions to browsers and screen readers?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "<header> and <footer>" },
+            { id: "b", text: "<nav> and <main>" },
+            { id: "c", text: "<article> and <section>" },
+            { id: "d", text: "<font> and <center>" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "<header>, <footer>, <nav>, <main>, <article>, and <section> are HTML5 semantic layout tags; <font> and <center> are obsolete presentational tags.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -583,6 +739,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
             "External CSS centralises styling across all pages without repeating inline attributes.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which CSS Box Model property controls the transparent space INSIDE an element's border, separating its text content from the border line?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "margin" },
+            { id: "b", text: "padding" },
+            { id: "c", text: "outline" },
+            { id: "d", text: "border-spacing" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "padding adds inner breathing space between the content box and the border, whereas margin creates outer space outside the border.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: A paragraph has an inline style <p style=\"color: red;\">, an internal rule p { color: blue; }, and an external rule p { color: green; }. Which text colour will render in the browser?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Red" },
+            { id: "b", text: "Blue" },
+            { id: "c", text: "Green" },
+            { id: "d", text: "Black (default)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In the CSS cascade (without !important), inline styles directly on the element override internal and external stylesheet rules.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A card element has: width: 200px; padding: 15px; border: 5px solid #333; margin: 20px; box-sizing: border-box;. What is its rendered width up to the outer edge of the border?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "200px" },
+            { id: "b", text: "230px" },
+            { id: "c", text: "240px" },
+            { id: "d", text: "280px" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "With box-sizing: border-box, the declared width (200px) already includes content, padding, and border, so the outer border width remains exactly 200px.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In CSS, the universal selector (*) matches every HTML element in the document.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The universal selector * is commonly used for global resets such as * { box-sizing: border-box; }.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately describe CSS selectors and styling properties?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "An ID selector starts with # (e.g., #navbar) and targets a unique element" },
+            { id: "b", text: "background-color fills the area behind an element's content and padding" },
+            { id: "c", text: "margin: 10px 20px; sets 10px top/bottom margin and 20px left/right margin" },
+            { id: "d", text: "text-align: center; automatically makes text bold" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "ID selectors use #, background-color covers content + padding, and two-value margin shorthand sets vertical then horizontal spacing. Making text bold requires font-weight: bold.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -721,6 +955,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
           negativeMarks: 0.5,
           explanation:
             "Deep Learning relies heavily on weighted matrix operations across neural layers and thrives on large datasets.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which AI domain focuses on collecting, analysing, and extracting patterns or forecasts from large numerical and tabular datasets (such as predicting crop yields from rainfall logs)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Computer Vision" },
+            { id: "b", text: "Statistical Data (Data Science)" },
+            { id: "c", text: "Natural Language Processing" },
+            { id: "d", text: "HTML Styling" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Statistical Data (Data Science) trains models on structured numeric/categorical datasets to uncover trends, detect anomalies, and generate forecasts.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: An agritech drone captures high-resolution photographs of tomato leaves and automatically flags early blight infection spots. Which AI domain primarily powers this visual inspection?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Natural Language Processing" },
+            { id: "b", text: "Computer Vision (CV)" },
+            { id: "c", text: "Database Indexing" },
+            { id: "d", text: "Email Routing" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Computer Vision equips machines to acquire, process, and interpret visual information from images and video streams.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is a conventional digital calculator or a fixed-timer washing machine NOT classified as Artificial Intelligence?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because they run on electricity instead of batteries" },
+            { id: "b", text: "Because they execute fixed pre-programmed rules without learning from data or adapting autonomously" },
+            { id: "c", text: "Because they are too fast at arithmetic" },
+            { id: "d", text: "Because they lack a colour monitor" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Traditional automation follows rigid deterministic instructions written by humans; AI systems perceive complex inputs, learn patterns from experience/data, and make adaptive decisions.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: AI Ethics includes checking training datasets for unfair bias, protecting user privacy, and ensuring transparency in automated decisions.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Responsible AI requires fairness (mitigating dataset bias), accountability, data privacy, and explainability.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In CBSE's introduction to Multiple Intelligences (Howard Gardner), which are recognised types of human intelligence?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Linguistic and Logical-Mathematical intelligence" },
+            { id: "b", text: "Spatial and Musical intelligence" },
+            { id: "c", text: "Interpersonal and Intrapersonal intelligence" },
+            { id: "d", text: "Electromagnetic and Gravitational intelligence" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Gardner's model includes Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinesthetic, Interpersonal, Intrapersonal, and Naturalistic intelligences.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -863,6 +1175,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
           explanation:
             "The 4Ws are Who, What, Where, and Why; hardware procurement is not part of Problem Scoping.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the correct chronological order of the core stages in the CBSE AI Project Cycle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Modelling -> Evaluation -> Problem Scoping -> Data Acquisition -> Data Exploration" },
+            { id: "b", text: "Problem Scoping -> Data Acquisition -> Data Exploration -> Modelling -> Evaluation" },
+            { id: "c", text: "Data Exploration -> Problem Scoping -> Evaluation -> Modelling -> Data Acquisition" },
+            { id: "d", text: "Evaluation -> Data Acquisition -> Modelling -> Problem Scoping -> Data Exploration" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An AI project starts by scoping the problem (4Ws), acquiring reliable data, exploring patterns visually, building models, and finally evaluating performance before deployment.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: A bank trains a model on past customer loan records labelled as 'Repaid' or 'Defaulted' to predict whether a new applicant will default. Which machine learning task is this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Supervised Learning — Classification" },
+            { id: "b", text: "Unsupervised Learning — Clustering" },
+            { id: "c", text: "Unsupervised Learning — Dimensionality Reduction" },
+            { id: "d", text: "Hard-coded Rule-Based Table" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because historical records carry known discrete class labels ('Repaid'/'Defaulted'), predicting a category for new records is Supervised Classification.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is it essential to hold out a separate Testing dataset instead of evaluating a trained AI model on the exact same Training dataset?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Testing on training data only verifies memorisation, whereas unseen test data measures real-world generalisation" },
+            { id: "b", text: "Testing data cannot contain any numbers" },
+            { id: "c", text: "Training data is always deleted automatically before evaluation" },
+            { id: "d", text: "Testing data makes the training loop run twice as fast" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An overfitted model can score nearly 100% on training examples it has already seen while failing badly on fresh unseen inputs; a separate test split reveals true generalisation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: During the Data Exploration stage, visual charts such as histograms, bar charts, and scatter plots help detect trends, outliers, and missing values.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Data Exploration visualises distributions and feature relationships before selecting and training an AI model.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately distinguish Supervised, Unsupervised, and Reinforcement Learning?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Supervised learning trains on labelled input-output pairs" },
+            { id: "b", text: "Unsupervised learning discovers hidden clusters or associations in unlabelled data" },
+            { id: "c", text: "Reinforcement learning learns optimal actions through trial-and-error rewards and penalties" },
+            { id: "d", text: "Regression models always output unordered text categories rather than continuous values" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Supervised learning uses labelled data (classification for categories, regression for continuous numbers); unsupervised finds structure in unlabelled data; reinforcement learning optimises cumulative rewards.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1022,6 +1412,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
             "Self-driving perception, medical imaging diagnostics, and facial recognition are flagship CV applications.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the smallest individual addressable dot (picture element) that makes up a digital raster image?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kernel" },
+            { id: "b", text: "Pixel" },
+            { id: "c", text: "Token" },
+            { id: "d", text: "Epoch" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A pixel (picture element) is the smallest unit of a raster image storing brightness or colour intensity values.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: A radiology AI scans brain MRI slices and shades the exact pixel-by-pixel boundary of a tumour rather than drawing a rectangular box around it. Which Computer Vision task is this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Image Classification" },
+            { id: "b", text: "Image Segmentation" },
+            { id: "c", text: "Stopword Removal" },
+            { id: "d", text: "Text Tokenisation" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Image Segmentation classifies each individual pixel into regions/objects, producing exact boundary masks rather than coarse bounding boxes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is a Pooling layer (such as Max Pooling) commonly placed after Convolution layers in a Convolutional Neural Network (CNN)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To double the image resolution and add random noise" },
+            { id: "b", text: "To downsample feature maps, reducing computation while retaining the strongest detected features" },
+            { id: "c", text: "To convert RGB images into HTML tables" },
+            { id: "d", text: "To delete all edge features from the image" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Max Pooling summarises small spatial patches (e.g., 2 × 2) by keeping the maximum activation, shrinking spatial size, lowering parameter count, and making features less sensitive to tiny shifts.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In a standard 8-bit RGB colour image, pixel values (0, 0, 0) represent pure black and (255, 255, 255) represent pure white.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Zero intensity in Red, Green, and Blue gives black (absence of light), while maximum intensity (255) across all three additive primaries gives white.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately describe pixels, grayscale, and RGB images in Computer Vision?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "An 8-bit grayscale pixel stores a single integer from 0 to 255" },
+            { id: "b", text: "Every RGB pixel stores three intensity values: Red, Green, and Blue" },
+            { id: "c", text: "Higher image resolution provides more pixels and captures finer visual detail" },
+            { id: "d", text: "A grayscale image always stores three separate colour channels per pixel" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Grayscale images use 1 channel (0-255) per pixel, whereas RGB images use 3 channels (Red, Green, Blue); higher pixel resolution preserves finer spatial detail.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1174,6 +1642,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
           explanation:
             "Common words like 'the' and 'is' appear across nearly all documents, giving them very low/zero IDF scores.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In NLP text normalisation, splitting a multi-sentence paragraph into individual sentences is called:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sentence Segmentation" },
+            { id: "b", text: "Stemming" },
+            { id: "c", text: "Convolution" },
+            { id: "d", text: "Recall" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Sentence Segmentation breaks raw text into individual sentences (often at punctuation like '.', '!', '?') as the first step before word tokenisation.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: In a 100-document corpus (N = 100), the keyword 'algorithm' appears in only 10 documents (df = 10). Using base-10 logarithm, what is its Inverse Document Frequency IDF = log10(N / df)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0" },
+            { id: "b", text: "1" },
+            { id: "c", text: "10" },
+            { id: "d", text: "100" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "IDF = log10(N / df) = log10(100 / 10) = log10(10) = 1. Rare words receive higher IDF weights than ubiquitous words.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is removing stopwords (such as 'the', 'is', 'and', 'in') useful before building a Bag of Words model for news topic classification?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Stopwords appear frequently across almost all topics and add noise without helping distinguish themes" },
+            { id: "b", text: "Stopwords cannot be stored in UTF-8 text files" },
+            { id: "c", text: "Removing stopwords turns Bag of Words into an image classifier" },
+            { id: "d", text: "Stopwords always carry the highest TF-IDF scores" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because common function words occur in nearly every document regardless of subject, stripping them lowers dimensionality and lets topic-bearing keywords stand out.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: Stemming strips suffixes heuristically (such as 'caring' -> 'car'), so the resulting stem is not always a valid dictionary word.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Stemming is fast rule-based affix chopping that can leave non-words (e.g., 'studies' -> 'studi'), whereas lemmatisation uses vocabulary/grammar to return a true dictionary lemma.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following are real-world applications of Natural Language Processing (NLP)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Email spam detection and customer-review sentiment analysis" },
+            { id: "b", text: "Voice assistants and automated machine translation" },
+            { id: "c", text: "Smart search auto-complete and text summarisation" },
+            { id: "d", text: "Measuring the focal length of a glass lens using a metre scale" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Spam filtering, sentiment analysis, voice assistants, translation, auto-complete, and summarisation all process human language via NLP.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1363,6 +1909,84 @@ body { font-family: Arial, sans-serif; background-color: #f8fafc; }
             "When Recall = 0, F1 = 2*(1*0)/(1+0) = 0 (never 1.0!). Statements a, b, and c are accurate.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "A spam-filter AI produces: TP = 40, FP = 10, FN = 5, TN = 45. What is the overall Accuracy of the model?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.80 (80%)" },
+            { id: "b", text: "0.85 (85%)" },
+            { id: "c", text: "0.89 (89%)" },
+            { id: "d", text: "0.95 (95%)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Accuracy = (TP + TN) / (TP + FP + FN + TN) = (40 + 45) / (40 + 10 + 5 + 45) = 85 / 100 = 0.85 (85%).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: In a corporate email filter, flagging an important interview-offer email as spam (False Positive) causes serious harm, whereas letting an occasional spam mail into the inbox is tolerable. Which evaluation metric should be maximised?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Precision" },
+            { id: "b", text: "Recall" },
+            { id: "c", text: "False Positive Rate" },
+            { id: "d", text: "Training Loss only" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Precision = TP / (TP + FP). When False Positives (false alarms) carry a very high cost, maximising Precision ensures flagged positives are genuinely positive.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why can overall Accuracy be dangerously misleading on an imbalanced dataset where 99% of bank transactions are genuine and only 1% are fraudulent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A trivial model that always predicts 'Genuine' achieves 99% Accuracy while catching 0% of actual frauds (Recall = 0)" },
+            { id: "b", text: "Accuracy cannot be computed when TN is non-zero" },
+            { id: "c", text: "Accuracy is always lower than Precision on imbalanced datasets" },
+            { id: "d", text: "Fraud detection models do not have a Confusion Matrix" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "With heavy class imbalance, predicting only the majority class yields high Accuracy yet fails completely on the minority positive class; Precision, Recall, and F1 Score reveal that failure.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: F1 Score is the harmonic mean of Precision and Recall, given by 2 × (Precision × Recall) / (Precision + Recall).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Because it uses the harmonic mean, F1 Score stays high only when BOTH Precision and Recall are high.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately describe the four cells of a binary Confusion Matrix?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "True Positive (TP): Actual is Positive and Predicted is Positive" },
+            { id: "b", text: "False Positive (FP): Actual is Negative and Predicted is Positive" },
+            { id: "c", text: "False Negative (FN): Actual is Positive and Predicted is Negative" },
+            { id: "d", text: "True Negative (TN): Actual is Positive and Predicted is Negative" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "TP, FP, and FN are correctly defined in (a)-(c); True Negative (TN) occurs when Actual is Negative AND Predicted is Negative (Actual Positive & Predicted Negative is FN).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1534,6 +2158,84 @@ print(top_students.describe())    # Mean, std, min, quartiles, max</code></pre>
           negativeMarks: 0.5,
           explanation:
             "Because add_one() has no 'return' statement, Python implicitly returns None.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which Python library is widely used to plot line graphs, bar charts, histograms, and scatter plots via functions such as plt.plot() and plt.show()?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Matplotlib (matplotlib.pyplot)" },
+            { id: "b", text: "csv" },
+            { id: "c", text: "math" },
+            { id: "d", text: "random" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "matplotlib.pyplot (commonly imported as plt) is Python's standard 2D plotting library for Data Science and AI visualisation.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: What does the following Python code print?\nscores = {\"Asha\": 92, \"Ravi\": 85}\nprint(scores.get(\"Meera\", 0))",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "KeyError" },
+            { id: "b", text: "None" },
+            { id: "c", text: "0" },
+            { id: "d", text: "92" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "dict.get(key, default) safely returns the specified default value (0) when 'Meera' is not present in the dictionary, preventing a KeyError.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a Pandas DataFrame df containing missing entries (NaN), how does df.dropna() differ from df.fillna(0)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "df.dropna() removes rows/columns with NaN values, whereas df.fillna(0) replaces NaN entries with 0" },
+            { id: "b", text: "df.dropna() sorts values alphabetically, whereas df.fillna(0) deletes the CSV file" },
+            { id: "c", text: "Both methods delete the entire DataFrame" },
+            { id: "d", text: "df.fillna(0) removes rows with zeros" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "dropna() drops records containing missing values, while fillna(0) imputes missing entries with 0 so dataset row count is preserved.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In Python, list slicing nums[1:4] returns elements at indices 1, 2, and 3, excluding index 4.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Python slices follow half-open intervals [start : stop), so the start index is inclusive and the stop index is exclusive.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements are true about Python data structures and file handling in Data & AI workflows?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Python lists ([1, 2, 3]) are ordered and mutable, supporting .append() and in-place updates" },
+            { id: "b", text: "Using 'with open(\"data.csv\", \"r\") as f:' guarantees the file closes automatically after the block" },
+            { id: "c", text: "NumPy arrays support fast vectorised element-wise arithmetic without explicit loops" },
+            { id: "d", text: "Python dictionary keys can be mutable lists such as {[1, 2]: \"pair\"}" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Lists are mutable, 'with open(...)' safely manages file closing, and NumPy supports vectorised math. Dictionary keys must be immutable/hashable (lists raise TypeError: unhashable type).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],

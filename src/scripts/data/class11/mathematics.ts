@@ -235,6 +235,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "True. Both expressions define the symmetric difference A Delta B.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "If a finite set S has n(P(S)) = 64 (where P(S) is the power set of S), how many non-empty proper subsets does S have?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "62" },
+            { id: "b", text: "63" },
+            { id: "c", text: "64" },
+            { id: "d", text: "6" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Total subsets = n(P(S)) = 64. Excluding the empty set {} and the set S itself gives 64 - 2 = 62 non-empty proper subsets.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Let U = {1, 2, 3, ..., 10}, A = {2, 4, 6, 8, 10}, and B = {1, 2, 3, 5, 7}. What is n(A' intersection B')?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1" },
+            { id: "b", text: "2" },
+            { id: "c", text: "3" },
+            { id: "d", text: "9" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By De Morgan's law, A' intersection B' = (A union B)'. Here A union B = {1, 2, 3, 4, 5, 6, 7, 8, 10} (9 elements), so (A union B)' = {9}, which has 1 element.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): If A and B are two sets such that A is a subset of B, then A union B = B. Reason (R): Every element of A already belongs to B, so combining A with B adds no new elements.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "When A <= B, every x in A satisfies x in B, so A union B = B (and A intersection B = A).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The set {x : x is a real number and x^2 + 1 = 0} is an infinite set.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Since x^2 >= 0 for all real x, x^2 + 1 = 0 has no real solutions, making it the empty (null) set, which is finite (cardinality 0).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "For any two sets A and B in a universal set U, which of the following set identities are ALWAYS true?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "(A union B)' = A' intersection B'" },
+            { id: "b", text: "A - B = A intersection B'" },
+            { id: "c", text: "n(A union B) + n(A intersection B) = n(A) + n(B)" },
+            { id: "d", text: "A - (B union C) = (A - B) union (A - C)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) is De Morgan's law, (b) is the definition of set difference, and (c) is the inclusion-exclusion identity. (d) is false because A - (B union C) = (A - B) intersection (A - C).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -400,6 +478,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "False. Every function is a special relation, but a relation in which one domain element maps to multiple outputs is NOT a function.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the range of the real-valued function f(x) = |x - 2| / (x - 2) for x != 2?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "{-1, 1}" },
+            { id: "b", text: "[-1, 1]" },
+            { id: "c", text: "R - {0}" },
+            { id: "d", text: "{1}" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For x > 2, |x - 2| = x - 2 so f(x) = 1. For x < 2, |x - 2| = -(x - 2) so f(x) = -1. Hence the range is the two-element set {-1, 1}.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If f(x) = x^2 - 3x + 2, what is the value of f(f(3))?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0" },
+            { id: "b", text: "2" },
+            { id: "c", text: "6" },
+            { id: "d", text: "-2" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "First compute f(3) = 3^2 - 3(3) + 2 = 9 - 9 + 2 = 2. Then f(f(3)) = f(2) = 2^2 - 3(2) + 2 = 4 - 6 + 2 = 0.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): The relation R = {(1, 2), (2, 3), (1, 4)} on A = {1, 2, 3, 4} is NOT a function. Reason (R): In a function from A to B, no two distinct ordered pairs can share the same first coordinate.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Input 1 maps to two distinct outputs (2 and 4), violating the unique-image requirement of a function.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: If A x B = {(p, q), (p, r), (m, q), (m, r)}, then A = {p, m} and B = {q, r}.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. In the Cartesian product A x B, the set of all first coordinates is A = {p, m} and the set of all second coordinates is B = {q, r}.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Let f(x) = sqrt(16 - x^2) be a real function. Which of the following statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The domain of f is [-4, 4]." },
+            { id: "b", text: "The range of f is [0, 4]." },
+            { id: "c", text: "f is an even function satisfying f(-x) = f(x)." },
+            { id: "d", text: "The range of f is [-4, 4]." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For real sqrt(16 - x^2), 16 - x^2 >= 0 => x in [-4, 4]. Since principal square root is non-negative, 0 <= sqrt(16 - x^2) <= 4, giving range [0, 4] (not [-4, 4]). Also f(-x) = sqrt(16 - (-x)^2) = f(x).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -573,6 +729,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "True. Maximum of 3 sin x + 4 cos x is sqrt(3^2 + 4^2) = 5, so 5 + 5 = 10.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the value of tan(15 deg) + cot(15 deg)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4" },
+            { id: "b", text: "2 sqrt(3)" },
+            { id: "c", text: "2" },
+            { id: "d", text: "4 sqrt(3)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "tan(theta) + cot(theta) = sin/cos + cos/sin = 1 / (sin theta cos theta) = 2 / sin(2 theta). For theta = 15 deg, 2 / sin(30 deg) = 2 / (1/2) = 4.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A wheel makes 360 revolutions in 1 minute. Through how many radians does it turn in 1 second?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "12 pi radians" },
+            { id: "b", text: "6 pi radians" },
+            { id: "c", text: "24 pi radians" },
+            { id: "d", text: "360 radians" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Revolutions per second = 360 / 60 = 6. Since 1 revolution = 2 pi radians, angle turned in 1 s = 6 * 2 pi = 12 pi radians.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): If tan(theta) = -4/3 and theta lies in the second quadrant, then sin(theta) = 4/5 and cos(theta) = -3/5. Reason (R): In the second quadrant, sine is positive while cosine and tangent are negative.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "From a 3-4-5 triangle and Quadrant II signs (sin > 0, cos < 0), sin(theta) = +4/5 and cos(theta) = -3/5.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: The value of sin(765 deg) is equal to 1 / sqrt(2).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. 765 deg = 2 * 360 deg + 45 deg, so sin(765 deg) = sin(45 deg) = 1 / sqrt(2).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following trigonometric values and identities are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "cos(2x) = (1 - tan^2 x) / (1 + tan^2 x)" },
+            { id: "b", text: "sin(3x) = 3 sin x - 4 sin^3 x" },
+            { id: "c", text: "cos(pi/4 - x) cos(pi/4 - y) - sin(pi/4 - x) sin(pi/4 - y) = sin(x + y)" },
+            { id: "d", text: "The period of tan(3x) is 2 pi / 3." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) and (b) are standard multiple-angle formulas. (c) simplifies to cos((pi/4 - x) + (pi/4 - y)) = cos(pi/2 - (x + y)) = sin(x + y). (d) is false because tan(x) has period pi, so tan(3x) has period pi / 3.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -689,6 +923,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. x + iy = x - iy => 2iy = 0 => y = 0, so z = x is purely real.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "If z = (1 + i)^4 / (1 - i)^2, what is the modulus |z|?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2" },
+            { id: "b", text: "4" },
+            { id: "c", text: "2 sqrt(2)" },
+            { id: "d", text: "1" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "|1 + i| = sqrt(2) and |1 - i| = sqrt(2). Therefore |z| = |1 + i|^4 / |1 - i|^2 = (sqrt(2))^4 / (sqrt(2))^2 = 4 / 2 = 2.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the argument of the complex number z = -1 - i sqrt(3) in the principal range (-pi, pi]?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-2 pi / 3" },
+            { id: "b", text: "2 pi / 3" },
+            { id: "c", text: "-pi / 3" },
+            { id: "d", text: "pi / 3" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "z = -1 - i sqrt(3) lies in Quadrant III (x < 0, y < 0). Acute reference angle alpha = tan^-1(sqrt(3)) = pi/3. In Q-III, principal argument = -(pi - alpha) = -(pi - pi/3) = -2 pi / 3.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): The expression sqrt(-4) * sqrt(-9) equals -6, NOT +6. Reason (R): The identity sqrt(a) * sqrt(b) = sqrt(ab) fails when both a and b are negative real numbers.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "sqrt(-4) * sqrt(-9) = (2i)(3i) = 6 i^2 = -6. Writing sqrt((-4)(-9)) = sqrt(36) = +6 is a classic sign error because sqrt(a)sqrt(b) = sqrt(ab) requires at least one of a, b >= 0.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: For any complex number z, the product z * conjugate(z) is equal to |z|^2.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. If z = x + iy, then z * conjugate(z) = (x + iy)(x - iy) = x^2 + y^2 = |z|^2.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements about complex numbers and quadratic equations are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "If (x + iy) = (3 + 4i)/(1 - i), then x^2 + y^2 = 25 / 2." },
+            { id: "b", text: "The roots of x^2 + x + 1 = 0 are non-real complex conjugates (-1 +/- i sqrt(3)) / 2." },
+            { id: "c", text: "The sum of any four consecutive integer powers of i (i^n + i^(n+1) + i^(n+2) + i^(n+3)) is always 0." },
+            { id: "d", text: "For two complex numbers z1 = 2 + 3i and z2 = 4 + i, we can write z1 < z2." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) |x + iy|^2 = |3+4i|^2 / |1-i|^2 = 25/2. (b) Discriminant = 1 - 4 = -3 < 0. (c) Factoring i^n(1 + i - 1 - i) = 0. (d) is false because complex numbers have no standard total order (< or > is undefined on C).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -812,6 +1124,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "True. Dividing an inequality by a negative number c < 0 always reverses the inequality direction.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Solve for real x: (2x - 1) / 3 >= (3x - 2) / 4 - (2 - x) / 5",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(-infinity, 2]" },
+            { id: "b", text: "[2, infinity)" },
+            { id: "c", text: "(-infinity, -2]" },
+            { id: "d", text: "[0, 2]" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Multiply both sides by LCM(3, 4, 5) = 60: 20(2x - 1) >= 15(3x - 2) - 12(2 - x) => 40x - 20 >= 45x - 30 - 24 + 12x => 40x - 20 >= 57x - 54 => 34 >= 17x => x <= 2, i.e., (-infinity, 2].",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A solution of 8% boric acid is to be diluted by adding a 2% boric acid solution to it. If there are 640 litres of the 8% solution, how many litres of the 2% solution must be added so the resulting mixture is more than 4% but less than 6% boric acid?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Between 320 L and 1280 L" },
+            { id: "b", text: "Between 160 L and 640 L" },
+            { id: "c", text: "Between 640 L and 1280 L" },
+            { id: "d", text: "More than 1280 L" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Let x litres of 2% solution be added. Acid = 0.02x + 0.08(640). 0.04(640 + x) < 0.02x + 51.2 < 0.06(640 + x). Left inequality: 25.6 + 0.04x < 0.02x + 51.2 => 0.02x < 25.6 => x < 1280. Right inequality: 0.02x + 51.2 < 38.4 + 0.06x => 12.8 < 0.04x => x > 320. Thus 320 < x < 1280.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): The solution set of |x - 4| > 3 on the real line is (-infinity, 1) union (7, infinity). Reason (R): For a > 0, |u| > a implies u < -a or u > a.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "|x - 4| > 3 splits into x - 4 < -3 (x < 1) or x - 4 > 3 (x > 7), matching (-infinity, 1) U (7, infinity).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The inequality x^2 + 4 < 0 has the solution set (-2, 2) over the set of real numbers.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Since x^2 >= 0 for all real x, x^2 + 4 >= 4 > 0 always, so the solution set over R is the empty set.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following real numbers satisfy the inequality (x - 1) / (x - 4) <= 0?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "x = 1" },
+            { id: "b", text: "x = 2.5" },
+            { id: "c", text: "x = 3" },
+            { id: "d", text: "x = 4" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By sign scheme, (x - 1)/(x - 4) <= 0 for x in [1, 4). Note x = 4 makes the denominator zero (excluded), while x = 1, 2.5, and 3 all satisfy the inequality.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -932,6 +1322,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. C(7, 3) = C(7, 7-3) = C(7, 4) = 35.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In how many distinct ways can the letters of the word 'ASSASSINATION' be arranged so that all the S's are together?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "151200" },
+            { id: "b", text: "302400" },
+            { id: "c", text: "75600" },
+            { id: "d", text: "100800" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "ASSASSINATION has 13 letters: 4 S's, 3 A's, 2 I's, 2 N's, 1 T, 1 O. Treating SSSS as 1 super-letter gives 10 objects (with 3 A's, 2 I's, 2 N's). Arrangements = 10! / (3! 2! 2!) = 3,628,800 / 24 = 151,200.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "How many chords can be drawn through 12 distinct points marked on the circumference of a circle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "66" },
+            { id: "b", text: "132" },
+            { id: "c", text: "24" },
+            { id: "d", text: "72" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Each chord is uniquely determined by choosing 2 points out of 12: C(12, 2) = (12 * 11) / 2 = 66.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): The number of 3-digit numbers with NO repeated digits that can be formed using {0, 1, 2, 3, 4} is 48. Reason (R): The hundreds place cannot take 0 (leaving 4 choices), after which the tens and units places have 4 and 3 remaining choices respectively.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By the Multiplication Principle, total 3-digit numbers = 4 * 4 * 3 = 48.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: By convention in combinatorics, 0! is defined to be equal to 1.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Defining 0! = 1 ensures C(n, 0) = n! / (0! n!) = 1 and C(n, n) = 1 remain consistent.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "From a group of 6 boys and 4 girls, a committee of 4 members is to be formed. Which counts are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Total unconstrained committees of 4 = 210" },
+            { id: "b", text: "Committees with exactly 2 boys and 2 girls = 90" },
+            { id: "c", text: "Committees with at least 1 girl = 195" },
+            { id: "d", text: "Committees with all 4 members girls = 4" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Total = C(10, 4) = 210. Exactly 2B, 2G = C(6, 2)*C(4, 2) = 15*6 = 90. At least 1G = Total - all boys = 210 - C(6, 4) = 210 - 15 = 195. All 4 girls = C(4, 4) = 1 (not 4).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1059,6 +1527,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. For odd n, C(n, (n-1)/2) = C(n, (n+1)/2) by symmetry.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the term independent of x in the binomial expansion of (x^2 + 1/x)^9?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "84" },
+            { id: "b", text: "126" },
+            { id: "c", text: "36" },
+            { id: "d", text: "252" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "General term T_(r+1) = C(9, r) (x^2)^(9-r) (x^-1)^r = C(9, r) x^(18 - 3r). Setting 18 - 3r = 0 gives r = 6. Thus constant term = C(9, 6) = C(9, 3) = (9*8*7)/6 = 84.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Using the Binomial Theorem, what are the last two digits of 11^10?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "01" },
+            { id: "b", text: "11" },
+            { id: "c", text: "21" },
+            { id: "d", text: "91" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "11^10 = (1 + 10)^10 = 1 + C(10, 1)*10 + C(10, 2)*10^2 + ... = 1 + 100 + multiple of 100 = 1 (mod 100). Thus the last two digits are 01.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In the expansion of (x + a)^n for any positive integer n, the sum of the indices of x and a in every term is n. Reason (R): The general term is T_(r+1) = C(n, r) x^(n-r) a^r, where (n - r) + r = n.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Each term in (x + a)^n has total degree (n - r) + r = n, directly from the binomial general term formula.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Using Binomial Theorem, (1.01)^10000 is strictly less than 100.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. (1 + 0.01)^10000 = 1 + 10000(0.01) + other positive terms = 1 + 100 + positive terms > 101 > 100.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements are TRUE regarding the expansion of (2x - 3y)^6?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "There are 7 terms in the expansion." },
+            { id: "b", text: "The sum of all numerical coefficients (setting x = 1, y = 1) is 1." },
+            { id: "c", text: "The middle term is the 4th term, T_4 = -4320 x^3 y^3." },
+            { id: "d", text: "All terms in the expansion have positive coefficients." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) n + 1 = 7 terms. (b) Setting x = y = 1 gives (2 - 3)^6 = (-1)^6 = 1. (c) Middle term is T_(6/2 + 1) = T_4 = C(6, 3)(2x)^3(-3y)^3 = 20 * 8 * (-27) x^3 y^3 = -4320 x^3 y^3. (d) is false since odd powers of (-3y) are negative.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1207,6 +1753,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. AM - GM = (sqrt(a) - sqrt(b))^2 / 2 > 0 whenever a != b.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "If three numbers are in GP such that their product is 216 and their sum is 21, what are the three numbers?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3, 6, 12" },
+            { id: "b", text: "2, 6, 18" },
+            { id: "c", text: "4, 6, 9" },
+            { id: "d", text: "1, 6, 36" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Let the GP terms be a/r, a, ar. Product = a^3 = 216 => a = 6. Sum = 6/r + 6 + 6r = 21 => 6/r + 6r = 15 => 2r^2 - 5r + 2 = 0 => (2r - 1)(r - 2) = 0 => r = 2 or 1/2, giving {3, 6, 12}.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Find the sum of the first n terms of the series: 7 + 77 + 777 + ... (n terms).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(7/81) [10^(n+1) - 9n - 10]" },
+            { id: "b", text: "(7/9) [10^n - n - 1]" },
+            { id: "c", text: "(7/81) [10^n - 9n - 1]" },
+            { id: "d", text: "(7/9) [10^(n+1) - 10]" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "S_n = (7/9)[9 + 99 + 999 + ...] = (7/9)[(10 - 1) + (10^2 - 1) + ... + (10^n - 1)] = (7/9)[10(10^n - 1)/9 - n] = (7/81)[10^(n+1) - 10 - 9n].",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): The geometric mean of 4 and 16 is 8. Reason (R): For two positive numbers a and b, the single geometric mean inserted between them is sqrt(ab).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "GM = sqrt(4 * 16) = sqrt(64) = 8, and 4, 8, 16 form a GP with common ratio 2.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The sum of an infinite geometric series a + ar + ar^2 + ... converges to a / (1 - r) whenever |r| < 1.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. When |r| < 1, r^n -> 0 as n -> infinity, so S_n = a(1 - r^n)/(1 - r) converges to a/(1 - r).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Consider the sequence defined by a_n = 3 * 2^n for n >= 1. Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "It is a Geometric Progression with first term a_1 = 6 and common ratio r = 2." },
+            { id: "b", text: "Its 5th term is 96." },
+            { id: "c", text: "The sum of the first 4 terms is 90." },
+            { id: "d", text: "Its terms form an Arithmetic Progression with common difference 6." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Terms are 6, 12, 24, 48, 96, ... Here a_1 = 6, r = 2, a_5 = 3 * 32 = 96, and S_4 = 6 + 12 + 24 + 48 = 90. Clearly differences (6, 12, 24) are not constant, so it is not an AP.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1360,6 +1984,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "False. Both vertical lines are parallel to the y-axis and therefore parallel to each other.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the perpendicular distance between the two parallel lines 3x - 4y + 7 = 0 and 3x - 4y + 22 = 0?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 units" },
+            { id: "b", text: "15 units" },
+            { id: "c", text: "5 units" },
+            { id: "d", text: "29 / 5 units" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Distance between parallel lines Ax + By + C1 = 0 and Ax + By + C2 = 0 is |C1 - C2| / sqrt(A^2 + B^2) = |7 - 22| / sqrt(3^2 + (-4)^2) = 15 / 5 = 3 units.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the acute angle between the two lines x - sqrt(3) y + 5 = 0 and sqrt(3) x - y + 7 = 0?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "30 deg" },
+            { id: "b", text: "60 deg" },
+            { id: "c", text: "45 deg" },
+            { id: "d", text: "90 deg" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Slopes are m1 = 1/sqrt(3) (inclination 30 deg) and m2 = sqrt(3) (inclination 60 deg). Thus acute angle = 60 deg - 30 deg = 30 deg.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The three points A(1, 2), B(3, 6), and C(5, 10) are collinear. Reason (R): The slope of segment AB equals the slope of segment BC.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Slope(AB) = (6 - 2)/(3 - 1) = 2 and Slope(BC) = (10 - 6)/(5 - 3) = 2. Sharing point B with equal slopes proves collinearity.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The normal form of a line whose perpendicular distance from the origin is p = 5 and whose normal makes an angle of 60 deg with the positive x-axis is x + sqrt(3) y = 10.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. x cos(60 deg) + y sin(60 deg) = 5 => (1/2)x + (sqrt(3)/2)y = 5 => x + sqrt(3) y = 10.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A line passes through the point (4, -3) and is perpendicular to 2x - 5y + 9 = 0. Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Its slope is -5 / 2." },
+            { id: "b", text: "Its equation is 5x + 2y - 14 = 0." },
+            { id: "c", text: "Its y-intercept is 7." },
+            { id: "d", text: "Its x-intercept is 14." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Given line has slope 2/5, so perpendicular slope m = -5/2. Equation: y + 3 = (-5/2)(x - 4) => 2y + 6 = -5x + 20 => 5x + 2y - 14 = 0. Setting x = 0 gives y = 7; setting y = 0 gives x = 14/5 = 2.8 (not 14).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1528,6 +2230,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "False. g = -3, f = 2, c = 20 => g^2 + f^2 - c = 9 + 4 - 20 = -7 < 0, so it represents an imaginary circle (no real points).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What is the length of the latus rectum of the parabola y^2 = 12x?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "12" },
+            { id: "b", text: "3" },
+            { id: "c", text: "6" },
+            { id: "d", text: "24" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Comparing y^2 = 12x with y^2 = 4ax gives 4a = 12. The length of the latus rectum is 4a = 12.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Find the equation of the circle whose centre is (2, -3) and which passes through the point (5, 1).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(x - 2)^2 + (y + 3)^2 = 25" },
+            { id: "b", text: "(x + 2)^2 + (y - 3)^2 = 25" },
+            { id: "c", text: "(x - 2)^2 + (y + 3)^2 = 5" },
+            { id: "d", text: "(x - 5)^2 + (y - 1)^2 = 25" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Radius r = sqrt((5 - 2)^2 + (1 - (-3))^2) = sqrt(3^2 + 4^2) = 5. Hence the circle equation is (x - 2)^2 + (y + 3)^2 = 5^2 = 25.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): For every point P on an ellipse, the sum of its distances from the two foci F1 and F2 is constant and equal to the major axis length 2a. Reason (R): An ellipse is defined geometrically as the locus of a point moving such that the sum of its distances from two fixed foci is constant (> |F1 F2|).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "This focal-sum property (PF1 + PF2 = 2a) is the fundamental geometric definition of an ellipse.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: For a rectangular hyperbola x^2 - y^2 = a^2, the eccentricity is always equal to sqrt(2).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Here a = b, so e = sqrt(1 + b^2/a^2) = sqrt(1 + 1) = sqrt(2).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which statements are CORRECT regarding the hyperbola x^2 / 16 - y^2 / 9 = 1?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Its vertices are (+/- 4, 0)." },
+            { id: "b", text: "Its foci are (+/- 5, 0)." },
+            { id: "c", text: "Its eccentricity is 5 / 4." },
+            { id: "d", text: "Its latus rectum length is 9 / 4." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Here a = 4, b = 3, c = sqrt(16 + 9) = 5. Vertices = (+/-4, 0), Foci = (+/-5, 0), e = c/a = 5/4. Latus rectum = 2b^2 / a = 2(9)/4 = 9/2 (not 9/4).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1674,6 +2454,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. Using the internal division formula with ratio k : 1 yields k < 0 whenever the point lies outside segment PQ (external division).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In what ratio does the yz-plane divide the line segment joining A(-2, 4, 7) and B(3, -5, 8)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 : 3 internally" },
+            { id: "b", text: "3 : 2 internally" },
+            { id: "c", text: "2 : 3 externally" },
+            { id: "d", text: "4 : 5 internally" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Every point on the yz-plane has x = 0. Using section formula in ratio k : 1: (3k - 2)/(k + 1) = 0 => k = 2/3 > 0, so it divides internally in the ratio 2 : 3.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If two vertices of a triangle are A(3, -5, 7) and B(-1, 7, -6), and its centroid is G(1, 1, 0), what are the coordinates of the third vertex C?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(1, 1, -1)" },
+            { id: "b", text: "(1, -1, 1)" },
+            { id: "c", text: "(3, 3, -3)" },
+            { id: "d", text: "(-1, 1, 1)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "G = ((3 - 1 + x)/3, (-5 + 7 + y)/3, (7 - 6 + z)/3) = (1, 1, 0). Solving gives x = 3 - 2 = 1, y = 3 - 2 = 1, z = 0 - 1 = -1. Thus C = (1, 1, -1).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): The three points P(0, 7, -10), Q(1, 6, -6), and R(4, 9, -6) form an isosceles triangle. Reason (R): The lengths PQ and QR are both equal to 3 sqrt(2) while PR = 6.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "PQ = sqrt(1^2 + (-1)^2 + 4^2) = sqrt(18) = 3 sqrt(2); QR = sqrt(3^2 + 3^2 + 0^2) = sqrt(18) = 3 sqrt(2); PR = sqrt(4^2 + 2^2 + 4^2) = sqrt(36) = 6. Two equal sides confirm an isosceles (in fact right-angled!) triangle.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: The point (0, -5, 0) lies strictly on the y-axis.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Every point on the y-axis has x = 0 and z = 0, i.e., form (0, y, 0).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "For the point P(4, -3, 12) in 3D space, which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Its distance from the origin is 13 units." },
+            { id: "b", text: "The foot of the perpendicular from P onto the xy-plane is (4, -3, 0)." },
+            { id: "c", text: "Its perpendicular distance from the z-axis is 5 units." },
+            { id: "d", text: "It lies in Octant VII (x < 0, y < 0, z < 0)." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "OP = sqrt(16 + 9 + 144) = sqrt(169) = 13. Projection on xy-plane sets z = 0 -> (4, -3, 0). Distance from z-axis = sqrt(x^2 + y^2) = sqrt(16 + 9) = 5. Signs (+, -, +) belong to Octant IV, not VII.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1832,6 +2690,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "False. pi^2 + e^3 has no x-dependence; it is a constant, so its derivative with respect to x is 0.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Evaluate lim (x -> 2) (x^5 - 32) / (x - 2):",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "80" },
+            { id: "b", text: "16" },
+            { id: "c", text: "32" },
+            { id: "d", text: "40" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Using the standard formula lim (x -> a) (x^n - a^n)/(x - a) = n a^(n-1) with n = 5 and a = 2: 5 * 2^4 = 5 * 16 = 80.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "If y = (x + 1) / (x - 1) for x != 1, what is dy/dx at x = 2?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-2" },
+            { id: "b", text: "2" },
+            { id: "c", text: "-1" },
+            { id: "d", text: "0" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By the quotient rule, dy/dx = [(x - 1)(1) - (x + 1)(1)] / (x - 1)^2 = -2 / (x - 1)^2. At x = 2, dy/dx = -2 / (2 - 1)^2 = -2.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The function f(x) = |x| is continuous everywhere but not differentiable at x = 0. Reason (R): At x = 0, the left-hand derivative is -1 and the right-hand derivative is +1, so the two one-sided derivatives do not match.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Differentiability at x = 0 requires LHD = RHD. Since LHD = -1 != +1 = RHD (sharp corner at origin), f(x) = |x| is not differentiable at x = 0.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: The derivative of cos x with respect to x is +sin x.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. d/dx(cos x) = -sin x (with a minus sign).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following derivative results are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "d/dx (tan x) = sec^2 x" },
+            { id: "b", text: "d/dx (x^3 + 5x - 7) = 3x^2 + 5" },
+            { id: "c", text: "d/dx (sin(2x)) = 2 cos(2x)" },
+            { id: "d", text: "d/dx (sec x) = sec x * cot x" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are exact differentiation formulas. (d) is false because d/dx(sec x) = sec x * tan x.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1987,6 +2923,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
             "False. Standard deviation is invariant under change of origin (shift); adding 100 shifts the mean by 100 but leaves SD unchanged.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the mean deviation about the median for the dataset {3, 9, 5, 3, 12, 10, 18, 4, 7, 19, 21}?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5.27" },
+            { id: "b", text: "4.50" },
+            { id: "c", text: "6.10" },
+            { id: "d", text: "9.00" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Sort the 11 items: {3, 3, 4, 5, 7, 9, 10, 12, 18, 19, 21}. Median (6th item) = 9. Absolute deviations from 9: |3-9|+|3-9|+|4-9|+|5-9|+|7-9|+|9-9|+|10-9|+|12-9|+|18-9|+|19-9|+|21-9| = 6+6+5+4+2+0+1+3+9+10+12 = 58. Mean deviation = 58 / 11 = 5.27.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "For two datasets A and B, A has mean 50 and SD 10, while B has mean 100 and SD 15. Which dataset shows greater relative variability as measured by the Coefficient of Variation (CV)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dataset A (CV = 20% > 15%)" },
+            { id: "b", text: "Dataset B (CV = 15% > 10%)" },
+            { id: "c", text: "Both have identical relative variability" },
+            { id: "d", text: "Cannot be compared without sample sizes" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "CV = (SD / Mean) * 100%. CV_A = (10 / 50) * 100% = 20%. CV_B = (15 / 100) * 100% = 15%. Thus Dataset A has greater relative variability.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Variance is always non-negative (sigma^2 >= 0), and equals zero if and only if all observations in the dataset are identical. Reason (R): Variance is the arithmetic mean of squared deviations from the mean, and squares of real numbers are never negative.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Because (x_i - x_bar)^2 >= 0 for every observation, the mean of squares is >= 0 and equals 0 only when every x_i equals x_bar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: If every observation in a dataset is multiplied by a non-zero constant k, the new standard deviation equals |k| times the original standard deviation.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Variance scales by k^2, so standard deviation (its positive square root) scales by sqrt(k^2) = |k|.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The mean of 5 observations is 4.4 and their variance is 8.24. Three of the observations are 1, 2, and 6. Which statements about the remaining two observations (x and y) are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "x + y = 13" },
+            { id: "b", text: "x^2 + y^2 = 97" },
+            { id: "c", text: "The remaining two observations are 4 and 9." },
+            { id: "d", text: "The remaining two observations are 5 and 8." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Sum = 5 * 4.4 = 22 => 1 + 2 + 6 + x + y = 22 => x + y = 13. Sum of squares = 5 * (variance + mean^2) = 5 * (8.24 + 19.36) = 5 * 27.6 = 138. Subtracting 1^2 + 2^2 + 6^2 = 41 leaves x^2 + y^2 = 97. Solving gives {4, 9} (since 4^2 + 9^2 = 16 + 81 = 97).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2109,6 +3123,84 @@ export const CLASS11_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "True. A non-leap year has 365 days = 52 weeks + 1 extra day, which can be any of the 7 weekdays with probability 1/7.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A bag contains 9 discs of which 4 are red, 3 are blue, and 2 are yellow. If one disc is drawn at random, what is the probability that it is EITHER red OR yellow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 / 3" },
+            { id: "b", text: "4 / 9" },
+            { id: "c", text: "5 / 9" },
+            { id: "d", text: "7 / 9" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Red and yellow are mutually exclusive events. P(Red or Yellow) = (4 + 2) / 9 = 6 / 9 = 2 / 3.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Four cards are drawn simultaneously at random from a well-shuffled standard deck of 52 cards. What is the probability of obtaining 3 diamonds and 1 spade?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "C(13, 3) * C(13, 1) / C(52, 4)" },
+            { id: "b", text: "C(13, 4) / C(52, 4)" },
+            { id: "c", text: "(13/52)^3 * (13/52)" },
+            { id: "d", text: "C(26, 4) / C(52, 4)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "There are 13 diamonds and 13 spades. Choosing 3 diamonds and 1 spade without replacement out of 52 cards gives favourable ways C(13, 3) * C(13, 1) out of C(52, 4) total combinations.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): If P(A) = 0.5, P(B) = 0.7, and P(A intersection B) = 0.3, then P(A union B) = 0.9. Reason (R): By the Addition Theorem of Probability, P(A union B) = P(A) + P(B) - P(A intersection B).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "P(A union B) = 0.5 + 0.7 - 0.3 = 0.9, directly using the addition theorem.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Two mutually exclusive events A and B with non-zero probabilities P(A) > 0 and P(B) > 0 can be exhaustive only if P(A) + P(B) = 1.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Mutually exclusive means P(A intersection B) = 0, and exhaustive means P(A union B) = 1, so P(A) + P(B) = 1.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Three fair coins are tossed once. Let A = 'three heads appear', B = 'two heads and one tail appear', and C = 'at least one tail appears'. Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The sample space has 8 equally likely outcomes." },
+            { id: "b", text: "Events A and C are mutually exclusive and exhaustive." },
+            { id: "c", text: "P(B) = 3 / 8." },
+            { id: "d", text: "Events B and C are mutually exclusive." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "S has 2^3 = 8 outcomes. A = {HHH} (P=1/8), C = complement of A (P=7/8), so A and C are mutually exclusive and exhaustive. B = {HHT, HTH, THH} has P(B) = 3/8 and is a subset of C (not mutually exclusive with C).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

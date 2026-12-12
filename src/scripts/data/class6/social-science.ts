@@ -236,6 +236,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Distance/scale, direction, and conventional symbols are the three pillars of cartography.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "When it is 12:00 noon in London (0° Prime Meridian), what is the local time at 30° W longitude?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10:00 a.m." },
+            { id: "b", text: "2:00 p.m." },
+            { id: "c", text: "5:30 p.m." },
+            { id: "d", text: "8:00 a.m." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Earth rotates 15° per hour. Moving West subtracts time: 30° ÷ 15° = 2 hours behind London, so 12:00 noon - 2 hours = 10:00 a.m.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which special parallel of latitude at 23.5° N passes across India, and which historic Indian city served as an ancient Prime Meridian (Madhya Rekha)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tropic of Capricorn; Kanyakumari" },
+            { id: "b", text: "Tropic of Cancer; Ujjain" },
+            { id: "c", text: "Arctic Circle; Varanasi" },
+            { id: "d", text: "Equator; Prayagraj" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The Tropic of Cancer (23.5° N) passes directly through India, and ancient Indian astronomers measured longitudes from the Ujjain Prime Meridian (Madhya Rekha).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "On a map with scale 1 cm = 10 km, two towns are 4.5 cm apart. What is their ground distance, and what happens when travellers cross the 180° International Date Line?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "45 km; the calendar date changes by one full day" },
+            { id: "b", text: "450 km; time stops for 12 hours" },
+            { id: "c", text: "14.5 km; latitude becomes zero" },
+            { id: "d", text: "4.5 km; only the month changes" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "4.5 cm × 10 km/cm = 45 km; crossing the 180° International Date Line shifts the calendar date by one full day.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Meridians of longitude are parallel circles that shrink in size toward the poles and never meet each other.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Parallels of latitude shrink toward the poles and never meet; meridians of longitude are equal half-circles that all converge at the North and South Poles.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Earth's coordinate grid and time zones:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Earth rotates West-to-East by 1° of longitude every 4 minutes" },
+            { id: "b", text: "India's IST meridian (82.5° E) passes near Prayagraj/Mirzapur" },
+            { id: "c", text: "Under the East-Gain-Add rule, places East of Greenwich are ahead in time" },
+            { id: "d", text: "The Equator divides Earth into Eastern and Western Hemispheres" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; the Equator divides Earth into Northern and Southern Hemispheres (while the Prime Meridian divides East and West).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -381,6 +459,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Asia is the largest continent, Australia is the smallest; the Indian Ocean is named after India, and ocean flora produce over half of Earth's oxygen.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What was India's FIRST scientific research station in Antarctica (established in 1983), and on which date is World Oceans Day observed?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dakshin Gangotri; 8 June" },
+            { id: "b", text: "Maitri; 15 August" },
+            { id: "c", text: "Bharati; 26 January" },
+            { id: "d", text: "Himadri; 5 September" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Dakshin Gangotri (1983) was India's first Antarctic base before Maitri and Bharati, and World Oceans Day is observed annually on 8 June.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which two continents form one continuous landmass called Eurasia, and which is the smallest continent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "North and South America; Antarctica" },
+            { id: "b", text: "Asia and Europe; Australia" },
+            { id: "c", text: "Africa and Asia; Europe" },
+            { id: "d", text: "Europe and Antarctica; South America" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Asia and Europe share a single landmass called Eurasia, while Australia is Earth's smallest continent.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What usually triggers a tsunami, and where does India operate its Tsunami Early Warning System?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Underwater earthquakes or volcanic eruptions; Hyderabad" },
+            { id: "b", text: "Gentle river breezes; Ladakh" },
+            { id: "c", text: "Desert dust storms; Jaipur" },
+            { id: "d", text: "Moonlight reflections; Bengaluru" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Sudden seafloor displacement from underwater earthquakes or volcanic eruptions triggers giant tsunami waves, monitored by India's Tsunami Early Warning System in Hyderabad.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Greenland is the world's smallest continent, whereas Australia is the world's largest island.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It is the reverse: Greenland is the world's largest island, and Australia is the smallest continent.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about oceans and India's islands:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Andaman and Nicobar Islands lie in the Bay of Bengal, while Lakshadweep Islands lie in the Arabian Sea" },
+            { id: "b", text: "From largest to smallest, the five oceans are Pacific, Atlantic, Indian, Southern, and Arctic" },
+            { id: "c", text: "All five oceans on Earth are interconnected with one another" },
+            { id: "d", text: "The Arctic Ocean is larger and deeper than the Pacific Ocean" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are accurate; the Arctic Ocean is the smallest and shallowest ocean, while the Pacific is the largest and deepest.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -531,6 +687,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Tibetan Plateau, Indo-Gangetic Plains, and Himalayas are major landforms; the Atlantic is an ocean.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Who became the first Indian woman to reach the summit of Mount Everest (in 1984), and what is Everest called in Nepal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bachendri Pal; Sagarmatha" },
+            { id: "b", text: "Kalpana Chawla; Chomolungma" },
+            { id: "c", text: "Arunima Sinha; Vindhya" },
+            { id: "d", text: "Sarojini Naidu; Kanchenjunga" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Bachendri Pal reached Everest's summit in 1984. Mount Everest (8,848.86 m) is known as Sagarmatha in Nepal and Chomolungma in Tibet.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do hot deserts (like the Thar or Sahara) and cold deserts (like Ladakh or Gobi) compare?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both receive very little precipitation despite drastic temperature differences" },
+            { id: "b", text: "Cold deserts receive heavy monsoon floods every week" },
+            { id: "c", text: "Hot deserts are always high snow-covered mountains" },
+            { id: "d", text: "Neither is considered a desert landform" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A desert is defined primarily by very low rainfall/precipitation—whether scorching hot like Thar/Sahara or freezing cold like Ladakh/Gobi.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why are river plains such as the Indo-Gangetic Plains among the most densely populated regions in the world?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Flat terrain eases transport/housing, fertile river alluvium boosts farming, and rivers supply year-round water" },
+            { id: "b", text: "Steep rocky cliffs prevent roads and crops from being built" },
+            { id: "c", text: "Plains have zero rivers and zero soil" },
+            { id: "d", text: "Temperatures stay below -30°C all year" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Gentle low elevation, rich alluvial soil deposited by rivers, and abundant freshwater make plains ideal for agriculture, cities, roads, and railways.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 1953, Tenzing Norgay and Edmund Hillary became the first climbers to reach the summit of Mount Everest.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Tenzing Norgay and Edmund Hillary made history on 29 May 1953 as the first recorded climbers to summit Mount Everest.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about major landforms:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Plateaus have flat-topped elevated surfaces and spectacular waterfalls like Hundru and Jog" },
+            { id: "b", text: "Arunima Sinha became the first female amputee climber to conquer Mount Everest" },
+            { id: "c", text: "Plains are low-lying landforms (generally up to 300 m elevation) built by fertile river alluvium" },
+            { id: "d", text: "The Aravalli Range is younger and more jagged than the Himalayas" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; the Aravallis are ancient, rounded mountains worn down over millions of years, unlike the young sharp Himalayas.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -687,6 +921,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Pottery, inscriptions, coins, tools, and ruins are physical archaeological remains studied to reconstruct history.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Remembering that there is no Year 0 between 1 BCE and 1 CE, how many years passed between 560 BCE and 2025 CE?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1,465 years" },
+            { id: "b", text: "2,584 years" },
+            { id: "c", text: "2,585 years" },
+            { id: "d", text: "2,586 years" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Without a Year 0, total elapsed years = 560 + 2025 - 1 = 2,584 years.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which specialists study ancient inscriptions carved on rocks/pillars and ancient metal coins respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Epigraphists and Numismatists" },
+            { id: "b", text: "Meteorologists and Botanists" },
+            { id: "c", text: "Cartographers and Physicists" },
+            { id: "d", text: "Astronomers and Geographers" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Epigraphists decipher ancient inscriptions (epigraphs) like Ashokan edicts, whereas Numismatists study coins.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "To which century BCE does the year 320 BCE belong?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2nd Century BCE" },
+            { id: "b", text: "3rd Century BCE" },
+            { id: "c", text: "4th Century BCE" },
+            { id: "d", text: "32nd Century BCE" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Years 301 BCE to 400 BCE fall in the 4th Century BCE (using the rule: 3 + 1 = 4).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Historians rely on a single coin or inscription alone without cross-checking other archaeological and literary evidence.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Historians cross-check inscriptions, excavated artefacts, coins, and travelogues together to avoid bias and confirm facts.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about historical timelines and sources:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "10 years = 1 Decade, 100 years = 1 Century, and 1,000 years = 1 Millennium" },
+            { id: "b", text: "Travelogues of Megasthenes and Xuanzang are literary sources of history" },
+            { id: "c", text: "Folk songs and traditional genealogies preserved orally are oral sources" },
+            { id: "d", text: "The years 1901–2000 CE belong to the 19th Century CE" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; years 1901–2000 CE belong to the 20th Century CE.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -834,6 +1146,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Bharatavarsha, Jambudvipa, and Sapta Sindhu are historic names for India/Indian regions; Mesopotamia was ancient Iraq.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Article of the Indian Constitution begins with the phrase 'India, that is Bharat, shall be a Union of States'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Article 1" },
+            { id: "b", text: "Article 14" },
+            { id: "c", text: "Article 21" },
+            { id: "d", text: "Article 370" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Article 1 of the Constitution of India officially opens with 'India, that is Bharat, shall be a Union of States.'",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which ancient Indian text defines Bharata geographically as the land lying 'north of the ocean and south of the snowy mountains (Himalayas)'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Vishnu Purana" },
+            { id: "b", text: "Arthashastra" },
+            { id: "c", text: "Indica" },
+            { id: "d", text: "Panchatantra" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The Vishnu Purana explicitly defines the geographic expanse of Bharata from the southern ocean to the snowy Himalayas.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which respectful name did Chinese pilgrims such as Xuanzang (7th century CE) use for India—derived from Sindhu/Hindu and also meaning 'heavenly master'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Meluhha" },
+            { id: "b", text: "Tianzhu (Yindu)" },
+            { id: "c", text: "Eurasia" },
+            { id: "d", text: "Gondwana" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Chinese travellers adapted Sindhu/Hindu into Yindu and Tianzhu, viewing India with respect as the birthplace of the Buddha.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Ancient Persians pronounced the 'S' of Sanskrit 'Sindhu' as 'H' ('Hind'), and ancient Greeks later dropped the initial 'H' to form 'Indos/India'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. This linguistic chain (Sindhu -> Hind -> Indos -> India) explains both 'Hindustan' and 'India'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate links between India's historic names and their textual or cultural sources:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sapta Sindhu appears in the Rigveda, referring to the Land of Seven Rivers" },
+            { id: "b", text: "Bharatavarsha appears in the Mahabharata and Vishnu Purana" },
+            { id: "c", text: "Ancient Tamil Sangam poems also describe the land bounded by northern snowy peaks and southern seas" },
+            { id: "d", text: "Emperor Ashoka invented the English word 'India' in 1857 CE" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are accurate historical facts; Ashoka (~250 BCE) used Prakrit/Brahmi terms like Jambudvipa, not English.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -983,6 +1373,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Harappans excelled in steatite seal carving, carnelian bead drilling, shell/bronze crafts, and early cotton weaving.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Harappan site in Haryana is the largest Harappan site discovered overall, and which site in Rajasthan shows the earliest ploughed agricultural fields?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rakhigarhi and Kalibangan" },
+            { id: "b", text: "Lothal and Mohenjo-daro" },
+            { id: "c", text: "Dholavira and Harappa" },
+            { id: "d", text: "Pataliputra and Ujjain" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Rakhigarhi (Haryana) is the largest known Harappan settlement, while Kalibangan (Rajasthan) preserves furrow marks of ploughed fields.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "By what name did ancient Mesopotamian cuneiform records refer to the Harappan trade region, and which stone was used for standardised cubical weights?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Meluhha; chert stone" },
+            { id: "b", text: "Tianzhu; diamond" },
+            { id: "c", text: "Eurasia; iron" },
+            { id: "d", text: "Jambudvipa; plastic" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Mesopotamian tablets called the Indus trade partner 'Meluhha', and Harappan merchants weighed goods with precise cubical chert stone weights.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Based on archaeological evidence, what primarily caused the decline of major Harappan cities around 1900 BCE?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Climate change (weakening monsoons) and the gradual drying up of the Sarasvati river, prompting shifts to smaller rural settlements" },
+            { id: "b", text: "A massive nuclear explosion" },
+            { id: "c", text: "Harappans moving into space stations" },
+            { id: "d", text: "Total flooding of the Himalayas" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Archaeology shows little evidence of large-scale warfare; instead, weakening monsoons and the drying Sarasvati (Ghaggar–Hakra) river led populations eastward toward rural settlements.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Harappan cities relied heavily on iron tools and weapons, and archaeologists have already completely deciphered the Harappan script.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The Harappan civilisation was a Bronze Age culture using copper and bronze (not iron), and its script remains undeciphered.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL authentic features of Harappan (Indus–Sarasvati) cities:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Waterproof Great Bath and Dancing Girl sculpture found at Mohenjo-daro" },
+            { id: "b", text: "Three town divisions and a 10-sign signboard found at Dholavira" },
+            { id: "c", text: "Covered baked-brick street drains with removable stone slabs for cleaning" },
+            { id: "d", text: "Iron railway engines built inside Lothal" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are iconic Harappan achievements; iron and railways did not exist in the Bronze Age.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1129,6 +1597,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "The four Vedas and Upanishads are ancient Indian philosophical/poetic works preserved orally long before writing.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What does the Upanishadic ideal 'Vasudhaiva Kutumbakam' mean?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only one city matters" },
+            { id: "b", text: "The whole world is one family" },
+            { id: "c", text: "Gold is the highest truth" },
+            { id: "d", text: "Rivers never meet the sea" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Vasudhaiva Kutumbakam expresses universal brotherhood—viewing the entire world as one interconnected family.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Jain philosophy, what does the ethical principle of 'Aparigraha' teach?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Hoarding as much wealth as possible" },
+            { id: "b", text: "Non-possession, non-attachment, and living simply" },
+            { id: "c", text: "Building giant fortresses" },
+            { id: "d", text: "Counting stars at noon" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Along with Ahimsa (non-violence) and Anekantavada (many-sided truth), Aparigraha teaches detachment from greed and excessive possessions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the famous parable of blind people touching different parts of an elephant illustrate Jainism's 'Anekantavada'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Each person feels only one part and mistakes it for the whole, showing truth has multiple perspectives we should respect" },
+            { id: "b", text: "It proves only one single viewpoint can ever contain any truth" },
+            { id: "c", text: "It teaches people never to listen to others" },
+            { id: "d", text: "It is a guide for measuring elephant weight" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Just as an elephant feels like a pillar, rope, or fan from different angles, reality has many facets—encouraging humility and dialogue.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Vedic hymns were preserved orally with exact pronunciation, pitch, and rhythm for over 3,000 years, earning UNESCO recognition as Intangible Cultural Heritage.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Oral Vedic chanting techniques preserved syllable pitch and metre across millennia and are recognised by UNESCO.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about India's spiritual, philosophical, and folk traditions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Wise women philosophers such as Gargi and Maitreyi took part in Upanishadic dialogues" },
+            { id: "b", text: "Buddhism emphasises compassion (karuna) and the Noble Eightfold Path" },
+            { id: "c", text: "Tribal and folk traditions (like Toda, Bhil, Santhal, and Munda) hold deep reverence for sacred groves, rivers, and nature" },
+            { id: "d", text: "Vardhamana Mahavira founded Buddhism at Bodh Gaya" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; Siddhartha Gautama (the Buddha) founded Buddhism, whereas Vardhamana Mahavira was the 24th Tirthankara of Jainism.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1277,6 +1823,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Staples/spices, draped textiles, and shared epics unite regions even though climates differ vastly between Ladakh and Kerala.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Under what title did the Sanskrit animal fables of the Panchatantra travel through the Middle East before inspiring stories across Europe?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kalila wa Dimna" },
+            { id: "b", text: "Rigveda" },
+            { id: "c", text: "Sagarmatha" },
+            { id: "d", text: "Madhya Rekha" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "The Panchatantra was adapted into Persian and Arabic as 'Kalila wa Dimna', spreading across Asia, the Middle East, and Europe in over 200 versions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the traditional Indian sari demonstrate 'Unity in Diversity'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "One single unstitched garment is woven in rich regional silks/cottons (Banarasi, Kanjeevaram, Patola) and draped in dozens of local styles" },
+            { id: "b", text: "Everyone across all 28 states must wear the exact same factory uniform" },
+            { id: "c", text: "It is worn in only one district of India" },
+            { id: "d", text: "It cannot be adapted to different climates" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "From Gujarati and Bengali styles to the Marathi nauvari, the sari combines shared unstitched heritage with vibrant regional weaving and draping.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did thinker Sri Aurobindo warn against confusing national 'unity' with 'uniformity'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Uniformity forces everyone to be identical and dull, whereas unity in diversity lets unique regional languages, foods, and arts flourish together" },
+            { id: "b", text: "Uniformity means celebrating too many festivals" },
+            { id: "c", text: "Unity requires erasing all regional cuisines" },
+            { id: "d", text: "Diversity weakens trade and crafts" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "True unity weaves varied threads into one strong fabric without erasing regional identities.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Indian printed cotton textiles such as chintz were highly prized in global trade long before modern factories.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Indian weavers produced vibrant printed and dyed cottons like chintz that were sought after across Asia and Europe.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL harvest festivals celebrated around mid-January across different regions of India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pongal in Tamil Nadu" },
+            { id: "b", text: "Lohri in Punjab" },
+            { id: "c", text: "Magh Bihu in Assam" },
+            { id: "d", text: "Uttarayan in July monsoon" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Pongal, Lohri, Magh Bihu, Makar Sankranti, and Uttarayan are all mid-January winter harvest/solar celebrations.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1423,6 +2047,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Cleanliness drives, helping elders, and sorting waste build cooperative, caring neighbourhoods.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Indian cities, what do Resident Welfare Associations (RWAs) commonly organise among apartment neighbours?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Waste segregation, rainwater harvesting, neighbourhood security, and park upkeep" },
+            { id: "b", text: "Printing national passports" },
+            { id: "c", text: "Managing international shipping routes" },
+            { id: "d", text: "Running railway locomotives" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "RWAs bring urban neighbours together to manage shared community spaces, cleanliness, security, and local water conservation.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do Indian languages (such as Hindi, Tamil, and Bengali) reflect extended family relationships compared to English?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They have specific distinct words like bua, masi, chacha, mama, dada, and nana instead of broad terms like 'uncle'" },
+            { id: "b", text: "They have no words for grandparents" },
+            { id: "c", text: "They use one single word for every relative" },
+            { id: "d", text: "They forbid calling elders by kinship names" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Specific kinship terms distinguish maternal vs paternal uncles, aunts, and grandparents, reflecting the warmth and clarity of family bonds.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do everyday acts at home—such as tidying one's desk, helping elders, and saving water/electricity—connect to values like kartavya and seva?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Practising duty (kartavya) and selfless care (seva) at home builds empathy that strengthens the wider community" },
+            { id: "b", text: "Children have zero responsibilities until age 25" },
+            { id: "c", text: "Helping elders weakens family independence" },
+            { id: "d", text: "Conserving water at home harms neighbours" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Values of duty, sharing, and mutual care begin in daily family habits and naturally extend into community solidarity.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Nuclear families living in cities cannot maintain strong bonds or mutual care with grandparents or relatives living elsewhere.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Both nuclear and joint families stay closely bonded across distances through regular visits, festivals, calls, and mutual support.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about families and community solidarity:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "In Jhabua (MP), the Bhil community practises Halma to build rainwater structures and plant trees voluntarily" },
+            { id: "b", text: "A nuclear family consists of parents (or a single parent) and their children" },
+            { id: "c", text: "Community kitchens and volunteers support families during floods and disasters" },
+            { id: "d", text: "Communities function best when neighbours never cooperate with each other" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) highlight real family structures and community solidarity; cooperation—not isolation—keeps neighbourhoods resilient.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1579,6 +2281,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Legislature, Executive, and Judiciary are the three democratic organs of government.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What does 'democracy' mean from its Greek roots (demos + kratos), and at what age do Indian citizens gain the right to vote?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rule by the people; age 18 and above" },
+            { id: "b", text: "Rule by monarchs; age 25 and above" },
+            { id: "c", text: "Rule by judges only; age 30 and above" },
+            { id: "d", text: "Rule without laws; age 12 and above" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Demos (people) + kratos (rule) means 'rule by the people', and under Universal Adult Franchise in India all citizens aged 18+ can vote.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What are India's national motto and the Supreme Court of India's motto respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'Satyameva Jayate' and 'Yato Dharmastato Jayah'" },
+            { id: "b", text: "'Vasudhaiva Kutumbakam' and 'Sapta Sindhu'" },
+            { id: "c", text: "'Halma' and 'Anekantavada'" },
+            { id: "d", text: "'Meluhha' and 'Jambudvipa'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "'Satyameva Jayate' (Truth alone triumphs) is India's national motto, while 'Yato Dharmastato Jayah' (Where there is dharma/righteousness, there is victory) is the Supreme Court's motto.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does a village Gram Sabha differ from Parliament or a State Vidhan Sabha in democratic participation?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Gram Sabha is direct democracy where all adult voters participate directly, whereas Parliament/Vidhan Sabhas are representative democracy through elected MPs/MLAs" },
+            { id: "b", text: "Gram Sabha only includes school students, while Parliament includes all 1.4 billion citizens in one hall" },
+            { id: "c", text: "Both are examples of monarchy" },
+            { id: "d", text: "Gram Sabha passes national defence budgets" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "In a small village, all adult voters can gather directly in a Gram Sabha (direct democracy); at state/national scale, citizens elect MLAs and MPs (representative democracy).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In India's system of governance, the three 'organs' of government mean the exact same thing as the three 'tiers' of government.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The three organs are Legislature, Executive, and Judiciary (branches of power), whereas the three tiers are Local, State, and Central/Union levels.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about India's organs and levels of government:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Legislature includes Parliament (Lok Sabha & Rajya Sabha) and State Vidhan Sabhas" },
+            { id: "b", text: "The Executive implements laws through ministers, police, and civil servants" },
+            { id: "c", text: "State Governments handle state police, state highways, and state health/education" },
+            { id: "d", text: "Local Gram Panchayats control India's national railways and foreign treaties" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) accurately describe Indian governance; national railways and foreign affairs belong to the Union (Central) Government.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1725,6 +2505,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Local roads, water, sanitation, and local registries belong to the Gram Panchayat; currency is printed at the national Union level.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which intermediate tier of the Panchayati Raj system coordinates development schemes across a block of villages?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Gram Sabha" },
+            { id: "b", text: "Panchayat Samiti (Janpad Panchayat / Mandal Parishad)" },
+            { id: "c", text: "Mahanagar Nigam" },
+            { id: "d", text: "Supreme Court" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Panchayat Samiti operates at the block level, linking village Gram Panchayats with the district-level Zila Parishad.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What are the roles of a government-appointed Panchayat Secretary and a Patwari in rural governance?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Panchayat Secretary keeps official records, calls meetings, and tracks accounts, while the Patwari maintains village land records" },
+            { id: "b", text: "Both are elected mayors of metropolitan cities" },
+            { id: "c", text: "The Patwari commands the navy, while the Secretary runs airlines" },
+            { id: "d", text: "Neither keeps any written records" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Alongside elected Panchs and the Sarpanch, the Panchayat Secretary handles official Panchayat records/accounts and the Patwari maintains village land records.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What kinds of real issues have children raised through Bal Sabhas and Child-Friendly Panchayats in states like Rajasthan, Maharashtra, and Sikkim?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fixing school boundary walls, ending child labour/child marriage, and creating safe playgrounds" },
+            { id: "b", text: "Launching rockets to Jupiter" },
+            { id: "c", text: "Replacing Zila Parishad budgets with video games" },
+            { id: "d", text: "Closing down all village primary schools" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Child-Friendly Panchayats and Bal Sabhas empower children to voice needs such as school safety, ending child labour/marriage, and playgrounds.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Under India's Panchayati Raj system, no seats are reserved for women in Gram Panchayats.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. At least one-third (33%)—and up to 50% in many states—of Panchayat seats are reserved for women.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about Panchayati Raj and rural local government:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Gram Panchayat (Sarpanch + Ward Panchs) is accountable to the Gram Sabha" },
+            { id: "b", text: "Kautilya's Arthashastra described structured village-to-regional administrative units in ancient India" },
+            { id: "c", text: "Panchayati Raj brings grassroots democracy to over 6 lakh Indian villages" },
+            { id: "d", text: "The Gram Sabha consists only of 5 appointed government officers" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) are true; the Gram Sabha includes ALL adult registered voters (18+) of the village.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1874,6 +2732,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Sanitation, water, streetlights, parks, and local property taxes belong to urban local bodies; international treaties belong to the Union Government.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Urban Local Bodies govern medium-sized towns (1–10 lakh population) and smaller towns transitioning from rural to urban respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Municipal Council (Nagar Palika) and Nagar Panchayat" },
+            { id: "b", text: "Zila Parishad and Gram Sabha" },
+            { id: "c", text: "Mahanagar Nigam and Lok Sabha" },
+            { id: "d", text: "Panchayat Samiti and High Court" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Cities above 10 lakh have a Municipal Corporation (Mahanagar Nigam), 1–10 lakh towns have a Municipal Council (Nagar Palika), and transitioning towns have a Nagar Panchayat.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a Municipal Corporation, how does the Mayor differ from the Municipal Commissioner?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Mayor is elected by citizens/councillors, whereas the Municipal Commissioner is an appointed government administrator executing policies daily" },
+            { id: "b", text: "The Municipal Commissioner is elected every month, while the Mayor is appointed by the army" },
+            { id: "c", text: "Both titles refer to the exact same person" },
+            { id: "d", text: "Neither works inside cities" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Citizens elect Ward Councillors and the Mayor, while the Municipal Commissioner is a trained civil servant (IAS) appointed to oversee day-to-day municipal administration.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which citizen habit partnered with municipal door-to-door collection to help Indore repeatedly win India's cleanest city ranking?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Household waste segregation into wet (compostable), dry (recyclable), and hazardous bins" },
+            { id: "b", text: "Burning all plastic waste on main roads" },
+            { id: "c", text: "Dumping garbage into storm drains" },
+            { id: "d", text: "Abolishing all Ward Committees" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Indore's success shows civic partnership: residents carefully segregate household waste at source alongside prompt municipal collection and recycling.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Municipal Corporations fund their roads, streetlights, and water pipelines solely by printing their own currency notes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Urban local bodies raise revenue through property taxes, water/parking/market fees, trade licences, and State Government grants.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid sources of funds for Urban Local Bodies (Municipalities):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Property tax on houses and land" },
+            { id: "b", text: "Water charges and market/parking fees" },
+            { id: "c", text: "Trade licence fees and State Government grants" },
+            { id: "d", text: "Customs tariffs on foreign military aircraft" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Property tax, water/market fees, trade licences, and state grants fund urban local bodies; international customs belong to the Union Government.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2022,6 +2958,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Nurse, farmer selling crops, and carpenter earn income; cleaning one's own desk is personal/non-economic.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How do a salary, a wage, and a professional fee differ as modes of economic payment?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Salary is fixed monthly pay; wage is daily/hourly pay; fee is a charge per consultation or service" },
+            { id: "b", text: "Salary is always paid in rice; wage is unpaid; fee is only for school students" },
+            { id: "c", text: "All three are non-economic volunteering" },
+            { id: "d", text: "Only daily wages count as economic work" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Teachers/engineers receive monthly salaries, construction workers/masons earn daily wages, and doctors/lawyers/plumbers charge professional fees.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Chef Kavita cooks meals at a busy restaurant for a monthly salary, and at home she cooks dinner for her son out of love. How are these two activities classified?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Restaurant cooking is economic; cooking for her son at home is non-economic" },
+            { id: "b", text: "Both are non-economic because cooking is always unpaid" },
+            { id: "c", text: "Both are economic activities" },
+            { id: "d", text: "Home cooking is payment in kind" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The exact same skill switches category depending on whether it is performed for income/livelihood (economic) or affection/care (non-economic).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "If a harvest helper receives 50 kg of mangoes in return for farm work instead of cash, how is this work classified?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "An economic activity (payment in kind), because there is agreed material compensation" },
+            { id: "b", text: "A non-economic activity, because no paper rupee notes were exchanged" },
+            { id: "c", text: "An illegal municipal tax" },
+            { id: "d", text: "Unpaid family care" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Payment in kind—receiving goods like grain or fruit for agreed labour—is still an economic activity.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Serving free meals at a community langar or planting saplings during a Van Mahotsav volunteer drive is a non-economic activity.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Community seva, langar service, and volunteering are done out of care, gratitude, or civic duty without expecting monetary return.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about the Value of Work and Dignity of Labour:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A schoolteacher teaching in class for pay is economic, while helping her younger sister at home is non-economic" },
+            { id: "b", text: "Honest work such as sanitation, farming, tailoring, and surgery all carry equal human dignity" },
+            { id: "c", text: "Unpaid parenting, eldercare, and seva have immense social value even though not measured in rupees" },
+            { id: "d", text: "Only high-paying office jobs deserve respect in society" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a), (b), and (c) capture the core message of dignity of labour and the priceless value of both paid and unpaid work.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2169,6 +3183,84 @@ export const CLASS6_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Transport, healthcare, and banking provide services (Tertiary); mining iron ore is Primary.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which leaders guided dairy farmers in Anand (Gujarat) in building the AMUL cooperative to end exploitation by middlemen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sardar Vallabhbhai Patel, Tribhuvandas Patel, and Dr. Verghese Kurien" },
+            { id: "b", text: "Tenzing Norgay and Edmund Hillary" },
+            { id: "c", text: "Megasthenes and Xuanzang" },
+            { id: "d", text: "Gargi and Maitreyi" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Guided by Sardar Vallabhbhai Patel, Tribhuvandas Patel, and Dr. Verghese Kurien, Anand's dairy cooperative transformed India's dairy economy (White Revolution).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Approximately how many trees are saved by recycling 1 tonne of waste paper in paper manufacturing?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 trees" },
+            { id: "b", text: "17 trees" },
+            { id: "c", text: "500 trees" },
+            { id: "d", text: "0 trees" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Recycling 1 tonne of waste paper saves roughly 17 trees while also conserving large amounts of water and electricity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Trace a cotton T-shirt's supply chain in order: (1) growing cotton on farms, (2) spinning yarn & stitching shirts in mills, (3) trucking & selling shirts in a store. Which sector sequence is this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Primary -> Secondary -> Tertiary" },
+            { id: "b", text: "Tertiary -> Primary -> Secondary" },
+            { id: "c", text: "Secondary -> Tertiary -> Primary" },
+            { id: "d", text: "Primary -> Tertiary -> Primary" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "Growing cotton harvests from nature (Primary); spinning and stitching manufacture goods (Secondary); trucking and retail provide services (Tertiary).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Secondary (manufacturing) sector can operate completely independently without any raw materials from the Primary sector or transport/retail services from the Tertiary sector.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. All three sectors are deeply interdependent: bakeries need farmers' wheat (Primary) and delivery trucks/shops (Tertiary) to reach consumers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate sector matches in the dairy supply chain:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Milking cows on a farm belongs to the Primary sector" },
+            { id: "b", text: "Making butter, cheese, and milk powder in a processing plant belongs to the Secondary sector" },
+            { id: "c", text: "Transporting and selling milk cartons at a retail shop belongs to the Tertiary sector" },
+            { id: "d", text: "Grazing dairy cattle in a village belongs to the Tertiary sector" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.25,
+          explanation:
+            "(a) Primary, (b) Secondary, and (c) Tertiary are exact matches; dairy herding/milking is a Primary activity.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

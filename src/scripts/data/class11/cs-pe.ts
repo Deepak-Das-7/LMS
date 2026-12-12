@@ -289,6 +289,84 @@ export const CLASS11_COMPUTER_SCIENCE: SeedSubjectSpec = {
             "Cache memory sits between the CPU and main RAM to reduce average memory access time using spatial and temporal locality.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "During the Fetch-Decode-Execute cycle, which CPU register stores the memory address of the NEXT instruction to be fetched, and which register holds the currently fetched instruction opcode?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Program Counter (PC) and Instruction Register (IR)" },
+            { id: "b", text: "Accumulator (AC) and Memory Buffer Register (MBR)" },
+            { id: "c", text: "Memory Address Register (MAR) and Stack Pointer (SP)" },
+            { id: "d", text: "Flag Register and Cache Line" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "The Program Counter (PC) tracks the address of the next instruction in memory, while the Instruction Register (IR) holds the fetched instruction for the Control Unit to decode.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A 32 GB solid-state drive (SSD) stores files in binary powers (1 GB = 2^30 bytes, 1 KB = 2^10 bytes). How many 4 KB blocks can fit inside 32 GB?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2^23 blocks (8,388,608)" },
+            { id: "b", text: "2^20 blocks (1,048,576)" },
+            { id: "c", text: "2^25 blocks (33,554,432)" },
+            { id: "d", text: "2^18 blocks (262,144)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "32 GB = 2^5 * 2^30 = 2^35 bytes. One 4 KB block = 2^2 * 2^10 = 2^12 bytes. Number of blocks = 2^35 / 2^12 = 2^23 blocks.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): A compiler translates an entire high-level program at once and creates an executable machine-code file, whereas an interpreter executes source code line by line. Reason (R): Because compiled machine code runs directly on the CPU without re-parsing each loop iteration, compiled programs generally execute faster than purely interpreted ones.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "A compiler produces native object/machine code once before execution, avoiding repeated translation overhead during loops.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Free and Open-Source Software (FOSS) must always be distributed completely free of monetary charge, and no company can legally sell support or packaging for FOSS.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 'Free' in FOSS refers to freedom to run, study, modify, and redistribute source code (free as in liberty), NOT necessarily zero price—commercial distributions and paid enterprise support (e.g., Red Hat) are permitted.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL core responsibilities performed by an Operating System (OS):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Process scheduling and CPU time allocation across running tasks" },
+            { id: "b", text: "Memory management including allocation and virtual memory paging" },
+            { id: "c", text: "File system management and device I/O driver coordination" },
+            { id: "d", text: "Directly performing floating-point division inside hardware logic gates without CPU circuitry" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An OS manages processes, memory, files, security, and I/O devices. Hardware arithmetic is carried out by the CPU's ALU/FPU, not by software.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -484,6 +562,84 @@ export const CLASS11_COMPUTER_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(3C)_16 = 3*16 + 12 = 60 in decimal. In binary: 0011 1100. Grouping by 3 bits: 111 100 = (74)_8.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the decimal equivalent of the octal number (257)_8?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "175" },
+            { id: "b", text: "167" },
+            { id: "c", text: "183" },
+            { id: "d", text: "159" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "(257)_8 = 2 * 8^2 + 5 * 8^1 + 7 * 8^0 = 2 * 64 + 40 + 7 = 128 + 40 + 7 = (175)_10.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Perform binary addition of (101101)_2 + (11011)_2:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(1001000)_2" },
+            { id: "b", text: "(1000100)_2" },
+            { id: "c", text: "(1010000)_2" },
+            { id: "d", text: "(1111000)_2" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(101101)_2 = 45 and (011011)_2 = 27. Their sum is 45 + 27 = 72 = 64 + 8 = (1001000)_2.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Converting directly between Binary and Hexadecimal requires no intermediate decimal division. Reason (R): Because 16 = 2^4, each hexadecimal digit corresponds uniquely to a group of 4 binary bits.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Grouping bits in nibbles (4 bits per hex digit) gives an exact 1-to-1 conversion between base 2 and base 16.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: In ISCII (Indian Script Code for Information Interchange), an 8-bit encoding scheme retains standard 7-bit ASCII in the lower 128 code points (0–127) and maps Indian script characters into the upper 128 positions (128–255).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. ISCII was standardized by BIS in 1991 to support 10 official Indian scripts alongside English ASCII in an 8-bit table.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL representations that are mathematically EQUAL to the decimal value 255:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "(11111111)_2" },
+            { id: "b", text: "(FF)_16" },
+            { id: "c", text: "(377)_8" },
+            { id: "d", text: "(255)_8" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "255 = 2^8 - 1 = (11111111)_2 = 15*16 + 15 = (FF)_16 = 3*64 + 7*8 + 7 = (377)_8. (255)_8 equals 2*64 + 5*8 + 5 = 173 (not 255).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -697,6 +853,84 @@ export const CLASS11_COMPUTER_SCIENCE: SeedSubjectSpec = {
             "An n-variable truth table has 2^n rows; for n = 4, 2^4 = 16 rows.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the simplified Boolean expression for F(A, B) = (A + B).(A + B')?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A" },
+            { id: "b", text: "B" },
+            { id: "c", text: "A + B" },
+            { id: "d", text: "A . B" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "By Distributive Law: (A + B).(A + B') = A + (B . B') = A + 0 = A.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which single logic gate is produced when the two inputs of a NAND gate are tied together (receiving the same input A)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "NOT gate (output A')" },
+            { id: "b", text: "AND gate" },
+            { id: "c", text: "OR gate" },
+            { id: "d", text: "XOR gate" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "With both inputs set to A, NAND outputs (A . A)' = A', which implements a NOT gate (inverter).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): An XNOR gate produces output 1 whenever both inputs A and B are identical (either both 0 or both 1). Reason (R): The Boolean expression for A XNOR B is A.B + A'.B', which is the complement of A XOR B.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "For (0,0), A'.B' = 1; for (1,1), A.B = 1; for differing inputs, both terms are 0. Hence XNOR acts as an equality comparator.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Boolean algebra, the Absorption Law states that A + A.B = A and A.(A + B) = A.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Factoring A + A.B = A.(1 + B) = A.1 = A, and expanding A.(A + B) = A.A + A.B = A + A.B = A.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL Boolean identities that evaluate to 1 (TRUE) for every possible binary value of X in {0, 1}:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "X + X'" },
+            { id: "b", text: "X + 1" },
+            { id: "c", text: "(X . X')'" },
+            { id: "d", text: "X . 1" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "X + X' = 1 (Complement Law), X + 1 = 1 (Annulment Law), and (X . X')' = 0' = 1. Meanwhile X . 1 = X, which is 0 when X = 0.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -903,6 +1137,84 @@ PRINT A</code></pre>
           explanation:
             "Problem decomposition divides a complex task into smaller, testable sub-problems, making design, debugging, and maintenance far easier.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which flowchart symbol represents a conditional branch (such as checking whether marks >= 33) with one incoming arrow and two outgoing branches (True/False)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Diamond" },
+            { id: "b", text: "Parallelogram" },
+            { id: "c", text: "Rectangle" },
+            { id: "d", text: "Oval (Terminator)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "In standard flowchart notation, a Diamond denotes a Decision point (Yes/No or True/False branches), Rectangle = Process, Parallelogram = I/O, Oval = Start/Stop.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Dry-run the pseudocode below for input N = 456:\n  rev = 0\n  WHILE N > 0 DO\n      d = N MOD 10\n      rev = rev * 10 + d\n      N = N DIV 10\n  ENDWHILE\n  PRINT rev\nWhat is printed?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "654" },
+            { id: "b", text: "15" },
+            { id: "c", text: "456" },
+            { id: "d", text: "645" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Iteration 1: d=6, rev=6, N=45. Iteration 2: d=5, rev=65, N=4. Iteration 3: d=4, rev=654, N=0. Loop ends and prints 654 (digit reversal).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Performing a manual dry run (trace table) of an algorithm with boundary test cases like 0, negative numbers, and empty lists helps catch logic errors before coding. Reason (R): Tracing step-by-step variable states verifies whether the algorithm terminates and produces the expected output on edge cases.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "A trace table checks off-by-one loops, division-by-zero, and termination conditions on boundary inputs.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Pseudocode must follow strict Python indentation and exact compiler punctuation rules; otherwise it cannot be called valid pseudocode.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Pseudocode is a human-readable, language-independent informal notation designed to communicate algorithm logic clearly without strict compiler syntax.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL stages that belong to the standard Problem-Solving Cycle in computer science:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Analysing the problem and specifying inputs, processing, and outputs" },
+            { id: "b", text: "Designing an algorithm using flowcharts or pseudocode" },
+            { id: "c", text: "Coding, testing with normal/boundary inputs, and debugging" },
+            { id: "d", text: "Bypassing requirement analysis and deploying unverified machine code directly" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The standard NCERT problem-solving stages are: Problem Analysis -> Algorithm Design -> Coding -> Testing & Debugging -> Maintenance/Documentation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1114,6 +1426,84 @@ print("Area =", round(area, 2))</code></pre>
             "Lists are mutable (can be modified in place), whereas int, str, and tuple are immutable.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the output of the Python expression: 10 + 3 * 2 ** 2 - 15 // 4?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "19" },
+            { id: "b", text: "18.25" },
+            { id: "c", text: "49" },
+            { id: "d", text: "20" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Precedence order: ** first (2**2 = 4), then * and // left-to-right (3*4 = 12, 15//4 = 3), then + and - (10 + 12 - 3 = 19).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the value and data type returned by: bool('False') and int(7.9)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "True (bool) and 7 (int)" },
+            { id: "b", text: "False (bool) and 8 (int)" },
+            { id: "c", text: "False (bool) and 7 (int)" },
+            { id: "d", text: "True (bool) and 8 (int)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Any non-empty string (including 'False') is Truthy, so bool('False') is True. int(7.9) truncates toward zero, returning 7 (not rounding to 8).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In Python, the expression (5 < 10 and 10 > 20 or not False) evaluates to True. Reason (R): Logical operator precedence follows 'not' highest, then 'and', and finally 'or'.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "'not False' -> True; '5 < 10 and 10 > 20' -> True and False -> False; 'False or True' -> True.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Python, using 'is' checks whether two variables point to the exact same object in memory (identity), whereas '==' checks whether their values are equal.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Two distinct lists a = [1, 2] and b = [1, 2] satisfy a == b (True) while a is b is False.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL statements that are TRUE regarding Python tokens and variables:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Python keywords such as True, None, and class are case-sensitive and cannot be used as variable names." },
+            { id: "b", text: "Comments beginning with # are ignored by the Python interpreter during execution." },
+            { id: "c", text: "Python is dynamically typed, so a variable can be rebound from an int to a str at runtime." },
+            { id: "d", text: "In Python, 5 / 2 returns an integer 2." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are true Python 3 features. (d) is false because '/' always performs float division (5 / 2 == 2.5), whereas '//' performs floor division.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -1314,6 +1704,84 @@ for _ in range(n):
             "For i=0: 0 runs; i=1: 1 run; i=2: 2 runs; i=3: 3 runs. Total = 0 + 1 + 2 + 3 = 6 times.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What is the exact output of the following Python snippet?\nfor x in range(10, 2, -3):\n    print(x, end=' ')",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10 7 4" },
+            { id: "b", text: "10 7 4 1" },
+            { id: "c", text: "10 8 6 4" },
+            { id: "d", text: "No output" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "range(10, 2, -3) starts at 10 and decrements by 3 while > 2: values are 10, 7, 4 (next is 1 <= 2, so it stops).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Trace the output of the following Python loop:\nn = 1\nwhile n < 5:\n    if n == 3:\n        break\n    print(n, end='')\n    n += 1\nelse:\n    print('Done')",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "12" },
+            { id: "b", text: "12Done" },
+            { id: "c", text: "1234Done" },
+            { id: "d", text: "124" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "n=1 prints 1, n=2 prints 2. At n=3, break exits the loop immediately, skipping BOTH print(n) and the while-else block! Thus only '12' is printed.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In Python, omitting an update to the loop-control variable inside a 'while' loop can result in an infinite loop. Reason (R): Unlike a 'for' loop that automatically advances through an iterable, a 'while' loop re-evaluates its condition repeatedly until the condition becomes False or a break occurs.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "If the condition variable never changes inside a while loop, the condition stays True indefinitely.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The 'pass' statement in Python skips the remainder of the current loop iteration just like 'continue'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 'pass' is a null no-operation placeholder (execution proceeds directly to the very next line), whereas 'continue' jumps straight to the next iteration of the enclosing loop.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL Python loops that terminate cleanly WITHOUT becoming an infinite loop:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "for i in range(5, 5): print(i)" },
+            { id: "b", text: "i = 10; while i > 0: i -= 4" },
+            { id: "c", text: "while True: break" },
+            { id: "d", text: "i = 1; while i > 0: i += 1" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a) executes 0 times and finishes. (b) goes 10 -> 6 -> 2 -> -2 and exits. (c) breaks on the first iteration. (d) keeps i positive forever, creating an infinite loop.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1506,6 +1974,84 @@ def test():
           negativeMarks: 0.5,
           explanation:
             "L and nums refer to the same list object in memory. Calling L.append(99) mutates that shared list in place.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is printed by the following Python program?\ndef calc(a, b=5, c=2):\n    return a * b + c\nprint(calc(3, c=4))",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "19" },
+            { id: "b", text: "17" },
+            { id: "c", text: "14" },
+            { id: "d", text: "TypeError" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Positional argument a = 3, default b = 5 is retained, and keyword argument c = 4 overrides default c = 2. Result = 3 * 5 + 4 = 19.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What will be the output when the 'global' keyword is used below?\nval = 10\ndef update():\n    global val\n    val = val + 5\nupdate()\nprint(val)",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "15" },
+            { id: "b", text: "10" },
+            { id: "c", text: "UnboundLocalError" },
+            { id: "d", text: "None" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Declaring 'global val' allows update() to rebind the module-level variable val from 10 to 15 (without 'global', val = val + 5 would raise UnboundLocalError).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In Python, writing 'def greet(msg='Hi', name):' raises a SyntaxError at function definition time. Reason (R): All parameters with default values must appear AFTER all non-default parameters in a Python function header.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Python rejects any non-default parameter following a default parameter in the signature.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Python's random module, random.randint(1, 5) can return any integer from {1, 2, 3, 4} only and never returns 5.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. random.randint(a, b) includes BOTH endpoints [a, b], so randint(1, 5) can return 1, 2, 3, 4, or 5 (unlike randrange(1, 5), which excludes 5).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid calls to the function def area(length, width=10): return length * width:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "area(5)" },
+            { id: "b", text: "area(5, 8)" },
+            { id: "c", text: "area(width=4, length=6)" },
+            { id: "d", text: "area(length=5, 8)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are valid positional/default/keyword calls. (d) is invalid SyntaxError because positional arguments cannot follow keyword arguments in a function call.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -1712,6 +2258,84 @@ vowels = sum(1 for ch in clean if ch in "aeiou")  # 2</code></pre>
             "str.find() returns -1 when the substring is absent, while str.index() raises a ValueError exception.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the output of the Python list operation below?\nnums = [10, 20, 30, 40, 50]\nnums[1:4] = [99]\nprint(nums)",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "[10, 99, 50]" },
+            { id: "b", text: "[10, 99, 30, 40, 50]" },
+            { id: "c", text: "[10, [99], 50]" },
+            { id: "d", text: "IndexError" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Slice assignment nums[1:4] = [99] replaces the 3-element slice [20, 30, 40] with the single element 99, yielding [10, 99, 50].",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "What does the Python expression 'cbse-2026'.split('-') produce?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "['cbse', '2026']" },
+            { id: "b", text: "('cbse', '2026')" },
+            { id: "c", text: "['cbse', '-', '2026']" },
+            { id: "d", text: "'cbse 2026'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "str.split(sep) returns a LIST of substrings split at sep, discarding the separator '-', giving ['cbse', '2026'].",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Executing s[0] = 'J' on s = 'Python' raises a TypeError in Python. Reason (R): Python strings are immutable sequences whose characters cannot be modified in place after creation.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Strings do not support item assignment; creating a modified string requires building a new string (e.g., 'J' + s[1:]).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The list method L.sort() returns a brand-new sorted list while keeping the original list L unsorted.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. L.sort() sorts list L IN PLACE and returns None; it is the built-in sorted(L) function that returns a new sorted list leaving L untouched.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Given s = 'Computer', select ALL expressions that evaluate to the exact string 'retupmoC' (reversed) or 'ompu':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "s[::-1]" },
+            { id: "b", text: "s[1:5]" },
+            { id: "c", text: "s[-7:-3]" },
+            { id: "d", text: "s[5:1]" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "s[::-1] produces 'retupmoC'. Indices 1..4 are 'ompu' (s[1:5]), and negative indices -7..-4 are also 'ompu' (s[-7:-3]). s[5:1] with default positive step +1 returns '' (empty string).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1895,6 +2519,84 @@ print(top_student, marks[top_student])  # Kabir 95</code></pre>
           explanation:
             "The built-in sorted() function accepts any iterable (including a tuple) and always returns a new sorted list: [10, 20, 30].",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the output of tuple unpacking in the following Python code?\na, *b, c = (10, 20, 30, 40, 50)\nprint(b)",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "[20, 30, 40]" },
+            { id: "b", text: "(20, 30, 40)" },
+            { id: "c", text: "20" },
+            { id: "d", text: "ValueError" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Extended iterable unpacking (*b) collects all middle elements into a Python LIST: a = 10, b = [20, 30, 40], c = 50.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Trace the output of the dictionary code:\nd = {'x': 10, 'y': 20}\nval = d.pop('z', -1)\nprint(val, len(d))",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-1 2" },
+            { id: "b", text: "None 2" },
+            { id: "c", text: "KeyError" },
+            { id: "d", text: "-1 1" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "d.pop('z', -1) safely returns the fallback -1 because 'z' is not in d, leaving d unchanged with 2 keys.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Even though a tuple t = (1, [2, 3]) is immutable, executing t[1].append(4) succeeds without raising an error. Reason (R): Tuple immutability prevents replacing the object references stored inside the tuple, but a mutable object (like a list) referenced inside the tuple can still be mutated in place.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "t[1] still points to the same list object, whose internal contents changed from [2, 3] to [2, 3, 4].",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In Python 3.7 and later, dictionaries preserve the insertion order of keys.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Starting from Python 3.7, preserving key insertion order is an official language guarantee.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Given d = {'Aman': 85, 'Bina': 92}, select ALL valid statements that are TRUE:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Aman' in d evaluates to True because membership checks keys." },
+            { id: "b", text: "85 in d evaluates to False because 85 is a value, not a key." },
+            { id: "c", text: "d.setdefault('Chetan', 78) inserts 'Chetan': 78 and returns 78." },
+            { id: "d", text: "d.keys() returns a sorted list of values [85, 92]." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are true dictionary behaviours. (d) is false because d.keys() returns a dict_keys view of the keys ('Aman', 'Bina'), not values.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
     },
@@ -2087,6 +2789,84 @@ print(top_student, marks[top_student])  # Kabir 95</code></pre>
           negativeMarks: 0.25,
           explanation:
             "Phishing uses fraudulent lookalike messages and spoofed websites to trick victims into divulging sensitive credentials.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which type of malicious software disguises itself as legitimate useful software (such as a free game or PDF viewer) to trick a user into installing it, opening a hidden backdoor without self-replicating across files?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Trojan Horse" },
+            { id: "b", text: "Worm" },
+            { id: "c", text: "Ransomware" },
+            { id: "d", text: "Adware" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "A Trojan masks itself as harmless software to gain entry without self-replicating (unlike viruses and worms). Ransomware encrypts user data for extortion.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Under Intellectual Property Rights (IPR), which legal protection covers new, non-obvious, industrially useful inventions (such as a novel medical device), and which protects original literary/software code expression?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Patent for inventions; Copyright for software code and literary works" },
+            { id: "b", text: "Copyright for inventions; Trademark for software code" },
+            { id: "c", text: "Trademark for inventions; Patent for literary works" },
+            { id: "d", text: "Trade secret for both patents and public books" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Patents protect technical inventions (typically 20 years); Copyright protects original expression (source code, books, music); Trademarks protect brand names, logos, and slogans.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Sending unsolicited abusive messages, morphing photos, or repeatedly harassing a minor on social media is a punishable cybercrime under India's IT Act. Reason (R): Cyberbullying and publishing sexually explicit or privacy-violating content carry strict legal penalties under Sections 66E and 67 of the IT Act, 2000.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Section 66E penalises violation of privacy (capturing/publishing private images without consent) and Section 67 penalises publishing obscene electronic material.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Using HTTPS (Hypertext Transfer Protocol Secure) encrypts communication between your browser and a website using TLS/SSL, preventing passive eavesdroppers on public Wi-Fi from reading passwords in plain text.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. HTTPS encrypts data in transit and verifies server identity via digital certificates.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL responsible practices for managing Electronic Waste (E-waste) and ensuring Digital Accessibility:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Donating or refurbishing working older computers for schools (Reuse)" },
+            { id: "b", text: "Handing obsolete hardware to certified e-waste recyclers instead of burning or dumping in landfills (Recycle)" },
+            { id: "c", text: "Providing alt-text, keyboard navigation, and screen-reader support for visually impaired learners" },
+            { id: "d", text: "Incinerating old circuit boards in open pits to recover copper quickly" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) follow sustainable e-waste 3Rs and inclusive accessibility guidelines. Open burning of circuit boards releases toxic dioxins, lead, and mercury fumes.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
@@ -2345,6 +3125,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
             "Emotional development trains athletes to regulate fear, anger, stress, and euphoria during competition.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which landmark 2020 initiative by the Government of India focuses on transforming school education by making Physical Education, sports, and experiential learning integral parts of the holistic curriculum?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "National Education Policy (NEP) 2020" },
+            { id: "b", text: "Rajkumari Amrit Kaur Coaching Scheme" },
+            { id: "c", text: "All India Council of Sports (1954)" },
+            { id: "d", text: "Operation Blackboard" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "NEP 2020 removes rigid separation between curricular and co-curricular activities, placing sports-integrated learning alongside academics.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which modern technological innovation uses embedded GPS/accelerometer pods and optical cameras to measure a footballer's sprint velocity, total distance covered, and heart-rate zones in real time?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wearable performance tracking sensors & GPS vests" },
+            { id: "b", text: "Hawk-Eye line-call system only" },
+            { id: "c", text: "Photo-finish slit camera" },
+            { id: "d", text: "Polyester compression socks" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Wearable GPS/IMU vests capture workload, sprint speed, acceleration, and physiological stress metrics during matches and training.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Careers in Physical Education today extend far beyond school teaching into sports journalism, biomechanics, sports psychology, and sports management. Reason (R): Rapid growth of professional leagues, sports broadcasting, and fitness entrepreneurship has created specialised allied career pathways.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Modern sports ecosystems require trained media commentators, physiotherapists, data analysts, facility managers, and conditioning specialists.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Video Assistant Referee (VAR) in football and Decision Review System (DRS) in cricket both aim to minimise human officiating errors using multi-angle slow-motion replays and ball-tracking technology.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Both VAR and DRS combine high-speed cameras and tracking algorithms (such as Hawk-Eye and UltraEdge) to ensure fairer officiating.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL key objectives of Physical Education recognised in CBSE Class 11 curriculum:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Physical and organic development (cardiovascular endurance, muscular strength)" },
+            { id: "b", text: "Neuro-muscular coordination (faster, smoother reaction and motor control)" },
+            { id: "c", text: "Social and mental/cognitive development (teamwork, tactical awareness, sportsmanship)" },
+            { id: "d", text: "Encouraging complete avoidance of competitive rules and discipline" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Physical Education fosters physical, mental, social, emotional, and neuro-muscular development along with respect for rules and fair play.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -2518,6 +3376,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
           explanation:
             "Although founded in Paris in 1894, the IOC headquarters is permanently located in Lausanne, Switzerland.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In which year and city were the FIRST Modern Olympic Games held, revived largely through the efforts of Baron Pierre de Coubertin?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1896 in Athens, Greece" },
+            { id: "b", text: "1900 in Paris, France" },
+            { id: "c", text: "1894 in Lausanne, Switzerland" },
+            { id: "d", text: "776 BCE in Olympia" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "The IOC was formed in 1894 in Paris, and the first Modern Summer Olympic Games opened in Athens in April 1896.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Olympic Educational Value emphasizes doing your personal best on the field and in daily life, rather than winning at all costs?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pursuit of Excellence" },
+            { id: "b", text: "Joy of Effort" },
+            { id: "c", text: "Fair Play" },
+            { id: "d", text: "Respect for Others" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "The five Olympic Educational Values are Joy of Effort, Fair Play, Respect for Others, Pursuit of Excellence, and Balance between Body, Will and Mind. Pursuit of Excellence encourages giving one's best.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The Olympic Flame is lit at Olympia (Greece) using a parabolic mirror concentrating sunlight and carried by relay to the host stadium. Reason (R): The flame symbolizes purity, continuity between ancient and modern Games, and the light of spirit and friendship.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "The Olympic torch relay connects the ancient Greek sanctuary of Olympia with the modern host city.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: In the Ancient Olympic Games (776 BCE), athletes from all Greek city-states paused wars under a sacred truce (Ekecheiria) to compete.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The Olympic Truce (Ekecheiria) guaranteed safe passage for athletes, spectators, and pilgrims traveling to and from Olympia.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding the Olympic Symbol (five interlocking rings) and Indian Olympic participation:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The five rings (blue, yellow, black, green, red) on a white background represent the union of the five inhabited continents." },
+            { id: "b", text: "Every national flag in the world at the time of design (1913) contained at least one of these six colours." },
+            { id: "c", text: "Norman Pritchard won two silver medals for India in athletics at the 1900 Paris Olympics, and India won its first hockey gold in 1928." },
+            { id: "d", text: "The Indian Olympic Association (IOA) conducts only Winter Olympic selection and is unrelated to Summer Olympics." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are accurate historical facts. (d) is false because the IOA is India's National Olympic Committee governing participation in Summer Olympics, Winter Olympics, Asian Games, and Commonwealth Games.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2713,6 +3649,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
             "Bhramari Pranayama (from 'Bhramara', black bee) uses a resonant humming sound on exhalation to calm the nervous system.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In Patanjali's Ashtanga Yoga, which sequence correctly lists the final three internal limbs (Antaranga Yoga) leading to Samadhi?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dharana -> Dhyana -> Samadhi" },
+            { id: "b", text: "Pratyahara -> Dharana -> Dhyana" },
+            { id: "c", text: "Pranayama -> Dhyana -> Samadhi" },
+            { id: "d", text: "Niyama -> Asana -> Dharana" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "The 8 limbs are: Yama, Niyama, Asana, Pranayama, Pratyahara, Dharana (concentration), Dhyana (meditation), and Samadhi (blissful absorption).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which Shatkarma yogic cleansing technique involves swallowing or drinking lukewarm saline water and inducing controlled vomiting (Vamana Dhauti) to cleanse the upper digestive tract?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dhauti" },
+            { id: "b", text: "Neti" },
+            { id: "c", text: "Basti" },
+            { id: "d", text: "Kapalabhati" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Dhauti cleanses the stomach and oesophagus; Neti cleanses nasal passages; Basti cleanses the colon; Kapalabhati cleanses frontal sinuses.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Sheetali and Sheetkari Pranayama are especially beneficial during hot summer weather and for individuals experiencing mild hypertension. Reason (R): Drawing air in through a rolled tongue or clenched teeth cools the inhaled air and stimulates the parasympathetic nervous system.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Cooling pranayamas (Sheetali and Sheetkari) lower body heat and induce calmness, making them helpful in summer (though avoided in severe cold or asthma).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Yogic 'Nidra' (Yoga Nidra) is a guided systematic relaxation practice performed in Shavasana that places the practitioner in a state between wakefulness and sleep to release deep muscular and mental tension.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Yoga Nidra ('psychic sleep') uses body-part awareness, breath counting, and visualization to calm stress and improve sleep quality.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL principles that belong to the five Niyamas (personal disciplines) in Ashtanga Yoga:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Saucha (cleanliness and purity)" },
+            { id: "b", text: "Santosha (contentment)" },
+            { id: "c", text: "Tapas (self-discipline) and Svadhyaya (self-study)" },
+            { id: "d", text: "Ahimsa (non-violence)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The 5 Niyamas are Saucha, Santosha, Tapas, Svadhyaya, and Ishvara Pranidhana. Ahimsa is the first Yama (social restraint), not a Niyama.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2877,6 +3891,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
           explanation:
             "The iconic Special Olympics oath is: 'Let me win. But if I cannot win, let me be brave in the attempt.'",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which specialist works specifically with CWSN who experience stammering, delayed language acquisition, or articulation disorders to improve communication?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Speech Therapist" },
+            { id: "b", text: "Physiotherapist" },
+            { id: "c", text: "Special Educator" },
+            { id: "d", text: "School Counsellor" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Speech-language therapists diagnose and treat speech, fluency, voice, and swallowing disorders.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Who is widely regarded as the father of the Paralympic Movement after organizing the Stoke Mandeville Games in 1948 for spinal-cord injured World War II veterans?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sir Ludwig Guttmann" },
+            { id: "b", text: "Baron Pierre de Coubertin" },
+            { id: "c", text: "Eugène Rubens-Alcais" },
+            { id: "d", text: "Eunice Kennedy Shriver" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Dr. Sir Ludwig Guttmann pioneered wheelchair sports rehabilitation at Stoke Mandeville Hospital, leading to the 1960 Rome Paralympics.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Adapted Physical Education modifies equipment, field dimensions, and rules (such as using bell-fitted balls for visually impaired players) to integrate CWSN safely. Reason (R): Inclusive participation improves self-esteem, cardiovascular health, and social integration for children with disabilities.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Adapted Physical Education tailors sports to individual capabilities so every learner gains physical, emotional, and social benefits.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: In India, the Rights of Persons with Disabilities (RPwD) Act, 2016 expanded the list of recognised benchmark disabilities from 7 to 21 categories and promotes inclusive education.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The RPwD Act 2016 replaced the 1995 Act, increasing recognised disabilities from 7 to 21 and mandating barrier-free access and sports participation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements distinguishing Disability and Disorder:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Disability is a physical, sensory, or cognitive impairment that restricts routine daily activities or participation." },
+            { id: "b", text: "Disorder refers to a functional disruption or illness (e.g., ADHD, ASD, OCD) affecting normal mental or physiological processes." },
+            { id: "c", text: "A Special Educator designs Individualised Education Plans (IEPs) tailored to a child's learning pace." },
+            { id: "d", text: "Disabilities and disorders can only be congenital and never result from accidents or illness later in life." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are accurate CBSE concepts. (d) is false because physical or cognitive disabilities can also be acquired through accidents, trauma, or disease.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -3056,6 +4148,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
           negativeMarks: 0.25,
           explanation:
             "Mallakhamb ('Malla' = gymnast/wrestler, 'Khamb' = pole) integrates gymnastic holds and yogic postures on a wooden pole or rope.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which dimension of wellness focuses on building supportive relationships, empathy, effective communication, and constructive community engagement?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Social Wellness" },
+            { id: "b", text: "Occupational Wellness" },
+            { id: "c", text: "Environmental Wellness" },
+            { id: "d", text: "Intellectual Wellness" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Social wellness encompasses healthy interpersonal relationships, teamwork, and mutual respect.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How does Muscular Endurance differ from Muscular Strength in health-related fitness?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Strength is maximal force in a single effort; Endurance is sustaining repeated contractions against sub-maximal load over time" },
+            { id: "b", text: "Strength only applies to legs; Endurance only applies to arms" },
+            { id: "c", text: "Endurance measures joint range of motion; Strength measures body fat" },
+            { id: "d", text: "There is no physiological difference between them" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Muscular strength (e.g., 1-rep max deadlift) is peak force output, whereas muscular endurance (e.g., 2 minutes of continuous push-ups or planks) resists fatigue over repeated efforts.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Regular aerobic exercise lowers resting heart rate and increases stroke volume over several months. Reason (R): Aerobic conditioning strengthens the left ventricular myocardium, enabling the heart to pump more blood per beat.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "A stronger heart ejects a greater stroke volume at rest, so fewer beats per minute are needed to maintain resting cardiac output.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In CPR (Cardiopulmonary Resuscitation) first aid for a collapsed unconscious victim without breathing, chest compressions are delivered at the centre of the chest at roughly 100–120 compressions per minute.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Modern CPR guidelines recommend compressions of 5–6 cm depth at 100–120/min (30 compressions : 2 rescue breaths) to sustain cerebral and coronary perfusion.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL traditional Indian games/sports included in NCERT/CBSE Class 11 fitness and heritage education:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kabaddi and Kho-Kho (agility, reaction time, anaerobic bursts)" },
+            { id: "b", text: "Kalaripayattu and Gatka (martial agility, balance, discipline)" },
+            { id: "c", text: "Surya Namaskar and Mallakhamb (full-body strength and flexibility)" },
+            { id: "d", text: "Ice Hockey (invented in ancient Kerala)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Kabaddi, Kho-Kho, Kalaripayattu, Gatka, Mallakhamb, and Surya Namaskar are authentic traditional Indian physical culture practices; Ice Hockey originated in 19th-century Canada.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
@@ -3240,6 +4410,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
             "The stopwatch/50m track is the Test, '6.5 seconds' is the Measurement, and interpreting it against norms as 'Excellent' is Evaluation.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Calculate the BMI of an adult weighing 90 kg with a height of 1.50 m, and identify the WHO category:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "40.0 kg/m^2 — Obese Class III" },
+            { id: "b", text: "30.0 kg/m^2 — Obese Class I" },
+            { id: "c", text: "24.5 kg/m^2 — Normal Weight" },
+            { id: "d", text: "27.5 kg/m^2 — Overweight" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "BMI = weight (kg) / height^2 (m^2) = 90 / (1.50)^2 = 90 / 2.25 = 40.0 kg/m^2, which falls in WHO Obese Class III (>= 40.0).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which field test in CBSE/Khelo India battery evaluates abdominal core muscular endurance by counting repetitions performed in 30 seconds?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Partial Curl-Up Test" },
+            { id: "b", text: "Sit and Reach Test" },
+            { id: "c", text: "Standing Broad Jump" },
+            { id: "d", text: "Flamingo Balance Test" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Partial Curl-Up measures abdominal endurance; Sit and Reach measures lower-back/hamstring flexibility; Standing Broad Jump measures explosive leg power; Flamingo measures static balance.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Relying solely on BMI can misclassify a heavily muscled weightlifter or sprinter as 'overweight' or 'obese'. Reason (R): BMI uses total body mass without distinguishing between lean muscle mass and excess adipose (fat) tissue.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Muscle is denser than fat, so high-muscle athletes often show BMI > 25 despite low body fat percentage; skinfold calipers or WHR give better composition insight.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Sheldon's somatotype rating (Endomorphy–Mesomorphy–Ectomorphy on a 1–7 scale), a score of 1–7–1 represents an extreme Mesomorph suited to power and sprinting events.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The second digit represents Mesomorphy (muscularity), so 1–7–1 denotes peak mesomorphic build.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL correct pairings of Khelo India Fitness Assessment tests and the fitness attributes they measure:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Plate Tapping Test -> Speed and coordination of upper limb movement" },
+            { id: "b", text: "50 m Standing Start -> Acceleration and sprinting speed" },
+            { id: "c", text: "600 m Run/Walk -> Cardiovascular (aerobic) endurance" },
+            { id: "d", text: "Push-Ups (Boys) / Modified Push-Ups (Girls) -> Ankle plantar flexibility" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) match the Khelo India test battery. Push-ups / modified push-ups measure upper-body muscular strength and endurance, not ankle flexibility.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -3418,6 +4666,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
             "The patella (kneecap) is the largest sesamoid bone in the human body, protecting the knee joint and increasing quadriceps leverage.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which type of freely movable synovial joint permits uniaxial movement (flexion and extension only), such as the elbow (humeroulnar) and knee joints?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Hinge joint" },
+            { id: "b", text: "Pivot joint" },
+            { id: "c", text: "Saddle joint" },
+            { id: "d", text: "Condyloid (Ellipsoid) joint" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Hinge joints (elbow, knee, interphalangeal joints) allow bending and straightening along a single axis like a door hinge.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What happens to the diaphragm and rib cage during active forceful INSPIRATION in a 400m sprint?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Diaphragm contracts and flattens downward while ribs lift upward and outward, expanding thoracic volume" },
+            { id: "b", text: "Diaphragm relaxes into a high dome and ribs drop inward, compressing lungs" },
+            { id: "c", text: "Intrapulmonary pressure rises above atmospheric pressure to draw air in" },
+            { id: "d", text: "Internal intercostals pull the sternum downward to force air into alveoli" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Contraction of the diaphragm and external intercostals enlarges the thoracic cavity, dropping intrapulmonary pressure below atmospheric pressure so air rushes in.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The left ventricle of the human heart has a much thicker muscular wall (myocardium) than the right ventricle. Reason (R): The left ventricle must pump oxygenated blood at high pressure through the aorta to the entire systemic circulation, whereas the right ventricle pumps blood only a short distance to the lungs.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Systemic vascular resistance is roughly 5–6 times higher than pulmonary vascular resistance, requiring a ~3x thicker left ventricular wall.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: In anatomical classification, the sternum, ribs, and cranial bones (such as frontal and parietal bones) are examples of Flat bones that protect vital organs and provide broad surfaces for muscle attachment.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Flat bones protect the brain, heart, and lungs and are key sites of red bone marrow haematopoiesis in adults.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding skeletal muscles and bone types:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Voluntary skeletal muscles are striated and multinucleated, whereas cardiac muscle is striated yet involuntary." },
+            { id: "b", text: "The carpals (wrist) and tarsals (ankle) are classified as Short bones." },
+            { id: "c", text: "Vertebrae and facial bones are classified as Irregular bones." },
+            { id: "d", text: "Smooth (visceral) muscle in blood vessel walls is under conscious voluntary control." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are accurate anatomical classifications. (d) is false because smooth muscle is non-striated and strictly involuntary.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -3591,6 +4917,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
             "Decreasing the angle between two bones at a joint (such as bending the elbow) is Flexion.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In a cricket fast bowler executing a bowling delivery or a discus thrower rotating the hip, moving the right arm across the body toward the midline in the Frontal plane is called:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Adduction" },
+            { id: "b", text: "Abduction" },
+            { id: "c", text: "Pronation" },
+            { id: "d", text: "Dorsiflexion" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Adduction ('adding' back to midline) moves a limb toward the body's central axis in the frontal plane, whereas abduction moves it away.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "During a standing calf-raise (rising up onto the balls of the feet), which anatomical movement occurs at the ankle joint and which lever class operates?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Plantarflexion; Class II lever" },
+            { id: "b", text: "Dorsiflexion; Class I lever" },
+            { id: "c", text: "Circumduction; Class III lever" },
+            { id: "d", text: "Eversion; Class I lever" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Pointing the toes downward / raising the heel is plantarflexion. The fulcrum is at the ball of the foot, load (body weight) acts in the middle, and effort (gastrocnemius via Achilles tendon) pulls at the heel—a Class II lever!",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): A wrestler drops into a low, wide crouch with knees bent before defending a takedown. Reason (R): Lowering the Centre of Gravity (CG) and widening the Base of Support (BOS) significantly increases static and dynamic equilibrium.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Stability increases directly with wider base of support, lower centre of gravity, greater mass, and keeping the line of gravity inside the base.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Pronation of the forearm rotates the palm to face upward/forward (anatomical position), whereas Supination turns the palm downward/backward.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It is the reverse: Supination turns the palm upward (like holding a bowl of soup), while Pronation rotates the radius over the ulna to face the palm downward.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements pairing anatomical planes with their perpendicular axes and sporting motions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sagittal plane divides left and right halves and rotates around the Frontal (mediolateral) axis (e.g., walking, bicep curl)." },
+            { id: "b", text: "Frontal (coronal) plane divides anterior and posterior halves and rotates around the Sagittal (anteroposterior) axis (e.g., cartwheel, jumping jacks)." },
+            { id: "c", text: "Transverse (horizontal) plane divides superior and inferior halves and rotates around the Vertical (longitudinal) axis (e.g., golf swing, discus spin)." },
+            { id: "d", text: "Kinesiology focuses solely on psychological motivation and ignores joint mechanics." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are the exact plane-axis pairs in kinesiology. (d) is false because kinesiology is the scientific study of human body movement (anatomy + mechanics + physiology).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -3754,6 +5158,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
           explanation:
             "Task Cohesion reflects how unified a team is in pursuing shared performance objectives.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which developmental stage (roughly ages 12 to 18) is marked by rapid pubertal growth spurts, identity formation, heightened peer influence, and emotional sensitivity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Adolescence" },
+            { id: "b", text: "Early Childhood" },
+            { id: "c", text: "Infancy" },
+            { id: "d", text: "Later Adulthood" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Adolescence (12–18 years, bridging childhood to adulthood) is the classic phase of rapid physical, hormonal, and identity transitions addressed in CBSE Ch. 9.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In motor learning, which of Thorndike's Laws states that a basketball player is far more likely to repeat a free-throw technique when it produces a satisfying swish and positive coaching feedback?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Law of Effect" },
+            { id: "b", text: "Law of Readiness" },
+            { id: "c", text: "Law of Exercise" },
+            { id: "d", text: "Law of Primacy" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Law of Effect: behaviours followed by satisfying consequences are strengthened, while those followed by discomfort/failure weaken.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Positive self-talk, deep diaphragmatic breathing, and mental imagery help athletes perform reliably under final-minute championship pressure. Reason (R): These psychological techniques regulate sympathetic over-arousal and direct attention onto task-relevant cues instead of fear of failure.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Arousal control and attentional focus prevent 'choking' under stress by keeping focus on execution.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Social Cohesion (interpersonal friendship and liking among teammates) and Task Cohesion are identical terms with no distinction in sports psychology.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Social cohesion reflects personal friendships off the field, whereas Task cohesion reflects shared commitment to achieving team performance goals (a team can have high task cohesion even without close off-field friendships).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements distinguishing Intrinsic Motivation from Extrinsic Motivation in sports:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Intrinsic motivation stems from internal enjoyment, curiosity, and personal mastery of a sport." },
+            { id: "b", text: "Extrinsic motivation relies on external rewards such as trophies, cash prizes, medals, or public praise." },
+            { id: "c", text: "Intrinsic motivation generally sustains long-term athlete adherence even when external rewards are absent." },
+            { id: "d", text: "A sprinter training purely to win a sponsor's cash bonus is showing pure intrinsic motivation." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) accurately contrast intrinsic and extrinsic motivation. Training solely for a cash bonus is extrinsic motivation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -3932,6 +5414,84 @@ export const CLASS11_PHYSICAL_EDUCATION: SeedSubjectSpec = {
           explanation:
             "Technique is the scientifically efficient standard method of executing a skill, whereas Style is the unique individual manner in which an athlete performs it.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which sports training principle dictates that a marathon runner must progressively increase weekly mileage or pace over training cycles to keep stimulating physiological adaptations?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Principle of Overload and Progression" },
+            { id: "b", text: "Principle of Reversibility" },
+            { id: "c", text: "Principle of Individual Differences" },
+            { id: "d", text: "Principle of Warm-Up Only" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "To improve fitness, training stress must exceed habitual demand (Overload) and increase gradually (Progression) without causing overtraining injury.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do archers, shooters, and gymnasts sometimes illegally abuse Beta-blockers, and why are they banned by WADA in those precision sports?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They slow heart rate and reduce hand tremors, providing an unfair steadiness advantage" },
+            { id: "b", text: "They rapidly build bulky skeletal muscle hypertrophy" },
+            { id: "c", text: "They raise VO2 max by doubling red blood cell production" },
+            { id: "d", text: "They mask urine tests as diuretics only" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Beta-blockers suppress adrenaline effects, lowering heart rate and calming fine motor tremors—unfairly aiding precision sports like archery and shooting.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Performing a general and sport-specific warm-up before intense competition reduces muscle strain injuries and improves reaction speed. Reason (R): Raising muscle temperature increases tissue elasticity, boosts synovial fluid lubrication, and accelerates nerve impulse conduction.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0.25,
+          explanation:
+            "Warm-up elevates muscle temperature, lowers viscosity, increases blood flow and O2 dissociation, and primes neuromuscular pathways.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Diuretics are prohibited by WADA because athletes misuse them for rapid artificial weight loss in weight-class sports (such as boxing/wrestling) and to dilute urine to mask other banned drugs.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Diuretics act as masking agents and induce severe dehydration, electrolyte imbalance, and kidney damage.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements distinguishing 'Tactics' and 'Strategy' and safe training principles:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Strategy is the overarching pre-match/pre-tournament game plan formulated before competition." },
+            { id: "b", text: "Tactics are real-time on-field decisions and adjustments made during play in response to an opponent." },
+            { id: "c", text: "Anabolic androgenic steroids increase muscle mass but risk liver toxicity, hypertension, hormonal imbalance, and aggressive mood swings." },
+            { id: "d", text: "Principle of Specificity states that heavy bicep curls alone maximally improve 10,000m running VO2 max." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) are core CBSE training & anti-doping concepts. (d) violates Specificity: training adaptations are specific to the muscles, energy systems, and movement patterns trained.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

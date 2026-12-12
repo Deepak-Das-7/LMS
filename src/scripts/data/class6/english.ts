@@ -230,6 +230,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "The tale highlights diligent labour, Sage Mahipati's wise guidance, and Madhumati's supportive partnership.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Who authored 'A Bottle of Dew', and how did Rama Natha's wife Madhumati help turn the banana plantation into gold coins?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sudha Murty; Madhumati gathered and sold the abundant banana harvest in the market" },
+            { id: "b", text: "Jean de La Fontaine; Madhumati mixed dew with copper pots" },
+            { id: "c", text: "Jill Wolf; Madhumati dug for gold in the forest" },
+            { id: "d", text: "Daphne Lister; Madhumati borrowed coins from the sage" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Sudha Murty wrote 'A Bottle of Dew'. While Rama Natha tended the banana rows for dew, practical Madhumati harvested and sold the bananas steadily for six years.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the correct words to complete the sentence: 'Their six years of diligent farming ______ great ______.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "one; poverty" },
+            { id: "b", text: "won; prosperity" },
+            { id: "c", text: "won; poverty" },
+            { id: "d", text: "one; prosperity" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Won' (past tense of win) is the homophone of 'one', and 'prosperity' (wealth and well-being) is the antonym of 'poverty'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Sage Mahipati drop the collected dew onto a copper vessel that failed to turn into gold?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because the dew had expired after five years" },
+            { id: "b", text: "To shock Rama Natha out of believing in magic shortcuts before revealing that honest farming created the gold" },
+            { id: "c", text: "Because Madhumati used the wrong type of copper" },
+            { id: "d", text: "Because the sage forgot the magic chant" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The sage knew no potion turns copper into gold; showing the empty copper vessel helped Rama Natha realise his own hard work had produced the chests of gold coins.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the story's vocabulary, 'diligent' is the antonym of hardworking, and 'potion' means a stretch of land.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 'Diligent' means hardworking (antonym: lazy), whereas 'tract' means a stretch of land and 'potion' means a magical liquid.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true homophone pairs practised in 'A Bottle of Dew':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "dew / due" },
+            { id: "b", text: "won / one" },
+            { id: "c", text: "son / sun" },
+            { id: "d", text: "potion / poison" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "dew/due, won/one, and son/sun sound identical with different spellings and meanings; potion and poison sound different.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -383,6 +461,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "The fable warns against vanity, blind trust in flatterers, and acting rashly out of pride.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who originally wrote the classic fable retold in 'The Raven and the Fox', and what rhyme scheme do its stanzas follow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Jean de La Fontaine; AABB (e.g., beak/speak, bird/word)" },
+            { id: "b", text: "Sudha Murty; ABCB" },
+            { id: "c", text: "Georgia Heard; unrhymed free verse" },
+            { id: "d", text: "Jill Wolf; AAAA" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The poem retells Jean de La Fontaine's classic verse fable in AABB rhyming pairs (beak/speak, bird/word, sing/King).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which poetic device is shown in 'Sir Raven sat...' and 'foolish pride', and what is the antonym of 'pride'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Alliteration; humility" },
+            { id: "b", text: "Simile; arrogance" },
+            { id: "c", text: "Metaphor; vanity" },
+            { id: "d", text: "Rhyme; jealousy" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Repeating initial consonant sounds ('Sir... sat') is alliteration, and the opposite of pride is humility.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is Reynard the Fox praising the Raven as 'King' of the woods and asking him to sing an example of IRONY?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because ravens croak harshly rather than sing melodically, and the Fox mocks him right after stealing his food" },
+            { id: "b", text: "Because the Raven really won a royal singing trophy" },
+            { id: "c", text: "Because the Fox forgot how birds sound" },
+            { id: "d", text: "Because irony means repeating vowel sounds" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Irony contrasts what is said ('King' with a sweet voice) against reality (a croaking bird tricked into dropping his food).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Unlike sincere appreciation from a true friend, flattery exaggerates your qualities in order to trick or gain something from you.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Sincere praise encourages honest effort, while manipulative flattery feeds vanity for selfish gain.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about 'The Raven and the Fox':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Reynard the Fox is sly, cunning, and smooth-talking" },
+            { id: "b", text: "The Raven acts vain and gullible when puffed up by praise" },
+            { id: "c", text: "'despise' is an antonym of 'admire'" },
+            { id: "d", text: "The poem ends by advising readers to seek out sweet flatterers" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; the poem warns readers to ignore sweet words that make you glow with foolish pride.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -532,6 +688,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "Their calm teamwork and quick wit caught the thief red-handed.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How did the husband and wife cleverly escalate their cries of 'Rama' to summon the watchman?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They pretended to debate naming their future baby 'Rama'—softly if in the house, medium in the yard, and loudly if in the street" },
+            { id: "b", text: "They rang a temple bell 100 times" },
+            { id: "c", text: "They asked the thief to go fetch the kotwal" },
+            { id: "d", text: "They wrote a letter and posted it the next morning" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "By turning their calls into a playful family argument over where 'baby Rama' might be playing, they raised their voices step by step until Kotwal Rama heard them.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why are exclamation marks used in 'Rama! Rama, come quickly!' while a question mark is used in 'What shall we name our son?'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Exclamation marks express urgency, loudness, and strong emotion; the question mark marks a direct inquiry" },
+            { id: "b", text: "Exclamation marks indicate silent thoughts inside a bubble" },
+            { id: "c", text: "Question marks make a sentence louder than exclamation marks" },
+            { id: "d", text: "Both punctuation marks have the exact same meaning" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Punctuation clarifies tone in dialogue: '!' shows excitement/urgency and '?' asks a direct question.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why did the couple avoid shouting 'Thief! Thief!' the instant they noticed the intruder?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shouting 'Thief!' could have startled the intruder into attacking or fleeing with stolen goods; the fake argument kept him waiting calmly" },
+            { id: "b", text: "They had forgotten the word 'thief'" },
+            { id: "c", text: "They wanted to give the thief all their jewels" },
+            { id: "d", text: "Kotwal Rama refused to catch thieves at night" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Their presence of mind kept the thief unalarmed and off-guard until Kotwal Rama arrived at the door.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a comic story, a rounded speech bubble with a pointed tail shows silent, unspoken thoughts inside a character's head.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Rounded bubbles with tails show spoken dialogue heard aloud, whereas cloud-shaped bubbles with trailing dots show silent thoughts.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true details from 'Rama to the Rescue':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Kotwal' refers to a village or town police officer / night watchman" },
+            { id: "b", text: "'Alert' means watchful and quick to respond" },
+            { id: "c", text: "Kotwal Rama was duty-conscious and prompt to protect villagers" },
+            { id: "d", text: "The couple panicked and ran out of the village immediately" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; the couple stayed calm and outwitted the thief.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -679,6 +913,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Friendship, loneliness, and affection name feelings/qualities (abstract nouns); 'stable' is a concrete physical place.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Gajaraj feel sad and lonely at the beginning of Subba Rao's story despite living in a royal stable?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He had comfortable shelter and royal food, yet no real playmate or companion" },
+            { id: "b", text: "His mahout never fed him any food" },
+            { id: "c", text: "He wanted to live in a busy city mall" },
+            { id: "d", text: "He was afraid of water and ponds" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Physical comfort alone could not replace emotional companionship until Buntee wandered into the stable.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which group lists ONLY valid negative-prefix opposites studied with this chapter?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "unlikely, uncomfortable, unhappy, disappear" },
+            { id: "b", text: "unbig, dissmall, inhappy, unsad" },
+            { id: "c", text: "dislikely, incomfy, unappear, disjoy" },
+            { id: "d", text: "rehappy, prelikely, misappear, subfriend" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Prefixes 'un-' (unlikely, uncomfortable, unhappy) and 'dis-' (disappear) form standard antonyms.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What did the farmer's final decision reveal about his character in 'The Unlikely Best Friends'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Though he had searched fondly for Buntee, he selflessly reunited Buntee with Gajaraj upon seeing their grief" },
+            { id: "b", text: "He never cared about Buntee and threw him out" },
+            { id: "c", text: "He sold Gajaraj to a circus" },
+            { id: "d", text: "He locked Buntee in a dark barn forever" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Seeing both animals refuse food in sorrow, the compassionate farmer put their friendship above his own desire to keep Buntee at home.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Words such as 'elephant', 'stable', 'pond', and 'rope' are abstract nouns because they name feelings.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Elephant, stable, pond, and rope are concrete physical nouns; abstract nouns name intangible feelings or states like friendship, loneliness, and affection.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true facts about 'The Unlikely Best Friends':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The story was written by Subba Rao" },
+            { id: "b", text: "Gajaraj shared his food with Buntee and playfully splashed him during bath time" },
+            { id: "c", text: "Both the mahout and the farmer noticed the animals' sorrow and reunited them" },
+            { id: "d", text: "Buntee refused to play near water and bit Gajaraj" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) accurately describe the story; Buntee loved splashing with Gajaraj at the pond.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -828,6 +1140,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "Encouragement, empathy, and sincerity define true friendship.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who wrote the poem 'A Friend's Prayer', and what does the speaker mean by wishing to 'realise my friends' dreams'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Jill Wolf; encouraging and helping friends achieve their goals without jealousy" },
+            { id: "b", text: "Daphne Lister; telling friends to give up their hobbies" },
+            { id: "c", text: "Georgia Heard; competing fiercely against every friend" },
+            { id: "d", text: "Sudha Murty; buying expensive gifts for strangers" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Poet Jill Wolf expresses a selfless wish to support, uplift, and help friends fulfil their brightest hopes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which option contains ONLY valid abstract nouns formed with the suffix '-ship'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "friendship, partnership, scholarship, leadership" },
+            { id: "b", text: "friendless, friendly, befriend, friendship" },
+            { id: "c", text: "kindship, fastship, runship, joyship" },
+            { id: "d", text: "spaceship, steamship, warship, friendship" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Friendship, partnership, scholarship, and leadership all use '-ship' to form abstract nouns denoting roles, bonds, or states.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is Jill Wolf's poem titled 'A Friend's Prayer' rather than 'A Friend's Demand'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It is a humble, heartfelt wish asking for grace to love and support friends rather than demanding personal gain" },
+            { id: "b", text: "Because the speaker wants to win a prize from a friend" },
+            { id: "c", text: "Because the speaker is angry at everyone" },
+            { id: "d", text: "Because it lists strict classroom rules" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The title reflects selfless gratitude and a gentle wish to become a more caring, understanding friend.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The overall tone of 'A Friend's Prayer' is bitter, boastful, and impatient.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The poem's tone is gentle, sincere, warm, and deeply hopeful.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL genuine rhyming pairs found in 'A Friend's Prayer':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "be / see" },
+            { id: "b", text: "do / you" },
+            { id: "c", text: "share / care" },
+            { id: "d", text: "dreams / blessing" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "be/see, do/you, and share/care (as well as heart/part) are rhyming pairs in the poem; dreams/blessing do not rhyme.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -970,6 +1360,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "'was trying', 'were laughing', and 'was smiling' use was/were + verb-ing (Past Continuous); 'helped' is Simple Past.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which three loyal classmates caught Mario and formed a 'human chair' so he would not fall?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Gopi, Asif, and Maya" },
+            { id: "b", text: "Rama, Surya, and Prabhat" },
+            { id: "c", text: "Vikram, Vaibhavi, and Amber" },
+            { id: "d", text: "Gajaraj, Buntee, and Madhumati" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "While most classmates laughed, Gopi, Asif, and Maya rushed forward and held Mario firmly upright.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In the sentence 'While the others were laughing, Gopi, Asif, and Maya were holding Mario up', what tense is used by 'were laughing' and 'were holding'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Simple Future Tense" },
+            { id: "b", text: "Past Continuous Tense" },
+            { id: "c", text: "Present Perfect Tense" },
+            { id: "d", text: "Simple Present Tense" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Past Continuous Tense uses 'was/were + verb-ing' to describe actions that were ongoing at a moment in the past.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Was Grandfather's invisible chair truly enchanted with magic, or what was its real purpose?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It was an imaginary/invisible test designed to reveal which classmates genuinely cared enough to support Mario" },
+            { id: "b", text: "It was made of transparent glass bought from a magician" },
+            { id: "c", text: "It floated magnetically over the desks" },
+            { id: "d", text: "It was meant to punish Mario for doing homework" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "There was no physical chair at all—the 'magic' was how the test revealed loyal friends versus fair-weather acquaintances.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "On Mario's first attempt to sit on the invisible chair at school, all of his classmates immediately caught him.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Most classmates burst out laughing when Mario tumbled; only his three true friends (Gopi, Asif, and Maya) stepped up to support him.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about 'The Chair':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Mario had boasted to his grandfather that he had dozens of friends at school" },
+            { id: "b", text: "A few dependable friends are worth far more than a crowd of fair-weather acquaintances" },
+            { id: "c", text: "Grandfather designed the invisible chair challenge to test real friendship" },
+            { id: "d", text: "Gopi, Asif, and Maya mocked Mario and walked away" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) accurately reflect the story; Gopi, Asif, and Maya were Mario's true friends who held him up.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1118,6 +1586,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "courtyard (court+yard), toothbrush (tooth+brush), and sunlight (sun+light) are compound words.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Who converses with the ancient courtyard neem tree in 'Neem Baba', and what is the neem tree's scientific name?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Young Amber; Azadirachta indica" },
+            { id: "b", text: "Mario; Mangifera indica" },
+            { id: "c", text: "Prabhat; Mimosa pudica" },
+            { id: "d", text: "Rama Natha; Musa paradisiaca" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Amber chats with Neem Baba under the courtyard shade and learns about Azadirachta indica's many healing gifts.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is the neem tree revered in India as 'Sarva Roga Nivarini'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It means 'curer of all ailments' because its twigs, leaves, bark, flowers, and seeds all have medicinal and protective uses" },
+            { id: "b", text: "It grows only on snow-capped mountains" },
+            { id: "c", text: "It produces sweet mangoes all year round" },
+            { id: "d", text: "It repels sunlight completely" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "From datun twigs to soothing leaves, bark remedies, and seed oil, every part of neem supports health and hygiene.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do farmers prefer mixing neem seed powder into fields or using neem-coated urea instead of harsh synthetic sprays?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Neem repels pests like locusts, termites, and weevils naturally without poisoning beneficial earthworms, bees, or groundwater" },
+            { id: "b", text: "Neem turns soil into solid concrete" },
+            { id: "c", text: "Synthetic sprays are illegal everywhere on Earth" },
+            { id: "d", text: "Neem attracts more locusts to eat the crop" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Neem offers eco-friendly pest protection that preserves soil biodiversity and keeps food free of toxic chemical residues.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Neem bark is completely useless and poisonous, so it has never been used in traditional remedies.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Neem bark is boiled in traditional remedies to help ease mild fevers and skin ailments.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL genuine benefits of neem trees described in 'Neem Baba':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Neem leaves relieve skin itching and help purify air" },
+            { id: "b", text: "Neem seed oil is used in soaps, organic pesticides, and mosquito repellents" },
+            { id: "c", text: "Courtyard neem trees cast cool summer shade and shelter birds and squirrels" },
+            { id: "d", text: "Neem trees are native only to the South Pole" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; neem is native to India and South Asia, not Antarctica.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1270,6 +1816,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "The bird progressed from its pale blue shell to its straw nest and then to leafy branches before flying beyond the trees.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Stage 2 of 'What a Bird Thought', nestled snugly by its mother, what did the bird think the world was made of?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Straw" },
+            { id: "b", text: "Pale blue shell" },
+            { id: "c", text: "Green leaves" },
+            { id: "d", text: "White clouds" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "After hatching from its pale blue shell into its little nest, the bird believed the world was made of straw.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What rhyme scheme does each four-line stanza of 'What a Bird Thought' follow (e.g., well/shell, all/small)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ABAB" },
+            { id: "b", text: "AABB" },
+            { id: "c", text: "ABBA" },
+            { id: "d", text: "No rhyme at all" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Lines 1 & 2 rhyme (well/shell) and lines 3 & 4 rhyme (all/small), giving an AABB pattern.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the baby bird's journey in 'What a Bird Thought' act as a metaphor for human learning and growing up?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "As we grow, read, and explore beyond our familiar home, our view of the world expands and teaches us humility" },
+            { id: "b", text: "It shows that birds should never leave their eggshells" },
+            { id: "c", text: "It proves learning stops completely after childhood" },
+            { id: "d", text: "It teaches that the sky is smaller than a nest" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Each new stage widens the bird's horizon—just as curiosity and education broaden human understanding.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'What a Bird Thought', the bird thought the world was made of green leaves first and discovered its pale blue eggshell last.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The exact sequence of homes/worldviews is: 1. Pale blue shell -> 2. Straw nest -> 3. Green leaves -> 4. Boundless open world.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL sensory details and stage facts found in 'What a Bird Thought':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Visual colour imagery of a 'pale blue shell'" },
+            { id: "b", text: "Warm touch imagery of being 'covered by my mother'" },
+            { id: "c", text: "Movement imagery of having 'fluttered from the nest'" },
+            { id: "d", text: "Loud siren sounds from city fire engines" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The poem paints gentle sight, warmth, and fluttering-movement imagery from nature, with no city sirens.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1425,6 +2049,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "Informal letters contain address, date, friendly salutation, body paragraphs, and a warm sign-off.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who wrote the affectionate letter in 'Spices that Heal Us', and who were its recipients?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Daadi (Grandmother) wrote it to Vikram and Vaibhavi" },
+            { id: "b", text: "Amber wrote it to Neem Baba" },
+            { id: "c", text: "Prabhat wrote it to Surya" },
+            { id: "d", text: "Kotwal Rama wrote it to Mario" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Grandmother (Daadi) shares traditional kitchen-spice wisdom in a warm personal letter to Vikram and Vaibhavi.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Match the Hindi spice names 'Methi', 'Dalchini', and 'Hing' to their correct English names:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fenugreek, Cinnamon, and Asafoetida" },
+            { id: "b", text: "Turmeric, Clove, and Cumin" },
+            { id: "c", text: "Ginger, Black Pepper, and Cardamom" },
+            { id: "d", text: "Fennel, Saffron, and Mustard" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Methi = Fenugreek, Dalchini = Cinnamon, and Hing = Asafoetida.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "According to Daadi's letter, which spice helps regulate blood sugar and body weight, and when should you see a doctor instead of relying only on spices?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fenugreek (Methi); see a qualified doctor for persistent/high fevers, severe tooth infections, or allergies" },
+            { id: "b", text: "Clove (Laung); never visit a doctor for any illness" },
+            { id: "c", text: "Cardamom (Elaichi); only visit a doctor for mild sneezing" },
+            { id: "d", text: "Sugar; replace all medical care with pepper" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Methi helps keep blood sugar and weight in check, while persistent fevers, severe infections, or allergies always require professional medical care.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "An informal letter to grandparents must include a formal Subject line and end with 'Yours faithfully' just like an official application.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Informal letters to family use warm greetings ('Dear Daadi,') and loving closings ('With love,' / 'Yours affectionately,') with no formal subject line.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate spice-to-benefit pairs from 'Spices that Heal Us':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Turmeric (Haldi) acts as a natural antiseptic and relieves body pain" },
+            { id: "b", text: "Black pepper (Kali Mirch) and Cinnamon (Dalchini) ease cold, cough, and body aches" },
+            { id: "c", text: "Cardamom (Elaichi) refreshes breath and calms coughs" },
+            { id: "d", text: "Fennel (Saunf) is never used for digestion" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; fennel (saunf) is widely used after meals to aid digestion.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1567,6 +2269,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Honesty, joy in effort, and mutual respect define genuine sportsmanship.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What dishonest action did Prabhat take during the badminton match against Surya, and how did he feel afterwards?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He secretly altered the scoreboard while Surya wasn't looking, and then felt guilty and sleepless" },
+            { id: "b", text: "He hid Surya's shoes and celebrated happily all night" },
+            { id: "c", text: "He asked the referee to cancel the match" },
+            { id: "d", text: "He gave Surya extra points on purpose" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Prabhat quietly changed the score to 'win', yet felt miserable and sleepless because he knew the victory was unfair.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option lists the correct Simple Past irregular verb forms for 'win, lose, keep, feel'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "winned, losed, keeped, feeled" },
+            { id: "b", text: "won, lost, kept, felt" },
+            { id: "c", text: "won, lose, kept, fell" },
+            { id: "d", text: "win, lost, keep, felt" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The correct Simple Past irregular forms are won, lost, kept, and felt.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What specific observation the very next day triggered Prabhat's real 'change of heart'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Seeing Surya play basketball just as cheerfully without fussing over points made Prabhat ashamed of cheating" },
+            { id: "b", text: "Surya got angry and accused Prabhat in front of the principal" },
+            { id: "c", text: "Prabhat won a shiny gold trophy" },
+            { id: "d", text: "The school banned badminton forever" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Watching Surya enjoy basketball with pure joy regardless of the scoreboard showed Prabhat that happiness in sports comes from effort and spirit, not fake wins.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Before meeting Surya, Prabhat eagerly played against the strongest opponents even when he expected to lose.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Prabhat feared losing so strongly that he avoided any game unless he was certain of winning.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate contrasts between Prabhat (before his change) and Surya:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Prabhat played anxiously to protect his pride, while Surya played for fun, fitness, and friendship" },
+            { id: "b", text: "Surya warmly praised Prabhat's game instead of obsessing over the scoreboard" },
+            { id: "c", text: "Prabhat felt guilty even after 'winning', while Surya stayed cheerful on every court" },
+            { id: "d", text: "Surya cheated on the basketball scoreboard the next day" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) accurately contrast their attitudes; Surya never cheated and always played fairly and cheerfully.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1720,6 +2500,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "Darkening sky, cool grass, and shadowy trees capture twilight turning into night.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who wrote the poem 'The Winner', and what does the word 'ache' mean in 'Cold grass makes feet ache'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Georgia Heard; a dull, continuous pain" },
+            { id: "b", text: "Jill Wolf; a cheerful laugh" },
+            { id: "c", text: "Daphne Lister; a bright light" },
+            { id: "d", text: "Subba Rao; a fast jump" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Georgia Heard wrote 'The Winner', where 'ache' means a dull, continuous soreness in tired feet on cool evening grass.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which poetic device is used in 'trees creep close' and 'Night wins!' when nature and darkness act like living players?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Personification" },
+            { id: "b", text: "Homophone" },
+            { id: "c", text: "Acronym" },
+            { id: "d", text: "Pun" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Giving human actions (creeping close, winning a game) to trees and night is personification.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why does Georgia Heard use short, fast-paced free-verse lines instead of long slow rhyming stanzas in 'The Winner'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The clipped, breathless rhythm mirrors children sprinting rapidly across the field before night falls" },
+            { id: "b", text: "Because she wanted the poem to sound like a sleepy lullaby" },
+            { id: "c", text: "Because free verse forbids any imagery" },
+            { id: "d", text: "Because the players were sitting quietly indoors" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Short breathless lines create kinesthetic energy—matching 'We run so fast I can't even catch my breath.'",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'The Winner', a strict sports referee blows a whistle to declare one team of children the champion.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. No referee appears—falling darkness ('Night wins!') naturally ends the evening ball game.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL sensory details present in 'The Winner':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Tactile/temperature imagery of cold evening grass on tired feet" },
+            { id: "b", text: "Visual colour shift from 'blue dark' to 'black'" },
+            { id: "c", text: "Kinesthetic motion of running so fast they cannot catch their breath" },
+            { id: "d", text: "Loud factory whistles and morning sunlight" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Cool grass, darkening dusk sky, and breathless sprinting convey rich sensory imagery of evening play.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1867,6 +2725,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Gentle, steady yoga builds flexibility, focus, and calm breathing without forcing the body.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which ancient Indian sage systematised yoga philosophy in the classic 'Yoga Sutras', and why was 21 June chosen for International Day of Yoga?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Maharishi Patanjali; 21 June is the longest day of the year (summer solstice) in the Northern Hemisphere" },
+            { id: "b", text: "Jean de La Fontaine; 21 June is the coldest winter night" },
+            { id: "c", text: "Kautilya; 21 June marks the end of December" },
+            { id: "d", text: "Aryabhata; 21 June has zero sunlight" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Maharishi Patanjali compiled the Yoga Sutras, and the UN chose 21 June (summer solstice, longest day in the Northern Hemisphere) for International Day of Yoga.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Match 'Asanas', 'Pranayama', and 'Dhyana' to their accurate meanings:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Steady physical postures, mindful breathing control, and quiet focused meditation" },
+            { id: "b", text: "Heavy weightlifting, fast sprinting, and loud singing" },
+            { id: "c", text: "Cooking spices, drawing Aipan, and kite flying" },
+            { id: "d", text: "Only sleeping, eating, and watching television" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Asanas train posture/balance, Pranayama regulates breath, and Dhyana develops quiet mental awareness.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which habit reflects safe, authentic yoga practice recommended in the chapter?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Practising on a flat mat in fresh air on a light/empty stomach, breathing smoothly, and never forcing painful stretches" },
+            { id: "b", text: "Practising intense backbends immediately after a heavy dinner" },
+            { id: "c", text: "Holding your breath until dizzy during every posture" },
+            { id: "d", text: "Forcing stiff joints hard to imitate circus acrobats" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Safe yoga prioritises steady breath, comfortable clothing, a flat mat, light stomach, and respecting body limits.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Yoga is mainly about performing extreme, painful gymnastic stunts while holding your breath.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Yoga is calm awareness uniting body, breath, and mind—never forcing extreme or painful stunts.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements from 'Yoga—A Way of Life':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Tadasana, Vrikshasana, and Bhujangasana are classic yoga asanas" },
+            { id: "b", text: "The World Health Organisation (WHO) supports yoga and launched the mYoga app" },
+            { id: "c", text: "The UN has celebrated International Day of Yoga every 21 June since 2015" },
+            { id: "d", text: "Yoga comes from a Latin word meaning 'fast racing'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; Yoga comes from the Sanskrit root 'Yuj', meaning to join or unite.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2017,6 +2953,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
             "Aipan (Uttarakhand), Coconut shell craft (Kerala), and Kondapalli toys (Andhra Pradesh) are accurately paired; Dhokra belongs to eastern/central India (Odisha/Chhattisgarh/WB).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In Uttarakhand's traditional Aipan folk art, which two natural materials are used to draw geometric and floral patterns?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "White rice paste (bisvar) on a terracotta-red clay (geru) background" },
+            { id: "b", text: "Melted plastic on aluminium foil" },
+            { id: "c", text: "Oil paint on glass sheets" },
+            { id: "d", text: "Charcoal on white marble" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Aipan uses white rice flour paste (bisvar) on a rich red earth/clay (geru) surface.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What does the national spirit of 'Ek Bharat, Shreshtha Bharat' celebrate in 'Hamara Bharat—Incredible India!'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Cultural exchange among Indian states so learners appreciate regional arts alongside national unity" },
+            { id: "b", text: "Replacing all regional crafts with identical plastic toys" },
+            { id: "c", text: "Stopping travel between different Indian states" },
+            { id: "d", text: "Allowing only one state to showcase its culture" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Ek Bharat, Shreshtha Bharat' (One India, Great India) promotes sharing and celebrating each state's unique cultural heritage.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why are Coconut shell craft (Kerala), Kondapalli toys (Andhra Pradesh), and Aipan (Uttarakhand) considered both geographically rooted and eco-friendly?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Artisans use abundant local natural materials (coconut shells, soft Tella Poniki wood with vegetable dyes, rice flour) rather than polluting plastics" },
+            { id: "b", text: "All three are manufactured from imported petroleum plastics" },
+            { id: "c", text: "They can only be made in automated space factories" },
+            { id: "d", text: "They use synthetic chemical dyes mined in Antarctica" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Each craft reflects local trees, soil, and natural resources while remaining biodegradable and sustainable.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Kondapalli toys in Andhra Pradesh are painted with toxic synthetic chemical sprays instead of natural vegetable dyes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Kondapalli artisans carve soft Tella Poniki wood and colour the toys using natural vegetable dyes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true facts about the regional handicrafts featured in 'Hamara Bharat—Incredible India!':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Dhokra uses a 4,000-year-old lost-wax brass/bronze metal casting technique" },
+            { id: "b", text: "Kerala's coconut shell craft upcycles discarded shells into bowls, ladles, and lamps" },
+            { id: "c", text: "Supporting local artisans helps keep India's living heritage alive" },
+            { id: "d", text: "Bisvar is a synthetic plastic glue used in Dhokra casting" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "(a), (b), and (c) are true; bisvar is white rice paste used in Uttarakhand's Aipan art.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2158,6 +3172,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Open grounds, staying clear of power lines, and plain cotton thread keep kite flying joyful and safe.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Daphne Lister's poem 'The Kites', which phrase is a Simile and which phrase is a Metaphor respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'Like coloured birds' is a Simile; 'paper wings' is a Metaphor" },
+            { id: "b", text: "'Paper wings' is a Simile; 'like coloured birds' is a Metaphor" },
+            { id: "c", text: "Both are examples of alliteration only" },
+            { id: "d", text: "Neither contains any comparison" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A simile compares explicitly using 'like' or 'as' ('like coloured birds'), whereas a metaphor compares directly ('paper wings').",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Identify the rhyming pairs and alliteration found in 'The Kites':",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rhymes: sky/fly, air/there, blow/below; Alliteration: 'wind-whipped'" },
+            { id: "b", text: "Rhymes: kite/bird, sky/parks; Alliteration: 'coloured sky'" },
+            { id: "c", text: "Rhymes: wind/rooftops, high/below; Alliteration: 'paper air'" },
+            { id: "d", text: "The poem contains zero rhymes or sound devices" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The poem pairs sky/fly, air/there, and blow/below, and repeats the 'w' sound in 'wind-whipped'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What does 'wind-whipped' mean in the poem, and during which joyful January festival do skies across Gujarat and North India fill with kites?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Swept strongly by gusts of wind; Makar Sankranti / Uttarayan (14 January)" },
+            { id: "b", text: "Completely calm with zero breeze; Diwali" },
+            { id: "c", text: "Frozen in ice; Van Mahotsav" },
+            { id: "d", text: "Tied to indoor ceiling fans; World Oceans Day" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'Wind-whipped' describes skies swept by strong gusts of wind, and Makar Sankranti / Uttarayan on 14 January is India's iconic kite-flying festival.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'The Kites', the verb 'drift' means to sink rapidly straight down like a heavy stone.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 'Drift' means to float gently along air currents ('drift upon the air').",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL poetic elements and imagery present in Daphne Lister's 'The Kites':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Visual imagery of bright colours soaring against a blue sky" },
+            { id: "b", text: "Height imagery of looking down over parks and rooftops" },
+            { id: "c", text: "Sound/motion imagery of rushing wind whipping the sky" },
+            { id: "d", text: "Dark underwater submarine battles" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The poem evokes bright colours, sky-high perspective over rooftops and parks, and rushing wind.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2306,6 +3398,84 @@ export const CLASS6_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Ila's triumph proved how determination, family support, and skill turn apparent limitations into national excellence.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which district/state in India is Ila Sachani from, and what features distinguish Kathiawar embroidery?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Amreli/Bhavnagar district in Gujarat; bright geometric stitches, mirror work (abhla), and floral motifs" },
+            { id: "b", text: "Shimla in Himachal Pradesh; stone carving" },
+            { id: "c", text: "Kochi in Kerala; coconut shell bowls" },
+            { id: "d", text: "Jhabua in Madhya Pradesh; brass metal casting" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Ila Sachani comes from Amreli/Bhavnagar in Gujarat (Saurashtra/Kathiawar), famous for vibrant geometric embroidery and abhla mirror work.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Besides Kathiawar embroidery, which other regional Indian embroidery styles did Ila Sachani go on to master?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kachchhi, Kashmiri, and Lucknawi embroidery" },
+            { id: "b", text: "Only plain grey darning" },
+            { id: "c", text: "Plastic 3D printing" },
+            { id: "d", text: "None—she stopped after one stitch" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Ila expanded her mastery to Kachchhi, Kashmiri, Lucknawi, and several other regional embroidery traditions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why was threading a tiny needle especially challenging for Ila, and what national honour did her artistic mastery earn?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Threading a tiny needle eye using only her toes required immense balance and daily practice; she won national acclaim and the President's Award" },
+            { id: "b", text: "She used giant wooden beams instead of needles; she never exhibited her work" },
+            { id: "c", text: "Her neighbours stitched everything for her" },
+            { id: "d", text: "She only painted landscapes with her elbows" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Mastering fine needle-threading with her toes took tremendous patience and daily effort, eventually earning exhibitions across India and the President's Award.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Because Ila Sachani could not use her hands, she remained financially dependent and could never exhibit her embroidery outside her village.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Ila's intricate embroidery gained exhibition acclaim at state and national craft fairs and gave her steady financial independence.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate terms and qualities associated with Ila Sachani's story:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Resilience: bouncing back strongly from difficult setbacks" },
+            { id: "b", text: "Abhla: traditional decorative mirror work in Kathiawar embroidery" },
+            { id: "c", text: "Craftsmanship: fine, careful artistic skill" },
+            { id: "d", text: "Kathiawar is a region located in northern Kashmir" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Resilience, abhla mirror work, and craftsmanship accurately describe Ila's art; Kathiawar (Saurashtra) is in Gujarat.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
