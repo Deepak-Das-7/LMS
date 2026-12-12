@@ -240,6 +240,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "99,999 has 5 digits and is the greatest 5-digit number; 99,999 + 1 = 1,00,000, and rounding to the nearest thousand gives 1,00,000.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Using the Indian comma system (3,2,2 from the right), how is 'Four lakh seventy-five thousand eight hundred twenty' written in figures?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "47,58,20" },
+            { id: "b", text: "4,75,820" },
+            { id: "c", text: "475,820" },
+            { id: "d", text: "4,07,582" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "In Indian comma placement, the first comma goes after 3 digits from the right (820) and the next after 2 digits (75), giving 4,75,820.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A train travels 2,640 km. What is this distance rounded to the nearest 1,000 km?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2,000 km" },
+            { id: "b", text: "2,600 km" },
+            { id: "c", text: "3,000 km" },
+            { id: "d", text: "3,600 km" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Look at the Hundreds digit of 2,640, which is 6. Since 6 >= 5, round UP from 2,000 to 3,000 km.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the number 3,48,209, what is the sum of the place values of the digits 4 and 2?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4,200" },
+            { id: "b", text: "40,200" },
+            { id: "c", text: "42,000" },
+            { id: "d", text: "400,200" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "In 3,48,209, 4 is in the Ten Thousands place (40,000) and 2 is in the Hundreds place (200). Their sum is 40,000 + 200 = 40,200.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the Indian Place Value System, 1 Crore (1,00,00,000) equals 100 Lakhs.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! 100 x 1,00,000 = 1,00,00,000 = 1 Crore.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about expanded form, place value, and forming 5-digit numbers:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "3,00,000 + 40,000 + 8,000 + 200 + 9 equals 3,48,209" },
+            { id: "b", text: "Using digits 6, 0, 4, 9, 2 once each, the smallest 5-digit number is 20,469" },
+            { id: "c", text: "Ten Lakhs is written as 10,00,000" },
+            { id: "d", text: "Using digits 6, 0, 4, 9, 2 once each, the greatest 5-digit number is 96,240" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Expanded form (a), smallest non-zero start 20,469 (b), and 10,00,000 (c) are true; the greatest 5-digit number from 6,0,4,9,2 is 96,420, not 96,240.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -394,6 +472,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "3/8 + 5/8 = 8/8 = 1; 1/2 + 1/2 = 2/2 = 1; 4/7 + 3/7 = 7/7 = 1. Meanwhile 2/5 + 2/5 = 4/5.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A basket has 24 mangoes. Riya shares 3/4 of them with her neighbours. How many mangoes did she share?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 mangoes" },
+            { id: "b", text: "12 mangoes" },
+            { id: "c", text: "18 mangoes" },
+            { id: "d", text: "20 mangoes" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "1/4 of 24 = 24 / 4 = 6 mangoes, so 3/4 of 24 = 3 x 6 = 18 mangoes.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Aman painted 2/9 of a fence on Monday and 4/9 on Tuesday. In simplest form, what fraction of the fence is STILL unpainted?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2/3" },
+            { id: "b", text: "1/3" },
+            { id: "c", text: "6/9" },
+            { id: "d", text: "3/18" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Total painted = 2/9 + 4/9 = 6/9. Left unpainted = 1 - 6/9 = 3/9, which simplifies to 1/3.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which option arranges the unit fractions 1/3, 1/8, and 1/5 in ascending order (smallest to largest)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1/3 < 1/5 < 1/8" },
+            { id: "b", text: "1/8 < 1/5 < 1/3" },
+            { id: "c", text: "1/5 < 1/8 < 1/3" },
+            { id: "d", text: "1/8 < 1/3 < 1/5" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "When numerators are 1, a larger denominator means each equal piece is smaller, so 1/8 < 1/5 < 1/3.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The sum 2/5 + 1/5 equals 3/10 because you add both the numerators and the denominators.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Never add denominators in like fractions: 2/5 + 1/5 = (2+1)/5 = 3/5.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL fractions that are proper fractions (numerator strictly less than denominator):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "3/4" },
+            { id: "b", text: "5/9" },
+            { id: "c", text: "2/7" },
+            { id: "d", text: "5/4" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "3/4, 5/9, and 2/7 are proper fractions (< 1 whole); 5/4 has numerator >= denominator and is an improper fraction (= 1 1/4).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -550,6 +706,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "90° x 2 = 180° (straight angle, seen at 6:00), and 90° x 4 = 360° (full turn). An acute angle is strictly less than 90°.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "At 1:00, what is the smaller angle between the hour and minute hands of a clock, and what type of angle is it?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "30° — Acute angle" },
+            { id: "b", text: "60° — Right angle" },
+            { id: "c", text: "90° — Right angle" },
+            { id: "d", text: "120° — Obtuse angle" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Each 1-hour step on a clock is 360° / 12 = 30°. Since 30° is less than 90°, it is an Acute angle.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Anjali is facing North. She makes a 1/4 turn clockwise, and then another 1/2 turn clockwise. Which direction is she facing now?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "South" },
+            { id: "b", text: "East" },
+            { id: "c", text: "West" },
+            { id: "d", text: "North" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "From North, a 1/4 turn clockwise faces East; from East, a 1/2 turn clockwise faces the opposite direction, West!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How many degrees are in a 3/4 turn, and how many right angles does it contain?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "180° (2 right angles)" },
+            { id: "b", text: "270° (3 right angles)" },
+            { id: "c", text: "300° (3 right angles)" },
+            { id: "d", text: "360° (4 right angles)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A 1/4 turn is 90°, so a 3/4 turn is 3 x 90° = 270°, containing 3 right angles.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "At 5:00, the smaller angle between the hour hand and minute hand is 150°, which is an obtuse angle.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! 5 hour steps x 30° = 150°, and since 90° < 150° < 180°, it is an obtuse angle.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about clock angles and angle classifications:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Each 1-hour step on a clock face measures 30°" },
+            { id: "b", text: "At 3:00 and 9:00, the clock hands form a 90° Right Angle" },
+            { id: "c", text: "At 6:00, the clock hands form a 180° Straight Angle" },
+            { id: "d", text: "An acute angle measures between 90° and 180°" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "30° per hour, 90° at 3:00/9:00, and 180° at 6:00 are correct; angles between 90° and 180° are obtuse (acute angles are < 90°).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -671,6 +905,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "6,450+3,550=10,000; 7,280+2,720=10,000; 9,105+895=10,000. Meanwhile 5,550+4,550 = 10,100.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "At the start of a trip, a bus odometer read 48,765 km. At the end, it read 52,410 km. How far did the bus travel?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3,645 km" },
+            { id: "b", text: "3,745 km" },
+            { id: "c", text: "4,645 km" },
+            { id: "d", text: "1,01,175 km" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Subtracting 52,410 - 48,765 gives 3,645 km (check: 48,765 + 3,645 = 52,410).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A train travels 1,458 km from Delhi to Mumbai and then 1,035 km from Mumbai to Bengaluru. What is the exact total distance?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2,483 km" },
+            { id: "b", text: "2,493 km" },
+            { id: "c", text: "2,503 km" },
+            { id: "d", text: "2,393 km" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "1,458 + 1,035 = 2,493 km (very close to the estimate 1,500 + 1,000 = 2,500 km).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A school trip collected ₹85,000. They spent ₹42,350 on bus booking and ₹29,800 on meals and tickets. How much money remains?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹12,750" },
+            { id: "b", text: "₹12,850" },
+            { id: "c", text: "₹13,850" },
+            { id: "d", text: "₹72,150" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Total spent = 42,350 + 29,800 = ₹72,150. Remaining = 85,000 - 72,150 = ₹12,850.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "To subtract 85,000 - 72,150 without borrowing across zeros, finding 84,999 - 72,150 = 12,849 and adding 1 back gives the exact answer 12,850.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Subtracting 1 from 85,000 gives 84,999 (which needs zero borrowing), then adding 1 back restores the exact difference: 12,850.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about multi-digit addition, estimation, and subtraction checks:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Estimating 1,458 + 1,035 to the nearest 100 gives 1,500 + 1,000 = 2,500" },
+            { id: "b", text: "Aligning Ones under Ones and Tens under Tens prevents place-value errors" },
+            { id: "c", text: "If A - B = C, then C + B = A verifies the subtraction" },
+            { id: "d", text: "42,350 + 29,800 = 71,150" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Rounding to nearest 100, column alignment, and inverse addition checks are true; 42,350 + 29,800 = 72,150, not 71,150.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -822,6 +1134,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "1 m = 100 cm = 1,000 mm, so 2 m = 200 cm = 2,000 mm = 1 m + 100 cm.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Convert 6,200 m into kilometres and metres:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 km 20 m" },
+            { id: "b", text: "6 km 200 m" },
+            { id: "c", text: "62 km" },
+            { id: "d", text: "60 km 200 m" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Since 1,000 m = 1 km, 6,200 m = 6,000 m + 200 m = 6 km 200 m.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Ribbon A is 2 m 75 cm long and Ribbon B is 1 m 55 cm long. What is their total combined length?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 m 30 cm" },
+            { id: "b", text: "4 m 20 cm" },
+            { id: "c", text: "4 m 30 cm" },
+            { id: "d", text: "3 m 130 cm only" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Add cm: 75 cm + 55 cm = 130 cm = 1 m 30 cm. Carry 1 m to 2 m + 1 m = 4 m, giving 4 m 30 cm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Meera runs 3/4 km and Kabir runs 800 m. Who ran farther, and by how many metres?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Meera ran farther by 50 m" },
+            { id: "b", text: "Kabir ran farther by 50 m" },
+            { id: "c", text: "Kabir ran farther by 250 m" },
+            { id: "d", text: "Both ran the exact same distance" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "3/4 km = (3/4) x 1,000 m = 750 m. Comparing 800 m and 750 m shows Kabir ran farther by 50 m.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "3 km 50 m is equal to 3,500 m.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Always keep 3 digits for metres inside a kilometre: 3 km 50 m = 3,000 + 50 = 3,050 m (not 3,500 m).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about metric units and length conversions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "4 km 350 m equals 4,350 m" },
+            { id: "b", text: "Centimetre (cm) is best for a pencil (~15 cm), and metre (m) fits a classroom (~8 m)" },
+            { id: "c", text: "To convert a bigger unit into a smaller unit, we multiply" },
+            { id: "d", text: "1 cm is equal to 100 mm" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "4 km 350 m = 4,350 m, cm/m suit pencils/classrooms, and bigger-to-smaller units multiply; 1 cm = 10 mm, not 100 mm.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -936,6 +1326,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "18x20 = 360, 15x24 = 360, 12x30 = 360. Meanwhile 25x14 = 350.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "One cow gives 14 litres of milk per day. How much milk do 28 cows give in one day?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "382 litres" },
+            { id: "b", text: "392 litres" },
+            { id: "c", text: "402 litres" },
+            { id: "d", text: "292 litres" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Using the box split: 28 x (10 + 4) = 280 + 112 = 392 litres.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A dairy sells 125 litres of milk daily at ₹56 per litre. What is its daily income?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹6,500" },
+            { id: "b", text: "₹7,000" },
+            { id: "c", text: "₹7,250" },
+            { id: "d", text: "₹6,250" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "125 x (50 + 6) = (125 x 50) + (125 x 6) = 6,250 + 750 = ₹7,000.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Use the shortcut 4 x 25 = 100 to find 36 x 25 quickly:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "800" },
+            { id: "b", text: "900" },
+            { id: "c", text: "925" },
+            { id: "d", text: "1,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Split 36 = 9 x 4, then 9 x (4 x 25) = 9 x 100 = 900.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In standard column multiplication, when multiplying by the tens digit in the second row, you must put a 0 placeholder in the ones place.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Because the tens digit actually represents multiples of 10, placing a 0 in the ones place keeps place values aligned.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL expressions that are equal to 384:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "24 x 16" },
+            { id: "b", text: "(20 + 4) x (10 + 6)" },
+            { id: "c", text: "200 + 120 + 40 + 24" },
+            { id: "d", text: "(24 x 10) + 6" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "24 x 16 = (20+4)x(10+6) = 200+120+40+24 = 384; meanwhile (24 x 10) + 6 = 246.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1078,6 +1546,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "Triangles, pentagons, and hexagons have straight sides; a circle has a curved boundary and is not a polygon.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "On a standard dice net, opposite faces always add up to 7. Which numbers sit opposite 2 and 6 respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5 and 1" },
+            { id: "b", text: "4 and 2" },
+            { id: "c", text: "3 and 1" },
+            { id: "d", text: "5 and 2" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Opposite 2 is 7 - 2 = 5, and opposite 6 is 7 - 6 = 1.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Find the next TWO numbers in this pattern: 2, 5, 10, 17, 26, ___, ___",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "35, 46" },
+            { id: "b", text: "37, 50" },
+            { id: "c", text: "36, 49" },
+            { id: "d", text: "38, 51" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The differences are consecutive odd numbers (+3, +5, +7, +9), so the next steps are +11 (26 + 11 = 37) and +13 (37 + 13 = 50).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a 3x3 magic square using digits 1 to 9 where every row, column, and diagonal sums to 15, if the top row is 8, 1, ___, what is the missing corner number?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4" },
+            { id: "b", text: "5" },
+            { id: "c", text: "6" },
+            { id: "d", text: "7" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Since the row sum is 15, the missing corner is 15 - (8 + 1) = 15 - 9 = 6.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A cylinder (like a tin can) has 3 faces (2 flat circular faces and 1 curved face) and 0 vertices.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! A cylinder has 2 flat circular faces + 1 curved surface, 2 curved edges, and 0 sharp corners (vertices).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about 3D solids, nets, and Euler's check (Faces + Vertices - Edges = 2):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A cuboid has 6 rectangular faces, 12 edges, and 8 vertices" },
+            { id: "b", text: "A square pyramid has 5 faces (1 square + 4 triangles), 8 edges, and 5 vertices" },
+            { id: "c", text: "For a cube, Faces + Vertices - Edges = 6 + 8 - 12 = 2" },
+            { id: "d", text: "The 2D net of a cylinder is made of 6 identical squares" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Cuboid, square pyramid, and Euler's formula for a cube are accurate; a cylinder's net is 1 rectangle + 2 circles (6 identical squares fold into a cube).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1218,6 +1764,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "500+500 = 1,000; 750+250 = 1,000; 600+300+100 = 1,000. Meanwhile 450+450 = 900 g.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A container holds 4 L 500 mL of juice. How many 250 mL glasses can be filled completely from it?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "16 glasses" },
+            { id: "b", text: "18 glasses" },
+            { id: "c", text: "20 glasses" },
+            { id: "d", text: "14 glasses" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "4 L 500 mL = 4,500 mL. Since 4 glasses = 1,000 mL, 4,500 / 250 = 18 glasses.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A school bag weighs 3 kg 400 g. After taking out a 650 g dictionary, what is the new weight of the bag?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 kg 650 g" },
+            { id: "b", text: "2 kg 750 g" },
+            { id: "c", text: "2 kg 850 g" },
+            { id: "d", text: "3 kg 250 g" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "3 kg 400 g = 3,400 g. Subtracting 650 g gives 2,750 g = 2 kg 750 g.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A shopkeeper needs to balance 1 kg 750 g of rice on a pan scale using only 1 kg, 500 g, 200 g, and 50 g weights (each used at most once). Which weights balance the pan?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1 kg + 500 g + 200 g" },
+            { id: "b", text: "1 kg + 500 g + 200 g + 50 g" },
+            { id: "c", text: "1 kg + 500 g + 50 g" },
+            { id: "d", text: "500 g + 200 g + 50 g" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "1,000 g + 500 g + 200 g + 50 g = 1,750 g = 1 kg 750 g — all four weights together balance it!",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Three-quarters of a litre (3/4 L) equals 750 mL.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! 1/4 L = 250 mL, so 3/4 L = 3 x 250 mL = 750 mL.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL exact conversions of weights and capacities:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "1/2 kg = 500 g" },
+            { id: "b", text: "1/5 L = 200 mL" },
+            { id: "c", text: "2 kg 250 g = 2,250 g" },
+            { id: "d", text: "1/4 kg = 400 g" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "1/2 kg = 500 g, 1/5 L = 200 mL, and 2 kg 250 g = 2,250 g; meanwhile 1/4 kg = 250 g, not 400 g.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1328,6 +1952,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "50 = 8 x 6 + 2, so quotient = 6 and remainder = 2.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A farm harvests 856 coconuts and packs 12 coconuts in each sack. How many full sacks are packed, and how many coconuts remain?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "70 full sacks, 16 remaining" },
+            { id: "b", text: "71 full sacks, 4 remaining" },
+            { id: "c", text: "72 full sacks, 2 remaining" },
+            { id: "d", text: "61 full sacks, 4 remaining" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "12 x 71 = 852, and 856 - 852 = 4 coconuts remaining (check: 0 <= 4 < 12).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "142 students go on a picnic in vans that seat 8 students each. What is the MINIMUM number of vans needed so every student gets a seat?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "17 vans" },
+            { id: "b", text: "18 vans" },
+            { id: "c", text: "19 vans" },
+            { id: "d", text: "16 vans" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "142 / 8 = 17 remainder 6. Because the remaining 6 students also need a van, 17 + 1 = 18 vans are required.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When a number is divided by 9, the quotient is 24 and the remainder is 5. What is the number (Dividend)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "216" },
+            { id: "b", text: "221" },
+            { id: "c", text: "225" },
+            { id: "d", text: "198" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Dividend = (Divisor x Quotient) + Remainder = (9 x 24) + 5 = 216 + 5 = 221.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Dividing 618 by 6 gives a quotient of 13.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! 6 / 6 = 1, bringing down 1 cannot be divided by 6 so we write 0 in the tens place, and 18 / 6 = 3. The exact answer is 103!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true division rules and checks:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The remainder is always strictly smaller than the divisor (0 <= Remainder < Divisor)" },
+            { id: "b", text: "Dividend = (Divisor x Quotient) + Remainder" },
+            { id: "c", text: "If Remainder = 0, the divisor divides the dividend completely" },
+            { id: "d", text: "When dividing a number by 12, you can have a remainder of 14" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Remainders must always be less than the divisor (so dividing by 12 can only leave remainders 0 through 11).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1469,6 +2171,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "A square, a symmetrical 4-bladed windmill, and a circle all look unchanged after a 1/4 turn. A non-square rectangle needs a 1/2 turn.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A ceiling fan has 3 identical blades spaced evenly around its centre. Which turn makes it look identical?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1/2 turn (180°)" },
+            { id: "b", text: "1/3 turn (120°)" },
+            { id: "c", text: "1/4 turn (90°)" },
+            { id: "d", text: "1/6 turn (60°)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Three evenly spaced blades rotate into each other after a 1/3 turn (360° / 3 = 120°).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which set lists ONLY 2-digit numbers that look identical when turned upside down (1/2 turn) using block digits?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "11, 88, 69, 96" },
+            { id: "b", text: "12, 34, 56, 78" },
+            { id: "c", text: "22, 44, 66, 99" },
+            { id: "d", text: "10, 20, 30, 40" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Block digits 1 and 8 stay unchanged upside down, while 6 becomes 9 and 9 becomes 6, so 11, 88, 69, and 96 look identical after a 1/2 turn!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How many lines of mirror symmetry does an equilateral triangle have, and what turn makes it look identical?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1 line of symmetry; 1/2 turn" },
+            { id: "b", text: "2 lines of symmetry; 1/4 turn" },
+            { id: "c", text: "3 lines of symmetry; 1/3 turn" },
+            { id: "d", text: "4 lines of symmetry; 1/4 turn" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "An equilateral triangle has 3 equal sides and angles, giving 3 lines of symmetry and 1/3 turn rotational symmetry.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Folding a non-square rectangular sheet of paper along its diagonal causes the two halves to overlap each other perfectly.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! When folded along a diagonal, the corners of a non-square rectangle stick out and do not overlap; only a square has diagonal symmetry lines.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true symmetry statements for capital letters:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Letters A, M, T, and V each have 1 vertical line of mirror symmetry" },
+            { id: "b", text: "Letters H, I, O, and X have at least 2 lines of symmetry and look the same after a 1/2 turn" },
+            { id: "c", text: "Letters N, S, and Z have 0 lines of mirror symmetry yet look the same after a 1/2 turn" },
+            { id: "d", text: "Letter S has 2 lines of mirror symmetry" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A/M/T/V have 1 vertical line, H/I/O/X have 2+ lines + half-turn symmetry, and N/S/Z have 0 mirror lines but 1/2-turn symmetry.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1623,6 +2403,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "6x4=24, 8x3=24, 12x2=24; a square of side 6 cm has area 6x6 = 36 sq. cm.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A rectangular bed quilt is 200 cm long and 150 cm wide. How much lace border (perimeter) is needed around all four edges?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "350 cm" },
+            { id: "b", text: "550 cm" },
+            { id: "c", text: "700 cm (7 m)" },
+            { id: "d", text: "30,000 cm" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Perimeter = 2 x (L + B) = 2 x (200 + 150) = 2 x 350 = 700 cm = 7 m.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "12 unit squares (each 1 cm x 1 cm) are arranged into two rectangles: 12 x 1 and 4 x 3. How much LARGER is the perimeter of the 12 x 1 rectangle than the 4 x 3 rectangle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 cm larger" },
+            { id: "b", text: "10 cm larger" },
+            { id: "c", text: "12 cm larger" },
+            { id: "d", text: "They have the same perimeter" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Perimeter of 12 x 1 = 2 x (12+1) = 26 cm. Perimeter of 4 x 3 = 2 x (4+3) = 14 cm. Difference = 26 - 14 = 12 cm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A square cushion cover has a boundary (perimeter) of 64 cm. What is its area?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "64 sq. cm" },
+            { id: "b", text: "128 sq. cm" },
+            { id: "c", text: "256 sq. cm" },
+            { id: "d", text: "32 sq. cm" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Side S = 64 / 4 = 16 cm. Area = S x S = 16 x 16 = 256 sq. cm.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Perimeter is always measured in square units (like sq. cm), whereas Area is measured in linear units (like cm).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! It is the opposite: Perimeter is boundary length in linear units (cm, m), while Area is surface space in square units (sq. cm, sq. m).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements for a rectangular quilt measuring 2 m long and 1.5 m wide (200 cm x 150 cm):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Its area is 3 sq. m (or 30,000 sq. cm)" },
+            { id: "b", text: "Its perimeter is 7 m (or 700 cm)" },
+            { id: "c", text: "Perimeter measures the outer boundary, whereas Area measures the enclosed surface inside" },
+            { id: "d", text: "Its area equals 2 x (200 + 150) = 700 sq. cm" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Area = 200 x 150 = 30,000 sq. cm = 3 sq. m, and Perimeter = 700 cm = 7 m; 2 x (L+B) calculates Perimeter, not Area.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1737,6 +2595,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "60/4 = 15 min; 60/2 = 30 sec; 3x15 = 45 min. One hour equals 60 x 60 = 3,600 seconds.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A sprinter finishes a race in 145 seconds. Express this time in minutes and seconds:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1 minute 45 seconds" },
+            { id: "b", text: "2 minutes 15 seconds" },
+            { id: "c", text: "2 minutes 25 seconds" },
+            { id: "d", text: "3 minutes 5 seconds" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Divide by 60: 145 / 60 = 2 minutes with a remainder of 25 seconds -> 2 minutes 25 seconds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A bus leaves at 10:40 a.m. and reaches its destination at 2:15 p.m. the same day. How long did the trip take?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 hours 25 minutes" },
+            { id: "b", text: "3 hours 35 minutes" },
+            { id: "c", text: "4 hours 15 minutes" },
+            { id: "d", text: "3 hours 45 minutes" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "From 10:40 a.m. to 11:00 a.m. = 20 min; 11:00 a.m. to 2:00 p.m. = 3 hours; 2:00 p.m. to 2:15 p.m. = 15 min. Total = 3 hours 35 minutes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A railway ticket shows departure at 19:45 on the 24-hour clock. Write this time in 12-hour a.m./p.m. format:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "7:45 a.m." },
+            { id: "b", text: "7:45 p.m." },
+            { id: "c", text: "9:45 p.m." },
+            { id: "d", text: "8:45 p.m." },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Subtract 12 from 19: 19 - 12 = 7, giving 7:45 p.m.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When subtracting durations in hours and minutes, borrowing 1 hour adds 100 minutes because time uses Base 100.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Time uses Base 60 (1 hour = 60 minutes), so borrowing 1 hour adds 60 minutes, never 100.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about the 24-hour clock and time units:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "4:30 p.m. equals 16:30 hours on a 24-hour clock" },
+            { id: "b", text: "1 day equals 24 hours" },
+            { id: "c", text: "For afternoon/evening times from 1:00 p.m. to 11:59 p.m., add 12 to the hours to get 24-hour time" },
+            { id: "d", text: "11:15 p.m. equals 21:15 hours" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "4:30 p.m. = 16:30, 1 day = 24 hours, and adding 12 converts p.m. hours (so 11:15 p.m. = 23:15, not 21:15).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1869,6 +2805,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
             "12, 24, and 36 are divisible by both 4 and 6. 18 is divisible by 6 but not by 4.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Starting at 0, a frog jumps 4 steps at a time and a kangaroo jumps 6 steps at a time. On which FIRST THREE stones will both land?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4, 6, 12" },
+            { id: "b", text: "12, 24, 36" },
+            { id: "c", text: "6, 12, 18" },
+            { id: "d", text: "8, 16, 24" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Multiples of 4: 4,8,12,16,20,24,28,32,36; Multiples of 6: 6,12,18,24,30,36. The first three shared stones are 12, 24, 36.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which list shows ALL factors of 24?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1, 2, 3, 4, 6, 8, 12, 24" },
+            { id: "b", text: "2, 3, 4, 6, 8, 12" },
+            { id: "c", text: "1, 2, 4, 6, 12, 24" },
+            { id: "d", text: "24, 48, 72, 96" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Using factor pairs of 24 (1x24, 2x12, 3x8, 4x6) gives all 8 factors: 1, 2, 3, 4, 6, 8, 12, 24.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the greatest (highest) common factor of 18 and 24?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3" },
+            { id: "b", text: "6" },
+            { id: "c", text: "9" },
+            { id: "d", text: "12" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Common factors of 18 {1,2,3,6,9,18} and 24 {1,2,3,4,6,8,12,24} are {1,2,3,6}, so the greatest common factor is 6.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Every non-zero whole number is both a factor and a multiple of itself.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Because n x 1 = n and n / n = 1 (remainder 0), every non-zero number is both a factor and a multiple of itself.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements comparing Multiples and Factors:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Multiples of 12 (12, 24, 36, 48, ...) form an infinite list" },
+            { id: "b", text: "Factors of 12 (1, 2, 3, 4, 6, 12) form a finite list" },
+            { id: "c", text: "A factor divides a number evenly with remainder 0" },
+            { id: "d", text: "The number 12 has only 2 multiples in total" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Multiples of any non-zero number are infinite, whereas its factors are finite and divide it with remainder 0.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1976,6 +2990,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "Compass directions, scale, and symbol legends make a map accurate and easy to read.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "On a town map, the scale is 1 cm = 500 m. If the school and library are 4.5 cm apart on the map, what is the actual ground distance?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 km" },
+            { id: "b", text: "2 km 250 m" },
+            { id: "c", text: "2 km 500 m" },
+            { id: "d", text: "4 km 500 m" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "4.5 x 500 m = 2,250 m = 2 km 250 m.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Two park gates are 1,500 m apart on the ground. How many centimetres apart will they be on a map with scale 1 cm = 300 m?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 cm" },
+            { id: "b", text: "4 cm" },
+            { id: "c", text: "5 cm" },
+            { id: "d", text: "6 cm" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Divide actual distance by the map scale: 1,500 / 300 = 5 cm on the map.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If the Post Office is directly East of the Park, in which direction is the Park from the Post Office?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "North" },
+            { id: "b", text: "South" },
+            { id: "c", text: "East" },
+            { id: "d", text: "West" },
+          ],
+          correctAnswers: ["d"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Stand at the Post Office and look back toward the Park: reversing East gives West!",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Between the four main cardinal directions (North, South, East, West) lie the four intermediate directions NE, NW, SE, and SW.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! North-East, North-West, South-East, and South-West lie halfway between the four main cardinal directions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true rules for reading maps and directions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "On standard maps, North is UP, South is DOWN, East is RIGHT, and West is LEFT" },
+            { id: "b", text: "'Direction of A from B' means stand at B and look toward A" },
+            { id: "c", text: "A map scale shrinks large ground distances proportionally onto paper" },
+            { id: "d", text: "If 1 cm = 200 m, then 3 cm on the map equals 60 m on the ground" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Standard compass orientation, 'from' reference point, and proportional scale are correct; if 1 cm = 200 m, 3 cm = 600 m (not 60 m).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2085,6 +3177,84 @@ export const CLASS5_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "Clear keys, uniform symbol size, and easy visual comparison make pictographs accurate. A half symbol represents half of the chosen key value.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A fruit survey records 3 full 5-tally bundles plus 3 single strokes for 'Mango'. How many votes did Mango receive?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "15 votes" },
+            { id: "b", text: "18 votes" },
+            { id: "c", text: "21 votes" },
+            { id: "d", text: "13 votes" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "(3 x 5) + 3 = 15 + 3 = 18 votes.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a library pictograph, 1 book icon = 4 books. Class 5A has 5 full icons, and Class 5B has 3 full icons + 1 half icon. How many MORE books did Class 5A read than Class 5B?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 books" },
+            { id: "b", text: "6 books" },
+            { id: "c", text: "8 books" },
+            { id: "d", text: "14 books" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Class 5A = 5 x 4 = 20 books. Class 5B = (3 x 4) + (1/2 x 4) = 12 + 2 = 14 books. Difference = 20 - 14 = 6 books.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Four sections collected 25, 40, 35, and 50 bottles. Which pictograph key is smartest so you do not have to draw 50 separate pictures?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1 bottle icon = 1 bottle" },
+            { id: "b", text: "1 bottle icon = 5 bottles (or 10 bottles with half-icons for 25 and 35)" },
+            { id: "c", text: "1 bottle icon = 100 bottles" },
+            { id: "d", text: "1 bottle icon = 3 bottles" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Since 25, 40, 35, and 50 are all multiples of 5, choosing 1 icon = 5 bottles (or 10 with clean half-icons) keeps the chart neat and exact.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a pictograph, you can always count each picture icon as 1 item without checking the Key.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Always check the Scale / Key first and multiply the number of icons by the Key value.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Tally Marks and Pictographs:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Tally marks group every 5th mark diagonally across 4 vertical lines" },
+            { id: "b", text: "A half symbol in a pictograph stands for half of the key's value" },
+            { id: "c", text: "Tally tables, pictographs, and bar charts help organise and compare data visually" },
+            { id: "d", text: "If 1 book icon = 4 books, then 3 full icons + 1 half icon represent 16 books" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "5-tally bundles, half-symbol values, and visual data comparison are accurate; 3 full icons + 1 half icon at key 4 = 12 + 2 = 14 books, not 16.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

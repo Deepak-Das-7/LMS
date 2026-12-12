@@ -41,11 +41,16 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           ],
         },
         {
-          heading: "Part II Extensions: Farming, Neighbours & Finance (Ch. 14 - 16)",
+          heading: "Part II: Farming, Neighbours, Medieval History, Society, Governance & Finance (Ch. 13 - 20)",
           lines: [
-            "14. Farming, Soils & Food Security: Alluvial, black, red, laterite soils; Kharif (monsoon) vs Rabi (winter) vs Zaid crops; sustainable irrigation.",
-            "15. India & Her Neighbours: Land neighbours (Pakistan, China, Nepal, Bhutan, Bangladesh, Myanmar, Afghanistan) & Maritime (Sri Lanka, Maldives); SAARC/BIMSTEC cooperation.",
-            "16. Personal Finance, Banking & Savings: Income vs expenses, Needs vs Wants, simple budgeting, bank savings accounts, interest, and UPI safety.",
+            "13. Farming, Soils & Food Security: Alluvial, black, red, laterite soils; Kharif (monsoon) vs Rabi (winter) vs Zaid crops; sustainable irrigation & PDS.",
+            "14. India & Her Neighbours: Land neighbours (Pakistan, China, Nepal, Bhutan, Bangladesh, Myanmar, Afghanistan) & Maritime (Sri Lanka, Maldives); SAARC/BIMSTEC cooperation.",
+            "15. Empires and Kingdoms (6th to 10th Centuries): Pushyabhutis (Harshavardhana), Chalukyas (Pulakeshin II), Pallavas (Mamallapuram), Tripartite Struggle (Palas, Pratiharas, Rashtrakutas), Nalanda & Ellora.",
+            "16. Turning Tides (11th and 12th Centuries): Imperial Cholas (Rajaraja I, Rajendra I, Brihadeeswarar, Uttaramerur sabha), Hoysalas, Chandelas (Khajuraho), Mahmud of Ghazni & Muhammad Ghori, Al-Biruni.",
+            "17. India, a Home to Many: Vasudhaiva Kutumbakam; arrival and flourishing of Syriac Christians, Jews, Parsis, Arab Mappilas, Siddis, Armenians, Bahais, Tibetan Buddhists & WWII Polish children.",
+            "18. The State, the Government, and You: State vs Government, Constitution supremacy, Union/State/Local tiers, Vidhan Sabha, Governor, Chief Minister & active citizenship.",
+            "19. Infrastructure: Physical (roads, rail, ports, power, digital fibre) & Social (schools, hospitals) driving productivity.",
+            "20. Personal Finance, Banking & Savings: Income vs expenses, Needs vs Wants, simple budgeting, bank savings accounts, interest, and UPI safety.",
           ],
         },
       ],
@@ -71,10 +76,10 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
       ],
     },
     {
-      title: "Class 7 Social Science — Part II (Civics, Economics & Contemporary India) Exam",
+      title: "Class 7 Social Science — Part II (History, Civics, Economics & Contemporary India) Exam",
       description:
-        "Comprehensive Part II exam covering Government, Constitution, Money & Markets, Infrastructure, Farming, Neighbours, and Personal Finance (Ch. 9–16).",
-      durationMinutes: 40,
+        "Comprehensive Part II exam covering Government, Constitution, Money & Markets, Farming, Neighbours, 6th–12th Century Kingdoms, India's Plural Heritage, State Governance, Infrastructure, and Personal Finance.",
+      durationMinutes: 45,
       maxAttempts: 3,
       enableNegativeMarking: true,
       chapterTitles: [
@@ -82,9 +87,13 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
         "The Constitution of India: An Introduction",
         "From Barter to Money",
         "Understanding Markets",
-        "Infrastructure: Engine of India’s Development",
         "Farming, Soils, and Food Security",
         "India and Her Neighbours",
+        "Empires and Kingdoms: 6th to 10th Centuries",
+        "Turning Tides: 11th and 12th Centuries",
+        "India, a Home to Many",
+        "The State, the Government, and You",
+        "Infrastructure: Engine of India’s Development",
         "Personal Finance, Banking, and Savings",
       ],
     },
@@ -1784,6 +1793,795 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "(a), (b), and (c) are true. Online markets allow remote digital transactions without physical proximity (d is false).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "Empires and Kingdoms: 6th to 10th Centuries",
+      description:
+        "Part II Theme — Post-Gupta India (6th–10th centuries CE): Harshavardhana, Chalukyas, Pallavas, the Tripartite Struggle (Palas, Gurjara-Pratiharas, Rashtrakutas), Nalanda, and rock-cut temple architecture.",
+      htmlContent: `
+        <h2>1. Learning Objectives & Historical Context</h2>
+        <p>Following the decline of the Gupta Empire in the mid-6th century CE, the Indian subcontinent witnessed a vibrant era of powerful regional kingdoms rather than a single pan-Indian empire. Between <strong>600 CE and 1000 CE</strong>, dynasties across North, Deccan, and South India competed for fertile territories while patronizing Sanskrit and regional literature, rock-cut temples, universities, and long-distance maritime trade.</p>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Key Concept: Samantas & Regional Power</span>
+          <p>During this era, great kings relied on <strong><em>samantas</em></strong> (subordinate regional chiefs or vassal lords) who collected land revenue, maintained troops, and attended royal courts. Whenever a central ruler weakened, ambitious <em>samantas</em> declared independence and founded new dynasties—such as the Rashtrakutas rising after serving the Chalukyas.</p>
+        </div>
+
+        <h2>2. Major Kingdoms of North, Deccan & South India</h2>
+        <h3>2.1 Harshavardhana & Kannauj (Early 7th Century CE)</h3>
+        <ul>
+          <li><strong>Pushyabhuti Dynasty:</strong> King <strong>Harshavardhana</strong> (606–647 CE) ruled first from Thanesar and later made <strong>Kannauj</strong> (on the Ganga plains) the premier political capital of northern India.</li>
+          <li><strong>Literary & Traveller Accounts:</strong> Court poet <strong>Banabhatta</strong> composed the <em>Harshacharita</em> (biography of Harsha) in Sanskrit, while the Chinese Buddhist pilgrim-scholar <strong>Xuanzang (Hiuen Tsang)</strong> spent years at <strong>Nalanda Mahavihara</strong> and documented Harsha's charitable assemblies at Prayaga.</li>
+          <li><strong>Limits of Expansion:</strong> When Harsha marched south across the Narmada River, he was decisively halted by the Chalukya emperor <strong>Pulakeshin II</strong>, as recorded in Ravikirti's famous <strong>Aihole Prashasti</strong> inscription.</li>
+        </ul>
+
+        <h3>2.2 The Tripartite Struggle for Kannauj (8th–10th Centuries)</h3>
+        <p>Because Kannauj controlled the fertile Ganga–Yamuna trade artery, three mighty dynasties fought a centuries-long three-way contest—known as the <strong>Tripartite Struggle</strong>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Dynasty</th>
+              <th>Core Region</th>
+              <th>Notable Rulers &amp; Achievements</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gurjara-Pratiharas</strong></td>
+              <td>Western India &amp; Malwa (Ujjain / Kannauj)</td>
+              <td>Nagabhata I, Mihira Bhoja; defended western frontiers and patronized temple architecture</td>
+            </tr>
+            <tr>
+              <td><strong>Palas</strong></td>
+              <td>Eastern India (Bengal &amp; Bihar)</td>
+              <td>Gopala (elected founder), Dharmapala, Devapala; founded <strong>Vikramashila</strong> &amp; supported <strong>Nalanda</strong>; trade links with Southeast Asia</td>
+            </tr>
+            <tr>
+              <td><strong>Rashtrakutas</strong></td>
+              <td>Deccan (Manyakheta, Karnataka)</td>
+              <td>Dantidurga, Krishna I, Amoghavarsha; carved the monolithic <strong>Kailasanatha Temple at Ellora</strong>; wrote <em>Kavirajamarga</em> (earliest Kannada poetics)</td>
+            </tr>
+            <tr>
+              <td><strong>Chalukyas of Badami</strong></td>
+              <td>Northern Karnataka (Vatapi / Badami, Aihole, Pattadakal)</td>
+              <td>Pulakeshin II; pioneered Vesara temple style blending Nagara and Dravida forms</td>
+            </tr>
+            <tr>
+              <td><strong>Pallavas of Kanchipuram</strong></td>
+              <td>Northern Tamil Nadu</td>
+              <td>Mahendravarman I, Narasimhavarman I; carved the Shore Temple and Pancha Rathas at <strong>Mamallapuram (Mahabalipuram)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Religion, Learning & Temple Architecture</h2>
+        <p>Temples in this period were not merely places of worship—they functioned as centres of learning, art, music, land management, and community charity. Simultaneously, early <strong>Bhakti saint-poets</strong> in Tamil Nadu—the Shaiva <strong>Nayanars</strong> and Vaishnava <strong>Alvars</strong>—composed devotional hymns in Tamil rather than exclusively in Sanskrit, making spiritual expression accessible to all castes and women (such as Andal and Karaikkal Ammaiyar).</p>
+
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Engineering Marvel: Kailasanatha Temple, Ellora</span>
+          <p>Built under Rashtrakuta king <strong>Krishna I</strong> (8th century CE), the Kailasanatha Temple (Cave 16 at Ellora) was carved <strong>top-down from a single basalt mountain cliff</strong>! Artisans excavated nearly 200,000 tonnes of rock using chisels and hammers without adding a single brick.</p>
+        </div>
+
+        <h2>4. Solved NCERT Conceptual Questions</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 1 — Why Was Kannauj So Coveted?</span>
+          <p><strong>Question:</strong> Why did the Palas, Gurjara-Pratiharas, and Rashtrakutas fight the Tripartite Struggle specifically over Kannauj?</p>
+          <p><strong>Answer:</strong> Kannauj sat along the fertile Ganga River valley and connected overland trade routes linking northern, eastern, and western India. Controlling Kannauj symbolized imperial prestige and brought rich agricultural taxes and river-trade tolls.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 2 — Reading Prashastis Critically</span>
+          <p><strong>Question:</strong> What is a <em>prashasti</em> (such as the Aihole inscription of Pulakeshin II), and why must historians verify it carefully?</p>
+          <p><strong>Answer:</strong> A <em>prashasti</em> is a Sanskrit eulogy composed by court poets praising a king's victories, lineage, and generosity. While it provides exact royal dates and geography, historians cross-check it with rival inscriptions and foreign travelogues (like Xuanzang's) to separate fact from royal exaggeration.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 3 — Role of Bhakti Poets</span>
+          <p><strong>Question:</strong> How did the Nayanars and Alvars transform South Indian society between the 6th and 9th centuries?</p>
+          <p><strong>Answer:</strong> By composing heartfelt hymns in everyday Tamil (later compiled as <em>Tevaram</em> and <em>Nalayira Divya Prabandham</em>) and welcoming devotees from diverse occupations, they emphasized personal devotion (<em>bhakti</em>) over rigid birth-based hierarchy.</p>
+        </div>
+
+        <h2>5. Common Mistakes & Quick Revision</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Common Mistakes &amp; Exam Tip</span>
+          <ul>
+            <li>Do not confuse <strong>Xuanzang</strong> (visited during Harsha's reign in the 7th century CE) with <strong>Faxian</strong> (visited during Chandragupta II's Gupta reign in the 5th century CE).</li>
+            <li>Remember the three Tripartite powers with the acronym <strong>P-P-R</strong>: <strong>P</strong>alas (East), <strong>P</strong>ratiharas (West/North), <strong>R</strong>ashtrakutas (Deccan).</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "6th–10th Centuries Dynasties & Monuments Cheat Sheet",
+          description: "Quick comparison of capitals, founders, scholars, and UNESCO monuments from Harsha to the Rashtrakutas.",
+          htmlContent: `
+            <h2>Dynasties &amp; Heritage Summary (600–1000 CE)</h2>
+            <ul>
+              <li><strong>Harshavardhana (Kannauj):</strong> Biographer Banabhatta (<em>Harshacharita</em>); visitor Xuanzang; defeated by Pulakeshin II on the Narmada.</li>
+              <li><strong>Chalukyas (Badami):</strong> Pulakeshin II; temples at Aihole, Badami &amp; Pattadakal.</li>
+              <li><strong>Pallavas (Kanchipuram):</strong> Narasimhavarman I; rock-cut Rathas &amp; Shore Temple at Mamallapuram.</li>
+              <li><strong>Palas (Bengal–Bihar):</strong> Dharmapala founded Vikramashila; patronized Nalanda.</li>
+              <li><strong>Rashtrakutas (Manyakheta):</strong> Krishna I built monolithic Kailasanatha Temple at Ellora; Amoghavarsha patronized Kannada literature.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which three dynasties fought the centuries-long 'Tripartite Struggle' for control of Kannauj?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mauryas, Guptas, and Kushanas" },
+            { id: "b", text: "Palas, Gurjara-Pratiharas, and Rashtrakutas" },
+            { id: "c", text: "Cholas, Cheras, and Pandyas" },
+            { id: "d", text: "Nandas, Shungas, and Satavahanas" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The Palas (eastern India), Gurjara-Pratiharas (western/northern India), and Rashtrakutas (Deccan) contended for Kannauj from the 8th to 10th centuries CE.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Chalukya ruler defeated Harshavardhana near the Narmada River, as celebrated in the Aihole Prashasti?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Narasimhavarman I" },
+            { id: "b", text: "Pulakeshin II" },
+            { id: "c", text: "Dantidurga" },
+            { id: "d", text: "Dharmapala" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ravikirti's Aihole inscription records that Chalukya emperor Pulakeshin II halted Harsha's southward advance along the Narmada.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "The monolithic Kailasanatha Temple at Ellora was carved top-down from a single rock cliff under the Rashtrakuta ruler Krishna I.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Cave 16 at Ellora (Kailasanatha Temple) was excavated downwards from solid basalt rock under Rashtrakuta king Krishna I.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Xuanzang (Hiuen Tsang) visited India during the Gupta reign of Samudragupta in the 4th century CE.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Xuanzang visited India in the 7th century CE during the reign of Harshavardhana and studied at Nalanda.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about India between the 6th and 10th centuries CE:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pala rulers founded Vikramashila and supported Nalanda Mahavihara" },
+            { id: "b", text: "Pallava kings carved the Shore Temple and Pancha Rathas at Mamallapuram" },
+            { id: "c", text: "Nayanar and Alvar poets composed Tamil devotional hymns" },
+            { id: "d", text: "India had zero maritime trade with Southeast Asia during this period" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) accurately reflect Pala learning centres, Pallava architecture, and early Tamil Bhakti; Indian merchants actively traded with Southeast Asia (making d false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "Turning Tides: 11th and 12th Centuries",
+      description:
+        "Part II Theme — The Imperial Cholas and village self-governance (Uttaramerur), Rajputs, Chandelas & Hoysalas, invasions of Mahmud of Ghazni and Muhammad Ghori, and Al-Biruni.",
+      htmlContent: `
+        <h2>1. Learning Objectives & Big Picture</h2>
+        <p>The 11th and 12th centuries CE (1000–1200 CE) were indeed <strong>"turning tides"</strong> in Indian history. In southern and central India, kingdoms such as the <strong>Imperial Cholas</strong>, <strong>Hoysalas</strong>, and <strong>Chandelas</strong> reached dazzling peaks in bronze metallurgy, temple architecture, irrigation, and village democracy. Across the northwestern passes, however, Central Asian Turkic armies led by <strong>Mahmud of Ghazni</strong> and later <strong>Muhammad Ghori</strong> launched repeated invasions that reshaped North India's political map by 1192 CE.</p>
+
+        <h2>2. Southern & Central Indian Splendour</h2>
+        <h3>2.1 The Imperial Cholas (Thanjavur & Gangaikondacholapuram)</h3>
+        <ul>
+          <li><strong>Rajaraja Chola I (985–1014 CE):</strong> Consolidated Tamilakam, built the towering granite <strong>Brihadeeswarar (Rajarajeshvara) Temple</strong> at Thanjavur, and strengthened a blue-water navy.</li>
+          <li><strong>Rajendra Chola I (1014–1044 CE):</strong> Led expeditions up to the Ganga River (founding <em>Gangaikondacholapuram</em>) and sent an overseas naval fleet across the Bay of Bengal to the <strong>Srivijaya</strong> kingdom (Sumatra/Malay Peninsula) to protect Indian merchant guilds.</li>
+          <li><strong>Chola Bronze Art:</strong> Using the <strong>lost-wax (<em>cire perdue</em>)</strong> technique, Chola artisans cast exquisite bronze sculptures—most famously the cosmic <strong>Nataraja</strong> (Shiva as Lord of Dance).</li>
+        </ul>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Spotlight: Grassroots Democracy at Uttaramerur</span>
+          <p>The 10th-century <strong>Uttaramerur inscriptions</strong> (Tamil Nadu) record how Chola village assemblies (<strong><em>Sabha</em></strong> for brahmadeya villages and <strong><em>Ur</em></strong> for general villages) elected committee members (<em>Variyam</em>) for irrigation, gardens, and justice using the <strong><em>Kudavolai</em> (pot-ticket lottery)</strong> system—with strict rules on eligibility, property honesty, and term rotation!</p>
+        </div>
+
+        <h3>2.2 Regional Powers & Masterpieces Across India</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Kingdom / Dynasty</th>
+              <th>Region &amp; Period</th>
+              <th>Key Cultural &amp; Architectural Legacy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Imperial Cholas</strong></td>
+              <td>Tamil Nadu &amp; Bay of Bengal (9th–13th c.)</td>
+              <td>Brihadeeswarar Temple (Thanjavur), Grand Anicut repairs, <em>Sabha/Ur</em> assemblies, lost-wax bronzes</td>
+            </tr>
+            <tr>
+              <td><strong>Chandelas</strong></td>
+              <td>Bundelkhand (Madhya Pradesh)</td>
+              <td><strong>Khajuraho</strong> Nagara-style temples (Kandariya Mahadeva)</td>
+            </tr>
+            <tr>
+              <td><strong>Hoysalas</strong></td>
+              <td>Southern Karnataka</td>
+              <td>Star-shaped soapstone temples at <strong>Belur, Halebidu &amp; Somanathapura</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Paramaras &amp; Solankis</strong></td>
+              <td>Malwa &amp; Gujarat</td>
+              <td>King <strong>Bhoja</strong> of Dhara (polymath scholar); Rani ki Vav stepwell &amp; Modhera Sun Temple</td>
+            </tr>
+            <tr>
+              <td><strong>Chahamanas (Chauhans)</strong></td>
+              <td>Ajmer &amp; Delhi</td>
+              <td><strong>Prithviraj Chauhan</strong> (celebrated in <em>Prithviraj Raso</em>)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Northwestern Incursions & Cultural Encounters</h2>
+        <ul>
+          <li><strong>Mahmud of Ghazni (r. 998–1030 CE):</strong> Launched 17 rapid raids into northwestern and western India (including Mathura, Kannauj, and the <strong>Somnath</strong> temple in 1025 CE) to finance his Central Asian empire in Ghazni.</li>
+          <li><strong>Al-Biruni's <em>Kitab al-Hind</em>:</strong> Accompanying Mahmud's court, the brilliant Persian polymath <strong>Al-Biruni</strong> learned Sanskrit, studied Indian astronomy, mathematics, and philosophy, and wrote <em>Kitab al-Hind</em>—an objective, respectful window into 11th-century Indian science and society.</li>
+          <li><strong>Muhammad Ghori &amp; Battles of Tarain (1191 &amp; 1192 CE):</strong> Unlike Mahmud's raids, Ghori sought permanent territory. <strong>Prithviraj Chauhan</strong> defeated Ghori in the <strong>First Battle of Tarain (1191)</strong>, but Ghori returned in <strong>1192</strong> and won the <strong>Second Battle of Tarain</strong>, paving the way for the Delhi Sultanate in 1206 CE.</li>
+        </ul>
+
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Why Were Divided Kingdoms Vulnerable?</span>
+          <p>Although Indian kings fielded brave armies and vast resources, political fragmentation—frequent rivalries between neighbours like the Chahamanas and Gahadavalas—and slower cavalry mobility hindered a unified defence against mounted Central Asian horse-archers.</p>
+        </div>
+
+        <h2>4. Solved NCERT Conceptual Questions</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 1 — Chola Maritime Reach</span>
+          <p><strong>Question:</strong> Why did Rajendra Chola I send a naval expedition across the Bay of Bengal to Srivijaya?</p>
+          <p><strong>Answer:</strong> South Indian merchant guilds (like the Ayyavole and Manigramam) traded spices, textiles, and camphor with Southeast Asia and China. When Srivijaya restricted free trade through the Strait of Malacca, the Chola navy intervened to secure open maritime trade routes.</p>
+        </div>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Solved Question 2 — Mahmud of Ghazni vs Muhammad Ghori</span>
+          <p><strong>Question:</strong> Contrast the historical objectives of Mahmud of Ghazni and Muhammad Ghori in India.</p>
+          <p><strong>Answer:</strong> Mahmud of Ghazni focused on plundering temple treasuries and cities to enrich his capital in Afghanistan (annexing only Punjab). Muhammad Ghori aimed to conquer and govern North India permanently, leaving generals like Qutb ud-Din Aibak behind after 1192 CE.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 3 — Value of Al-Biruni's Scholarship</span>
+          <p><strong>Question:</strong> Why do historians value Al-Biruni's <em>Kitab al-Hind</em> as a primary source?</p>
+          <p><strong>Answer:</strong> Rather than relying on hearsay, Al-Biruni learned Sanskrit firsthand, translated works of Aryabhata and Brahmagupta, and documented Indian festivals, weights, astronomy, and social customs with scientific curiosity.</p>
+        </div>
+
+        <h2>5. Quick Revision Summary</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Key Dates to Remember</span>
+          <ul>
+            <li><strong>1010 CE:</strong> Completion of Brihadeeswarar Temple at Thanjavur under Rajaraja Chola I.</li>
+            <li><strong>1025 CE:</strong> Mahmud of Ghazni's raid on Somnath Temple.</li>
+            <li><strong>1191 &amp; 1192 CE:</strong> First and Second Battles of Tarain between Prithviraj Chauhan and Muhammad Ghori.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "11th–12th Centuries: Cholas, Tarain & Architecture Sheet",
+          description: "Quick revision table of Chola administration, bronze art, Hoysala/Chandela temples, and 1191–1192 battles.",
+          htmlContent: `
+            <h2>Turning Tides — Quick Sheet</h2>
+            <ul>
+              <li><strong>Chola Local Assemblies:</strong> <em>Ur</em> (general village), <em>Sabha</em> (Brahmin village), <em>Nagaram</em> (merchant town), elected via <em>Kudavolai</em> pot-tickets (Uttaramerur inscription).</li>
+              <li><strong>Temple Styles:</strong> Cholas (Dravida vimana, Thanjavur); Chandelas (Nagara shikhara, Khajuraho); Hoysalas (stellate star-plan, Belur–Halebidu).</li>
+              <li><strong>Tarain Turning Point:</strong> 1191 CE — Prithviraj Chauhan won; 1192 CE — Muhammad Ghori won.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which Chola king constructed the Brihadeeswarar Temple at Thanjavur around 1010 CE?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rajaraja Chola I" },
+            { id: "b", text: "Vijayalaya Chola" },
+            { id: "c", text: "Narasimhavarman I" },
+            { id: "d", text: "Pulakeshin II" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rajaraja Chola I commissioned the monumental granite Brihadeeswarar (Rajarajeshvara) Temple at Thanjavur.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Who wrote 'Kitab al-Hind' after learning Sanskrit and studying 11th-century Indian astronomy, mathematics, and society?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ibn Battuta" },
+            { id: "b", text: "Al-Biruni" },
+            { id: "c", text: "Megasthenes" },
+            { id: "d", text: "Xuanzang" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Al-Biruni authored 'Kitab al-Hind', a detailed scholarly study of Indian sciences, religion, and customs in the early 11th century.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "The Uttaramerur inscriptions describe how Chola village assemblies elected committee members using the Kudavolai (pot-ticket) method.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The Uttaramerur inscriptions provide detailed rules for village Sabha elections via Kudavolai palm-leaf ballots.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Prithviraj Chauhan won the Second Battle of Tarain in 1192 CE and annexed Ghazni.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Prithviraj Chauhan won the First Battle of Tarain (1191 CE), whereas Muhammad Ghori defeated him in the Second Battle of Tarain (1192 CE).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL cultural and architectural achievements of the 11th and 12th centuries in India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Chola lost-wax bronze sculptures such as Nataraja" },
+            { id: "b", text: "Hoysala star-shaped soapstone temples at Belur and Halebidu" },
+            { id: "c", text: "Chandela temples at Khajuraho" },
+            { id: "d", text: "Construction of the Taj Mahal by Shah Jahan" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Chola bronzes (a), Hoysala temples (b), and Khajuraho temples (c) belong to this era; the Taj Mahal (d) was built in the 17th century.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "India, a Home to Many",
+      description:
+        "Part II Theme — India's tradition of hospitality (Vasudhaiva Kutumbakam) and the histories of Syriac Christians, Jews, Parsis, Arab Mappilas, Siddis, Armenians, Bahá'ís, Tibetans, and WWII Polish refugees.",
+      htmlContent: `
+        <h2>1. Learning Objectives & Core Philosophy</h2>
+        <p>Across two millennia, India has served not only as a land of rich internal diversity, but also as a welcoming sanctuary for traders, scholars, and persecuted communities fleeing conflict around the world. Guided by the civilizational ethos of <strong><em>Vasudhaiva Kutumbakam</em></strong> ("the world is one family") and <em>Atithi Devo Bhava</em>, Indian rulers and local communities repeatedly offered land, religious freedom, and dignity to newcomers—who in turn enriched India's science, cuisine, industry, music, and architecture.</p>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Why Did Communities Seek Shelter or Settle in India?</span>
+          <ul>
+            <li><strong>Maritime Trade Winds:</strong> Seasonal monsoon winds across the Arabian Sea connected Kerala, Gujarat, and Tamil ports with Mesopotamia, Arabia, East Africa, and Rome.</li>
+            <li><strong>Safety from Persecution:</strong> Groups fleeing religious or political upheaval elsewhere found protection under Indian kings who allowed them to build synagogues, fire temples, churches, mosques, and monasteries freely.</li>
+          </ul>
+        </div>
+
+        <h2>2. Communities Who Made India Their Home</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Community</th>
+              <th>Origin &amp; Timeline</th>
+              <th>Where They Settled &amp; Lasting Contributions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Syriac / St. Thomas Christians</strong></td>
+              <td>West Asia / Levant (1st–4th centuries CE)</td>
+              <td>Kerala (Malabar coast); integrated Malayalam customs with Syriac liturgy and built historic churches</td>
+            </tr>
+            <tr>
+              <td><strong>Indian Jewish Communities</strong> (Cochin, Bene Israel, Baghdadi)</td>
+              <td>Ancient Judea &amp; West Asia (over 2,000 years ago; later 18th c.)</td>
+              <td>Kochi (Paradesi Synagogue, 1568), Konkan coast (Maharashtra), Mumbai &amp; Kolkata; received copper-plate grants from Kerala rulers</td>
+            </tr>
+            <tr>
+              <td><strong>Parsis (Zoroastrians)</strong></td>
+              <td>Persia / Iran (8th–10th centuries CE)</td>
+              <td>Sanjan (Gujarat) under King Jadi Rana, later Mumbai &amp; Surat; the famous <em>"sugar in a full bowl of milk"</em> pledge; pioneers in shipbuilding, steel (Tata), atomic energy (Homi Bhabha) &amp; freedom movement (Dadabhai Naoroji)</td>
+            </tr>
+            <tr>
+              <td><strong>Arab Mappilas</strong></td>
+              <td>Arabian Peninsula (from 7th century CE)</td>
+              <td>Malabar coast (Kerala); Cheraman Juma Mosque (Kodungallur), peaceful maritime spice trade and Mappila literature</td>
+            </tr>
+            <tr>
+              <td><strong>Siddis</strong></td>
+              <td>East Africa (from medieval period)</td>
+              <td>Gujarat, Karnataka &amp; Hyderabad; renowned sailors, administrators (Malik Ambar), and folk traditions like <em>Dhamal</em> dance</td>
+            </tr>
+            <tr>
+              <td><strong>Armenians</strong></td>
+              <td>Armenia / Persia (16th–17th centuries)</td>
+              <td>Agra, Surat, Chennai &amp; Kolkata; built the Armenian Church (Kolkata, 1724) and contributed to printing and trade</td>
+            </tr>
+            <tr>
+              <td><strong>Bahá'ís</strong></td>
+              <td>Persia (19th–20th centuries)</td>
+              <td>Across India; built the iconic <strong>Lotus Temple</strong> in New Delhi symbolizing unity of faiths</td>
+            </tr>
+            <tr>
+              <td><strong>Polish Children (WWII)</strong></td>
+              <td>Poland (1942–1946)</td>
+              <td><strong>Balachadi (Jamnagar, Gujarat)</strong> &amp; Valivade (Kolhapur); Jam Saheb Digvijaysinhji sheltered ~1,000 orphaned Polish children during World War II</td>
+            </tr>
+            <tr>
+              <td><strong>Tibetan Community</strong></td>
+              <td>Tibet (1959 onwards)</td>
+              <td>Dharamshala (Himachal Pradesh), Bylakuppe (Karnataka), Ladakh; preserved Buddhist manuscripts, thangka art, and Tibetan medicine</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. The "Sugar in Milk" Story & Cultural Synthesis</h2>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">Cultural Parable: King Jadi Rana &amp; the Parsi Refugees</span>
+          <p>According to the <em>Qissa-i-Sanjan</em>, when Zoroastrians landed at Sanjan in Gujarat seeking refuge, the local ruler <strong>Jadi Rana</strong> silently sent a bowl filled to the brim with milk—signifying that his kingdom was already full. The Parsi priest gently stirred a spoonful of <strong>sugar</strong> into the milk without spilling a drop, promising: <em>"We shall blend into your land peacefully and sweeten it without displacing anyone!"</em> Moved by this wisdom, the king granted them land and freedom to build their sacred fire temple.</p>
+        </div>
+
+        <h2>4. Solved NCERT Conceptual Questions</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 1 — Integration Without Losing Identity</span>
+          <p><strong>Question:</strong> How did communities like the Parsis, Cochin Jews, and Syriac Christians keep their ancestral heritage alive while becoming fully Indian?</p>
+          <p><strong>Answer:</strong> They adopted local languages (Gujarati, Marathi, Malayalam), regional attire, and culinary ingredients while preserving their core prayers, scripts, festivals (Navroz, Hanukkah, Christmas), and ethical values—demonstrating harmony without forced uniformity.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 2 — Jam Saheb's Humanitarian Example</span>
+          <p><strong>Question:</strong> Who was Jam Saheb Digvijaysinhji, and why is he remembered gratefully in Poland even today?</p>
+          <p><strong>Answer:</strong> During World War II (1942), Maharaja Jam Saheb Digvijaysinhji of Nawanagar (Gujarat) opened a warm refuge camp at Balachadi for nearly 1,000 Polish refugee children displaced by war, calling himself their "Bapu" (father). Squares and schools in Poland still bear his name in gratitude.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 3 — Unity in Diversity in Everyday Life</span>
+          <p><strong>Question:</strong> Give two examples of how migrant communities enriched modern India.</p>
+          <p><strong>Answer:</strong> (1) Parsi pioneers built foundational institutions such as Tata Steel, the Indian Institute of Science (IISc), and India's nuclear programme (Dr. Homi J. Bhabha); (2) Tibetan centres at Dharamshala and Bylakuppe preserved ancient Nalanda Buddhist texts and introduced global audiences to mindfulness and Tibetan crafts.</p>
+        </div>
+
+        <h2>5. Common Mistakes & Revision Tip</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Tip</span>
+          <ul>
+            <li>Remember that <strong>Malabar (Kerala)</strong> and the <strong>Gujarat coast</strong> served as India's primary maritime gateways for early Christian, Jewish, Arab, and Parsi arrivals because of predictable Arabian Sea monsoon winds.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "India, a Home to Many — Communities & Landmarks Card",
+          description: "Quick match sheet linking refugee/settler communities with Indian host regions and iconic heritage sites.",
+          htmlContent: `
+            <h2>Communities &amp; Heritage Landmarks</h2>
+            <ul>
+              <li><strong>Parsis:</strong> Sanjan (Gujarat) &amp; Udvada Sacred Fire Temple; sugar-in-milk promise to Jadi Rana.</li>
+              <li><strong>Cochin Jews:</strong> Paradesi Synagogue, Mattancherry (Kochi, Kerala).</li>
+              <li><strong>Polish WWII Children:</strong> Balachadi Camp (Jamnagar) by Maharaja Jam Saheb Digvijaysinhji.</li>
+              <li><strong>Tibetan Refugees:</strong> Dharamshala (HP) &amp; Bylakuppe (Karnataka) since 1959.</li>
+              <li><strong>Bahá'ís:</strong> Lotus Temple, New Delhi.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which community's leaders famously promised King Jadi Rana of Sanjan that they would blend into Gujarat 'like sugar in a bowl of milk'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Parsis (Zoroastrians)" },
+            { id: "b", text: "The Armenians" },
+            { id: "c", text: "The Tibetan Buddhists" },
+            { id: "d", text: "The Polish refugees" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "According to the Qissa-i-Sanjan, Zoroastrian (Parsi) refugees reassured King Jadi Rana with the sugar-in-milk metaphor—promising to enrich Gujarat peacefully.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Indian ruler sheltered nearly 1,000 orphaned Polish children at Balachadi (Gujarat) during World War II?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rajaraja Chola I" },
+            { id: "b", text: "Maharaja Jam Saheb Digvijaysinhji of Nawanagar" },
+            { id: "c", text: "Maharaja Ranjit Singh" },
+            { id: "d", text: "Krishnadevaraya" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Jam Saheb Digvijaysinhji provided refuge, schooling, and care for Polish children displaced during World War II at Balachadi near Jamnagar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "The Paradesi Synagogue in Kochi (Kerala) is one of the oldest active synagogues associated with India's historic Jewish community.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Built in 1568 in Mattancherry, Kochi, the Paradesi Synagogue reflects centuries of Jewish heritage in Kerala.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Communities settling in India were forced by law to abandon their ancestral languages and religious festivals immediately.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Indian society's pluralism allowed newcomers to preserve their faiths and customs while adopting local languages and civic life.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL communities that found sanctuary or built lasting homes in India across history:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Syriac Christians and Jewish communities on the Malabar & Konkan coasts" },
+            { id: "b", text: "Siddis of East African origin in Gujarat, Karnataka, and Hyderabad" },
+            { id: "c", text: "Tibetan communities in Dharamshala and Bylakuppe" },
+            { id: "d", text: "Martian colonists from outer space" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Syriac Christians, Jews, Siddis, and Tibetans are among the many real historical communities who became part of India's diverse fabric.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+      ],
+    },
+    {
+      title: "The State, the Government, and You",
+      description:
+        "Part II Theme — Understanding the difference between State and Government, Union/State/Local tiers of Indian democracy, State Legislature (MLA, Chief Minister, Governor), and active citizen participation.",
+      htmlContent: `
+        <h2>1. Learning Objectives & Core Distinction</h2>
+        <p>In daily conversation, people often say "the State" and "the Government" as if they mean the exact same thing. In Political Science, however, understanding the difference between the <strong>State</strong> (permanent nation-entity) and the <strong>Government</strong> (elected team temporarily running administration), alongside how citizens interact with State-level institutions, makes us informed, empowered participants in India's democracy.</p>
+
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">State vs. Government — Crucial Distinction</span>
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The State (e.g., Republic of India)</th>
+                <th>The Government (e.g., Union or State Ministry)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Permanence</strong></td>
+                <td>Permanent—continues even when elections change leaders</td>
+                <td>Temporary—changes every 5 years or if it loses majority</td>
+              </tr>
+              <tr>
+                <td><strong>Four Elements</strong></td>
+                <td>Defined Territory, Population, Government, Sovereignty</td>
+                <td>One working organ inside the State</td>
+              </tr>
+              <tr>
+                <td><strong>Accountability</strong></td>
+                <td>Bound by the Supreme Constitution</td>
+                <td>Accountable to Parliament / Assembly, Courts &amp; Voters</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Three Tiers of Government in India (Federalism)</h2>
+        <p>India is too vast and diverse to be governed from one office alone. Therefore, the Constitution divides powers across <strong>three tiers</strong>:</p>
+        <ul>
+          <li><strong>Union (Central) Government:</strong> Handles national matters—defence, railways, currency, foreign affairs, and national highways (Prime Minister &amp; Parliament in New Delhi).</li>
+          <li><strong>State Government:</strong> Manages subjects closer to citizens—public health, school education, state police, agriculture, and local irrigation (28 States &amp; 8 Union Territories).</li>
+          <li><strong>Local Self-Government:</strong> Rural <em>Panchayati Raj</em> (Gram Panchayat, Block Samiti, Zila Parishad) and Urban Municipalities (Nagar Nigam / Municipality) for street lighting, sanitation, and local roads.</li>
+        </ul>
+
+        <h2>3. How a State Government Works</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Role / Institution</th>
+              <th>How Chosen</th>
+              <th>Primary Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MLA (Member of Legislative Assembly)</strong></td>
+              <td>Directly elected by voters of an assembly constituency</td>
+              <td>Represents citizens in the <strong>Vidhan Sabha</strong>, debates laws, questions ministers, monitors local development</td>
+            </tr>
+            <tr>
+              <td><strong>Vidhan Sabha &amp; Vidhan Parishad</strong></td>
+              <td>Lower House (all States) &amp; Upper House (select States like UP, Maharashtra, Karnataka, Bihar, AP, Telangana)</td>
+              <td>Passes State laws and approves the annual State Budget</td>
+            </tr>
+            <tr>
+              <td><strong>Chief Minister &amp; Council of Ministers</strong></td>
+              <td>Leader of the majority party/coalition in the Vidhan Sabha</td>
+              <td>Real executive head of the State; leads departments (Education, Health, Transport, Agriculture)</td>
+            </tr>
+            <tr>
+              <td><strong>Governor</strong></td>
+              <td>Appointed by the President of India</td>
+              <td>Constitutional head of the State; signs State Bills into law and ensures constitutional rule</td>
+            </tr>
+            <tr>
+              <td><strong>High Court</strong></td>
+              <td>Independent Judiciary</td>
+              <td>Protects Fundamental Rights at the State level and checks that laws follow the Constitution</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>4. "...And You": Active Citizenship in a Democracy</h2>
+        <div class="note-box note-box-violet">
+          <span class="note-box-title">How Can Citizens &amp; Students Participate?</span>
+          <p>Democracy does not sleep between elections! Citizens participate by: (1) voting thoughtfully at age 18+; (2) attending <strong>Gram Sabhas</strong> or ward meetings; (3) using the <strong>Right to Information (RTI Act, 2005)</strong> or public grievance portals to track public spending; (4) paying honest taxes; and (5) practising civic duties—keeping public spaces clean, obeying traffic rules, and respecting diversity.</p>
+        </div>
+
+        <h2>5. Solved NCERT Conceptual Questions</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 1 — Why Is a State Permanent While Governments Change?</span>
+          <p><strong>Question:</strong> After a general election, a new political party forms the government. Does India cease to be the same State? Explain.</p>
+          <p><strong>Answer:</strong> No! India remains the same sovereign State with its unchanged territory, population, and Constitution. Only the elected <em>government</em>—the team temporarily entrusted with administering laws and budgets—changes peacefully through the ballot box.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 2 — MLA vs Minister</span>
+          <p><strong>Question:</strong> Every State Cabinet Minister is usually an MLA, yet not every MLA is a Minister. Clarify the difference.</p>
+          <p><strong>Answer:</strong> An <strong>MLA</strong> represents one constituency in the Vidhan Sabha (Legislature). A <strong>Minister</strong> is an MLA chosen by the Chief Minister to also run an Executive department (such as School Education or Health) and answer questions in the Assembly.</p>
+        </div>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Solved Question 3 — Role of Checks & Balances</span>
+          <p><strong>Question:</strong> What happens if a State Legislature passes a law that violates a citizen's Fundamental Rights?</p>
+          <p><strong>Answer:</strong> Under India's Constitutional supremacy, an affected citizen can approach the <strong>State High Court</strong> or the <strong>Supreme Court</strong>, which holds the power of judicial review to strike down unconstitutional laws.</p>
+        </div>
+
+        <h2>6. Common Mistakes & Revision Tip</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Exam Tip</span>
+          <ul>
+            <li>Do not confuse the <strong>Chief Minister</strong> (elected real executive leader of a State) with the <strong>Governor</strong> (appointed constitutional head representing the Centre/Constitution).</li>
+            <li>Remember the 4 pillars of a State: <span class="note-formula">Territory + Population + Government + Sovereignty</span>.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "State, Government & Citizenship — Quick Summary Sheet",
+          description: "Compare State vs Government, Union/State/Local tiers, MLA/CM/Governor roles, and citizen tools like RTI.",
+          htmlContent: `
+            <h2>State, Government &amp; You — Cheat Sheet</h2>
+            <ul>
+              <li><strong>4 Elements of State:</strong> Population, Defined Territory, Government, Sovereignty.</li>
+              <li><strong>State Legislature:</strong> Vidhan Sabha (Legislative Assembly of MLAs) + Governor (+ Vidhan Parishad in 6 states).</li>
+              <li><strong>Citizen Tools:</strong> Voting (18+), Gram Sabha/Ward meetings, Right to Information (RTI, 2005), Public Interest Petitions &amp; Fundamental Duties.</li>
+            </ul>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Which four essential elements together constitute a 'State' in Political Science?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Population, Defined Territory, Government, and Sovereignty" },
+            { id: "b", text: "Political parties, Television channels, Malls, and Airports" },
+            { id: "c", text: "Only a King, an Army, and Gold mines" },
+            { id: "d", text: "Courts, Schools, Banks, and Cricket stadiums" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A sovereign State consists of a permanent population, defined geographical territory, an organized government, and sovereignty (supreme internal/external authority).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Who is the real executive head of an Indian State government, leading the Council of Ministers?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Chief Justice of India" },
+            { id: "b", text: "The Chief Minister" },
+            { id: "c", text: "The District Collector" },
+            { id: "d", text: "The Village Sarpanch" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The Chief Minister, supported by the majority in the Vidhan Sabha, leads the State Council of Ministers as the real executive head.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A government changes periodically through elections, whereas the Republic of India as a State continues permanently.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Governments are temporary elected administrations, while the State itself is permanent.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "The Governor of an Indian State is directly elected by all voters in the State's assembly constituencies.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Voters directly elect MLAs to the Vidhan Sabha; the Governor is appointed by the President of India.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL ways citizens actively participate in strengthening Indian democracy beyond election day:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Using the Right to Information (RTI) to seek transparency in public works" },
+            { id: "b", text: "Attending Gram Sabha or municipal ward meetings" },
+            { id: "c", text: "Approaching courts if Fundamental Rights are violated" },
+            { id: "d", text: "Ignoring all civic rules and refusing to pay lawful taxes" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "RTI inquiries (a), local assemblies (b), and constitutional remedies (c) are vital tools of active citizenship.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],

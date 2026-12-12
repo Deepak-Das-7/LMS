@@ -246,6 +246,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "False! In a 1 M aqueous solution (density ~ 1 g/mL), 1 L of solution weighs ~1000 g, which equals W_solvent + W_solute, so W_solvent < 1000 g (< 1 kg), making molality m = 1 / W_solvent(kg) > 1 M in typical aqueous solutions!",
           difficulty: DIFFICULTY_LEVELS.HARD,
         },
+        {
+          text: "An organic compound on analysis contains 40% Carbon, 6.67% Hydrogen, and 53.33% Oxygen by mass. If its molar mass is 180 g/mol, what is its molecular formula?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "CH2O" },
+            { id: "b", text: "C3H6O3" },
+            { id: "c", text: "C6H12O6" },
+            { id: "d", text: "C2H4O2" },
+          ],
+          correctAnswers: ["c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Mole ratio C : H : O = (40/12) : (6.67/1) : (53.33/16) = 3.33 : 6.67 : 3.33 = 1 : 2 : 1, giving empirical formula CH2O (empirical mass = 30 g/mol). n = 180 / 30 = 6, so molecular formula is C6H12O6.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What volume of 2 M H2SO4 solution is required to prepare 500 mL of 0.25 M H2SO4 solution by dilution with water?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "62.5 mL" },
+            { id: "b", text: "125 mL" },
+            { id: "c", text: "31.25 mL" },
+            { id: "d", text: "250 mL" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Using the molarity dilution equation M1 V1 = M2 V2: 2 * V1 = 0.25 * 500 => V1 = 125 / 2 = 62.5 mL.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Both 1 mole of H2O and 1 mole of CO2 contain 6.022 x 10^23 molecules. Reason (R): One mole of any substance always contains Avogadro's number of specified elementary entities regardless of its molar mass.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "One mole is defined as exactly 6.02214076 x 10^23 elementary entities, independent of the chemical identity or molar mass (18 g vs 44 g).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: According to the Law of Definite Proportions, a pure chemical compound always contains the same elements combined together in a fixed proportion by mass regardless of its source.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Joseph Proust's Law of Definite Proportions states that a given pure compound always has fixed elemental composition by mass (e.g., H:O = 1:8 in pure water).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following pairs illustrate the Law of Multiple Proportions?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "CO and CO2" },
+            { id: "b", text: "H2O and H2O2" },
+            { id: "c", text: "NO and NO2" },
+            { id: "d", text: "H2O and D2O" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "CO/CO2, H2O/H2O2, and NO/NO2 are pairs of different compounds formed by the same two elements in simple whole-number mass ratios. H2O and D2O involve isotopes of hydrogen, which does not illustrate the Law of Multiple Proportions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -410,6 +488,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "False. When empty (Z=19, 20), 4s fills before 3d via (n+l), but once 3d is occupied (e.g., Sc onward), 3d drops lower in energy than 4s—which is why 4s electrons are removed FIRST during ionization!",
           difficulty: DIFFICULTY_LEVELS.HARD,
         },
+        {
+          text: "What is the de Broglie wavelength of a 0.1 kg ball moving at a speed of 33.13 m/s (h = 6.626 x 10^-34 J.s)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 x 10^-34 m" },
+            { id: "b", text: "2 x 10^-31 m" },
+            { id: "c", text: "5 x 10^-34 m" },
+            { id: "d", text: "1 x 10^-33 m" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "lambda = h / (m v) = (6.626 x 10^-34) / (0.1 * 33.13) = (6.626 x 10^-34) / 3.313 = 2 x 10^-34 m.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "According to Bohr's model, what is the ratio of the radius of the 3rd orbit of He+ ion (Z = 2) to the radius of the 1st orbit of Hydrogen atom (Z = 1)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "9 : 2" },
+            { id: "b", text: "3 : 2" },
+            { id: "c", text: "9 : 1" },
+            { id: "d", text: "2 : 9" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Bohr radius r_n = a_0 * n^2 / Z. For He+ (n=3, Z=2): r = 9 a_0 / 2. For H (n=1, Z=1): r = a_0. Thus ratio = 9 : 2.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In Chromium (Z = 24), the ground-state valence electronic configuration is [Ar] 3d^5 4s^1 rather than [Ar] 3d^4 4s^2. Reason (R): Half-filled 3d^5 subshells possess extra stability due to symmetrical electron distribution and high exchange energy.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Both A and R are true: maximizing parallel-spin exchanges in 3d^5 and symmetry stabilizes [Ar] 3d^5 4s^1 over 3d^4 4s^2.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: In the photoelectric effect, increasing the intensity of incident light (above threshold frequency) increases the maximum kinetic energy of emitted photoelectrons.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Intensity increases the number of emitted photoelectrons (photocurrent), whereas maximum kinetic energy K_max = h nu - W_0 depends only on the frequency of incident light.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements about atomic orbitals and Heisenberg's Uncertainty Principle are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A 2s orbital is spherically symmetric and has 1 radial node." },
+            { id: "b", text: "For any orbital, the total number of nodes equals (n - 1)." },
+            { id: "c", text: "Heisenberg's principle rules out the existence of definite circular Bohr trajectories for electrons." },
+            { id: "d", text: "All five 3d orbitals have identical shapes and identical orientation in space." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) Radial nodes in 2s = n - l - 1 = 2 - 0 - 1 = 1. (b) Total nodes = (n-l-1) + l = n - 1. (c) Exact position and momentum cannot be known simultaneously. (d) is false because d_z^2 has a unique doughnut-ring shape and all 5 have distinct spatial orientations.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -565,6 +721,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
           explanation:
             "False. CO, NO, and N2O are classic neutral oxides (neither acidic nor basic).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the official IUPAC name and symbol for the element with atomic number Z = 119?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ununennium, Uue" },
+            { id: "b", text: "Unnilennium, Une" },
+            { id: "c", text: "Unbiunium, Ubu" },
+            { id: "d", text: "Ununbium, Uub" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Using IUPAC temporary nomenclature roots (1 = un, 9 = enn + ium), 119 is un + un + enn + ium = Ununennium with symbol Uue.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "An element X belongs to Period 3 and Group 16 of the Modern Periodic Table. Which set of properties correctly describes X and its highest oxide?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Valence shell 3s^2 3p^4; oxide XO3 is strongly acidic" },
+            { id: "b", text: "Valence shell 3s^2 3p^2; oxide XO2 is amphoteric" },
+            { id: "c", text: "Valence shell 3s^2 3p^5; oxide X2O7 is neutral" },
+            { id: "d", text: "Valence shell 3s^2 3p^3; oxide X2O5 is strongly basic" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Period 3, Group 16 is Sulfur (Z = 16, [Ne] 3s^2 3p^4). Its highest oxide is SO3 (XO3), which dissolves in water to form H2SO4 and is strongly acidic.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The second ionization enthalpy (IE2) of Oxygen is higher than that of Nitrogen. Reason (R): Removing one electron from Oxygen (2p^4) leaves O+ with a half-filled, extra-stable 2p^3 configuration.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "While IE1(N) > IE1(O), after losing 1 electron O+ achieves 2s^2 2p^3 (half-filled) while N+ has 2s^2 2p^2. Removing the next electron from half-filled O+ requires much higher energy, so IE2(O) > IE2(N).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: Among the Group 13 elements, Aluminium hydroxide Al(OH)3 is amphoteric, reacting with both acids and strong alkalis.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Like Al2O3, Al(OH)3 is amphoteric: it reacts with HCl to form AlCl3 and with NaOH to form Na[Al(OH)4].",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements regarding periodic trends and diagonal relationships are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Lithium shows diagonal similarity with Magnesium due to comparable ionic radii and charge-to-radius ratio." },
+            { id: "b", text: "On the Pauling scale, Fluorine has the highest electronegativity (4.0)." },
+            { id: "c", text: "Across a period from left to right, atomic radius generally decreases as effective nuclear charge increases." },
+            { id: "d", text: "Noble gases have large negative electron gain enthalpies because of their high nuclear charge." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are true periodic trends. (d) is false because noble gases have stable closed-shell octets and therefore possess large POSITIVE electron gain enthalpies.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -749,6 +983,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "False. o-Nitrophenol forms INTRAMOLECULAR H-bonding (chelation), making it steam-volatile with a LOWER boiling point than p-nitrophenol (which associates via intermolecular H-bonds).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "According to VSEPR theory, what are the molecular shapes of BrF5 and XeF4 respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Square pyramidal and Square planar" },
+            { id: "b", text: "Trigonal bipyramidal and Tetrahedral" },
+            { id: "c", text: "Octahedral and See-saw" },
+            { id: "d", text: "Pentagonal planar and Tetrahedral" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "BrF5 has 5 bond pairs + 1 lone pair (steric number 6, sp^3 d^2) => Square pyramidal. XeF4 has 4 bond pairs + 2 lone pairs (steric number 6, sp^3 d^2) => Square planar.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following molecules has a ZERO net dipole moment despite having polar covalent bonds?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "NF3" },
+            { id: "b", text: "BF3" },
+            { id: "c", text: "NH3" },
+            { id: "d", text: "H2O" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "BF3 is symmetrical trigonal planar (sp^2, 120 deg), so the three B-F bond dipoles cancel exactly to give mu = 0 D. NF3, NH3, and H2O have lone-pair asymmetries yielding non-zero dipole moments.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): The dipole moment of NH3 (1.47 D) is significantly greater than that of NF3 (0.23 D). Reason (R): In NH3 the orbital dipole of the lone pair reinforces the N-H bond dipoles, whereas in NF3 the lone-pair orbital dipole opposes the resultant of the three N-F bond dipoles.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Because N is more electronegative than H, N-H dipoles point toward N (same direction as the lone pair), while F is more electronegative than N, so N-F dipoles point away from N (opposing the lone pair).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In the carbonate ion (CO3^2-), all three carbon-oxygen bonds have identical bond length and a formal bond order of 1.33 due to resonance.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. CO3^2- is a resonance hybrid of 3 equivalent canonical structures (one C=O and two C-O^-), yielding an average C-O bond order of (2 + 1 + 1)/3 = 4/3 = 1.33.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements regarding Fajans' rules and Molecular Orbital Theory (MOT) are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Smaller cation size and larger anion size increase covalent character in an ionic bond." },
+            { id: "b", text: "According to MOT, C2 has a bond order of 2 consisting of two pi bonds and zero sigma bonds." },
+            { id: "c", text: "Be2 and He2 do not exist as stable diatomic molecules because their MOT bond order is zero." },
+            { id: "d", text: "The sigma(2p_z) orbital is lower in energy than pi(2p_x) and pi(2p_y) for N2." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are accurate NCERT/MOT facts. (d) is false because due to s-p mixing in B2, C2, and N2, pi(2p_x) = pi(2p_y) lie LOWER in energy than sigma(2p_z).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -918,6 +1230,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "False. Since Delta H > 0 and -T Delta S > 0, Delta G = Delta H - T Delta S is strictly positive at ALL temperatures (never spontaneous).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "If the standard enthalpies of combustion of C(graphite), H2(g), and CH4(g) are -393.5 kJ/mol, -285.8 kJ/mol, and -890.3 kJ/mol respectively, what is the standard enthalpy of formation Delta_f H^o of CH4(g)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-74.8 kJ/mol" },
+            { id: "b", text: "+74.8 kJ/mol" },
+            { id: "c", text: "-211.0 kJ/mol" },
+            { id: "d", text: "-1855.4 kJ/mol" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For C(s) + 2 H2(g) -> CH4(g): Delta_f H^o = Delta_c H^o(C) + 2*Delta_c H^o(H2) - Delta_c H^o(CH4) = -393.5 + 2(-285.8) - (-890.3) = -965.1 + 890.3 = -74.8 kJ/mol.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "At 300 K, an equilibrium reaction has standard Gibbs energy change Delta_r G^o = -5.744 kJ/mol. What is the value of its equilibrium constant K (R = 8.314 J/mol.K, 2.303 RT ~ 5744 J/mol)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10" },
+            { id: "b", text: "100" },
+            { id: "c", text: "1" },
+            { id: "d", text: "0.1" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Delta_r G^o = -2.303 R T log10(K) => -5744 = -5744 * log10(K) => log10(K) = 1 => K = 10.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The entropy of the universe increases in every spontaneous irreversible process. Reason (R): According to the Second Law of Thermodynamics, Delta S_system + Delta S_surroundings > 0 for any spontaneous process.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Total entropy change Delta S_total = Delta S_sys + Delta S_surr is strictly positive for spontaneous (irreversible) changes and zero at equilibrium.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: By convention, the standard enthalpy of formation (Delta_f H^o) of O3(g) at 298 K and 1 bar is zero.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Delta_f H^o is zero ONLY for an element in its most stable reference state (O2(g) for oxygen, C(graphite) for carbon); O3(g) has a positive Delta_f H^o (+142.7 kJ/mol).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following processes are accompanied by an INCREASE in entropy (Delta S > 0)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sublimation of solid camphor into vapour" },
+            { id: "b", text: "Decomposition of CaCO3(s) -> CaO(s) + CO2(g)" },
+            { id: "c", text: "Dissolving crystalline NaCl in water" },
+            { id: "d", text: "Crystallization of sucrose from a supersaturated aqueous solution" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Sublimation (solid -> gas), gas evolution (Delta n_g = +1), and dissolution of an ionic crystal all increase disorder (Delta S > 0). Crystallization orders solute particles into a crystal lattice (Delta S < 0).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -1079,6 +1469,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "False. Accounting for water auto-ionization ([H+] ~ 1.05 x 10^-7 M), the pH is 6.98 (acidic, < 7).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "For the gas-phase equilibrium PCl5(g) <=> PCl3(g) + Cl2(g) at 500 K, K_c = 0.04 mol/L. What is K_p in terms of R and T?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.04 * (RT)" },
+            { id: "b", text: "0.04 / (RT)" },
+            { id: "c", text: "0.04 * (RT)^2" },
+            { id: "d", text: "0.04" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Delta n_g = (1 + 1) - 1 = +1. Since K_p = K_c (RT)^(Delta n_g), K_p = 0.04 * (RT)^1.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A buffer solution is prepared by mixing 0.1 M CH3COOH (pK_a = 4.74) and 0.1 M CH3COONa in equal volumes. What is the pH of this acidic buffer?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4.74" },
+            { id: "b", text: "5.74" },
+            { id: "c", text: "3.74" },
+            { id: "d", text: "7.00" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By the Henderson-Hasselbalch equation, pH = pK_a + log10([Salt]/[Acid]). When equal volumes of equal molarity are mixed, [Salt] = [Acid], so log10(1) = 0 and pH = pK_a = 4.74.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Addition of an inert gas at constant volume does not alter the equilibrium composition of N2(g) + 3H2(g) <=> 2NH3(g). Reason (R): At constant volume, adding an inert gas increases total pressure without changing the partial pressures or molar concentrations of the reacting species.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "At constant volume, molar concentrations [reactants] and [products] remain unchanged, so the reaction quotient Q remains equal to K_c and no shift occurs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Addition of NaCl to a saturated aqueous solution of AgCl suppresses the solubility of AgCl due to the Common Ion Effect.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. NaCl supplies excess Cl- ions; to keep [Ag+][Cl-] = K_sp constant, equilibrium shifts backward and AgCl precipitates out.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following species can act as Lewis Acids (electron-pair acceptors)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "BF3" },
+            { id: "b", text: "AlCl3" },
+            { id: "c", text: "Fe3+" },
+            { id: "d", text: "NH3" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "BF3 and AlCl3 are electron-deficient (incomplete octet of 6 electrons on B/Al) and Fe3+ has vacant d-orbitals, making them Lewis acids. NH3 has a lone pair on N and acts as a Lewis base.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1237,6 +1705,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
           explanation:
             "False. Fluorine cannot exhibit a positive oxidation state, so it never disproportionates; instead it reacts with NaOH to form F- and OF2/O2.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How many moles of KMnO4 are needed to completely oxidize 5 moles of FeC2O4 (ferrous oxalate) in acidic medium?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 moles" },
+            { id: "b", text: "1 mole" },
+            { id: "c", text: "5 moles" },
+            { id: "d", text: "2 moles" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "In FeC2O4, Fe2+ -> Fe3+ (1 e-) AND C2O4^2- -> 2 CO2 (2 e-), so total n-factor of FeC2O4 = 3. For KMnO4 in acid, MnO4- -> Mn2+ has n-factor = 5. By equivalence: n(KMnO4) * 5 = 5 * 3 => n(KMnO4) = 3 moles.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Given standard reduction potentials: E^o(Zn2+/Zn) = -0.76 V, E^o(Cu2+/Cu) = +0.34 V, and E^o(Ag+/Ag) = +0.80 V. What is the standard EMF (E^o_cell) of a Daniell cell (Zn | Zn2+ || Cu2+ | Cu)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "+1.10 V" },
+            { id: "b", text: "-0.42 V" },
+            { id: "c", text: "+0.42 V" },
+            { id: "d", text: "+1.56 V" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "E^o_cell = E^o_cathode - E^o_anode = E^o(Cu2+/Cu) - E^o(Zn2+/Zn) = +0.34 - (-0.76) = +1.10 V.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): In the reaction Fe3O4, the average oxidation state of Iron is +8/3, because Fe3O4 is a mixed oxide FeO . Fe2O3. Reason (R): One Fe atom is in the +2 oxidation state and two Fe atoms are in the +3 oxidation state.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Averaging one Fe(+2) and two Fe(+3) gives (2 + 3 + 3)/3 = +8/3, confirming why fractional oxidation numbers arise as structural averages.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In a galvanic electrochemical cell, oxidation takes place at the anode, which carries a negative polarity, while reduction takes place at the positive cathode.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. In a galvanic cell (like Daniell cell), electrons are released at the anode (negative terminal) via oxidation and consumed at the cathode (positive terminal) via reduction.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following compounds can act as BOTH an oxidizing agent and a reducing agent?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "H2O2 (O in -1 state)" },
+            { id: "b", text: "SO2 (S in +4 state)" },
+            { id: "c", text: "HNO2 (N in +3 state)" },
+            { id: "d", text: "KMnO4 (Mn in +7 state)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Species in intermediate oxidation states (O in -1, S in +4, N in +3) can both increase and decrease their oxidation numbers. Mn in KMnO4 is already in its maximum (+7) state and can only act as an oxidizing agent.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1409,6 +1955,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
             "True. Structural (constitutional) isomers share the same molecular formula while differing in bonding sequence/connectivity.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How many sigma and pi bonds are present in tetracyanoethylene, (CN)2C=C(CN)2?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "9 sigma and 9 pi bonds" },
+            { id: "b", text: "9 sigma and 8 pi bonds" },
+            { id: "c", text: "8 sigma and 9 pi bonds" },
+            { id: "d", text: "10 sigma and 8 pi bonds" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Bonds present: one C=C (1 sigma, 1 pi), four C-C single bonds (4 sigma), and four C≡N triple bonds (4 sigma, 8 pi). Total = (1 + 4 + 4) = 9 sigma bonds and (1 + 8) = 9 pi bonds.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In Dumas' method for nitrogen estimation, 0.30 g of an organic compound gave 50 mL of N2 gas collected at 300 K and 715 mmHg pressure (aqueous tension at 300 K = 15 mmHg). What is the approximate percentage of nitrogen in the compound?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "17.46%" },
+            { id: "b", text: "28.00%" },
+            { id: "c", text: "8.73%" },
+            { id: "d", text: "34.92%" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Dry N2 pressure P1 = 715 - 15 = 700 mmHg. At STP (760 mmHg, 273 K): V_STP = (700 * 50 * 273) / (760 * 300) = 41.9 mL. %N = (28 * 41.9 * 100) / (22400 * 0.30) = 17.46%.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): A mixture of chloroform (b.p. 334 K) and aniline (b.p. 457 K) can be separated easily by simple distillation. Reason (R): Simple distillation is effective when liquids differ sufficiently in their boiling points and do not decompose below their boiling points.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "With a large boiling-point gap of 123 K, chloroform distils over first cleanly while aniline remains in the flask.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Metamerism is exhibited by ethers and ketones having different alkyl chains on either side of the divalent or carbonyl functional group (e.g., diethyl ether and methyl propyl ether).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. CH3CH2-O-CH2CH3 and CH3-O-CH2CH2CH3 share formula C4H10O and functional group (-O-) while differing in alkyl chain sizes on the two sides (metamers).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements about electronic displacement effects in organic chemistry are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Inductive effect (I-effect) is a permanent sigma-bond polarization that decays rapidly beyond 3–4 carbons." },
+            { id: "b", text: "Hyperconjugation ('no-bond resonance') explains the higher stability of (CH3)3C+ compared to CH3CH2+." },
+            { id: "c", text: "Electromeric effect (E-effect) is a temporary effect occurring only in the presence of an attacking reagent." },
+            { id: "d", text: "The -NO2 group exerts a strong +M (electron-donating resonance) effect on a benzene ring." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are true GOC principles. (d) is false because -NO2 is a strong electron-withdrawing (-M and -I) meta-directing group.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1572,6 +2196,84 @@ export const CLASS11_CHEMISTRY: SeedSubjectSpec = {
           explanation:
             "False. Birch reduction (Na/liq NH3) gives trans-but-2-ene selectively, whereas Lindlar's catalyst (H2/Pd-CaCO3) gives cis-but-2-ene.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How many moles of CH4 gas at STP are formed when 16.4 g of anhydrous sodium acetate (CH3COONa, M = 82 g/mol) is heated strongly with soda-lime (NaOH + CaO)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.20 mol" },
+            { id: "b", text: "0.40 mol" },
+            { id: "c", text: "0.10 mol" },
+            { id: "d", text: "0.50 mol" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Soda-lime decarboxylation: CH3COONa + NaOH --(CaO, heat)--> CH4 + Na2CO3. Moles of CH3COONa = 16.4 / 82 = 0.20 mol, yielding 0.20 mol of CH4.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which reagent distinguishes terminal alkynes (such as but-1-yne) from internal alkynes (such as but-2-yne) by forming a white precipitate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ammoniacal AgNO3 (Tollens' reagent)" },
+            { id: "b", text: "Bromine in CCl4" },
+            { id: "c", text: "Alkaline KMnO4 (Baeyer's reagent)" },
+            { id: "d", text: "Lindlar's catalyst" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Terminal alkynes possess an acidic sp-hybridized C-H hydrogen and react with ammoniacal AgNO3 to form a white precipitate of silver alkynide (R-C≡C-Ag). Br2/CCl4 and Baeyer's reagent react with both terminal and internal alkynes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): In electrophilic aromatic substitution, phenol (-OH) and toluene (-CH3) undergo nitration much faster than benzene and yield mainly ortho- and para-products. Reason (R): Both -OH (+M) and -CH3 (+H/+I) increase electron density at the ortho and para positions of the benzene ring.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Activating o/p-directing substituents stabilize the arenium ion intermediate specifically for ortho and para attack by donating electron density.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: In Newman projections of ethane, the staggered conformation has higher potential energy than the eclipsed conformation due to torsional strain.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. The staggered conformation has the LOWEST potential energy (most stable), whereas the eclipsed conformation is ~12.5 kJ/mol higher in energy due to torsional repulsion between aligned C-H bonds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following reactions yield benzene (C6H6) as the major organic product?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Cyclic polymerization of ethyne passing through a red-hot iron tube at 873 K" },
+            { id: "b", text: "Heating phenol with zinc dust" },
+            { id: "c", text: "Decarboxylation of sodium benzoate with soda-lime" },
+            { id: "d", text: "Friedel-Crafts acylation of chlorobenzene with CH3COCl / AlCl3" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "3 C2H2 -> C6H6 (red-hot Fe tube), C6H5OH + Zn -> C6H6 + ZnO, and C6H5COONa + NaOH -> C6H6 + Na2CO3 are the three classic NCERT preparations of benzene. (d) yields chloroacetophenone.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

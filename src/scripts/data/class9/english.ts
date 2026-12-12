@@ -88,6 +88,7 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
         "Words",
         "Follow That Dream",
         "Believe in Yourself",
+        "Integrated Grammar & Creative Writing",
       ],
     },
   ],
@@ -2292,6 +2293,190 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c reflect the poem's enduring call to resilience and self-confidence.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+      ],
+    },
+    {
+      title: "Integrated Grammar & Creative Writing",
+      description:
+        "CBSE Class 9 Applied Grammar & Writing Skills — Tenses, Subject-Verb Concord, Modals, Determiners, Reported Speech, Passive Voice, Formal Letters, Diary Entry, Descriptive Paragraphs & Story Writing.",
+      htmlContent: `
+        <h2>1. Learning Objectives &amp; Exam Overview</h2>
+        <p>In CBSE Class 9 English, Reading, Writing, and Grammar together carry major board-preparation weightage. Rather than memorising isolated definitions, you are tested on <strong>editing, gap-filling, sentence transformation, and structured real-world composition</strong>.</p>
+
+        <h2>2. High-Yield Applied Grammar Rules</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Grammar Area</th>
+              <th>Core Rule &amp; Exam Pattern</th>
+              <th>Illustrative Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tenses &amp; Time Markers</strong></td>
+              <td>Match verb form to time clues: <em>since/for</em> &rarr; Perfect Continuous; <em>yesterday/ago</em> &rarr; Simple Past; universal truths &rarr; Simple Present.</td>
+              <td><em>"She <strong>has been practising</strong> since morning."</em></td>
+            </tr>
+            <tr>
+              <td><strong>Subject-Verb Concord</strong></td>
+              <td><em>Each, every, someone, neither, either</em> take a <strong>singular verb</strong>; with <em>neither...nor / either...or</em>, match the <strong>nearest subject</strong>.</td>
+              <td><em>"Neither the captain nor the players <strong>were</strong> late."</em></td>
+            </tr>
+            <tr>
+              <td><strong>Modals</strong></td>
+              <td><em>Must</em> (strong obligation/certainty), <em>Should/Ought to</em> (advice), <em>May/Might</em> (permission/possibility), <em>Could/Would</em> (polite request).</td>
+              <td><em>"You <strong>must</strong> wear your seat belt."</em></td>
+            </tr>
+            <tr>
+              <td><strong>Determiners</strong></td>
+              <td><em>Much/Little/A little</em> (uncountable) vs. <em>Many/Few/A few</em> (countable); <em>Some</em> (affirmative) vs. <em>Any</em> (negative/interrogative).</td>
+              <td><em>"<strong>A few</strong> students volunteered; there is <strong>little</strong> time left."</em></td>
+            </tr>
+            <tr>
+              <td><strong>Reported Speech</strong></td>
+              <td>Past reporting verb shifts tense back one step (Simple Present &rarr; Simple Past; <em>will &rarr; would</em>; <em>today &rarr; that day</em>). Questions drop <em>do/does</em> and use statement word order!</td>
+              <td><em>He asked where I <strong>lived</strong></em> (NOT <em>where did I live</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Creative &amp; Functional Writing Formats</h2>
+        <div class="note-box note-box-blue">
+          <span class="note-box-title">Essential CBSE Class 9 Writing Templates</span>
+          <ul>
+            <li><strong>Diary Entry (100–120 words):</strong> Day &amp; Date, Time (top left) &rarr; Salutation (<em>Dear Diary,</em>) &rarr; First-person reflections, feelings, and sensory details &rarr; Name/Signature.</li>
+            <li><strong>Descriptive Paragraph (Person / Place / Event):</strong> Opening topic sentence &rarr; Vivid physical, character, or sensory details &rarr; Memorable concluding impression.</li>
+            <li><strong>Short Story Writing (100–120 words):</strong> Catchy Title &rarr; Clear setting &amp; protagonist &rarr; Conflict/turning point &rarr; Logical resolution (keep consistent past tense!).</li>
+            <li><strong>Formal Letter (Editor / Complaint):</strong> Sender's Address &rarr; Date &rarr; Receiver's Address &rarr; Subject (brief, crisp) &rarr; Salutation (<em>Sir/Madam</em>) &rarr; 3-paragraph body (Purpose, Details/Impact, Suggested Action) &rarr; <em>Yours sincerely</em>.</li>
+          </ul>
+        </div>
+
+        <h2>4. Worked Grammar &amp; Writing Examples</h2>
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Worked Example 1 — Error Correction (Editing)</span>
+          <p><strong>Incorrect:</strong> <em>"Each of the boys have submitted their project yesterday."</em></p>
+          <p><strong>Corrections:</strong> (1) <em>Each</em> takes singular verb <strong>has</strong> (or simple past <strong>submitted</strong> with <em>yesterday</em>); (2) <em>yesterday</em> requires Simple Past (remove <em>have</em>) &rarr; <strong>"Each of the boys submitted his project yesterday."</strong></p>
+        </div>
+
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Worked Example 2 — Reporting a Dialogue</span>
+          <p><strong>Direct:</strong> Teacher said to Rohan, <em>"Have you completed your lab record today?"</em></p>
+          <p><strong>Indirect:</strong> The teacher asked Rohan <strong>if/whether he had completed his lab record that day</strong>.</p>
+        </div>
+
+        <div class="note-box note-box-emerald">
+          <span class="note-box-title">Worked Example 3 — Choosing Between 'Few' and 'A Few'</span>
+          <p><strong>Sentence:</strong> <em>"Don't worry—we still have ___ days left before the science fair, enough to test our model."</em></p>
+          <p><strong>Answer:</strong> <strong>a few</strong> (positive sense: some small number sufficient for the goal, whereas <em>few</em> means almost none!).</p>
+        </div>
+
+        <h2>5. Common Pitfalls &amp; Exam Caution</h2>
+        <div class="note-box note-box-amber">
+          <span class="note-box-title">Top Board-Prep Caution</span>
+          <ul>
+            <li>Never put a question mark <code>?</code> at the end of an indirect reported question: write <em>"She asked what my name was."</em> (full stop!).</li>
+            <li>In collective nouns (<em>The jury, The committee</em>), use a singular verb when acting as one unit (<em>"The jury <strong>has</strong> reached its verdict"</em>) and plural when members act individually.</li>
+          </ul>
+        </div>
+      `,
+      extraNotes: [
+        {
+          title: "Class 9 Grammar & Writing Formats — Rapid Cheat Sheet",
+          description: "One-page revision of Reported Speech shifts, Determiners, Concord traps, and Diary/Story/Letter layouts.",
+          htmlContent: `
+            <h2>Reported Speech &amp; Determiners Quick Table</h2>
+            <table>
+              <thead><tr><th>Direct</th><th>Indirect (Past Reporting Verb)</th></tr></thead>
+              <tbody>
+                <tr><td>Simple Present / Present Continuous</td><td>Simple Past / Past Continuous</td></tr>
+                <tr><td>Simple Past / Present Perfect</td><td>Past Perfect (<code>had + V3</code>)</td></tr>
+                <tr><td><code>will / can / may</code></td><td><code>would / could / might</code></td></tr>
+                <tr><td><code>now / today / tomorrow / yesterday</code></td><td><code>then / that day / the next day / the previous day</code></td></tr>
+              </tbody>
+            </table>
+          `,
+        },
+      ],
+      questions: [
+        {
+          text: "Choose the grammatically correct verb form: Neither the coach nor the athletes ____ willing to postpone the match.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "is" },
+            { id: "b", text: "was" },
+            { id: "c", text: "were" },
+            { id: "d", text: "has been" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "With 'neither...nor', the verb agrees with the nearest subject ('athletes', plural), requiring 'were'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Convert into Reported Speech: Ritu said to Aman, 'Did you attend the robotics workshop yesterday?'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ritu asked Aman if he attended the robotics workshop yesterday?" },
+            { id: "b", text: "Ritu asked Aman whether he had attended the robotics workshop the previous day." },
+            { id: "c", text: "Ritu asked Aman did he attend the robotics workshop the previous day." },
+            { id: "d", text: "Ritu told Aman that if he had attended the robotics workshop today." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Simple Past ('did attend') shifts to Past Perfect ('had attended'), 'yesterday' becomes 'the previous day', and statement word order + full stop are used.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Fill in the blank with the most suitable determiner: 'Although the library is small, ____ books it holds are rare classics.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "little" },
+            { id: "b", text: "the few" },
+            { id: "c", text: "much" },
+            { id: "d", text: "any" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Books' is countable plural; 'the few' refers specifically to all of that small existing quantity ('the few books it holds').",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In an indirect reported question such as 'He asked me where I was going', we must place a question mark (?) at the end.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Indirect/reported questions become declarative statements and end with a full stop (.), not a question mark.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL essential components of a well-structured Class 9 Diary Entry:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Day, date, and time at the top left" },
+            { id: "b", text: "Informal opening salutation such as 'Dear Diary,'" },
+            { id: "c", text: "Authentic first-person ('I') reflection on events and feelings" },
+            { id: "d", text: "Formal 'Subject:' line and 'Yours faithfully' signature" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "A diary entry is personal and informal (date/time, 'Dear Diary', first-person reflection), unlike a formal business letter.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
     },

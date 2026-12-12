@@ -4,6 +4,7 @@ import { CLASS4_ENGLISH } from "./data/class4/english";
 import { CLASS4_MATHEMATICS } from "./data/class4/mathematics";
 import { CLASS4_HINDI } from "./data/class4/hindi";
 import { CLASS4_EVS } from "./data/class4/evs";
+import { CLASS4_COMPUTER } from "./data/class4/computer";
 
 async function seedClass4() {
   await runClassSeed({
@@ -11,9 +12,15 @@ async function seedClass4() {
     classSlug: "class-4",
     order: 4,
     description:
-      "Class 4 CBSE / NCERT (2026–27 NCF-SE) — Preparatory stage covering English (Santoor), Mathematics (Maths Mela), Hindi (Veena), EVS (Our Wondrous World), and General Knowledge.",
-    subjects: [CLASS4_ENGLISH, CLASS4_MATHEMATICS, CLASS4_HINDI, CLASS4_EVS],
-    unpublishLegacyChaptersForSubjects: ["english", "mathematics", "hindi", "evs"],
+      "Class 4 CBSE / NCERT (2026–27 NCF-SE) — Preparatory stage covering English (Santoor), Mathematics (Maths Mela), Hindi (Veena), EVS (Our Wondrous World), Computer & Digital Skills, and General Knowledge.",
+    subjects: [CLASS4_ENGLISH, CLASS4_MATHEMATICS, CLASS4_HINDI, CLASS4_EVS, CLASS4_COMPUTER],
+    unpublishLegacyChaptersForSubjects: [
+      "english",
+      "mathematics",
+      "hindi",
+      "evs",
+      "computer-digital-skills",
+    ],
     gkSubjectDescription:
       "Class 4 General Knowledge — Indian geography, solar system, inventions, civics, and everyday science.",
     gkTestTitle: "Class 4 General Knowledge — Mastery Quiz",

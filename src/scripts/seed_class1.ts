@@ -4,6 +4,7 @@ import { CLASS1_ENGLISH } from "./data/class1/english";
 import { CLASS1_MATHEMATICS } from "./data/class1/mathematics";
 import { CLASS1_HINDI } from "./data/class1/hindi";
 import { CLASS1_EVS } from "./data/class1/evs";
+import { CLASS1_COMPUTER } from "./data/class1/computer";
 
 async function seedClass1() {
   await runClassSeed({
@@ -11,9 +12,15 @@ async function seedClass1() {
     classSlug: "class-1",
     order: 1,
     description:
-      "Class 1 CBSE / NCERT (2026–27) — Complete foundational learning across English (Mridang), Mathematics (Joyful Mathematics), Hindi (Sarangi), EVS (Our World & Surroundings), and General Knowledge.",
-    subjects: [CLASS1_ENGLISH, CLASS1_MATHEMATICS, CLASS1_HINDI, CLASS1_EVS],
-    unpublishLegacyChaptersForSubjects: ["english", "mathematics", "hindi", "evs"],
+      "Class 1 CBSE / NCERT (2026–27) — Complete foundational learning across English (Mridang), Mathematics (Joyful Mathematics), Hindi (Sarangi), EVS (Our World & Surroundings), Computer & Digital Skills, and General Knowledge.",
+    subjects: [CLASS1_ENGLISH, CLASS1_MATHEMATICS, CLASS1_HINDI, CLASS1_EVS, CLASS1_COMPUTER],
+    unpublishLegacyChaptersForSubjects: [
+      "english",
+      "mathematics",
+      "hindi",
+      "evs",
+      "computer-digital-skills",
+    ],
     gkSubjectDescription:
       "Class 1 General Knowledge — India's national symbols, seasons, days, nature, and everyday smart awareness.",
     gkTestTitle: "Class 1 General Knowledge — Mastery Quiz",

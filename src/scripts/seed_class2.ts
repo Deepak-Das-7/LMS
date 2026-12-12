@@ -4,6 +4,7 @@ import { CLASS2_ENGLISH } from "./data/class2/english";
 import { CLASS2_MATHEMATICS } from "./data/class2/mathematics";
 import { CLASS2_HINDI } from "./data/class2/hindi";
 import { CLASS2_EVS } from "./data/class2/evs";
+import { CLASS2_COMPUTER } from "./data/class2/computer";
 
 async function seedClass2() {
   await runClassSeed({
@@ -11,9 +12,15 @@ async function seedClass2() {
     classSlug: "class-2",
     order: 2,
     description:
-      "Class 2 CBSE / NCERT (2026–27) — Foundational stage learning across English (Mridang), Mathematics (Joyful Mathematics), Hindi (Sarangi), EVS (Our World Around Us), and General Knowledge.",
-    subjects: [CLASS2_ENGLISH, CLASS2_MATHEMATICS, CLASS2_HINDI, CLASS2_EVS],
-    unpublishLegacyChaptersForSubjects: ["english", "mathematics", "hindi", "evs"],
+      "Class 2 CBSE / NCERT (2026–27) — Foundational stage learning across English (Mridang), Mathematics (Joyful Mathematics), Hindi (Sarangi), EVS (Our World Around Us), Computer & Digital Skills, and General Knowledge.",
+    subjects: [CLASS2_ENGLISH, CLASS2_MATHEMATICS, CLASS2_HINDI, CLASS2_EVS, CLASS2_COMPUTER],
+    unpublishLegacyChaptersForSubjects: [
+      "english",
+      "mathematics",
+      "hindi",
+      "evs",
+      "computer-digital-skills",
+    ],
     gkSubjectDescription:
       "Class 2 General Knowledge — India, seasons, directions, nature, everyday science, and good habits.",
     gkTestTitle: "Class 2 General Knowledge — Mastery Quiz",

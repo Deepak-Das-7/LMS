@@ -14,6 +14,7 @@ import {
   CLASS10_HINDI_COURSE_B,
   CLASS10_SANSKRIT,
 } from "./data/class10/hindi-sanskrit";
+import { CLASS10_COMPUTER_AI } from "./data/class10/computer-ai";
 
 async function seedClass10() {
   await runClassSeed({
@@ -21,7 +22,7 @@ async function seedClass10() {
     classSlug: "class-10",
     order: 10,
     description:
-      "Class 10 CBSE Board Curriculum (NCERT 2026–27) — Complete board mastery across Mathematics, Science, Social Science (History, Geography, Political Science, Economics), English (First Flight & Footprints Without Feet), Hindi (Course A & B), Sanskrit (Shemushi), and General Knowledge.",
+      "Class 10 CBSE Board Curriculum (NCERT 2026–27) — Complete board mastery across Mathematics, Science, Social Science (History, Geography, Political Science, Economics), English (First Flight & Footprints Without Feet), Hindi (Course A & B), Sanskrit (Shemushi), Computer Applications & Artificial Intelligence (CBSE 165/417), and General Knowledge.",
     subjects: [
       CLASS10_MATHEMATICS,
       CLASS10_SCIENCE,
@@ -34,7 +35,23 @@ async function seedClass10() {
       CLASS10_HINDI_COURSE_A,
       CLASS10_HINDI_COURSE_B,
       CLASS10_SANSKRIT,
+      CLASS10_COMPUTER_AI,
     ],
+    unpublishLegacyChaptersForSubjects: [
+      "mathematics",
+      "science",
+      "social-science-history",
+      "social-science-geography",
+      "social-science-political-science",
+      "social-science-economics",
+      "english-first-flight",
+      "english-footprints-without-feet",
+      "hindi-kshitij-kritika-course-a",
+      "hindi-sparsh-sanchayan-course-b",
+      "sanskrit-shemushi-part-2",
+      "computer-applications-artificial-intelligence",
+    ],
+    archiveLegacySubjectSlugs: ["english", "hindi", "social-science"],
     gkSubjectDescription:
       "Class 10 General Knowledge — Indian Constitution, Scientific Discoveries, Global Institutions, Economics, and Board-Level Awareness.",
     gkTestTitle: "Class 10 General Knowledge & Board Awareness — Practice Test",

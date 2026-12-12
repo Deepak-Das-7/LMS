@@ -6,6 +6,7 @@ import { CLASS6_MATHEMATICS } from "./data/class6/mathematics";
 import { CLASS6_SCIENCE } from "./data/class6/science";
 import { CLASS6_SOCIAL_SCIENCE } from "./data/class6/social-science";
 import { CLASS6_SANSKRIT } from "./data/class6/sanskrit";
+import { CLASS6_COMPUTER_VOCATIONAL } from "./data/class6/computer-vocational";
 
 async function seedClass6() {
   await runClassSeed({
@@ -13,7 +14,7 @@ async function seedClass6() {
     classSlug: "class-6",
     order: 6,
     description:
-      "Class 6 Middle Stage (NCF-SE / NCERT 2025–26 & 2026–27) — Complete curriculum across English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash), Science (Curiosity), Social Science (Exploring Society: India and Beyond), Sanskrit (Deepakam), and General Knowledge.",
+      "Class 6 Middle Stage (NCF-SE / NCERT 2025–26 & 2026–27) — Complete curriculum across English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash), Science (Curiosity), Social Science (Exploring Society: India and Beyond), Sanskrit (Deepakam), Computer Science & Vocational Skills (Kaushal Bodh), and General Knowledge.",
     subjects: [
       CLASS6_ENGLISH,
       CLASS6_HINDI,
@@ -21,6 +22,7 @@ async function seedClass6() {
       CLASS6_SCIENCE,
       CLASS6_SOCIAL_SCIENCE,
       CLASS6_SANSKRIT,
+      CLASS6_COMPUTER_VOCATIONAL,
     ],
     unpublishLegacyChaptersForSubjects: [
       "english",
@@ -29,6 +31,7 @@ async function seedClass6() {
       "science",
       "social-science",
       "sanskrit",
+      "computer-science-vocational-skills",
     ],
     gkSubjectDescription:
       "Class 6 General Knowledge — Ancient Indian Civilisation, Space, Oceans & Continents, Civics, Health & Nutrition, and National Symbols.",

@@ -6,6 +6,7 @@ import { CLASS8_MATHEMATICS } from "./data/class8/mathematics";
 import { CLASS8_SCIENCE } from "./data/class8/science";
 import { CLASS8_SOCIAL_SCIENCE } from "./data/class8/social-science";
 import { CLASS8_SANSKRIT } from "./data/class8/sanskrit";
+import { CLASS8_COMPUTER_VOCATIONAL } from "./data/class8/computer-vocational";
 
 async function main() {
   await runClassSeed({
@@ -13,7 +14,7 @@ async function main() {
     classSlug: "class-8",
     order: 8,
     description:
-      "Middle stage capstone (NCF-SE / NCERT 2025–26 & 2026–27) — English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash Parts I & II), Science (Curiosity), Social Science (Exploring Society: India and Beyond Parts I & II), Sanskrit (Deepakam), and General Knowledge.",
+      "Middle stage capstone (NCF-SE / NCERT 2025–26 & 2026–27) — English (Poorvi), Hindi (Malhar), Mathematics (Ganita Prakash Parts I & II), Science (Curiosity), Social Science (Exploring Society: India and Beyond Parts I & II), Sanskrit (Deepakam), Computer Science & Vocational Skills (Kaushal Bodh), and General Knowledge.",
     subjects: [
       CLASS8_ENGLISH,
       CLASS8_HINDI,
@@ -21,6 +22,7 @@ async function main() {
       CLASS8_SCIENCE,
       CLASS8_SOCIAL_SCIENCE,
       CLASS8_SANSKRIT,
+      CLASS8_COMPUTER_VOCATIONAL,
     ],
     unpublishLegacyChaptersForSubjects: [
       "english",
@@ -29,6 +31,7 @@ async function main() {
       "science",
       "social-science",
       "sanskrit",
+      "computer-science-vocational-skills",
     ],
     gkSubjectDescription:
       "Class 8 General Knowledge — Indian Constitution & Heritage, Space & Science Milestones, World Geography, Current Affairs, Sports, and Logical Awareness.",

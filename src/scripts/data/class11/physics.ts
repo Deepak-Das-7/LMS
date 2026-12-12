@@ -303,6 +303,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "False. Dimensional consistency is a necessary condition but not sufficient; e.g., s = ut + at^2 is dimensionally consistent yet physically incorrect (missing 1/2).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "If Force (F), Velocity (V), and Time (T) are chosen as fundamental physical quantities, what is the dimensional formula of Mass?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "[F V T]" },
+            { id: "b", text: "[F V^-1 T]" },
+            { id: "c", text: "[F V^-1 T^-1]" },
+            { id: "d", text: "[F V T^-1]" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Since F = m * a = m * (V / T), rearranging gives m = F * T / V = [F V^-1 T].",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The number of significant figures in 0.0040500 and 2.30 x 10^4 are respectively:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5 and 3" },
+            { id: "b", text: "7 and 2" },
+            { id: "c", text: "5 and 5" },
+            { id: "d", text: "3 and 3" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "In 0.0040500, leading zeros are not significant, while the trapped zero and trailing zeros after the decimal point are significant, giving 5 significant figures (4, 0, 5, 0, 0). In 2.30 x 10^4, only the mantissa 2.30 counts, giving 3 significant figures.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): When two measured quantities A = (10.0 +/- 0.2) cm and B = (4.0 +/- 0.1) cm are subtracted to get Z = A - B, the absolute error in Z is 0.1 cm. Reason (R): In both addition and subtraction, absolute errors always add up.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For Z = A - B, the maximum absolute error is Delta Z = Delta A + Delta B = 0.2 + 0.1 = 0.3 cm (not 0.1 cm). Hence Assertion A is false, while Reason R is true.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "True or False: In the van der Waals equation (P + a/V^2)(V - b) = RT, the constant 'b' has the dimensions of volume [M^0 L^3 T^0].",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. By the principle of homogeneity, only quantities with identical dimensions can be subtracted in (V - b), so [b] = [V] = [L^3].",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements regarding dimensionless quantities and SI units are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Plane angle (radian) is dimensionless yet possesses a supplementary SI unit." },
+            { id: "b", text: "Relative density and refractive index are both dimensionless and unitless." },
+            { id: "c", text: "Every dimensionless quantity must have no unit at all." },
+            { id: "d", text: "Strain and Poisson's ratio have identical dimensions [M^0 L^0 T^0]." },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Plane angle and solid angle are dimensionless (ratios of like quantities) yet carry SI units (rad, sr), disproving (c). Relative density, refractive index, strain, and Poisson's ratio are all dimensionless [M^0 L^0 T^0].",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -478,6 +556,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "False. The area under an a-t graph gives the change in velocity (Delta v), whereas the area under a v-t graph gives displacement.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A car covers the first half of the total distance with speed 40 km/h and the second half of the distance with speed 60 km/h. What is its average speed for the entire journey?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "50 km/h" },
+            { id: "b", text: "48 km/h" },
+            { id: "c", text: "52 km/h" },
+            { id: "d", text: "45 km/h" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For equal distances covered at v1 and v2, v_avg = 2 v1 v2 / (v1 + v2) = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A ball is thrown vertically upward with speed u and takes total time T to return to the thrower. If the ball passes a certain height h at times t1 and t2, then t1 * t2 equals:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "h / g" },
+            { id: "b", text: "2h / g" },
+            { id: "c", text: "u / g" },
+            { id: "d", text: "2u / g" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "From h = u t - (1/2) g t^2, we get the quadratic (1/2) g t^2 - u t + h = 0, or g t^2 - 2u t + 2h = 0. Product of roots t1 * t2 = 2h / g.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): A particle can have zero instantaneous velocity while its instantaneous acceleration is non-zero. Reason (R): At the highest point of vertical throw under gravity, velocity is zero while acceleration remains g downward.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Both statements are true, and vertical motion at the apex is the classic example showing v = 0 does not imply a = 0.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: If two trains A (length 100 m, speed 20 m/s) and B (length 150 m, speed 30 m/s) move in opposite directions on parallel tracks, they take 5 s to completely cross each other.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Total distance to cross = 100 + 150 = 250 m. Relative speed in opposite directions = 20 + 30 = 50 m/s. Time = 250 / 50 = 5 s.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "For a particle moving along the x-axis with position x(t) = t^3 - 6t^2 + 9t + 4 (x in m, t in s), which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The particle comes to rest instantaneously at t = 1 s and t = 3 s." },
+            { id: "b", text: "The acceleration of the particle is zero at t = 2 s." },
+            { id: "c", text: "The initial velocity at t = 0 is 9 m/s." },
+            { id: "d", text: "The particle moves with constant positive acceleration throughout." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "v(t) = dx/dt = 3t^2 - 12t + 9 = 3(t - 1)(t - 3), so v = 0 at t = 1 s and 3 s, and v(0) = 9 m/s. a(t) = dv/dt = 6t - 12, which is zero at t = 2 s and varies linearly with t (not constant).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -648,6 +804,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "False. The magnitude v^2/R is constant, but its direction continuously changes to point toward the centre of the circle.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A projectile is fired with speed u such that its maximum height H equals half of its horizontal range R. What is the angle of projection theta with the horizontal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "tan^-1(1)" },
+            { id: "b", text: "tan^-1(2)" },
+            { id: "c", text: "tan^-1(4)" },
+            { id: "d", text: "tan^-1(1/2)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Using H / R = (tan theta) / 4: given H = R / 2, we get (tan theta) / 4 = 1/2 => tan theta = 2, so theta = tan^-1(2).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A swimmer can swim at 5 km/h in still water and wishes to cross a 1 km wide river flowing at 3 km/h in the shortest possible time. What is the shortest crossing time and downstream drift?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "12 minutes and 0.6 km" },
+            { id: "b", text: "15 minutes and 0.75 km" },
+            { id: "c", text: "12 minutes and 0 km" },
+            { id: "d", text: "20 minutes and 1.0 km" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For shortest time, swim perpendicular to the river current: t_min = d / v_s = 1 km / 5 km/h = 0.2 h = 12 minutes. Downstream drift = v_r * t_min = 3 * 0.2 = 0.6 km.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): Two projectiles launched with the same speed at complementary angles 30 deg and 60 deg achieve the same horizontal range on level ground. Reason (R): sin(2 * 30 deg) equals sin(2 * 60 deg).",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Range R = u^2 sin(2 theta) / g. Since sin(60 deg) = sin(120 deg) = sqrt(3)/2, complementary angles yield identical ranges.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The vector A = 2i + 3j - 6k and the vector B = 3i - 4j - k are mutually perpendicular.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Their dot product is A . B = (2)(3) + (3)(-4) + (-6)(-1) = 6 - 12 + 6 = 0, so the vectors are orthogonal.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following statements about vector products and 2D motion are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A x B = -(B x A) because the cross product is anti-commutative." },
+            { id: "b", text: "The magnitude |A x B| equals the area of the parallelogram formed by A and B." },
+            { id: "c", text: "In non-uniform circular motion, net acceleration has both tangential and centripetal components." },
+            { id: "d", text: "A . (A x B) is equal to |A|^2 |B|." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are standard properties of cross products and circular motion. (d) is false because (A x B) is perpendicular to A, so A . (A x B) = 0.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -824,6 +1058,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "True. Balancing vertical N cos theta = mg and horizontal N sin theta = mv^2/R gives v = sqrt(Rg tan theta).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Two blocks of masses 4 kg and 6 kg are connected by a light inextensible string passing over a frictionless pulley (Atwood machine, g = 10 m/s^2). What is the tension in the string?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "48 N" },
+            { id: "b", text: "50 N" },
+            { id: "c", text: "24 N" },
+            { id: "d", text: "40 N" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For an Atwood machine, T = 2 m1 m2 g / (m1 + m2) = (2 * 4 * 6 * 10) / (4 + 6) = 480 / 10 = 48 N.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A 60 kg person stands on a weighing machine inside a lift accelerating downward at 2 m/s^2 (g = 10 m/s^2). What reading does the weighing machine show?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "720 N" },
+            { id: "b", text: "600 N" },
+            { id: "c", text: "480 N" },
+            { id: "d", text: "120 N" },
+          ],
+          correctAnswers: ["c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Apparent weight N = m(g - a) = 60 * (10 - 2) = 480 N.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): It is easier to pull a lawn roller than to push it at the same angle to the horizontal. Reason (R): Pulling reduces the normal reaction N between the roller and the ground, thereby reducing kinetic friction.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "When pulling at angle theta above horizontal, N = mg - F sin theta (smaller friction mu N), whereas pushing adds a downward component giving N = mg + F sin theta (larger friction).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: The angle of repose for a block on a rough inclined plane is equal to the angle of friction, where tan(theta_r) = mu_s.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. At impending slip on an incline, mg sin(theta_r) = mu_s mg cos(theta_r), giving tan(theta_r) = mu_s, which equals tan(lambda) for angle of friction lambda.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A 5 kg mass is suspended by a massless rope inside a rocket accelerating upward at 4 m/s^2 (g = 10 m/s^2). Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The tension in the rope is 70 N." },
+            { id: "b", text: "In the rocket's non-inertial frame, a pseudo force of 20 N acts downward on the mass." },
+            { id: "c", text: "If the rope suddenly snaps, the block falls with acceleration 10 m/s^2 relative to the ground." },
+            { id: "d", text: "The tension in the rope is 30 N." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "T = m(g + a) = 5(10 + 4) = 70 N, so (a) is correct and (d) is wrong. Pseudo force F_p = m a = 5 * 4 = 20 N opposite to rocket acceleration (downward). Once free, only gravity acts in the ground frame (10 m/s^2 downward).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -998,6 +1310,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "True. By definition, work done by a conservative force depends only on initial and final positions, so over a closed loop (r_i = r_f), net work is zero.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A pump raises water from a 10 m deep well at a constant rate of 30 kg/min and discharges it at 10 m/s. What is the minimum mechanical power of the pump (g = 10 m/s^2)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "75 W" },
+            { id: "b", text: "50 W" },
+            { id: "c", text: "100 W" },
+            { id: "d", text: "150 W" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Mass flow rate dm/dt = 30 kg / 60 s = 0.5 kg/s. Power P = (dm/dt)(gh + (1/2)v^2) = 0.5 * (10*10 + 0.5*10^2) = 0.5 * (100 + 50) = 75 W.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A spring of force constant k = 800 N/m is initially stretched by 5 cm. How much additional work is required to stretch it from 5 cm to 15 cm?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "8 J" },
+            { id: "b", text: "9 J" },
+            { id: "c", text: "1 J" },
+            { id: "d", text: "4 J" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "W = (1/2) k (x2^2 - x1^2) = 0.5 * 800 * (0.15^2 - 0.05^2) = 400 * (0.0225 - 0.0025) = 400 * 0.02 = 8 J.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): When a body of mass m collides elastically head-on with an identical stationary body of mass m, the two bodies exchange their velocities completely. Reason (R): Both linear momentum and kinetic energy are conserved in an elastic collision.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "For m1 = m2 and e = 1, solving momentum and KE conservation gives v1 = u2 = 0 and v2 = u1, i.e., complete velocity exchange.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The Work-Energy Theorem (W_total = Delta K) holds only when all forces acting on the system are conservative.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. The Work-Energy Theorem applies universally to all forces—conservative, non-conservative (like friction), external, and internal.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A particle of mass 2 kg moves under a conservative potential energy U(x) = x^2 - 4x + 7 (in Joules, x in metres). Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The equilibrium position of the particle is at x = 2 m." },
+            { id: "b", text: "The equilibrium at x = 2 m is a stable equilibrium." },
+            { id: "c", text: "The force acting on the particle at x = 4 m is -4 N." },
+            { id: "d", text: "The minimum potential energy is 7 J." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "F = -dU/dx = -(2x - 4) = 4 - 2x. At equilibrium F = 0 => x = 2 m. Since d^2U/dx^2 = +2 > 0, x = 2 m is stable. At x = 4 m, F = 4 - 8 = -4 N. Minimum U at x = 2 m is 4 - 8 + 7 = 3 J (not 7 J).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1189,6 +1579,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "False. The instantaneous contact point has zero velocity, so static friction does zero work and mechanical energy is conserved.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "An ice skater spinning with angular speed 5 rad/s and moment of inertia 4 kg.m^2 pulls her arms inward so her moment of inertia drops to 2.5 kg.m^2. What is her new angular speed and factor of change in rotational kinetic energy?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "8 rad/s; KE increases by a factor of 1.6" },
+            { id: "b", text: "8 rad/s; KE remains unchanged" },
+            { id: "c", text: "3.125 rad/s; KE decreases" },
+            { id: "d", text: "10 rad/s; KE doubles" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By conservation of angular momentum, I1 omega1 = I2 omega2 => 4 * 5 = 2.5 * omega2 => omega2 = 8 rad/s. Since K_rot = L^2 / (2I), K2 / K1 = I1 / I2 = 4 / 2.5 = 1.6 (internal muscular work increases KE).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Two uniform circular discs of the same thickness and same material have radii R and 2R respectively. What is the ratio of their moments of inertia I1 : I2 about their central perpendicular axes?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1 : 4" },
+            { id: "b", text: "1 : 8" },
+            { id: "c", text: "1 : 16" },
+            { id: "d", text: "1 : 2" },
+          ],
+          correctAnswers: ["c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Mass M = rho * t * pi R^2 is proportional to R^2. Therefore I = (1/2) M R^2 is proportional to R^4. Hence I1 : I2 = R^4 : (2R)^4 = 1 : 16.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): The centre of mass of an L-shaped uniform metal plate can lie outside the physical material of the plate. Reason (R): Centre of mass is a mass-weighted average position and need not coincide with any occupied point of the body.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Both are true: like a ring, boomerang, or L-shaped plate, the centre of mass frequently lies in empty space outside the body.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: The Perpendicular Axis Theorem (I_z = I_x + I_y) applies to any three-dimensional solid object such as a solid sphere or cylinder.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. The Perpendicular Axis Theorem applies strictly to planar (2D flat) laminae, whereas the Parallel Axis Theorem holds for all 2D and 3D bodies.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "For a uniform solid cylinder of mass M and radius R rolling purely without slipping on a horizontal floor with centre-of-mass speed v, which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The speed of the topmost point relative to the floor is 2v." },
+            { id: "b", text: "The total kinetic energy is (3/4) M v^2." },
+            { id: "c", text: "The ratio of rotational KE to total KE is 1 : 3." },
+            { id: "d", text: "The speed of the bottommost contact point relative to the floor is v." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "In pure rolling, v = omega R, so bottom speed is v - omega R = 0 (disproving d) and top speed is v + omega R = 2v. K_trans = (1/2)Mv^2, K_rot = (1/2)((1/2)MR^2)(v/R)^2 = (1/4)Mv^2, K_total = (3/4)Mv^2, and K_rot/K_total = (1/4)/(3/4) = 1/3.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1353,6 +1821,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "True. Gravitational force is purely radial (tau = r x F = 0), so L is constant and dA/dt = L/(2m) is constant.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "At what height h above Earth's surface (of radius R) does the acceleration due to gravity drop to 1/9th of its value at the surface?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2R" },
+            { id: "b", text: "3R" },
+            { id: "c", text: "8R" },
+            { id: "d", text: "R / 2" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "g(h) = g * (R / (R + h))^2. Setting g(h) = g/9 gives R / (R + h) = 1/3 => R + h = 3R => h = 2R.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A geostationary satellite orbits Earth at a distance of roughly 6.6 R_E with a period of 24 h. What would be the orbital period of another satellite orbiting in the equatorial plane at a radius of 1.65 R_E?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 hours" },
+            { id: "b", text: "6 hours" },
+            { id: "c", text: "12 hours" },
+            { id: "d", text: "1.5 hours" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By Kepler's Third Law, T^2 proportional to r^3. Since r2 / r1 = 1.65 / 6.6 = 1/4, T2 = T1 * (1/4)^(3/2) = 24 * (1/8) = 3 hours.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): An astronaut inside an orbiting artificial satellite experiences apparent weightlessness. Reason (R): The gravitational pull of Earth on the astronaut at orbital altitude is zero.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "A is true, but R is false: gravity is NOT zero in orbit (it provides the centripetal acceleration!). Weightlessness occurs because both satellite and astronaut are in continuous free fall together, so normal contact force N = 0.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Gravitational potential energy inside a uniform hollow spherical shell is non-zero and constant, while the gravitational field inside the shell is zero.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Inside a uniform spherical shell of mass M and radius R, E = 0 everywhere, so V = -GM/R remains constant at its surface value.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which of the following statements about Earth's satellites and gravitational potential are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Geostationary satellites must orbit in the equatorial plane from West to East." },
+            { id: "b", text: "Polar satellites orbit at low altitudes (500–800 km) and are used for remote sensing and weather mapping." },
+            { id: "c", text: "The minimum energy required to launch a mass m from Earth's surface into a circular orbit of radius 2R is 3GMm / (4R)." },
+            { id: "d", text: "Orbital velocity of a close-Earth satellite is sqrt(2) times the escape velocity." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) and (b) are standard NCERT facts. For (c), E_initial = -GMm/R and E_orbit = -GMm/(2 * 2R) = -GMm/(4R), so Delta E = 3GMm/(4R). (d) is reversed: escape velocity is sqrt(2) times close-Earth orbital velocity.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1513,6 +2059,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "False. Compressibility is the reciprocal of the Bulk modulus (K = 1/B), not Young's modulus.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A steel cable of cross-sectional area 2 cm^2 and Young's modulus Y = 2 x 10^11 N/m^2 has a breaking stress of 5 x 10^8 N/m^2. What is the maximum load it can safely support?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10^5 N" },
+            { id: "b", text: "2.5 x 10^4 N" },
+            { id: "c", text: "10^9 N" },
+            { id: "d", text: "4 x 10^5 N" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Maximum load F_max = breaking stress * A = (5 x 10^8 N/m^2) * (2 x 10^-4 m^2) = 10^5 N.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A steel wire of length 2 m and cross-sectional area 1 mm^2 is stretched by 1 mm under a tensile load (Y = 2 x 10^11 N/m^2). What is the elastic potential energy stored in the wire?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.05 J" },
+            { id: "b", text: "0.10 J" },
+            { id: "c", text: "0.20 J" },
+            { id: "d", text: "0.50 J" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "U = (1/2) * Y * (strain)^2 * Volume = 0.5 * (2 x 10^11) * (10^-3 / 2)^2 * (10^-6 * 2) = 10^11 * 2.5 x 10^-7 * 2 x 10^-6 = 0.05 J.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Steel is more elastic than rubber. Reason (R): For the same applied stress, steel undergoes much smaller strain than rubber, giving steel a much larger Young's modulus.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "In physics, elasticity measures resistance to deformation (modulus Y = stress/strain). Because Y_steel >> Y_rubber, steel is far more elastic.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: For a wire stretched within its elastic limit, Poisson's ratio is defined as the ratio of longitudinal strain to lateral strain.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Poisson's ratio (sigma) is defined as lateral strain divided by longitudinal strain: sigma = -(Delta d / d) / (Delta L / L).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following statements regarding the stress-strain curve and engineering design of beams are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Elastomers like rubber and aorta tissue do not obey Hooke's law and exhibit a non-linear stress-strain curve." },
+            { id: "b", text: "A material with a very small plastic region after the ultimate tensile strength is classified as brittle." },
+            { id: "c", text: "I-shaped cross-sections are used for girders because they maximize bending resistance while minimizing material weight." },
+            { id: "d", text: "The Bulk modulus is defined exclusively for solids and cannot be defined for liquids or gases." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are key NCERT concepts. (d) is false because Bulk modulus B = -V dP/dV applies to solids, liquids, AND gases (unlike Young's and Shear moduli, which apply only to solids).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1672,6 +2296,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "True. Higher temperature weakens cohesive intermolecular forces in liquids, reducing viscosity (whereas gas viscosity increases with temperature due to faster molecular momentum exchange).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Eight spherical raindrops of radius r each fall through air at a terminal velocity of 2 cm/s. If they coalesce to form a single large drop, what will be the new terminal velocity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 cm/s" },
+            { id: "b", text: "8 cm/s" },
+            { id: "c", text: "16 cm/s" },
+            { id: "d", text: "6 cm/s" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Volume conservation: (4/3) pi R^3 = 8 * (4/3) pi r^3 => R = 2r. Since terminal velocity v_t is proportional to r^2, new v_t = 2 * (2)^2 = 8 cm/s.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A cylindrical tank filled with water has a small hole punctured at a depth of 5 m below the free water surface (g = 10 m/s^2). What is the speed of efflux of water from the hole?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5 m/s" },
+            { id: "b", text: "10 m/s" },
+            { id: "c", text: "15 m/s" },
+            { id: "d", text: "20 m/s" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By Torricelli's theorem, speed of efflux v = sqrt(2gh) = sqrt(2 * 10 * 5) = sqrt(100) = 10 m/s.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Small mercury droplets take a spherical shape, whereas a large pool of mercury flattens on a glass plate. Reason (R): For small droplets, surface tension energy dominates over gravitational potential energy, whereas for large pools gravity dominates.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Surface area scales as R^2 while weight scales as R^3, so small drops minimize surface area (sphere), while large volumes lower their centre of mass under gravity (flatten).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: For an incompressible fluid flowing steadily through a pipe of non-uniform cross-section, the fluid speed is greater at the narrower constriction.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. By the Equation of Continuity (A1 v1 = A2 v2), smaller cross-sectional area A implies larger flow speed v.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements about surface tension and capillarity are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Adding soluble detergent reduces the surface tension of water, helping clean oily stains." },
+            { id: "b", text: "The angle of contact between pure water and clean glass is acute (near 0 deg), whereas for mercury and glass it is obtuse (~135 deg)." },
+            { id: "c", text: "The work done in blowing a soap bubble of radius R and surface tension T is 8 pi R^2 T." },
+            { id: "d", text: "If a capillary tube is of insufficient length, water overflows like a continuous fountain from the top." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are true (soap bubble has 2 free surfaces, so W = 2 * 4 pi R^2 T = 8 pi R^2 T). (d) is false: in a capillary of insufficient height, the meniscus flattens (radius of curvature increases) and water stays at the rim without overflowing.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1837,6 +2539,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "False. Radiant power P is proportional to T^4, so doubling T increases power by 2^4 = 16 times.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "50 g of ice at 0 deg C is mixed with 50 g of water at 80 deg C in an insulated calorimeter (L_f = 80 cal/g, s_water = 1 cal/g.deg C). What is the final equilibrium temperature of the mixture?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0 deg C" },
+            { id: "b", text: "20 deg C" },
+            { id: "c", text: "40 deg C" },
+            { id: "d", text: "10 deg C" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Heat required to melt 50 g ice at 0 deg C = 50 * 80 = 4000 cal. Heat released by 50 g water cooling from 80 to 0 deg C = 50 * 1 * 80 = 4000 cal. Thus all ice just melts, leaving 100 g of water at 0 deg C.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A body cools from 62 deg C to 54 deg C in 10 minutes in surroundings kept at 30 deg C. Using the average form of Newton's Law of Cooling, how long will it take to cool from 54 deg C to 46 deg C?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10 minutes" },
+            { id: "b", text: "14 minutes" },
+            { id: "c", text: "8 minutes" },
+            { id: "d", text: "20 minutes" },
+          ],
+          correctAnswers: ["b"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "In interval 1: (62 - 54)/10 = K * ((62 + 54)/2 - 30) => 0.8 = K * (58 - 30) = 28 K => K = 0.8/28. In interval 2: (54 - 46)/t = K * ((54 + 46)/2 - 30) => 8/t = (0.8/28) * 20 => t = 8 * 28 / 16 = 14 minutes.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In cold countries, lakes freeze from the top surface downward rather than from the bottom upward. Reason (R): Water reaches its maximum density at 4 deg C and expands upon cooling from 4 deg C to 0 deg C, causing colder water to stay at the surface.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Due to anomalous expansion between 4 deg C and 0 deg C, 4 deg C dense water sinks to the lake bed while less dense 0–4 deg C water remains at the top and freezes into a surface ice sheet, insulating aquatic life below.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: When two identical rods of thermal conductivities k1 and k2 are joined in series, their equivalent thermal conductivity is (k1 + k2) / 2.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. For two equal-length rods in series, thermal resistances add up, giving equivalent conductivity k_eq = 2 k1 k2 / (k1 + k2) (harmonic mean), whereas (k1 + k2)/2 applies to parallel combination.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following statements about thermal expansion and heat transfer are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "For an isotropic solid, alpha : beta : gamma = 1 : 2 : 3." },
+            { id: "b", text: "A bimetallic strip made of brass and invar bends toward the invar side when heated because brass has a larger alpha." },
+            { id: "c", text: "At -40 deg, the Celsius and Fahrenheit thermometer readings are numerically equal." },
+            { id: "d", text: "Thermal radiation requires a material medium to propagate through space." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are true (C/5 = (F-32)/9 gives -40 deg C = -40 deg F). (d) is false because radiation travels via electromagnetic waves even through vacuum.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -1996,6 +2776,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "True. Adiabatic slope is -gamma(P/V) and isothermal slope is -(P/V); since gamma > 1, the adiabatic is steeper.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a thermodynamic process, 400 J of heat is supplied to a gas while the gas performs 150 J of external work. What is the change in internal energy Delta U of the gas?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "+250 J" },
+            { id: "b", text: "+550 J" },
+            { id: "c", text: "-250 J" },
+            { id: "d", text: "+150 J" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "By the First Law of Thermodynamics, Delta Q = Delta U + Delta W => Delta U = Delta Q - Delta W = 400 J - 150 J = +250 J.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "1 mole of a monoatomic ideal gas (gamma = 5/3) initially at 300 K undergoes an adiabatic expansion until its temperature drops to 200 K. How much work is done by the gas (in terms of R)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "150 R" },
+            { id: "b", text: "100 R" },
+            { id: "c", text: "250 R" },
+            { id: "d", text: "300 R" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Adiabatic work W = n R (T1 - T2) / (gamma - 1) = 1 * R * (300 - 200) / (5/3 - 1) = 100 R / (2/3) = 150 R.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The molar specific heat capacity of an ideal gas in an isothermal process is infinite. Reason (R): During an isothermal change, heat can enter or leave the system while Delta T = 0, so C = Delta Q / (n Delta T) diverges.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Both A and R are true: since Delta T = 0 while Delta Q != 0, C_isothermal = infinity (whereas C_adiabatic = 0 since Delta Q = 0 while Delta T != 0).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Internal energy (U) of a system is a state function, whereas heat (Q) and work (W) are path functions.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Internal energy depends solely on the thermodynamic state (P, V, T), while Q and W depend on the path taken between states.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following statements regarding the Second Law of Thermodynamics and Carnot engines are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "No real heat engine operating between two temperatures T1 and T2 can exceed Carnot efficiency 1 - T2/T1." },
+            { id: "b", text: "All reversible engines operating between the same two reservoirs have identical efficiency regardless of the working substance." },
+            { id: "c", text: "For an ideal gas undergoing free expansion into vacuum, Delta T = 0, Delta U = 0, and W = 0." },
+            { id: "d", text: "A Carnot engine can achieve 100% efficiency if the source temperature is kept at 1000 K and the sink at 273 K." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) and (b) express Carnot's Theorem, and (c) describes adiabatic free expansion (Q = 0, W = 0 => Delta U = 0 => Delta T = 0). (d) is false because 100% efficiency requires T2 = 0 K (unattainable).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2169,6 +3027,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
             "True. In units of sqrt(RT/M), v_rms = sqrt(3) ~ 1.732, v_avg = sqrt(8/pi) ~ 1.596, and v_mp = sqrt(2) ~ 1.414.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "At what temperature will the rms speed of oxygen (O2, M = 32 g/mol) molecules equal the rms speed of hydrogen (H2, M = 2 g/mol) molecules at 27 deg C?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4800 K" },
+            { id: "b", text: "2400 K" },
+            { id: "c", text: "1200 K" },
+            { id: "d", text: "432 K" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "v_rms = sqrt(3RT/M). Equal rms speeds require T_O2 / M_O2 = T_H2 / M_H2. Here T_H2 = 27 + 273 = 300 K, so T_O2 = 300 * (32 / 2) = 4800 K.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A gas mixture consists of 2 moles of Helium (monoatomic, f = 3) and 1 mole of Nitrogen (rigid diatomic, f = 5) at 300 K. What is the effective molar specific heat capacity C_v of the mixture?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(11 / 6) R" },
+            { id: "b", text: "(7 / 4) R" },
+            { id: "c", text: "2 R" },
+            { id: "d", text: "(5 / 3) R" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "C_v1 = (3/2) R, C_v2 = (5/2) R. Mixture C_v = (n1 C_v1 + n2 C_v2) / (n1 + n2) = (2 * 1.5 R + 1 * 2.5 R) / (2 + 1) = 5.5 R / 3 = (11/6) R.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): According to the Law of Equipartition of Energy, a polyatomic gas molecule at high temperature has more degrees of freedom than at low temperature. Reason (R): Vibrational modes become thermally active at elevated temperatures, adding 2 degrees of freedom (kinetic + potential) per vibrational mode.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Both statements are true: at room temperature vibrational modes are frozen, whereas at high temperature each vibrational mode contributes 2*(1/2)k_B T = k_B T.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: The mean free path (lambda) of gas molecules is inversely proportional to the number density (n) and directly proportional to the square of molecular diameter (d^2).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Mean free path lambda = 1 / (sqrt(2) * pi * n * d^2), so it is inversely proportional to BOTH n and d^2.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following are valid assumptions of the Kinetic Theory of an Ideal Gas?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The volume occupied by the gas molecules themselves is negligible compared to the container volume." },
+            { id: "b", text: "Intermolecular attractive and repulsive forces are negligible except during brief elastic collisions." },
+            { id: "c", text: "Collisions between molecules and with container walls are perfectly elastic." },
+            { id: "d", text: "All molecules in a gas sample move with the exact same speed at a given temperature." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a), (b), and (c) are core postulates of KTG. (d) is false because molecular speeds follow the broad Maxwell-Boltzmann distribution.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -2326,6 +3262,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "False. T = 2 pi sqrt(m/k) is completely independent of g, so a spring-mass system has the exact same period on the Moon as on Earth.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A particle executes SHM with amplitude A = 10 cm and time period T = 4 s. At what displacement x from the mean position is its kinetic energy equal to three times its potential energy?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5 cm" },
+            { id: "b", text: "5 sqrt(2) cm" },
+            { id: "c", text: "5 sqrt(3) cm" },
+            { id: "d", text: "2.5 cm" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Total energy E = K + U = 3U + U = 4U. Thus (1/2) k A^2 = 4 * (1/2) k x^2 => x^2 = A^2 / 4 => x = A / 2 = 10 / 2 = 5 cm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A simple pendulum has a time period T on Earth. If it is taken inside a lift accelerating upward at g/3, what will its new time period be?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(sqrt(3) / 2) T" },
+            { id: "b", text: "(2 / sqrt(3)) T" },
+            { id: "c", text: "(3 / 4) T" },
+            { id: "d", text: "sqrt(2) T" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Effective gravity inside upward-accelerating lift is g_eff = g + g/3 = (4/3)g. Since T proportional to 1/sqrt(g_eff), T_new = T * sqrt(g / (4g/3)) = (sqrt(3)/2) T.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): In Simple Harmonic Motion, the phase difference between displacement x(t) and acceleration a(t) is pi radians (180 deg). Reason (R): Acceleration in SHM is given by a = -omega^2 x, so it is always directed opposite to displacement.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Since x = A sin(omega t) and a = -omega^2 A sin(omega t) = omega^2 A sin(omega t + pi), the phase difference between x and a is pi radians.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Every periodic motion is necessarily a Simple Harmonic Motion.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "False. Every SHM is periodic, but periodic motions like uniform circular motion or a bouncing elastic ball do not satisfy a = -omega^2 x and hence are not SHM.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following expressions represent Simple Harmonic Motion?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "x(t) = 3 sin(omega t) + 4 cos(omega t)" },
+            { id: "b", text: "x(t) = A cos^2(omega t)" },
+            { id: "c", text: "x(t) = 5 sin(2t + pi/6)" },
+            { id: "d", text: "x(t) = sin(omega t) + sin(2 omega t)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "(a) combines to 5 sin(omega t + phi), which is SHM. (b) equals (A/2) + (A/2)cos(2 omega t), which is SHM of angular frequency 2 omega about x = A/2. (c) is a standard SHM. (d) is periodic (with period 2 pi/omega) but not a single-frequency SHM.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2493,6 +3507,84 @@ export const CLASS11_PHYSICS: SeedSubjectSpec = {
           explanation:
             "False. Adjacent nodes are separated by lambda/2 (half a wavelength).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A stretched steel wire of length 1.5 m and mass 30 g is kept under a tension of 180 N. What is the speed of transverse waves along this wire?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "94.9 m/s" },
+            { id: "b", text: "60 m/s" },
+            { id: "c", text: "30 m/s" },
+            { id: "d", text: "120 m/s" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Linear mass density mu = m / L = 0.030 kg / 1.5 m = 0.02 kg/m. Speed v = sqrt(T / mu) = sqrt(180 / 0.02) = sqrt(9000) = 30 sqrt(10) ~ 94.9 m/s.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Two tuning forks A and B produce 4 beats/s when sounded together. Fork A has frequency 256 Hz. When a small piece of wax is attached to fork B, the beat frequency decreases to 2 beats/s. What was the original frequency of fork B?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "260 Hz" },
+            { id: "b", text: "252 Hz" },
+            { id: "c", text: "258 Hz" },
+            { id: "d", text: "254 Hz" },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Initially f_B = 256 +/- 4 = 260 Hz or 252 Hz. Loading B with wax decreases f_B. Since beat frequency decreases (4 -> 2), f_B must have been above 256 Hz so it moved closer to 256 Hz; thus f_B = 260 Hz.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): Laplace corrected Newton's formula for the speed of sound in air by assuming sound propagation is an adiabatic process rather than isothermal. Reason (R): Air is a poor conductor of heat and pressure variations occur so rapidly that negligible heat is exchanged between compressions and rarefactions.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Laplace replaced isothermal bulk modulus P with adiabatic bulk modulus gamma P, yielding v = sqrt(gamma P / rho) = 331 m/s at STP, matching experiment.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "True or False: Longitudinal mechanical waves can propagate through solids, liquids, and gases, whereas transverse mechanical waves cannot propagate through the interior of gases or non-viscous liquids.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "True. Transverse mechanical waves require shear elasticity (rigidity), which fluids lack inside their bulk; longitudinal waves require bulk elasticity, which all three states possess.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Two coherent waves of intensities I and 4I interfere at a point. Which statements are CORRECT?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The maximum possible resultant intensity is 9I." },
+            { id: "b", text: "The minimum possible resultant intensity is I." },
+            { id: "c", text: "The ratio of maximum to minimum amplitude is 3 : 1." },
+            { id: "d", text: "At destructive interference, the resultant intensity is always zero." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "I_max = (sqrt(I) + sqrt(4I))^2 = (3 sqrt(I))^2 = 9I. I_min = (sqrt(4I) - sqrt(I))^2 = I (not zero, so d is false). Amplitude ratio A_max / A_min = sqrt(9I / I) = 3 : 1.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
