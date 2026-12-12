@@ -19,7 +19,8 @@
     "seed_class9": "tsx --env-file=.env.local src/scripts/seed_class9.ts",
     "seed_class10": "tsx --env-file=.env.local src/scripts/seed_class10.ts",
     "seed_class11": "tsx --env-file=.env.local src/scripts/seed_class11.ts",
-    "seed_class12": "tsx --env-file=.env.local src/scripts/seed_class12.ts"
+    "seed_class12": "tsx --env-file=.env.local src/scripts/seed_class12.ts",
+    "seed:all": "npm run seed && npm run seed_class1 && npm run seed_class2 && npm run seed_class3 && npm run seed_class4 && npm run seed_class5 && npm run seed_class6 && npm run seed_class7 && npm run seed_class8 && npm run seed_class9 && npm run seed_class10 && npm run seed_class11 && npm run seed_class12"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",
