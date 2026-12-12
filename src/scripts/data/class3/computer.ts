@@ -254,6 +254,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
             "MS Paint, Scratch, and LibreOffice Writer are application programs for specific tasks. A Pen Drive is physical storage hardware.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which hardware output peripheral displays your computer screen large onto a classroom wall?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Scanner" },
+            { id: "b", text: "Projector" },
+            { id: "c", text: "Keyboard" },
+            { id: "d", text: "Pen Drive" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A projector is an output hardware device that projects images and videos from the computer onto a large wall or screen.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Diya saved her poem inside a Pen Drive. Which statement correctly describes the Pen Drive and the poem?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both the Pen Drive and the poem are Software" },
+            { id: "b", text: "The Pen Drive is physical Hardware, while the saved poem file is Software/Data" },
+            { id: "c", text: "The poem is Hardware, while the Pen Drive is System Software" },
+            { id: "d", text: "Neither one is part of a computer system" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The plastic Pen Drive you can touch is storage hardware, whereas the digital poem file stored inside it is data/software.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Kabir switches on a brand-new desktop with a CPU, Monitor, Keyboard, and Mouse, but NO Operating System is installed yet. What will happen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It will automatically open MS Paint and draw a picture" },
+            { id: "b", text: "The Monitor will print pages without a printer" },
+            { id: "c", text: "It cannot show the desktop or run apps because System Software is missing" },
+            { id: "d", text: "The Keyboard will work as a scanner" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Without System Software (an Operating System like Windows or Linux), hardware cannot boot to a desktop or run application programs.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The physical glass screen of a monitor is Hardware, while the Windows desktop and Start Menu displayed on it belong to System Software.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! You can touch the physical monitor (hardware), whereas the Windows desktop interface shown on it is System Software.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL items below that are physical HARDWARE devices:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Keyboard" },
+            { id: "b", text: "Webcam" },
+            { id: "c", text: "Printer" },
+            { id: "d", text: "Ubuntu Linux" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Keyboard, Webcam, and Printer are touchable physical hardware peripherals. Ubuntu Linux is System Software.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -436,6 +514,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
           explanation:
             "The Taskbar holds the Start Button, open app buttons, and the System Tray (clock/volume/network).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Window control button expands a medium-sized window so that it fills the entire screen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Minimize (-)" },
+            { id: "b", text: "Maximize (square icon)" },
+            { id: "c", text: "Close (x)" },
+            { id: "d", text: "Sleep" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Clicking Maximize (the square icon in the top-right corner) expands the window to fill the whole screen.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Where on the Windows Desktop should Meera look to check today's date, current time, and speaker volume?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Inside the Title Bar of Calculator" },
+            { id: "b", text: "In the System Tray (Notification Area) at the far right of the Taskbar" },
+            { id: "c", text: "Inside the Close (x) button" },
+            { id: "d", text: "Behind the desktop Wallpaper" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The System Tray on the right end of the Taskbar displays the digital clock, date, speaker volume, battery, and Wi-Fi status.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Aarav is stepping away for 10 minutes and wants his open apps to stay ready while saving power. Which Start Power option should he pick?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shut down" },
+            { id: "b", text: "Restart" },
+            { id: "c", text: "Sleep" },
+            { id: "d", text: "Delete" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Sleep puts the computer into a low-power nap while keeping open apps ready when you return, unlike Shut down or Restart.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Clicking the Close (x) button in the corner of Paint shrinks the window to the Taskbar without exiting the app.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Clicking Close (x) exits the app completely (and asks to save unsaved work). Minimize (-) shrinks it to the Taskbar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about Operating System windows and power options:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Restart turns the computer off and boots it right back on" },
+            { id: "b", text: "Shut down closes all apps and powers off the computer safely" },
+            { id: "c", text: "Wallpaper is the background picture behind your Desktop icons" },
+            { id: "d", text: "Clicking Minimize deletes all your saved files" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Restart reboots the system, Shut down powers off safely, and Wallpaper is the Desktop background. Minimize simply hides a window on the Taskbar.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -637,6 +793,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
             "Ctrl+S saves, Ctrl+C/V copies and pastes, and selecting text first is required to restyle existing words. Italic simply slants text.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which formatting option slants selected letters gently to the right, often used for book titles or emphasis?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bold (B)" },
+            { id: "b", text: "Italic (I)" },
+            { id: "c", text: "Underline (U)" },
+            { id: "d", text: "Save" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Italic (Ctrl + I) slants selected text to the right, whereas Bold thickens it and Underline draws a line below it.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Tanya wants to move a sentence from the top of her story to the bottom so it no longer remains at the top. Which shortcuts should she use?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ctrl + C (Copy) then Ctrl + V (Paste)" },
+            { id: "b", text: "Ctrl + X (Cut) then Ctrl + V (Paste)" },
+            { id: "c", text: "Ctrl + B (Bold) then Ctrl + U (Underline)" },
+            { id: "d", text: "Ctrl + Z (Undo) then Ctrl + S (Save)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Cut (Ctrl + X) removes the selected text from its original place, and Paste (Ctrl + V) places it in the new spot.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Rohan typed a notice, did NOT highlight any existing words, and clicked Bold (B) and Red Text Colour. What happens?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The entire document turns bold and red automatically" },
+            { id: "b", text: "Existing words stay normal, and only new words typed at the cursor turn bold and red" },
+            { id: "c", text: "The document closes without saving" },
+            { id: "d", text: "WordPad deletes the heading" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "By the Golden Rule of Formatting, you must select existing text first; otherwise formatting applies only to new text you type next.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pressing Ctrl + U in a word processor draws a line underneath the selected text.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Ctrl + U is the keyboard shortcut for Underline (U).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL correct keyboard shortcut pairs in WordPad / LibreOffice Writer:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Ctrl + B applies Bold formatting" },
+            { id: "b", text: "Ctrl + I applies Italic formatting" },
+            { id: "c", text: "Ctrl + S saves the document" },
+            { id: "d", text: "Ctrl + Z permanently erases your hard disk" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Ctrl+B (Bold), Ctrl+I (Italic), and Ctrl+S (Save) are standard word-processing shortcuts. Ctrl+Z is Undo.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -823,6 +1057,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
             "Resize, Rotate, and Copy/Paste of selections are all built-in Paint image editing features.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "If you use the Resize tool in Paint and set the percentage to 50%, what happens to your drawing?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It becomes twice as big" },
+            { id: "b", text: "It shrinks to half its size" },
+            { id: "c", text: "It flips upside down" },
+            { id: "d", text: "It turns black and white" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Resizing to 50% scales the width and height to half of the original size, while 200% doubles it.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Aarav copied a white-boxed cloud onto a blue sky in Paint, and the white box covered part of his sky. Which option hides that white background?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Transparent selection" },
+            { id: "b", text: "Crop" },
+            { id: "c", text: "Rotate 90 degrees" },
+            { id: "d", text: "Pencil" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Turning ON 'Transparent selection' under the Select menu makes the background white pixels inside a selection box invisible.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Meera drew only the left wing of a butterfly in Paint. Which sequence creates a matching symmetrical right wing fastest?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Select left wing -> Crop -> Save" },
+            { id: "b", text: "Select left wing -> Copy (Ctrl+C) -> Paste (Ctrl+V) -> Flip Horizontal" },
+            { id: "c", text: "Select left wing -> Erase -> Resize to 200%" },
+            { id: "d", text: "Use Fill Bucket on the empty white canvas" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Copying and pasting the left wing, then applying Flip Horizontal, creates an exact mirror-image right wing.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Using Flip Horizontal on a drawing gives the exact same result as Rotate 180 degrees.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Flip Horizontal mirrors left-to-right (staying upright), whereas Rotate 180 degrees turns the drawing upside down.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Paint's image-editing tools:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Flip Vertical flips a picture top-to-bottom" },
+            { id: "b", text: "Crop removes everything outside your dotted selection box" },
+            { id: "c", text: "Resize to 200% makes a drawing twice as large" },
+            { id: "d", text: "Free-Form Selection can only draw straight squares" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Flip Vertical flips top-to-bottom, Crop trims outside the selection, and 200% doubles image dimensions. Free-Form Selection draws curved custom outlines.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -999,6 +1311,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "Scratch snaps puzzle blocks, uses the Green Flag to run scripts, and moves along X/Y coordinates. You can add many sprites to one project!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which button in Scratch do you click to immediately stop all running scripts?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Green Flag" },
+            { id: "b", text: "Red Stop octagon" },
+            { id: "c", text: "Blue Motion circle" },
+            { id: "d", text: "Backpack tab" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Clicking the Red Stop button next to the Green Flag stops all currently running Scratch scripts.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Ananya dragged 'move 10 steps' into the Script Area and clicked the Green Flag, but the Cat did not move. Which block was missing on top?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "when [green flag] clicked" },
+            { id: "b", text: "next costume" },
+            { id: "c", text: "if on edge, bounce" },
+            { id: "d", text: "hide" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A script only starts when the Green Flag is clicked if it begins with the yellow Event hat block 'when [green flag] clicked'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A Rocket sprite starts at the Stage centre (x: 0, y: 0). If you move it to (x: -120, y: 80), where does it go?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Right and downward from the centre" },
+            { id: "b", text: "Left and upward from the centre" },
+            { id: "c", text: "Right and upward from the centre" },
+            { id: "d", text: "It stays at the exact centre" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Negative x (-120) moves left of centre, and positive y (+80) moves upward from centre.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "All Sprites in a Scratch project share one single Script Area, so you never need to select a Sprite before adding blocks.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Each Sprite (and the Stage) has its own separate Script Area, so you must click the Sprite first before coding it.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL correct Scratch block category colour matches:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Blue = Motion blocks" },
+            { id: "b", text: "Purple = Looks blocks" },
+            { id: "c", text: "Yellow = Events blocks" },
+            { id: "d", text: "Black = Backdrop erasing blocks" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "In Scratch, Motion is Blue, Looks is Purple, and Events is Yellow (Control is Orange).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -1199,6 +1589,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
             "Move, turn, and 'if on edge, bounce' are Motion blocks; 'say' is a Looks block.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Purple Looks block makes a Sprite disappear (turn invisible) on the Stage?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "show" },
+            { id: "b", text: "hide" },
+            { id: "c", text: "move 10 steps" },
+            { id: "d", text: "next costume" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The 'hide' Looks block hides the sprite from view on the Stage, while 'show' makes it visible again.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which combination of blocks produces a smooth walking animation that you can clearly see on screen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "hide + stop all" },
+            { id: "b", text: "move (10) steps + next costume + wait (0.2) seconds" },
+            { id: "c", text: "set size to 0% + turn 180 degrees" },
+            { id: "d", text: "go to x: 0 y: 0 + hide" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Moving forward, switching to the next walking pose ('next costume'), and pausing briefly ('wait 0.2 secs') creates a smooth animation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Diya's Bird sprite bounced off the Stage edge using 'if on edge, bounce' and started flying upside down! How can she fix it?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Set the sprite's rotation style to 'left-right'" },
+            { id: "b", text: "Delete the Stage Backdrop" },
+            { id: "c", text: "Change 'move 10 steps' to 'hide'" },
+            { id: "d", text: "Increase size to 500%" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Setting rotation style to 'left-right' makes the sprite flip horizontally at edges instead of rotating upside down.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The 'go to x: (0) y: (0)' block slides a Sprite slowly across the Stage over 2 seconds instead of jumping instantly.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! 'go to x: y:' teleports the sprite instantly; 'glide () secs to x: () y: ()' slides it smoothly over time.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL blocks that belong to the Purple LOOKS category in Scratch:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "next costume" },
+            { id: "b", text: "change size by (10)" },
+            { id: "c", text: "show" },
+            { id: "d", text: "turn 15 degrees" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'next costume', 'change size by', and 'show' are purple Looks blocks. 'turn 15 degrees' is a blue Motion block.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1374,6 +1842,84 @@ export const CLASS3_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Good posture, checking with adults before downloads, and respecting classmates' work are safe habits. Passwords must never be shared with strangers.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When sitting at a desktop computer, where should the monitor be placed for healthy posture?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only 3 inches from your nose" },
+            { id: "b", text: "About an arm's length away and at eye level" },
+            { id: "c", text: "On the floor under your feet" },
+            { id: "d", text: "High above your head so you bend your neck backward" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Keeping the monitor at arm's length and at eye level prevents neck and eye strain.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Rohan sits at a shared lab computer and notices his classmate Riya forgot to close her Paint drawing. What is the responsible thing to do?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Scribble over her drawing and delete it" },
+            { id: "b", text: "Rename her file with his own name" },
+            { id: "c", text: "Do not alter her work; tell the teacher or close it safely without deleting" },
+            { id: "d", text: "Turn off the main power switch immediately" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Respecting classmates' files on shared computers means never altering or deleting their work.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is 'BlueKite#48' a much stronger password for Meera than 'meera123'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because it includes her first name so friends can guess it" },
+            { id: "b", text: "Because it avoids her name and mixes uppercase, lowercase, a symbol (#), and numbers" },
+            { id: "c", text: "Because it has only numbers" },
+            { id: "d", text: "Because shorter passwords are always harder to guess" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Strong passwords avoid personal names and combine uppercase/lowercase letters, symbols, and digits.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When staring at a screen, people naturally blink less, so following the 20-20-20 rule helps stop eyes from getting dry and tired.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Taking regular 20-second breaks to look 20 feet away rests eye muscles and reminds you to blink.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL personal details you should NEVER share with strangers online without parents' permission:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Your full home address" },
+            { id: "b", text: "Your phone number" },
+            { id: "c", text: "Your account passwords" },
+            { id: "d", text: "The fact that Earth orbits the Sun" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Home address, phone number, and passwords are private details that must never be shared with strangers online.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },

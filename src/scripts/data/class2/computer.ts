@@ -251,6 +251,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
             "Monitor, Printer, and Speakers give output (pictures, paper printouts, and sound). Keyboard is an Input device.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "When you make mango shake in a mixer, what is the PROCESS step?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mango pieces, milk, and sugar" },
+            { id: "b", text: "A tasty glass of mango shake" },
+            { id: "c", text: "Blades spinning inside the mixer" },
+            { id: "d", text: "Drinking the shake with a straw" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Mango pieces, milk, and sugar are the Input; blades spinning to blend them is the Process; and the glass of mango shake is the Output.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Kabir types 45 - 10 on the keyboard and sees 35 on the monitor. Which computer part actually did the subtraction?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Keyboard" },
+            { id: "b", text: "CPU" },
+            { id: "c", text: "Monitor" },
+            { id: "d", text: "Mouse" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The keyboard only sends the numbers in (Input), and the monitor only displays the answer (Output). The CPU performs the calculation (Process).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "If you type wrong numbers as Input into a computer, what happens to the Output?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The monitor automatically fixes your typing mistake" },
+            { id: "b", text: "The computer processes the wrong input and gives a wrong answer" },
+            { id: "c", text: "The printer turns off the CPU" },
+            { id: "d", text: "The speakers read out the correct sum" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Following 'Garbage In, Garbage Out', a computer processes whatever input you enter, so wrong inputs lead to wrong outputs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the task of sharpening a blunt pencil, the sharp pencil ready to write is the Output.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! The blunt pencil is the Input, turning it inside the sharpener is the Process, and the sharp pencil is the Output.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL pairs that correctly match a computer part to its IPO stage:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Keyboard — Input" },
+            { id: "b", text: "CPU — Process" },
+            { id: "c", text: "Speakers — Output" },
+            { id: "d", text: "Printer — Input" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Keyboard is an Input device, CPU is the Processing unit, and Speakers are an Output device. A Printer is an Output device, not Input.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -437,6 +515,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "School computers help with report cards, smart-board teaching, and library records.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "At a supermarket billing counter, what black-and-white lines on a packet does the cashier scan to make a fast bill?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wallpaper" },
+            { id: "b", text: "Barcode" },
+            { id: "c", text: "Caps Lock" },
+            { id: "d", text: "Recycle Bin" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A barcode scanner reads the barcode lines on each item into the computer so prices are added accurately in seconds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do computers at railway stations and airports prevent two travellers from getting the exact same seat?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They lock the station gates" },
+            { id: "b", text: "They check and update live seat-booking records accurately" },
+            { id: "c", text: "They drive the trains automatically" },
+            { id: "d", text: "They paint seat numbers on the platform" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Railway and airport computers track empty and booked seats in real time so a booked seat is never given twice.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Aunt Meera wants to talk to her grandson in another city while seeing his face on screen. Which home use of a computer helps her?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Printing a supermarket bill" },
+            { id: "b", text: "Making a video call" },
+            { id: "c", text: "Scanning a medical X-ray" },
+            { id: "d", text: "Withdrawing cash from an ATM" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "At home, families use computers and tablets for video calling, online homework, reading e-books, and listening to music.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Computers replace kind teachers and doctors completely, so schools and hospitals no longer need people.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Computers assist teachers and doctors with records and lessons, but human care, kindness, and guidance are irreplaceable.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL places that are correctly matched with their computer task:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Home — online homework and reading e-books" },
+            { id: "b", text: "Airport — printing boarding passes and showing flight timings" },
+            { id: "c", text: "Hospital — storing patient history and lab test reports" },
+            { id: "d", text: "Bank — growing vegetables in fields" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Homes, airports, and hospitals use computers for study/calls, tickets/boarding passes, and medical records respectively. Banks manage money and ATMs.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -631,6 +787,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
             "Caps Lock types all capitals, Delete removes to the right, and there are 4 Arrow keys. Backspace removes to the LEFT, not right.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In the word 'B O O | X K' (where | is the cursor), which key should you press once to erase the extra letter 'X'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Backspace" },
+            { id: "b", text: "Delete" },
+            { id: "c", text: "Caps Lock" },
+            { id: "d", text: "Spacebar" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Here 'X' is to the RIGHT of the cursor (|). The Delete key erases one character to the right of the cursor.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Tanya wants to type 'Hello!' with only 'H' in capital and '!' at the end, without turning Caps Lock ON. Which key should she hold down with 'h' and '1'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Delete" },
+            { id: "b", text: "Up Arrow" },
+            { id: "c", text: "Shift" },
+            { id: "d", text: "Backspace" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Holding Shift with a letter makes just that one letter capital, and holding Shift + 1 types the exclamation mark '!'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rohan typed a 4-line poem and wants to move the cursor from Line 4 up to Line 1 without erasing any words. Which key should he press?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Backspace" },
+            { id: "b", text: "Delete" },
+            { id: "c", text: "Up Arrow key" },
+            { id: "d", text: "Caps Lock" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Up Arrow (↑) key moves the cursor up one line at a time without deleting any text.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When the Caps Lock indicator light is ON, every alphabet key you press types in CAPITAL LETTERS.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Caps Lock is a toggle key; while its light is ON, all alphabet keys type in capital letters.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Look at 'CA|TS' where | is the cursor. Select ALL true statements about editing or moving from here:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pressing Backspace once removes 'A' and leaves 'C|TS'" },
+            { id: "b", text: "Pressing Delete once removes 'T' and leaves 'CA|S'" },
+            { id: "c", text: "Pressing Left Arrow moves the cursor left without erasing 'A'" },
+            { id: "d", text: "Pressing Shift by itself erases 'C'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Backspace removes 'A' (left), Delete removes 'T' (right), and Left Arrow moves without erasing. Pressing Shift alone does nothing.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -812,6 +1046,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Wallpaper, Taskbar, and Start Button are all parts of the on-screen Desktop.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What do we call the background picture displayed on the Desktop screen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Taskbar" },
+            { id: "b", text: "Wallpaper" },
+            { id: "c", text: "Start Menu" },
+            { id: "d", text: "Recycle Bin" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The background picture behind the icons on the Desktop is called the Wallpaper.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Rohan cannot see the MS Paint icon on his Desktop. Where should he click on the Taskbar to find all installed programs?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Recycle Bin" },
+            { id: "b", text: "Wallpaper" },
+            { id: "c", text: "Start Button" },
+            { id: "d", text: "Speaker cable" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Clicking the Start Button on the Taskbar opens the Start Menu, which lists all installed apps and programs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Sanya wants to move her drawing file 'Sun.png' into her 'My Art' folder on the Desktop. Which mouse action lets her hold the left button and slide the file onto the folder?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Right-click and close" },
+            { id: "b", text: "Drag-and-drop" },
+            { id: "c", text: "Turning off the monitor" },
+            { id: "d", text: "Pressing Caps Lock" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Drag-and-drop (holding the left mouse button, sliding the icon, and releasing) moves a file into a folder or across the Desktop.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "If you accidentally delete a poem file from the Desktop into the Recycle Bin, you can restore it back from inside the Recycle Bin.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Double-clicking the Recycle Bin lets you right-click the deleted file and choose Restore to bring it back.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL statements that correctly describe Files, Folders, and Desktop actions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A single saved drawing like 'Cat.png' is a File" },
+            { id: "b", text: "A yellow Folder can hold many related files inside it" },
+            { id: "c", text: "Right-clicking an empty Desktop spot opens a menu to make a New Folder" },
+            { id: "d", text: "You can put a yellow Folder inside a single picture File" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A saved drawing is a File, a Folder holds files, and Right-click -> New -> Folder creates a new folder. You cannot put a Folder inside a single File.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
     },
@@ -995,6 +1307,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
             "Checking spelling, using contrasting colours, and saving with a clear name are great digital art habits.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In Tux Paint, which tool lets you paint special effects like Rainbow, Grass, Bricks, or Snow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Magic Tool" },
+            { id: "b", text: "Recycle Bin" },
+            { id: "c", text: "Caps Lock" },
+            { id: "d", text: "Taskbar" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Tux Paint's Magic Tool has special brush effects such as Rainbow, Grass, Bricks, and Snow to decorate scenes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Aarav typed 'HAPY' in MS Paint and clicked outside the dotted text box. Why can't he just click back inside the letters to insert the missing 'P'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The keyboard stops working after one word" },
+            { id: "b", text: "Clicking outside turns the typed text into painted pixels on the canvas" },
+            { id: "c", text: "The Save button locks the entire screen" },
+            { id: "d", text: "MS Paint only allows numbers, not letters" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Once you click outside the text box in MS Paint, the words are stamped as painted pixels, so you must use Undo or Erase and re-type.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In MS Paint, if you want to load a drawing you saved yesterday so you can add more colours, which option should you click?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "File -> Open" },
+            { id: "b", text: "Eraser Tool" },
+            { id: "c", text: "Fill Bucket" },
+            { id: "d", text: "Delete Key" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "File -> Open lets you browse and open your previously saved drawing file for viewing or editing.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choosing a bright, contrasting colour (such as dark blue text on a white canvas) makes poster titles easy to read.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! High contrast between text colour and canvas colour ensures everyone can read your poster clearly.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about adding text and saving posters in Paint:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Text tool is marked 'A' in MS Paint and 'Abc' in Tux Paint" },
+            { id: "b", text: "You should pick your font size and colour before clicking outside the text box" },
+            { id: "c", text: "Saving a file as 'SaveWater_Class2' makes it easy to find later" },
+            { id: "d", text: "White text on a white canvas is the clearest combination" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Text tool uses A/Abc, font size/colour must be chosen before clicking away, and clear filenames help you find work. White text on white canvas is invisible.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1172,6 +1562,84 @@ export const CLASS2_COMPUTER: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "Loops shorten repeated instructions, execute actions the specified number of times, and growing patterns follow a steady rule.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What comes next in the repeating shape pattern: ▲ ● ▲ ● ▲ ____?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "▲" },
+            { id: "b", text: "●" },
+            { id: "c", text: "■" },
+            { id: "d", text: "★" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The repeating unit is [▲ ●]. After ▲, the next shape in the pattern is ●.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Look at the code: Repeat 4 times [ Clap twice ]. How many claps will happen in total?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 claps" },
+            { id: "b", text: "6 claps" },
+            { id: "c", text: "8 claps" },
+            { id: "d", text: "12 claps" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Each repetition performs 2 claps, and the loop runs 4 times: 2 + 2 + 2 + 2 = 8 claps in total.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a growing block pattern, Row 1 has 1 block, Row 2 has 3 blocks, and Row 3 has 5 blocks. How many blocks will Row 4 have?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 blocks" },
+            { id: "b", text: "7 blocks" },
+            { id: "c", text: "8 blocks" },
+            { id: "d", text: "9 blocks" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The pattern adds 2 blocks in each row (1 -> 3 -> 5). So Row 4 will have 5 + 2 = 7 blocks.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "To draw a complete 4-sided square, repeating [Move Forward, Turn Right] only 3 times will still close all 4 sides.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! A square has 4 sides, so repeating only 3 times leaves the fourth side open.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Select ALL instructions that correctly use a Loop shortcut:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Repeat 5 times [ Clap ] to clap 5 times" },
+            { id: "b", text: "Repeat 6 times [ Step Up ] to climb 6 stairs" },
+            { id: "c", text: "Repeat 3 times [ Say 'Hop!', Jump ] to jump 3 times" },
+            { id: "d", text: "Repeat 1 time [ Jump ] to jump 10 times" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Repeating 5, 6, or 3 times matches the exact action count. Repeat 1 time [Jump] only jumps once, not 10 times.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],

@@ -207,6 +207,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
             "Fixing leaks, harvesting rainwater, and using buckets save large volumes of freshwater.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which stage of the water cycle cools rising water vapour high in the sky into tiny droplets that form clouds?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Evaporation" },
+            { id: "b", text: "Condensation" },
+            { id: "c", text: "Sedimentation" },
+            { id: "d", text: "Infiltration" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Condensation turns warm rising water vapour back into tiny liquid droplets when it cools high in the sky, forming clouds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A dripping tap wastes 15 mL of water every minute. How much water is wasted in 1 hour (60 minutes)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "75 mL" },
+            { id: "b", text: "450 mL" },
+            { id: "c", text: "900 mL" },
+            { id: "d", text: "1,500 mL" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "15 mL per minute x 60 minutes = 900 mL (nearly 1 full litre) wasted in just one hour!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do wells dry up faster in cities covered completely with concrete roads and pavements?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Concrete attracts extra rain clouds away from wells" },
+            { id: "b", text: "Concrete blocks rainwater from seeping into the soil (infiltration) to recharge underground aquifers" },
+            { id: "c", text: "Concrete turns freshwater into salty ocean water" },
+            { id: "d", text: "Wells evaporate faster when surrounded by trees" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "When soil is sealed by concrete, rainwater runs off into drains instead of soaking underground to refill aquifers and wells.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Water is the only common substance found naturally on Earth in all three states: solid (ice), liquid (water), and gas (water vapour).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Water exists naturally across Earth's surface and sky as solid ice/snow, liquid water, and gaseous water vapour.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about traditional Indian water systems and making muddy water safe to drink:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A Tanka / Kund in the Thar Desert is a covered underground cistern storing rooftop rainwater" },
+            { id: "b", text: "Johads are community earthen check-dams that capture monsoon runoff and raise groundwater levels" },
+            { id: "c", text: "Sedimentation, filtering, and boiling muddy water help remove dirt and kill invisible germs" },
+            { id: "d", text: "Precipitation means water turning into invisible vapour under sunlight" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Tankas, Johads, and sedimentation + filtration + boiling are accurate; Precipitation is rain/snow/hail falling from clouds (Evaporation turns liquid into vapour).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -331,6 +409,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
           explanation:
             "Wastewater treatment, reducing plastics, and riverbank trees keep rivers healthy and unpolluted.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the beginning point of a river—such as a melting mountain glacier or spring—called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Delta" },
+            { id: "b", text: "The Source" },
+            { id: "c", text: "The Mouth" },
+            { id: "d", text: "A Meander" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The place where a river begins is its Source; where it meets a sea or ocean is its Mouth.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In its middle course across flat plains, a river widens and curves into gentle winding bends. What are these bends called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Waterfalls" },
+            { id: "b", text: "Glaciers" },
+            { id: "c", text: "Meanders" },
+            { id: "d", text: "Springs" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "As rivers slow down on flat plains, they curve gracefully from side to side forming bends called meanders.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does a 'Distributary' differ from a 'Tributary'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A tributary flows INTO a main river, whereas a distributary branches AWAY from a main river near its delta" },
+            { id: "b", text: "A distributary always flows uphill toward glaciers" },
+            { id: "c", text: "Both are names for waterfalls in the upper course" },
+            { id: "d", text: "A tributary is saltwater while a distributary is frozen ice" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Tributaries (like the Yamuna joining the Ganga) add water to a main river; distributaries split off near the river's mouth/delta before entering the sea.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "River water is often crystal clear near its mountain source, but becomes polluted near big cities due to untreated sewage, chemical dyes, and plastic waste.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Fewer factories and drains exist in high mountains, whereas urban runoff, factory chemicals, and plastics pollute rivers downstream.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about river landforms and human settlements:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "In the steep upper course, a fast river carves V-shaped valleys and waterfalls" },
+            { id: "b", text: "Rivers deposit fertile alluvial silt across plains, supporting rich farming" },
+            { id: "c", text: "Ancient civilizations and modern towns grew beside rivers for drinking water, irrigation, and boat transport" },
+            { id: "d", text: "The Sundarbans delta forms at the snowy mountain peak where a river starts" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "V-shaped valleys/waterfalls occur in the upper course, alluvial silt enriches plains, and rivers support settlements; the Sundarbans delta lies at the lower mouth meeting the Bay of Bengal.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -468,6 +624,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
             "Hygiene, physical exercise, and adequate sleep keep body and mind energetic and healthy.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which nutrients—found in rice, wheat roti, millets, and potatoes—give our body quick daily energy?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Carbohydrates" },
+            { id: "b", text: "Proteins" },
+            { id: "c", text: "Roughage only" },
+            { id: "d", text: "Minerals only" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Carbohydrates are energy-giving nutrients found in grains like rice, wheat, ragi, and bajra as well as potatoes.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How many hours of restful sleep does a 10-year-old student need each night for growth and brain memory?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3–4 hours" },
+            { id: "b", text: "5–6 hours" },
+            { id: "c", text: "9–10 hours" },
+            { id: "d", text: "15–16 hours" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Growing 10-year-olds need about 9–10 hours of sleep every night so growth hormones work and the brain organises daily learning.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A child eats only plain white rice and salty potato chips every day. What is missing, and how should this meal be improved?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It lacks carbohydrates; add sugary soda" },
+            { id: "b", text: "It lacks proteins, vitamins, minerals, and fibre; add dal or curd, a green vegetable, and fresh fruit or salad" },
+            { id: "c", text: "It lacks salt and oil; add extra fried snacks" },
+            { id: "d", text: "It is already a complete balanced diet" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Rice and chips supply mainly carbohydrates plus excess salt/oil; adding dal/curd (protein), green vegetables (vitamins/minerals), and fruit/salad (vitamins/fibre) makes a balanced thali.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Washing hands with soap for at least 20 seconds before meals and after using the toilet removes invisible germs that cause stomach infections and colds.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Soap breaks down grease and washes away disease-causing bacteria and viruses from hands.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate facts about nutrients and traditional Indian millets ('Shree Anna'):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Millets like jowar, bajra, and ragi are rich in fibre, iron, and calcium while needing very little water to grow" },
+            { id: "b", text: "Healthy fats from nuts, groundnuts, and sesame seeds provide stored energy and warmth when eaten in moderation" },
+            { id: "c", text: "Water and roughage (fibre) keep digestion smooth and help regulate body temperature" },
+            { id: "d", text: "Eating deep-fried chips daily is the best way to build muscle protein" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Millets, moderate healthy fats, and water/roughage support strong health; pulses (dal), paneer, milk, curd, and eggs—not chips—provide body-building protein.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -597,6 +831,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
           explanation:
             "Saving electricity, kindness/inclusivity, and waste segregation make schools clean, green, and joyful.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which dustbin colour is used for dry, recyclable waste such as used notebook paper and clean plastic bottles?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Green bin" },
+            { id: "b", text: "Blue bin" },
+            { id: "c", text: "Yellow bin" },
+            { id: "d", text: "Brown bin" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Blue bin collects dry recyclable items (paper, clean plastic, glass, metal), while the Green bin collects wet biodegradable waste.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Two groups of students want to use the same cricket pitch during lunch break. Which solution shows fairness and cooperation?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shouting louder until the other group leaves" },
+            { id: "b", text: "Combining into friendly mixed teams or sharing alternating halves of the break" },
+            { id: "c", text: "Hiding the cricket bat so nobody can play" },
+            { id: "d", text: "Refusing to speak to the other class" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Combining into teams or taking fair turns demonstrates teamwork, inclusion, and peaceful conflict resolution.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which pair of items belongs strictly in the Blue (dry/recyclable) bin rather than the Green (wet/compostable) bin?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Banana peel and dry garden leaves" },
+            { id: "b", text: "Used notebook paper and a clean plastic water bottle" },
+            { id: "c", text: "Leftover vegetable peels and fallen flowers" },
+            { id: "d", text: "Apple core and dry grass clippings" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Used notebook paper and clean plastic bottles are dry recyclables for the Blue bin, whereas peels, leaves, and food scraps go in the Green compost bin.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Leaving lights and ceiling fans running inside an empty classroom helps keep a school eco-friendly.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Turning off lights and fans whenever leaving an empty room saves electricity and shows shared responsibility.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL actions that build an inclusive, caring, and eco-friendly school:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Keeping ramps clear so peers using wheelchairs or crutches can enter rooms safely" },
+            { id: "b", text: "Respecting school helpers, library books, desks, and shared washrooms" },
+            { id: "c", text: "Sorting fruit peels and dry leaves into the Green bin to make garden compost" },
+            { id: "d", text: "Excluding classmates who learn using Braille or assistive devices" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Accessibility, respect for people and property, and composting wet waste make schools joyful and green; every child deserves kindness and full inclusion.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -733,6 +1045,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
             "Himachal Pradesh, Uttarakhand, and Sikkim lie in the Himalayas; Kerala is a coastal southern state.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Indian island group lies in the Bay of Bengal to the east of mainland India?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Lakshadweep" },
+            { id: "b", text: "Andaman and Nicobar Islands" },
+            { id: "c", text: "Thar Islands" },
+            { id: "d", text: "Deccan Islands" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Andaman and Nicobar Islands lie in the Bay of Bengal (east), whereas Lakshadweep lies in the Arabian Sea (west).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is rice and coconut popular in coastal Kerala, whereas bajra (pearl millet) roti is traditional in Rajasthan?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Heavy coastal rains suit rice and coconut palms, while dry sandy Rajasthan soil suits drought-hardy millets like bajra" },
+            { id: "b", text: "Rajasthan has too many oceans for rice" },
+            { id: "c", text: "Kerala receives zero monsoon rainfall" },
+            { id: "d", text: "Bajra only grows underwater" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Regional food habits grow naturally from local climate, rainfall, and soil conditions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In mid-January, harvest festivals are celebrated across India under different names. Magh Bihu is celebrated in ______, and Lohri is celebrated in ______.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kerala ... Gujarat" },
+            { id: "b", text: "Assam ... Punjab" },
+            { id: "c", text: "Rajasthan ... Tamil Nadu" },
+            { id: "d", text: "Odisha ... Ladakh" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Mid-January brings Magh Bihu in Assam, Lohri in Punjab, Pongal in Tamil Nadu, and Makar Sankranti in North/West India.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "India's Peninsular Plateau (Deccan Plateau) lies between the Western and Eastern Ghats and is rich in minerals.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! The Deccan Plateau is bordered by the Western and Eastern Ghats and holds rich mineral deposits.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate facts about India's National Symbols and physical regions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "National Bird: Indian Peacock; National Animal: Royal Bengal Tiger" },
+            { id: "b", text: "National Flower: Lotus; National Anthem: Jana Gana Mana" },
+            { id: "c", text: "The Northern Plains are fertile plains formed by the Ganga, Brahmaputra, and Indus river systems" },
+            { id: "d", text: "The Great Indian Desert (Thar) is located in snowy Ladakh" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "National symbols and the fertile Northern Plains match accurately; the Thar Desert lies in western Rajasthan, while Ladakh is a cold mountain region.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -863,6 +1253,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
             "Root bridges (Meghalaya), houseboats (Kashmir/Kerala), and stilt houses (Assam) match India's regions; igloos are snow shelters of polar Arctic regions, not the Thar Desert.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Where are famous floating wooden houseboats like Shikaras and Kettuvallams found in India?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dal Lake (Kashmir) and Kerala Backwaters" },
+            { id: "b", text: "Thar Desert sand dunes" },
+            { id: "c", text: "High Ladakh mountain glaciers" },
+            { id: "d", text: "Rajasthan stepwells" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Shikaras/houseboats float on Dal Lake in Kashmir, and traditional Kettuvallam houseboats glide along Kerala's backwaters.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do traditional houses in both hot deserts (Thar) and cold deserts (Ladakh) feature thick mud and stone walls?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Thick mud and stone walls insulate against extreme heat in hot deserts and freezing cold in Ladakh" },
+            { id: "b", text: "To make the houses float during monsoon floods" },
+            { id: "c", text: "Because trees grow faster inside stone walls" },
+            { id: "d", text: "To attract heavy snowfall indoors" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Thick earthen and stone walls act as natural thermal insulation against harsh desert temperatures—both scorching heat and bitter cold.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did communities in Meghalaya's Khasi and Jaintia Hills train living rubber-fig tree roots into bridges instead of using cut wooden planks?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Extreme rainfall quickly rots cut wood, whereas living tree roots grow thicker and stronger over decades" },
+            { id: "b", text: "Living roots can be folded into a backpack" },
+            { id: "c", text: "Meghalaya receives no rainfall at all" },
+            { id: "d", text: "Wooden planks melt in sunlight" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "In one of Earth's rainiest regions, cut timber decays rapidly, while living Jingkieng Jri root bridges strengthen naturally year after year.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In dry regions like Rajasthan and Ladakh, flat house roofs are often used for drying chillies, grains, and apricots in the sun.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Unlike rainy or snowy regions that need sloping roofs, dry sunny regions make practical use of flat roofs for sun-drying food.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about India's unique shelters and eco-friendly local materials:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Chang Ghar stilt houses in Assam stay dry above river floods and keep insects and snakes out" },
+            { id: "b", text: "Building with local bamboo, mud, and stone saves transport fuel and suits the local climate" },
+            { id: "c", text: "Sloping roofs in Himachal, Kashmir, and Assam help rain and snow slide right off" },
+            { id: "d", text: "Bamboo stilt houses are mainly built to survive blizzards in Antarctica" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Assam's Chang Ghar stilts, eco-friendly local materials, and sloping roofs in rainy/snowy regions show smart human adaptation to local nature.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -986,6 +1454,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
           explanation:
             "Dry wood, air-filled capped plastic bottles, and dry leaves float, while heavy iron keys sink.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which word describes a material like butter paper that lets ONLY some light pass through it?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Transparent" },
+            { id: "b", text: "Translucent" },
+            { id: "c", text: "Opaque" },
+            { id: "d", text: "Soluble" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Clear glass is transparent (all light passes), butter paper is translucent (partial light passes), and wood or steel is opaque (blocks light).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What happens when you stir cooking oil into a glass of plain water?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The oil dissolves completely to make a clear solution" },
+            { id: "b", text: "The oil does not dissolve and floats as a separate layer on top of the water" },
+            { id: "c", text: "The oil sinks to the bottom like sand" },
+            { id: "d", text: "The oil turns the water into solid ice" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Cooking oil is an immiscible liquid—it does not dissolve in water and floats above it as a separate top layer.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why can a huge ship made of iron float on the ocean while a tiny solid iron nail sinks immediately?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ocean water has no gravity" },
+            { id: "b", text: "A ship is shaped like a giant hollow bowl filled mostly with air, making its overall average density lighter than water" },
+            { id: "c", text: "Iron nails are made of soluble sugar" },
+            { id: "d", text: "Ships are pushed up by underwater magnets" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A solid iron nail is dense and compact, so it sinks; a ship encloses a huge volume of air inside its hull, lowering its overall density below water.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Plastic carry bags and glass bottles are biodegradable and rot completely in garden soil within a few weeks.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Plastic bags and glass are non-biodegradable and remain unchanged for centuries, whereas vegetable peels, cotton, and paper rot naturally.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true observations from testing everyday materials:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sugar and lemon juice are soluble and dissolve completely in water" },
+            { id: "b", text: "Sand and chalk powder are insoluble in water" },
+            { id: "c", text: "Wood and steel are opaque materials that block light" },
+            { id: "d", text: "A solid stone and an iron coin float easily on plain water" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Sugar/lemon juice dissolve, sand/chalk powder do not, and wood/steel are opaque; a stone and iron coin are denser than water and sink.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1122,6 +1668,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
             "Cotton, jute, and linen come from plants; nylon is a synthetic fibre made in factories.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "From which part of a silkworm's life cycle is natural silk fibre obtained?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The leaves eaten by the caterpillar" },
+            { id: "b", text: "The cocoon spun by the silkworm" },
+            { id: "c", text: "The wings of the adult moth" },
+            { id: "d", text: "The stem of a cotton plant" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Silk is an animal fibre unwound from the smooth cocoon spun by a silkworm.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Arrange the three steps of turning raw cotton bolls into woven cotton cloth in the right order:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Weaving -> Ginning -> Spinning" },
+            { id: "b", text: "Ginning -> Spinning -> Weaving" },
+            { id: "c", text: "Spinning -> Weaving -> Ginning" },
+            { id: "d", text: "Ginning -> Weaving -> Spinning" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "First Ginning separates fibres from seeds; then Spinning twists fibres into yarn; finally Weaving interlaces yarns into fabric on a loom.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is wearing natural cotton clothes much safer than wearing synthetic polyester near a kitchen stove or fireworks?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Synthetic polyester melts and sticks painfully to the skin when heated, whereas natural cotton does not melt" },
+            { id: "b", text: "Cotton is fireproof metal" },
+            { id: "c", text: "Polyester freezes near flames" },
+            { id: "d", text: "Cotton dissolves in air" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Synthetic fibres made from petroleum melt at high heat and cling to skin, making natural cotton far safer around open flames.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Weaving uses a single continuous yarn looped with two knitting needles, while knitting uses two sets of threads crossing on a loom.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! It is the reverse: Weaving interlaces two sets of threads on a loom, whereas Knitting loops a single continuous yarn with needles.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about natural and synthetic fibres:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Fluffy wool fibres trap pockets of still air that insulate and keep body heat inside during winter" },
+            { id: "b", text: "Jute comes from the stem of the jute plant and is used for strong sacks, ropes, and carry bags" },
+            { id: "c", text: "Nylon and polyester are synthetic fibres made from petroleum, used in raincoats and quick-dry sportswear" },
+            { id: "d", text: "Ginning means painting patterns on finished silk sarees" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Wool insulation, jute stem fibre, and synthetic petroleum fibres are accurate; ginning is separating cotton fibres from seeds.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1246,6 +1870,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
           explanation:
             "Liquid water, an oxygen-rich protective atmosphere, and moderate temperatures sustain Earth's rich biosphere.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which gas makes up the largest share—about 78%—of Earth's atmosphere?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Oxygen" },
+            { id: "b", text: "Nitrogen" },
+            { id: "c", text: "Carbon dioxide" },
+            { id: "d", text: "Water vapour" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Earth's atmosphere consists of about 78% Nitrogen, 21% Oxygen, and ~1% carbon dioxide, argon, and water vapour.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is it daytime in India at the exact same moment it is nighttime in the USA?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Sun switches itself off over the USA every night" },
+            { id: "b", text: "Because Earth is spherical and rotates, when India faces the Sun, the opposite side including the USA lies in Earth's shadow" },
+            { id: "c", text: "Because the USA orbits a different Sun" },
+            { id: "d", text: "Because clouds block the Sun for 12 hours every day" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Only half of spherical Earth faces the Sun at any instant; as Earth rotates, opposite sides experience day and night alternately.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does Earth's revolution time of 365 days and about 6 hours (365¼ days) produce a Leap Year once every 4 years?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Over 4 years, 4 x 6 hours = 24 hours = 1 extra day, added as February 29" },
+            { id: "b", text: "Earth stops rotating for 24 hours every 4 years" },
+            { id: "c", text: "February always has 30 days in odd years" },
+            { id: "d", text: "The Moon adds an extra hour to every day" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Collecting the extra ~6 hours each year for 4 years adds up to 24 hours (1 full day), creating February 29 in a Leap Year.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Earth rotates on its axis from East to West, which makes the Sun appear to rise in the West.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Earth rotates from West to East once every 24 hours, which is why the Sun appears to rise in the East and set in the West.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Earth's atmosphere and orbital motions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The atmosphere shields Earth from harmful UV rays and burning meteors while trapping gentle warmth" },
+            { id: "b", text: "Earth's axial tilt combined with its revolution around the Sun causes the cycle of seasons" },
+            { id: "c", text: "Earth's just-right distance from the Sun allows water to stay liquid across oceans and rivers" },
+            { id: "d", text: "One full rotation of Earth on its own axis takes 365 days" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Atmospheric protection, tilted revolution for seasons, and liquid water sustain life; Rotation takes 24 hours (Revolution takes 365¼ days).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1384,6 +2086,84 @@ export const CLASS5_EVS: SeedSubjectSpec = {
           explanation:
             "Reusable bags/bottles and planting trees help Earth; burning plastic releases toxic fumes.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Among the 3Rs (Reduce, Reuse, Recycle), which principle comes FIRST as the most effective because it prevents waste from being made at all?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Reduce" },
+            { id: "b", text: "Reuse" },
+            { id: "c", text: "Recycle" },
+            { id: "d", text: "Repaint" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Reduce comes first because avoiding unnecessary items altogether saves the most raw materials and energy.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which everyday student habit best demonstrates the 'Reuse' principle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Buying a new disposable plastic bottle every afternoon" },
+            { id: "b", text: "Using steel tiffins, refillable bottles, and passing outgrown textbooks to younger students" },
+            { id: "c", text: "Burning old notebooks in the backyard" },
+            { id: "d", text: "Throwing glass jars into a pond" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Reusing durable items like steel tiffins, refillable bottles, glass jars, and textbooks extends their life and cuts waste.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is protecting small creatures like bees and sparrows directly important to human farmers and our food supply?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bees pollinate fruit and vegetable flowers so crops grow, and sparrows eat harmful crop-damaging insects" },
+            { id: "b", text: "Bees dig underground wells for farmers" },
+            { id: "c", text: "Sparrows weave cotton into shirts" },
+            { id: "d", text: "They turn fossil fuels into solar panels" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Every species plays a role in nature's food web: bees pollinate crops and sparrows control insect pests naturally.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Burning coal and petrol (fossil fuels) is a clean, renewable way to generate electricity that never runs out or pollutes the air.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Coal and petrol are non-renewable fossil fuels that release smoke and greenhouse gases; solar, wind, and flowing water provide clean renewable energy.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL responsible eco-citizenship actions that help care for Earth:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Placing clean dry paper, glass, and metal in the Blue Bin or handing them to a kabadiwala to recycle" },
+            { id: "b", text: "Printing or writing on both sides of paper and carrying a cloth shopping bag" },
+            { id: "c", text: "Planting native trees, composting kitchen waste, and walking or cycling short distances" },
+            { id: "d", text: "Dumping single-use plastic straws into nearby rivers" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Recycling dry materials, reducing paper/plastic waste, planting native trees, and cycling/walking help protect Earth's shared ecosystems.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

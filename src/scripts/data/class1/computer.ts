@@ -255,6 +255,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
             "Desktop computers, tablets, and smartphones are all smart electronic computers; a wooden pencil is a simple non-electronic tool.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which machine helps us do MANY different jobs like drawing, typing, playing music, and solving sums?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Juicer" },
+            { id: "b", text: "Computer" },
+            { id: "c", text: "Toaster" },
+            { id: "d", text: "Ceiling Fan" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A juicer, toaster, or fan does only one job, whereas a computer is a smart machine that can do many different tasks.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of these is a simple man-made thing that works using our hand power instead of electricity?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bicycle" },
+            { id: "b", text: "Waterfall" },
+            { id: "c", text: "Mango Tree" },
+            { id: "d", text: "Smartphone" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A bicycle is a man-made thing moved by pedalling (human effort), while waterfall and mango tree are natural, and a smartphone needs battery electricity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Rohan wants a small flat computer without a separate keyboard that he can tap with his finger while sitting on a sofa. Which should he pick?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tablet" },
+            { id: "b", text: "Desktop Computer" },
+            { id: "c", text: "Washing Machine" },
+            { id: "d", text: "Refrigerator" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "A tablet is a flat touch-screen computer that you hold in your hands and control by tapping with your fingers.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A computer can think on its own without any instructions from human beings.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A computer works very fast, but it cannot think on its own—it only follows instructions given by humans.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL things that are NATURAL (not made by humans):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sunflower" },
+            { id: "b", text: "River" },
+            { id: "c", text: "Calculator" },
+            { id: "d", text: "Rainbow" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Sunflowers, rivers, and rainbows are gifts of nature, while a calculator is a man-made machine.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -450,6 +528,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "Monitor, CPU, Keyboard, and Mouse are the four main parts of a desktop computer.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the small moving arrow on the monitor screen controlled by the mouse called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pointer" },
+            { id: "b", text: "Printout" },
+            { id: "c", text: "Speaker" },
+            { id: "d", text: "Cabinet" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "When you move the mouse on a desk, the small arrow called the mouse pointer moves on the monitor screen.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "If you want to listen to a poem on the computer quietly without disturbing your classmates, which device should you use?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Printer" },
+            { id: "b", text: "Headphones" },
+            { id: "c", text: "Mouse" },
+            { id: "d", text: "Keyboard" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Headphones let one person listen to sounds and rhymes privately without disturbing others nearby.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Meera typed her name and drew a star on the computer. Which pair of parts helped her SEE the drawing and PRINT it on paper?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Monitor and Printer" },
+            { id: "b", text: "Mouse and Speakers" },
+            { id: "c", text: "Keyboard and Speakers" },
+            { id: "d", text: "CPU and Headphones" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The monitor displays the drawing on the screen, and the printer prints it onto real paper as a printout.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The paper copy of a drawing or story made by a printer is called a printout.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Yes! When a printer puts words or pictures from the monitor onto paper, that paper copy is called a printout.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL helper devices (peripherals) that let us hear sound or get paper copies from a computer:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Printer" },
+            { id: "b", text: "Speakers" },
+            { id: "c", text: "Headphones" },
+            { id: "d", text: "Wooden Ruler" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Printer, Speakers, and Headphones are helpful extra computer parts; a wooden ruler is not a computer device.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -665,6 +821,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
             "Enter moves to a new line, there are 26 alphabet keys, and drag-and-drop moves items. Keys should always be pressed gently.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which keys on the keyboard are used to type your age, house number, and maths sums?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Number keys (0 to 9)" },
+            { id: "b", text: "Spacebar" },
+            { id: "c", text: "Scroll wheel" },
+            { id: "d", text: "Right mouse button" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The 10 Number keys marked 0 to 9 are used for typing ages, dates, and numbers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the small blinking vertical line ( | ) that shows where your next typed letter will appear called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Cursor" },
+            { id: "b", text: "Scroll wheel" },
+            { id: "c", text: "Double-click" },
+            { id: "d", text: "Mouse pad" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The blinking vertical bar on the screen is called the cursor; it marks the exact spot where typing appears.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Aarav typed 'MYNAME' without any gap and wants to move to the next line after fixing it. Which TWO keys does he need for adding a gap and moving to a new line?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Spacebar and Enter key" },
+            { id: "b", text: "Number 1 and Number 2" },
+            { id: "c", text: "Left button and Scroll wheel" },
+            { id: "d", text: "Alphabet A and Z" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The Spacebar adds a blank space between 'MY' and 'NAME', and the Enter key moves the cursor down to a new line.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rolling the middle wheel of the mouse up or down helps us move through a long page.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Yes! Rolling the scroll wheel between the two mouse buttons scrolls a page up or down smoothly.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL correct matches between a mouse action and what it does:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Single-click (Left) -> Selects an icon" },
+            { id: "b", text: "Double-click (Left) -> Opens a folder or app" },
+            { id: "c", text: "Right-click -> Opens a shortcut menu" },
+            { id: "d", text: "Drag-and-drop -> Turns off the monitor" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Single-click selects, double-click opens, and right-click shows options; drag-and-drop moves items on screen, it does not turn off the monitor.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -852,6 +1086,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
             "Pencil, Brush, and Eraser are standard drawing tools in MS Paint and Tux Paint.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the big white space in MS Paint where all your drawings appear called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Canvas (Drawing Area)" },
+            { id: "b", text: "Spacebar" },
+            { id: "c", text: "CPU Cabinet" },
+            { id: "d", text: "UPS" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The large white drawing space in MS Paint or Tux Paint is called the Canvas or Drawing Area.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which button with a curved backward arrow instantly fixes the very last mistake you made on the canvas?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Undo button" },
+            { id: "b", text: "Fill Bucket" },
+            { id: "c", text: "Pencil tool" },
+            { id: "d", text: "Shapes tool" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Undo button reverses your last step immediately if you accidentally make a wrong stroke or colour spill.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Ananya drew a house and clicked the Fill Bucket inside the roof, but suddenly the WHOLE white sky turned red! Why did that happen?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "There was a tiny open gap in the roof outline" },
+            { id: "b", text: "She used the Brush tool instead of the mouse" },
+            { id: "c", text: "Her monitor was switched off" },
+            { id: "d", text: "She clicked the Eraser tool twice" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "If a shape has even a tiny open gap, paint from the Fill Bucket leaks outside and fills the surrounding canvas!",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Colour Palette lets us pick bright colours for our drawing tools.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Yes! The Colour Palette is the row of colour boxes from which we select any colour for the Pencil, Brush, Shapes, or Fill Bucket.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about tools in MS Paint / Tux Paint:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pencil tool draws thin freehand lines like clouds and hills" },
+            { id: "b", text: "Eraser tool rubs out unwanted lines" },
+            { id: "c", text: "Brush tool makes thicker colourful strokes" },
+            { id: "d", text: "Fill Bucket only works when your shape is left open" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Pencil draws thin lines, Eraser removes mistakes, and Brush paints thicker strokes. Fill Bucket needs a CLOSED shape so colour stays inside.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1028,6 +1340,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
             "Clean dry hands, upright posture, and proper Shut Down keep you and the computer safe.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the proper way to turn OFF a desktop computer after you finish your drawing?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Click Start -> Power -> Shut down first" },
+            { id: "b", text: "Pull out the wall plug right away" },
+            { id: "c", text: "Switch off only the monitor button" },
+            { id: "d", text: "Press all keyboard keys together" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Always click Start -> Power -> Shut down and wait for the computer to turn off safely before switching off the Monitor, UPS, and Main Switch.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why should we sit straight with our eyes level to the monitor instead of sitting too close?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It protects our eyes, neck, and back" },
+            { id: "b", text: "It makes the keyboard letters bigger" },
+            { id: "c", text: "It charges the UPS battery faster" },
+            { id: "d", text: "It turns the monitor into a printer" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Good posture keeps our eyes, neck, and spine comfortable and healthy while working on a computer.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Kabir just washed his hands with water and they are still dripping wet. What should he do BEFORE touching the computer keyboard?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wipe his hands completely dry with a clean towel" },
+            { id: "b", text: "Type quickly so the water dries on the keys" },
+            { id: "c", text: "Touch the wall plug first" },
+            { id: "d", text: "Pour more water on the mouse pad" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Water and electricity do not mix! Always dry your hands thoroughly before touching any electrical device or keyboard.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Covering the computer gently after class helps keep dust away from the monitor and keyboard.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Yes! Dust can harm computer parts, so covering the computer after shutting it down keeps it clean.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL unsafe actions that we must NEVER do in the computer lab:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Running or pushing near computer desks" },
+            { id: "b", text: "Touching loose electrical wires or plugs" },
+            { id: "c", text: "Keeping a water bottle open on the keyboard" },
+            { id: "d", text: "Walking quietly in a neat line" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Running, touching loose plugs, and spilling water are unsafe. Walking quietly in a line is a good lab habit!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1202,6 +1592,84 @@ export const CLASS1_COMPUTER: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "Sequencing, pattern recognition, and debugging are core computational thinking skills.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What do coders call finding and fixing a mistake in the order of steps?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Debugging" },
+            { id: "b", text: "Painting" },
+            { id: "c", text: "Printing" },
+            { id: "d", text: "Scrolling" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Debugging means spotting a mistake in instructions and fixing it so the task works properly.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which shape comes next in the pattern: Circle, Square, Triangle, Circle, Square, ____?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Triangle" },
+            { id: "b", text: "Circle" },
+            { id: "c", text: "Square" },
+            { id: "d", text: "Star" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The 3-shape group 'Circle, Square, Triangle' repeats in order, so after Square comes Triangle.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Here are mixed-up steps to brush teeth: (1) Rinse mouth, (2) Put paste on wet brush, (3) Brush teeth gently. Which is the CORRECT order?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2 -> 3 -> 1" },
+            { id: "b", text: "1 -> 2 -> 3" },
+            { id: "c", text: "3 -> 1 -> 2" },
+            { id: "d", text: "2 -> 1 -> 3" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "First put toothpaste on the wet brush (2), then brush your teeth gently (3), and finally rinse your mouth (1).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Doing steps from first to last in a sensible order without jumping around is called sequencing.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Yes! Sequencing means arranging clear steps in the right order from start to finish.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL steps that are in the RIGHT sequence to make a glass of sweet lemonade:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Step 1: Pour clean water into a glass" },
+            { id: "b", text: "Step 2: Add lemon juice and sugar" },
+            { id: "c", text: "Step 3: Stir well with a spoon" },
+            { id: "d", text: "Step 1: Drink the empty glass before adding water" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "To make lemonade properly, we take water first, add lemon juice and sugar, and then stir before drinking.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],

@@ -249,6 +249,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
             "1st Gen = Vacuum Tubes, 2nd Gen = Transistors, 4th Gen = Microprocessors; 5th Gen focuses on Artificial Intelligence (AI), not the Abacus.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which 17th-century mechanical gear-driven calculator was invented by Blaise Pascal in 1642 for adding and subtracting?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pascaline" },
+            { id: "b", text: "ENIAC" },
+            { id: "c", text: "IBM 360" },
+            { id: "d", text: "Apple II" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Blaise Pascal invented the Pascaline in 1642 using toothed mechanical gears for addition and subtraction; ENIAC, IBM 360, and Apple II are 20th-century electronic computers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which core technology powered Fourth Generation personal computers (such as the Apple II and IBM PC) starting in 1971?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wooden beads on rods" },
+            { id: "b", text: "Microprocessors (VLSI)" },
+            { id: "c", text: "Room-sized Vacuum Tubes" },
+            { id: "d", text: "Mechanical steam gears" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Fourth Generation computers (1971–Present) placed millions of transistors onto a single VLSI Microprocessor chip, making compact personal computers possible.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did First Generation computers like ENIAC fill entire rooms, weigh nearly 30 tons, and heat up quickly?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They stored millions of high-definition videos" },
+            { id: "b", text: "They used nearly 18,000 large, fragile glass Vacuum Tubes that consumed huge electricity" },
+            { id: "c", text: "They were built out of heavy stone abacus frames" },
+            { id: "d", text: "They ran too many voice-assistant AI apps at once" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "ENIAC relied on ~18,000 bulky Vacuum Tubes that occupied whole halls and generated immense heat until Transistors, ICs, and Microprocessors shrank computers.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Abacus (~2400 BCE) is a Fifth Generation Artificial Intelligence computer built with silicon microprocessors.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! The Abacus is the earliest mechanical counting frame made of beads sliding on wooden rods, whereas Fifth Generation computers use AI and ULSI/Quantum chips.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about computing pioneers and Fifth Generation systems:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "John Napier invented Napier's Bones (1617) to speed up multiplication and division" },
+            { id: "b", text: "Babbage's Analytical Engine included Input, Memory, Mill (CPU), and Output" },
+            { id: "c", text: "Fifth Generation AI systems power voice assistants, image recognition, and self-learning robotics" },
+            { id: "d", text: "Vacuum Tubes were smaller and cooler than modern Microprocessors" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Napier's Bones (1617), the Analytical Engine's CPU/Memory blueprint, and 5th Gen AI applications are all accurate; Vacuum Tubes were far larger and hotter than Microprocessors.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -437,6 +515,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
             "Algorithms are finite and ordered; Ovals mark Start/Stop; Arrows show flow direction.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Flowchart symbol marks the beginning ('Start') and ending ('Stop') of a program's flow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rounded Oval (Terminal)" },
+            { id: "b", text: "Diamond" },
+            { id: "c", text: "Rectangle" },
+            { id: "d", text: "Slanted Parallelogram" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A Rounded Oval (Terminal box) marks Start and Stop; Diamonds are Decisions, Rectangles are Processes, and Parallelograms are Input/Output.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Trace this algorithm step by step: 1. A = 10; 2. B = 4; 3. C = A * B; 4. Print C - 5. What output does it display?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "9" },
+            { id: "b", text: "35" },
+            { id: "c", text: "40" },
+            { id: "d", text: "45" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "First C = 10 * 4 = 40; then C - 5 = 40 - 5 = 35, so 35 is printed.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a flowchart with the Decision box 'Is M >= 40?' (Yes prints 'Pass!', No prints 'Try Again!'), what happens when M = 35?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It follows the YES branch and prints 'Pass!'" },
+            { id: "b", text: "It follows the NO branch and prints 'Try Again!'" },
+            { id: "c", text: "It stops at the Input box without checking the Diamond" },
+            { id: "d", text: "It prints both 'Pass!' and 'Try Again!'" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Since 35 >= 40 is False, the flowchart takes the NO arrow from the Decision Diamond and prints 'Try Again!'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Writing 'Input Length, Breadth' inside a Rectangle instead of a Parallelogram follows standard flowchart symbol rules.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Rectangles are only for Process/calculation steps; Input and Output instructions always belong in a slanted Parallelogram.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL mistakes that make an Algorithm or Flowchart incorrect:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Leaving flowchart boxes disconnected without Flow Lines (arrows)" },
+            { id: "b", text: "Forgetting Yes/No (True/False) labels on outgoing arrows from a Diamond" },
+            { id: "c", text: "Writing an endless algorithm that is not finite and never reaches Stop" },
+            { id: "d", text: "Using a Rectangle for 'Area = L x B'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Disconnected boxes, unlabelled Decision branches, and non-finite steps are classic bugs; using a Rectangle for 'Area = L x B' is completely correct.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -606,6 +762,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Cell = Row x Column intersection, Headers/Footers repeat at top/bottom margins, and Tab advances cells. Mail Merge automates personalised copies!",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What happens when you press the 'Tab' key while your cursor is inside the very last bottom-right cell of a Word table?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It deletes the entire table" },
+            { id: "b", text: "It automatically adds a brand-new row at the bottom of the table" },
+            { id: "c", text: "It inserts a Page Break" },
+            { id: "d", text: "It launches Mail Merge" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Pressing Tab moves from cell to cell, and pressing Tab in the bottom-right cell automatically appends a new row.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Mail Merge, what is the role of the 'Main Document'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It stores only the list of 50 winners' names without any letter text" },
+            { id: "b", text: "It holds the common letter or certificate wording and Merge Field placeholders shared by all recipients" },
+            { id: "c", text: "It splits one table cell into smaller columns" },
+            { id: "d", text: "It numbers pages automatically in the Header" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Main Document contains the fixed template text plus placeholders (like <<WinnerName>>) that get filled from the Data Source.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why should you use 'Insert -> Page Number' inside a Footer instead of typing 'Page 1' manually?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Manual text in a Footer repeats 'Page 1' identically on every single page, whereas automatic Page Numbers count 1, 2, 3..." },
+            { id: "b", text: "Manual typing cannot be centred" },
+            { id: "c", text: "Automatic Page Numbers hide the Header" },
+            { id: "d", text: "Manual text automatically deletes Page 2" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Footer text repeats verbatim across pages, so typing 'Page 1' makes every page say 'Page 1'; automatic Page Numbers increment properly.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The 'Merge Cells' command is used to divide one single table cell into several smaller rows or columns.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Dividing one cell into smaller cells is 'Split Cells'; 'Merge Cells' joins two or more adjacent cells into one larger cell.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about Word Tables, Page Breaks, and Mail Merge:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Rows run horizontally while Columns run vertically like pillars" },
+            { id: "b", text: "Inserting a Page Break keeps Chapter 2 at the top of a fresh page even if Chapter 1 is edited" },
+            { id: "c", text: "Mail Merge combines a Main Document and a Data Source to create personalised letters or certificates" },
+            { id: "d", text: "Pressing Enter 15 times is better than a Page Break for starting a new chapter" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Rows are horizontal, Columns are vertical, Page Breaks anchor new pages cleanly, and Mail Merge automates personalised copies; pressing Enter 15 times causes layout shifts when text is edited.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -790,6 +1024,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Entrance, Emphasis, Exit (and Motion Paths) are animation categories; Mail Merge is a word-processing feature.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In presentation software, which colour icon represents an 'Entrance' animation (such as Fade or Fly In) that brings an object onto the slide?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Green" },
+            { id: "b", text: "Yellow" },
+            { id: "c", text: "Red" },
+            { id: "d", text: "Blue" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Entrance animations are colour-coded Green, Emphasis animations are Yellow, and Exit animations are Red.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which animation category should you apply to an answer box that is ALREADY visible on the slide if you want it to Pulse or Grow to highlight the correct choice?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Entrance" },
+            { id: "b", text: "Emphasis" },
+            { id: "c", text: "Exit" },
+            { id: "d", text: "Slide Transition" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Emphasis animations (Yellow, like Pulse, Spin, or Grow/Shrink) draw attention to an object already sitting on the slide.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "During Slide Show, bullet 3 appears before bullet 1 on your slide. Where do you go to drag the animations back into the 1, 2, 3 order?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Animation Pane" },
+            { id: "b", text: "Footer Box" },
+            { id: "c", text: "Formula Bar" },
+            { id: "d", text: "Mail Merge Wizard" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Animation Pane lists every animated object numbered 1, 2, 3... so you can reorder or adjust timings cleanly.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Setting an object animation's Start option to 'With Previous' makes it wait until the presenter clicks the mouse or spacebar.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! 'On Click' waits for the presenter's click, whereas 'With Previous' plays at the exact same time as the previous effect.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Slide Transitions, Timings, and Multimedia in presentations:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'After Previous' starts an animation automatically right after the previous effect finishes" },
+            { id: "b", text: "Each slide can have only one Slide Transition, but can have multiple Object Animations" },
+            { id: "c", text: "Pressing F5 starts Slide Show so you can test animations and embedded Audio/Video clips" },
+            { id: "d", text: "Exit animations bring hidden bullets onto the slide" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'After Previous' chains effects automatically, slides hold one Transition vs many Object Animations, and F5 tests Slide Show; Exit animations move objects OFF the slide.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -993,6 +1305,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
             "=MAX, =MIN, and Row/Column naming are accurate; spreadsheets use * (asterisk), not x, to multiply.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In spreadsheet software, what is the difference between a Workbook and a Worksheet?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A Workbook is the whole spreadsheet file (like .xlsx), while each tab inside it (like Sheet1) is a Worksheet" },
+            { id: "b", text: "A Worksheet holds the whole file, while a Workbook is a single cell" },
+            { id: "c", text: "Workbooks only store text and cannot hold formulas" },
+            { id: "d", text: "There is no difference—they mean the exact same thing" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Just like a notebook has many pages, a Workbook file (.xlsx/.ods) can contain multiple Worksheet tabs (Sheet1, Sheet2, etc.).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How many individual cells are included inside the rectangular spreadsheet range A1:B3?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 cells" },
+            { id: "b", text: "5 cells" },
+            { id: "c", text: "6 cells" },
+            { id: "d", text: "8 cells" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Range A1:B3 spans 2 columns (A, B) and 3 rows (1, 2, 3): 2 x 3 = 6 cells (A1, A2, A3, B1, B2, B3).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a marks sheet, B2=85, B3=92, B4=88, B5=95, and cell B6 contains '=SUM(B2:B5)'. If B2 is updated to 89, what will B6 automatically display?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "360" },
+            { id: "b", text: "364" },
+            { id: "c", text: "89" },
+            { id: "d", text: "91" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Adding 4 marks to B2 increases the sum from 360 to 89 + 92 + 88 + 95 = 364 automatically.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Typing 'SUM(B2:B5)' into a cell without an equals sign (=) at the start still calculates the total automatically.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Without the leading '=' sign, the spreadsheet treats 'SUM(B2:B5)' as ordinary text rather than a formula.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Spreadsheet parts and formulas:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Name Box shows the address of the Active Cell" },
+            { id: "b", text: "The Formula Bar displays the actual formula or text inside the Active Cell" },
+            { id: "c", text: "In a formula, '/' is used for division and '*' is used for multiplication" },
+            { id: "d", text: "'4C' is the correct cell address for Column C and Row 4" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "The Name Box shows the active cell address, the Formula Bar shows its contents/formula, and * / / handle multiplication/division. Cell addresses always put Column Letter first (C4, not 4C).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1187,6 +1577,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
             "Negative changes subtract, Sensing blocks check collisions/keys inside conditions, and 'until done' waits for the sound to finish.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How does 'play sound [Victory] until done' differ from 'start sound [Pop]' in Scratch?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'start sound' plays immediately while the next blocks keep running; 'until done' waits for the full sound to finish first" },
+            { id: "b", text: "'start sound' deletes the sound from the sprite" },
+            { id: "c", text: "'until done' turns off the computer speaker" },
+            { id: "d", text: "Both blocks behave identically in every situation" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'start sound' triggers audio without pausing the script, while 'play sound ... until done' waits until the clip finishes before executing the next block.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why should the winning check 'if <(Score) = (10)> then' be placed INSIDE a 'forever' loop rather than running once right after Green Flag?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "If it runs only once at the start, Score is still 0, so it would never notice when Score later reaches 10" },
+            { id: "b", text: "Because 'if' blocks cannot snap under Green Flag" },
+            { id: "c", text: "Because 'forever' automatically changes Score to 10" },
+            { id: "d", text: "Because variables are hidden unless inside 'forever'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A single check right after Green Flag runs in the first millisecond when Score = 0; wrapping it in 'forever' checks continuously throughout gameplay.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student accidentally uses 'set [Score] to (1)' instead of 'change [Score] by (1)' inside an 'if <touching [Mango]?> then' block. What happens as the player catches 5 mangoes?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Score increases cleanly to 5" },
+            { id: "b", text: "Score stays stuck at 1 after every catch because 'set' replaces the value instead of adding" },
+            { id: "c", text: "Score drops to -5" },
+            { id: "d", text: "The Mango sprite deletes itself permanently" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'set [Score] to (1)' overwrites Score with 1 every time, whereas 'change [Score] by (1)' adds 1 to the current score.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Placing 'start sound [Pop]' directly inside a 'forever' loop without an 'if' condition makes the sound restart rapidly like a buzzing noise.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! A 'forever' loop repeats ~30 times per second, restarting 'start sound' over and over unless gated by an 'if' event or 'play sound ... until done'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Scratch Sensing, Operators, and Control blocks in an interactive quiz:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'ask [What is 7 x 8?] and wait' stores the player's reply in the blue 'answer' Sensing block" },
+            { id: "b", text: "<(answer) = (56)> is a green hexagonal Operator comparison that evaluates to True or False" },
+            { id: "c", text: "'if <condition> then' runs its inner blocks only when the condition is True" },
+            { id: "d", text: "Sound blocks belong to the orange Control category" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "ask/answer Sensing blocks, green Operator comparisons, and orange 'if' Control blocks work together for quizzes; Sound blocks are Magenta (Sound category), not Control.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1364,6 +1832,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
             "Short subjects, checking attachments, and verifying sources are great habits; long messages belong in the Email Body, not the Subject.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which icon in an Email compose screen do you click to send a PDF project or image file along with your message?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Paperclip (Attachment)" },
+            { id: "b", text: "Trash Can" },
+            { id: "c", text: "Speaker Mute" },
+            { id: "d", text: "Undo Arrow" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Paperclip icon lets you attach documents, slides, or images to your email before hitting Send.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which search query searches for 'solar system' ONLY inside NASA's official website?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "solar system -nasa.gov" },
+            { id: "b", text: "solar system site:nasa.gov" },
+            { id: "c", text: "\"nasa.gov\" solar" },
+            { id: "d", text: "solar@nasa.gov" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The 'site:' search operator restricts results to a single trusted domain, such as site:nasa.gov.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What does putting quotation marks around \"water cycle diagram\" in a search engine do?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Excludes all pages containing diagrams" },
+            { id: "b", text: "Finds pages containing that exact phrase in that exact word order" },
+            { id: "c", text: "Sends an email to the website owner" },
+            { id: "d", text: "Deletes your browser search history" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Quotation marks force the search engine to match the exact sequence of words inside the quotes.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Search results labelled 'Sponsored' or 'Ad' at the top of a search page are paid advertisements rather than guaranteed scientific facts.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Sponsored/Ad links are paid placements, so smart researchers scroll past them and cross-check reliable educational sources.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about Email etiquette and evaluating websites:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Addresses placed in Cc (Carbon Copy) are visible to all other recipients" },
+            { id: "b", text: "Domains like .gov, .edu, and .nic.in often belong to government, university, or NCERT educational sites" },
+            { id: "c", text: "A polite email to a teacher uses a clear Subject, a greeting, a brief Body, and your name at the end" },
+            { id: "d", text: "Bcc reveals every parent's private email address to all 80 other parents" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Cc is visible, .gov/.edu/.nic.in are reliable educational/government clues, and polite email structure helps communication; Bcc hides recipients' addresses from each other.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1539,6 +2085,84 @@ export const CLASS5_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Protecting OTPs/passwords, respecting copyright/credit, and thinking before posting protect your digital safety and reputation.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following is an example of an 'Active Digital Footprint'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Knowingly uploading your Scratch game or posting a comment online" },
+            { id: "b", text: "A website silently recording your device's IP address in the background" },
+            { id: "c", text: "Browser cookies tracking pages behind the scenes" },
+            { id: "d", text: "Turning off your tablet before bedtime" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "An Active Digital Footprint is data you intentionally share (comments, uploads, emails, forms), whereas IP logs and cookies are Passive Digital Footprints.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Copying another person's article, story, or artwork from a website and presenting it as your own work without permission or credit is called:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Two-Factor Authentication" },
+            { id: "b", text: "Plagiarism" },
+            { id: "c", text: "Mail Merge" },
+            { id: "d", text: "Transition" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Using someone else's work as your own without credit is plagiarism; always write in your own words and cite sources or use Creative Commons media.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "An SMS says: 'URGENT! Your bank prize of Rs. 25,000 expires in 5 minutes! Click bit.ly/xyz and enter your PIN & OTP now!' Which clues expose this as Phishing?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Fake 5-minute urgency, an unexpected prize, and asking for a secret PIN and OTP" },
+            { id: "b", text: "It uses polite English grammar" },
+            { id: "c", text: "It mentions a rupee amount" },
+            { id: "d", text: "Banks always send prizes via shortened links asking for OTPs" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Real banks and schools NEVER ask for your PIN, password, or OTP, and scammers use fake urgency plus unexpected prizes to rush victims.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Once you press 'Delete' on an online photo or comment, it is guaranteed to disappear completely and nobody could have saved a screenshot.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Anything posted online can be screenshotted, copied, or cached within seconds, so always pause and think before posting.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Passive Footprints, Copyright, and Digital Wellbeing:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Passive Digital Footprints include background data such as cookies, search history, and device IP" },
+            { id: "b", text: "Filtering for Creative Commons / Public Domain images and adding Image Credit respects copyright" },
+            { id: "c", text: "Switching off screens 45–60 minutes before bedtime supports healthy sleep and digital balance" },
+            { id: "d", text: "It is safe to share your 6-digit OTP if a caller claims to be 'customer support'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Cookies/history are passive footprints, Creative Commons + credit respects copyright, and screen-free wind-down helps wellbeing; NEVER share an OTP with anyone on the phone!",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

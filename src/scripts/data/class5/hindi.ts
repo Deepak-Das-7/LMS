@@ -229,6 +229,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "धरा, वसुधा और भूमि धरती के पर्यायवाची हैं, जबकि गगन आकाश का पर्यायवाची है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "‘किरन’ शब्द के सही पर्यायवाची शब्द कौन-से हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रश्मि, अंशु, मयूख" },
+            { id: "b", text: "धरा, भूमि, वसुधा" },
+            { id: "c", text: "रवि, दिनकर, भानु" },
+            { id: "d", text: "साँझ, तम, अँधेरा" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘रश्मि’, ‘अंशु’ और ‘मयूख’ प्रकाश की किरण (किरन) के पर्यायवाची हैं; धरा-भूमि धरती के और रवि-दिनकर सूरज के पर्यायवाची हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘सुबह की सुनहरी किरण ने सोती हुई धरती को जगा दिया।’ इस वाक्य में विशेषण शब्द कौन-से हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "किरण और धरती" },
+            { id: "b", text: "सुनहरी और सोती हुई" },
+            { id: "c", text: "सुबह और जगा" },
+            { id: "d", text: "की और को" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘सुनहरी’ किरण की विशेषता बताता है और ‘सोती हुई’ धरती की अवस्था/विशेषता बताता है, इसलिए दोनों विशेषण हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘किरन’ कविता के अभ्यास में ‘रात’ और ‘सवेरा’ शब्दों के सही तुकांत (तुकबंदी) जोड़े कौन-से हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रात — प्रात; सवेरा — अँधेरा" },
+            { id: "b", text: "रात — दिन; सवेरा — सुबह" },
+            { id: "c", text: "रात — कली; सवेरा — फूल" },
+            { id: "d", text: "रात — गगन; सवेरा — धरा" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "तुकांत शब्दों के अंतिम ध्वनि-स्वर समान होते हैं: रात-प्रात और सवेरा-अँधेरा (तथा कली-गली) सुंदर तुकबंदी बनाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "कविता की भाषा में लय के अनुसार ‘किरण’ को ‘किरन’ भी लिखा जाता है और दोनों का अर्थ प्रकाश की किरण ही है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! पद्य और बोलचाल की लय के कारण ‘किरण’ को ‘किरन’ लिखा गया है; दोनों का अर्थ एक ही है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "सुबह की पहली किरण धरती पर कौन-कौन से बदलाव लाती है? (सभी सही विकल्प चुनें)",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "अँधेरे को दूर भगाती है" },
+            { id: "b", text: "फूलों पर ओस की बूँदों को चमकाती है" },
+            { id: "c", text: "पक्षियों को गाने की प्रेरणा और प्राणियों में काम करने की नई ऊर्जा जगाती है" },
+            { id: "d", text: "केवल बड़े घरों को प्रकाश देकर खेतों और नदियों को छोड़ देती है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "सूर्य की किरण बिना किसी भेदभाव के हर घर, पेड़, नदी और खेत को प्रकाश व नई ऊर्जा देती है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -364,6 +442,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
           explanation:
             "सच्चे न्याय के लिए निष्पक्षता, सत्यनिष्ठा और निडर विवेक आवश्यक हैं; लालच और पक्षपात न्याय को नष्ट करते हैं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘न्याय की कुर्सी’ कहानी में राजा विक्रमादित्य का प्राचीन न्याय-सिंहासन किस स्थान के नीचे दबा था?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "एक गहरे समुद्र में" },
+            { id: "b", text: "एक ऊँचे टीले के नीचे" },
+            { id: "c", text: "घने जंगल की गुफा में" },
+            { id: "d", text: "नदी के पुल पर" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "गांव के ग्वाले बच्चे जिस ऊँचे टीले पर बैठकर खेल-खेल में निर्णय करते थे, उसके नीचे राजा विक्रमादित्य का प्राचीन न्याय-सिंहासन दबा था।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘सच्चा’ और ‘बच्चा’ शब्दों से बनने वाली सही भाववाचक संज्ञाएँ क्रमशः कौन-सी हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सच्चाई और बचपन" },
+            { id: "b", text: "सच्चे और बच्चे" },
+            { id: "c", text: "सत्यता और बालक" },
+            { id: "d", text: "सच्चापन और बचपनाई" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "गुण या अवस्था का बोध कराने वाली भाववाचक संज्ञाएँ ‘सच्चा -> सच्चाई’ और ‘बच्चा -> बचपन’ होती हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "संज्ञा के भेदों और पाठ के उदाहरणों का सही मिलान पहचानिए:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "व्यक्तिवाचक — विक्रमादित्य; जातिवाचक — राजा, बालक; भाववाचक — न्याय, सत्य" },
+            { id: "b", text: "व्यक्तिवाचक — कुर्सी; जातिवाचक — उज्जयिनी; भाववाचक — टीला" },
+            { id: "c", text: "व्यक्तिवाचक — बालक; जातिवाचक — ईमानदारी; भाववाचक — विक्रमादित्य" },
+            { id: "d", text: "व्यक्तिवाचक — न्याय; जातिवाचक — सत्य; भाववाचक — राजा" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "विक्रमादित्य/उज्जयिनी विशेष नाम (व्यक्तिवाचक), राजा/बालक/कुर्सी पूरे वर्ग का बोध (जातिवाचक), और न्याय/सत्य/ईमानदारी गुण-भाव (भाववाचक) हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "स्वार्थी और लोभी व्यक्ति भी केवल किसी ऊँचे सिंहासन पर बैठने मात्र से सच्चा न्यायाधीश बन जाता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "गलत! न्याय किसी ऊँची कुर्सी से नहीं, बल्कि बैठने वाले के निर्मल हृदय, सत्यनिष्ठा और निष्पक्ष विवेक से होता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘न्याय की कुर्सी’ पाठ और व्याकरण के बारे में सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "टीले पर बैठने वाला ग्वाला बालक निष्कपट, निडर और लालच से मुक्त था" },
+            { id: "b", text: "‘टीला’ और ‘कुर्सी’ जातिवाचक संज्ञा के उदाहरण हैं" },
+            { id: "c", text: "जो बिना भेदभाव के दोनों पक्षों की बात सुनकर सच का फैसला करे, वही न्यायप्रिय है" },
+            { id: "d", text: "‘ईमानदारी’ एक व्यक्तिवाचक संज्ञा है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "बालक की निष्पक्षता, टीला/कुर्सी की जातिवाचक पहचान और न्यायप्रियता की परिभाषा सही हैं; ‘ईमानदारी’ भाववाचक संज्ञा है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -520,6 +676,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "पूर्णिमा को पूरा चाँद और अमावस्या को अंधेरी रात होती है; चाँद की वर्तनी में चंद्रबिंदु लगता है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "‘चाँद का कुर्ता’ कविता में नन्हा चाँद सनसन ठंडी हवा से बचने के लिए माँ से क्या सिलवाने की ज़िद करता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ऊन का मोटा एक झिंगोला" },
+            { id: "b", text: "रेशम की एक पगड़ी" },
+            { id: "c", text: "सूती मोज़े" },
+            { id: "d", text: "कागज़ की टोपी" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "चाँद खुले आसमान की ठंडी हवा से बचने के लिए माँ से “ऊन का मोटा एक झिंगोला” सिलवाने की हठ करता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "किस पक्ष में चाँद अमावस्या से पूर्णिमा तक प्रतिदिन आकार में बढ़ता जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कृष्ण पक्ष" },
+            { id: "b", text: "शुक्ल पक्ष" },
+            { id: "c", text: "अमावस्या पक्ष" },
+            { id: "d", text: "शीत पक्ष" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "शुक्ल पक्ष में अमावस्या से पूर्णिमा तक चाँद रोज़ बढ़ता है, जबकि कृष्ण पक्ष में पूर्णिमा के बाद चाँद घटता जाता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘चाद, ठड, मा, बद’ शब्दों में अनुस्वार (ं) और चंद्रबिंदु (ँ) लगाकर शुद्ध वर्तनी वाला समूह चुनिए:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "चाँद, ठंड, माँ, बंद" },
+            { id: "b", text: "चांद, ठँड, मां, बँद" },
+            { id: "c", text: "चाँद, ठँड, माँ, बँद" },
+            { id: "d", text: "चांद, ठंड, मां, बंद" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘चाँद’ और ‘माँ’ में चंद्रबिंदु (ँ) तथा ‘ठंड’ और ‘बंद’ में अनुस्वार (ं) का शुद्ध प्रयोग होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "‘सनसन’ शब्द तेज़ बहती हवा की ध्वनि को प्रकट करने वाला अनुकरणवाची शब्द है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! हवा की आवाज़ का अनुकरण करने के कारण ‘सनसन’ अनुकरणवाची शब्द है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘चाँद का कुर्ता’ कविता और चंद्रमा की कलाओं से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "कृष्ण पक्ष में पूर्णिमा के बाद चाँद का आकार प्रतिदिन घटता जाता है" },
+            { id: "b", text: "अमावस्या को चाँद दिखाई नहीं देता, इसलिए उस दिन किसी नाप के कुर्ते की ज़रूरत नहीं रहती" },
+            { id: "c", text: "‘जाड़ा’ का समानार्थी ‘सर्दी/शीत’ और ‘हठ’ का अर्थ ‘ज़िद’ होता है" },
+            { id: "d", text: "पूर्णिमा के दिन चाँद बिल्कुल अदृश्य रहता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "कृष्ण पक्ष में चाँद घटता है, अमावस्या को चाँद नहीं दिखता, और जाड़ा=सर्दी/हठ=ज़िद हैं; पूर्णिमा को पूरा गोल चमकता चाँद दिखाई देता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -660,6 +894,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "एक-दूसरे, हँसी-खुशी और नाच-गाना योजक चिह्न (-) से जुड़े शब्द-युग्म हैं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "साङकेन जल-पर्व मुख्यतः किस महीने में तीन दिनों तक हर्षोल्लास के साथ मनाया जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "जनवरी के पहले सप्ताह में" },
+            { id: "b", text: "अप्रैल के मध्य में" },
+            { id: "c", text: "अगस्त के अंत में" },
+            { id: "d", text: "दिसंबर के अंत में" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "साङकेन पर्व अप्रैल के मध्य में तीन दिनों तक नववर्ष के स्वागत के रूप में मनाया जाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "साङकेन उत्सव में लोग बौद्ध मठों से भगवान बुद्ध की मूर्तियों को लाकर किस सजाए गए अस्थायी मंडप में विराजमान करते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "क्योंग-फ्रा" },
+            { id: "b", text: "ढोल-पेपा" },
+            { id: "c", text: "ताँगा-रथ" },
+            { id: "d", text: "जलाशय-घट" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "बुद्ध की मूर्तियों को सजाए गए अस्थायी मंडप ‘क्योंग-फ्रा’ में लाकर सुगंधित स्वच्छ जल से स्नान कराया जाता है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "अप्रैल में मनाए जाने वाले भारतीय नववर्ष/वसंत पर्वों का सही मिलान चुनिए: असम — रोंगाली बिहू; पंजाब — बैसाखी; केरल — ______।",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "विशु" },
+            { id: "b", text: "लोहड़ी" },
+            { id: "c", text: "पोंगल" },
+            { id: "d", text: "मकर संक्रांति" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "अप्रैल में असम में रोंगाली बिहू, पंजाब में बैसाखी, अरुणाचल में साङकेन तथा केरल में ‘विशु’ (और तमिलनाडु में पुथांडु) मनाया जाता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "साङकेन में एक-दूसरे पर स्वच्छ जल छिड़कना पुरानी कटुता भुलाकर नए वर्ष की शुभ शुरुआत करने का प्रतीक है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! प्रेम और शुभकामना के रूप में जल छिड़कना शुद्धता, शांति और आपसी मैत्री का प्रतीक है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘साङकेन’ पाठ और व्याकरण के सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘त्योहार -> त्योहारों’ और ‘बूंद -> बूंदें’ सही वचन परिवर्तन हैं" },
+            { id: "b", text: "अरुणाचल प्रदेश में खामती, सिंगफो और ताई-खामयांग समुदाय यह पर्व मनाते हैं" },
+            { id: "c", text: "उत्सव मनाते समय स्वच्छ जल का संयम से उपयोग करना चाहिए और किसी को कष्ट नहीं देना चाहिए" },
+            { id: "d", text: "साङकेन पर्व बिना जल के केवल अंधेरे कमरों में मनाया जाता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "वचन परिवर्तन, अरुणाचल प्रदेश के समुदाय और जल-संयम की सीख सही हैं; साङकेन एक आनंदमय जल-पर्व है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -794,6 +1106,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
           explanation:
             "दाना-पानी देना, पौधे सींचना और घायल जीव की मदद करना संवेदनशील आचरण है।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘सुंदरिया’ शब्द मूल शब्द ‘सुंदर’ में कौन-सा स्नेहवाचक प्रत्यय जोड़कर बनाया गया है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-कार" },
+            { id: "b", text: "-इया" },
+            { id: "c", text: "-ता" },
+            { id: "d", text: "-पन" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘सुंदर’ में स्नेहवाचक प्रत्यय ‘-इया’ जुड़ने से ‘सुंदरिया’ बनता है (जैसे गुड़िया, चिड़िया)।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘हिरण’ और ‘मोर’ शब्दों के सही स्त्रीलिंग रूप क्रमशः कौन-से हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "हिरणिया और मोरा" },
+            { id: "b", text: "हिरणी और मोरनी" },
+            { id: "c", text: "हिरनी और मोरिया" },
+            { id: "d", text: "हिरन और मोरी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘हिरण’ का स्त्रीलिंग ‘हिरणी’ और ‘मोर’ का स्त्रीलिंग ‘मोरनी’ होता है (तथा ‘बालक’ का ‘बालिका’)।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘सु-’ (अच्छा) उपसर्ग से निर्मित सही शब्द-समूह पहचानिए:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "सुगंध, सुविचार, सुअवसर" },
+            { id: "b", text: "अन्याय, असत्य, अधर्म" },
+            { id: "c", text: "सुबह, सूरज, सुनहरा" },
+            { id: "d", text: "दुर्गंध, कुविचार, कुसंग" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सु + गंध = सुगंध, सु + विचार = सुविचार, और सु + अवसर = सुअवसर—तीनों में ‘सु-’ उपसर्ग जुड़ा है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "सच्ची सुंदरता केवल बाहरी दिखावे में नहीं, बल्कि हमारे प्रेम, करुणा और दूसरों की रक्षा करने की भावना में बसती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! ‘सुंदरिया’ पाठ सिखाता है कि दयालु व्यवहार और प्रकृति से प्रेम ही जीवन को सुंदर बनाते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "विशेषण-विशेष्य और ‘सुंदरिया’ पाठ की सीख से जुड़े सभी सही विकल्प चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘कोमल पत्ते’ में ‘कोमल’ विशेषण और ‘पत्ते’ विशेष्य है" },
+            { id: "b", text: "‘स्वच्छ जल’ में ‘स्वच्छ’ विशेषण है जो जल की विशेषता बताता है" },
+            { id: "c", text: "निर्बल या मूक पशु-पक्षियों को कभी सताना नहीं चाहिए" },
+            { id: "d", text: "‘बालक’ शब्द का स्त्रीलिंग रूप ‘बालकनी’ होता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "कोमल पत्ते और स्वच्छ जल सही विशेषण-विशेष्य उदाहरण हैं तथा मूक जीवों पर दया पाठ की सीख है; ‘बालक’ का स्त्रीलिंग ‘बालिका’ होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -930,6 +1320,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "चित्रकार ने धैर्य, बुद्धि और अवसर की पहचान से अपनी जान बचाई।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "‘चतुर चित्रकार’ कथा-कविता के प्रसिद्ध कवि कौन हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "रामधारी सिंह ‘दिनकर’" },
+            { id: "b", text: "रामनरेश त्रिपाठी" },
+            { id: "c", text: "मुंशी प्रेमचंद" },
+            { id: "d", text: "रवींद्रनाथ ठाकुर" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘चतुर चित्रकार’ रोचक कथा-कविता प्रसिद्ध कवि रामनरेश त्रिपाठी द्वारा लिखी गई है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "शेर द्वारा पीठ घुमाकर बैठने पर चित्रकार अपनी जान बचाने के लिए कैसे भागा?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "वह ऊँचे पेड़ की डाल पर चढ़कर सो गया" },
+            { id: "b", text: "वह चुपचाप झील के किनारे बँधी नाव पर चढ़कर चप्पू चलाता हुआ दूर निकल गया" },
+            { id: "c", text: "वह शेर से कुश्ती लड़कर जीत गया" },
+            { id: "d", text: "उसने मोबाइल से पुलिस को बुला लिया" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "चित्रकार ने शेर से पीठ घुमाने को कहा और मौके का लाभ उठाकर झील में खड़ी नाव में बैठकर चप्पू चलाते हुए सुरक्षित निकल गया।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘चतुर’ और ‘कायर’ शब्दों के सही विलोम (विपरीतार्थक) शब्द क्रमशः कौन-से हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "मूर्ख और वीर (निडर)" },
+            { id: "b", text: "बुद्धिमान और डरपोक" },
+            { id: "c", text: "चालाक और भयभीत" },
+            { id: "d", text: "साहस और भय" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘चतुर’ (बुद्धिमान) का विलोम ‘मूर्ख’ और ‘कायर’ (डरपोक) का विलोम ‘वीर’ या ‘निडर’ होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "संकट के समय घबराने के बजाय धैर्य और प्रत्युत्पन्नमति (सूझबूझ) से काम लेने पर कठिन स्थिति से भी बचा जा सकता है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! बुद्धि बल शारीरिक बल से बड़ा होता है—चित्रकार ने घबराने के बजाय दिमाग शांत रखकर रास्ता निकाला।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘चतुर चित्रकार’ कविता की घटनाओं और शब्द-ज्ञान से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "चित्रकार ने शेर के अहंकार का चतुराई से उपयोग कर उसका चित्र बनाने का प्रस्ताव रखा" },
+            { id: "b", text: "कागज-कलम की आड़ में उसने शांत रहकर सुरक्षित निकलने का अवसर पहचान लिया" },
+            { id: "c", text: "‘साहस’ शब्द का सही विलोम ‘भय’ होता है" },
+            { id: "d", text: "चित्रकार ने शेर से भागकर दौड़ प्रतियोगिता जीत ली" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "चित्र बनाने के बहाने पीठ घुमवाकर नाव से निकल जाना चित्रकार की सूझबूझ थी और साहस<->भय सही विलोम है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1065,6 +1533,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "समयनिष्ठा, ईमानदारी और नियमित अभ्यास चरित्र निर्माण के आधार हैं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "जब कोई दूसरा लेखक किसी व्यक्ति के जीवन पर लिखता है, तो उस विधा को क्या कहते हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "आत्मकथा" },
+            { id: "b", text: "जीवनी" },
+            { id: "c", text: "एकांकी" },
+            { id: "d", text: "यात्रा-वृतांत" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "स्वयं अपने जीवन की कहानी लिखना ‘आत्मकथा’ कहलाता है, जबकि किसी दूसरे व्यक्ति के जीवन पर लिखना ‘जीवनी’ कहलाता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘मैं प्रतिदिन समय पर पाठशाला जाता था।’ इस वाक्य में ‘मैं’ किस प्रकार का सर्वनाम है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "प्रश्नवाचक सर्वनाम" },
+            { id: "b", text: "पुरुषवाचक सर्वनाम" },
+            { id: "c", text: "संबंधवाचक सर्वनाम" },
+            { id: "d", text: "विशेषण" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "बोलने वाले (मैं, मेरा, हम), सुनने वाले (तुम) या अन्य व्यक्ति के लिए प्रयुक्त शब्द पुरुषवाचक सर्वनाम होते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "विलोम शब्दों के सही जोड़े को पूरा कीजिए: ‘बचपन <-> बुढ़ापा’ तथा ‘सरल <-> ______’।",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "आसान" },
+            { id: "b", text: "कठिन" },
+            { id: "c", text: "सीधा" },
+            { id: "d", text: "सुगम" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘सरल’ का सही विलोम ‘कठिन’ होता है (जैसे सत्य <-> असत्य, परिश्रम <-> आलस्य)।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "‘कौन’, ‘क्या’ और ‘किसने’ शब्द निश्चयवाचक सर्वनाम के उदाहरण हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "गलत! ‘कौन, क्या, किसने’ प्रश्न पूछने के लिए प्रयुक्त होने वाले ‘प्रश्नवाचक सर्वनाम’ हैं; निश्चयवाचक सर्वनाम ‘यह, वह, ये, वे’ होते हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘मेरा बचपन’ पाठ और सर्वनाम के भेदों से संबंधित सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘यह, वह, ये, वे’ किसी निश्चित वस्तु या व्यक्ति की ओर संकेत करने वाले निश्चयवाचक सर्वनाम हैं" },
+            { id: "b", text: "‘मेरा बचपन’ एक आत्मकथात्मक संस्मरण है जिसमें बचपन के अनुभव और संस्कार वर्णित हैं" },
+            { id: "c", text: "बचपन में सीखी गई सच्चाई, सादगी और आत्मनिर्भरता जीवन भर मार्गदर्शन करती हैं" },
+            { id: "d", text: "आत्मकथा हमेशा किसी अन्य व्यक्ति द्वारा लिखी जाती है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "निश्चयवाचक सर्वनाम, आत्मकथात्मक संस्मरण और बचपन के संस्कार सही कथन हैं; आत्मकथा लेखक स्वयं अपने जीवन पर लिखता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1199,6 +1745,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
           explanation:
             "शांति, स्वच्छता और वन नियमों का पालन वन्यजीवों की सुरक्षा के लिए आवश्यक है।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "काजीरंगा राष्ट्रीय उद्यान असम राज्य में किस विशाल नदी के दक्षिणी तट पर स्थित है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "नर्मदा" },
+            { id: "b", text: "ब्रह्मपुत्र" },
+            { id: "c", text: "गोदावरी" },
+            { id: "d", text: "कावेरी" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "काजीरंगा राष्ट्रीय उद्यान असम राज्य में ब्रह्मपुत्र नदी के दक्षिणी तट पर बसा हुआ है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘हमने जंगल में एक गैंडा देखा।’ यह वाक्य किस काल (Tense) में है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "वर्तमान काल" },
+            { id: "b", text: "भूतकाल" },
+            { id: "c", text: "भविष्यत् काल" },
+            { id: "d", text: "आज्ञार्थक रूप" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘देखा’ क्रिया बीते हुए समय में घटना घटने का बोध कराती है, इसलिए यह वाक्य भूतकाल में है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘यात्रा का विवरण लिखना’ वाक्यांश के लिए एक शब्द और काजीरंगा की दलदली झीलों का स्थानीय नाम क्रमशः क्या हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "यात्रा-वृतांत और बील" },
+            { id: "b", text: "जीवनी और मील" },
+            { id: "c", text: "आत्मकथा और झरना" },
+            { id: "d", text: "कविता और नहर" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "यात्रा का विवरण ‘यात्रा-वृतांत’ कहलाता है, और काजीरंगा की दलदली झीलों को स्थानीय रूप से ‘बील’ कहा जाता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "काजीरंगा राष्ट्रीय उद्यान एक यूनेस्को विश्व धरोहर स्थल (UNESCO World Heritage Site) है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! अपनी समृद्ध जैव-विविधता और एक सींग वाले गैंडों के संरक्षण के कारण काजीरंगा यूनेस्को विश्व धरोहर स्थल है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "काजीरंगा राष्ट्रीय उद्यान और भाषा-ज्ञान से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "यहाँ ऊँची हाथी घास के मैदान, दलदली झीलें (बील) और हरे-भरे जंगल हैं" },
+            { id: "b", text: "एक सींग वाले गैंडे के साथ यहाँ एशियाई हाथी, रॉयल बंगाल टाइगर, जंगली भैंसा और बारहसिंगा भी मिलते हैं" },
+            { id: "c", text: "‘जंगल में रहने वाले जीव’ वाक्यांश के लिए एक शब्द ‘वन्यजीव’ है" },
+            { id: "d", text: "काजीरंगा थार मरुस्थल के सूखे रेत के टीलों में स्थित है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "हाथी घास/बील, समृद्ध वन्यजीव और ‘वन्यजीव’ एक शब्द सही हैं; काजीरंगा असम के हरे-भरे ब्रह्मपुत्र मैदान में स्थित है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1340,6 +1964,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "अन्याय, असत्य, अधर्म और अप्रसन्नता—ये सभी ‘अ-’ उपसर्ग लगने से बने विलोम शब्द हैं।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "‘मंत्री ने बड़ी चतुराई से दरबार में सच प्रकट कर दिया।’ इस वाक्य में प्रयुक्त कारक चिह्न ‘ने, से, में’ क्रमशः किन कारकों के हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कर्ता (ने), करण (से), अधिकरण (में)" },
+            { id: "b", text: "कर्म (ने), कर्ता (से), संप्रदान (में)" },
+            { id: "c", text: "अधिकरण (ने), कर्म (से), कर्ता (में)" },
+            { id: "d", text: "करण (ने), अधिकरण (से), कर्म (में)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "कर्ता का चिह्न ‘ने’, करण (साधन) का चिह्न ‘से / के द्वारा’, तथा अधिकरण (स्थान) का चिह्न ‘में / पर’ होता है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘राजा ने निर्दोष व्यक्ति को सम्मानपूर्वक छोड़ा।’ इस वाक्य में ‘को’ किस कारक का परसर्ग (विभक्ति चिह्न) है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "कर्ता कारक" },
+            { id: "b", text: "कर्म कारक" },
+            { id: "c", text: "अधिकरण कारक" },
+            { id: "d", text: "करण कारक" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "क्रिया का फल जिस पर पड़े वह कर्म कारक होता है और उसका परसर्ग ‘को’ होता है (निर्दोष व्यक्ति को)।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "बिना दोनों पक्षों की बात सुने और बिना प्रमाणों की जाँच किए जल्दबाजी में सुनाया गया फैसला क्या परिणाम ला सकता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "अन्याय, जिससे निर्दोष को दंड मिल सकता है" },
+            { id: "b", text: "हमेशा उत्तम न्याय" },
+            { id: "c", text: "दोनों पक्षों में तुरंत मित्रता" },
+            { id: "d", text: "प्रमाणों की अधिक संख्या" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "जल्दबाजी में लिया गया निर्णय अन्याय को जन्म दे सकता है; सच्चे न्याय के लिए प्रमाणों और दोनों पक्षों को सुनना अनिवार्य है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "अधिकरण कारक के विभक्ति चिह्न (परसर्ग) ‘में’ और ‘पर’ होते हैं।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! जैसे “सभा में सब लोग शांत बैठे थे” या “कुर्सी पर”—यहाँ ‘में’ और ‘पर’ अधिकरण कारक के चिह्न हैं।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘न्याय’ पाठ और कारक/विलोम से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘उचित’ का विलोम ‘अनुचित’ और ‘सत्य’ का विलोम ‘असत्य’ होता है" },
+            { id: "b", text: "दोनों पक्षों की बात शांतिपूर्वक सुनने से ही पूरा सच सामने आता है" },
+            { id: "c", text: "तर्क और प्रमाणों की सूझबूझ से जाँच करने पर निर्दोष की रक्षा होती है" },
+            { id: "d", text: "करण कारक का विभक्ति चिह्न ‘ने’ होता है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "विलोम शब्द और निष्पक्ष जाँच की बातें सही हैं; ‘ने’ कर्ता कारक का चिह्न है, जबकि करण कारक का चिह्न ‘से / के द्वारा’ होता है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1479,6 +2181,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
             "अनागतविधाता (दूरदर्शी) और प्रत्युत्पन्नमति (तुरंत सूझबूझ वाली) दोनों मछलियाँ सुरक्षित बच गईं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "‘तीन मछलियाँ’ कथा में ‘प्रत्युत्पन्नमति’ नाम का क्या अर्थ है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "आलस्य में भाग्य के भरोसे बैठने वाली" },
+            { id: "b", text: "संकट आने पर तुरंत बुद्धि से उपाय खोजने वाली" },
+            { id: "c", text: "सबसे छोटे आकार की मछली" },
+            { id: "d", text: "तालाब खोदने वाली" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘प्रत्युत्पन्नमति’ का अर्थ है मुसीबत सामने आने पर तुरंत सूझबूझ से समाधान निकालने वाली।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "मछुआरों के जाल में फँस जाने के बाद प्रत्युत्पन्नमति मछली ने अपनी जान कैसे बचाई?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "उसने शांत रहकर मरे होने का नाटक किया और मौका मिलते ही उछलकर पानी में कूद गई" },
+            { id: "b", text: "उसने जाल को दाँतों से काट दिया" },
+            { id: "c", text: "वह तीन दिन पहले ही तालाब छोड़कर भाग गई थी" },
+            { id: "d", text: "उसने मछुआरों से विनती की" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "प्रत्युत्पन्नमति ने घबराए बिना मरे होने की नकल की; जब मछुआरों ने उसे किनारे रखा, तो वह उछलकर पानी में कूदकर बच निकली।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘तालाब’ और ‘मछली’ शब्दों के सही पर्यायवाची समूह चुनिए:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "तालाब — सरोवर, जलाशय; मछली — मीन, मत्स्य" },
+            { id: "b", text: "तालाब — गगन, अंबर; मछली — खग, विहग" },
+            { id: "c", text: "तालाब — पर्वत, नग; मछली — तरु, वृक्ष" },
+            { id: "d", text: "तालाब — सरिता, नदी; मछली — मृग, कुरंग" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "तालाब के पर्यायवाची ‘सरोवर, ताल, जलाशय’ और मछली के पर्यायवाची ‘मीन, मत्स्य’ हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "‘तीन मछलियाँ’ कथा “अब पछताए होत क्या, जब चिड़िया चुग गई खेत” तथा “सावधानी हटी, दुर्घटना घटी” जैसी लोकोक्तियों को सार्थक करती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! समय पर सावधानी न बरतने और आलस्य करने के बाद पछताने से कुछ नहीं होता।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘तीन मछलियाँ’ कहानी के पात्रों और सीख से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘अनागतविधाता’ का अर्थ आने वाले संकट से पहले ही उपाय करने वाली है" },
+            { id: "b", text: "‘यद्भविष्य’ केवल “जो होगा देखा जाएगा” मानकर आलस्य के कारण पकड़ी गई" },
+            { id: "c", text: "दूरदर्शिता और समय पर सही निर्णय लेना हमें संकट से सुरक्षित रखता है" },
+            { id: "d", text: "यद्भविष्य सबसे पहले सुरक्षित रास्ते से दूसरे तालाब में चली गई थी" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "अनागतविधाता पहले ही दूसरे तालाब में चली गई थी, जबकि यद्भविष्य आलस्य में वहीं रुकी रही और जाल में फँस गई।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1617,6 +2397,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
           explanation:
             "मूर्तिकार, शिल्पकार और कलाकार प्रचलित सार्थक शब्द हैं।",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "ओडिशा के कोणार्क सूर्य मंदिर में सूर्य देवता के विशाल रथ के आकार में कितने जोड़ी नक्काशीदार पत्थर के पहिए बने हैं?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 जोड़ी" },
+            { id: "b", text: "7 जोड़ी" },
+            { id: "c", text: "12 जोड़ी" },
+            { id: "d", text: "24 जोड़ी" },
+          ],
+          correctAnswers: ["c"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "कोणार्क का सूर्य मंदिर सूर्य के रथ जैसा बना है जिसमें 12 जोड़ी (कुल 24) नक्काशीदार पत्थर के पहिए बने हैं।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "महाराष्ट्र का कौन-सा प्रसिद्ध कलामंदिर ऊपर से नीचे की ओर एक ही विशाल पहाड़/चट्टान को तराशकर बनाया गया है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "दिलवाड़ा जैन मंदिर" },
+            { id: "b", text: "एलोरा का कैलाश मंदिर" },
+            { id: "c", text: "बृहदेश्वर मंदिर" },
+            { id: "d", text: "कोणार्क सूर्य मंदिर" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "एलोरा (महाराष्ट्र) का कैलाश मंदिर एक ही विशाल पहाड़ को ऊपर से नीचे की ओर काटकर निर्मित अद्भुत स्थापत्य कृति है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "राजस्थान के माउंट आबू में स्थित दिलवाड़ा जैन मंदिर अपनी किस विशेष शिल्पकला के लिए विश्वप्रसिद्ध है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "श्वेत संगमरमर पर फीते और फूलों जैसी बारीक नक्काशी" },
+            { id: "b", text: "बाँस और मिट्टी के तैरते हुए घर" },
+            { id: "c", text: "लोहे के आधुनिक गगनचुंबी स्तंभ" },
+            { id: "d", text: "ईंट और सीमेंट की सादी दीवारें" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "दिलवाड़ा जैन मंदिर (राजस्थान) श्वेत संगमरमर पर की गई अत्यंत बारीक फीते और फूलों जैसी नक्काशी के लिए प्रसिद्ध है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "तमिलनाडु (तंजावुर) का बृहदेश्वर मंदिर चोल वास्तुकला का गौरव है और इसका ऊँचा शिखर ग्रेनाइट पत्थर से बना है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! तंजावुर का बृहदेश्वर मंदिर चोल वास्तुकला और ऊँचे ग्रेनाइट शिखर का बेजोड़ उदाहरण है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘हमारे ये कलामंदिर’ पाठ और शब्दावली से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "‘भवन निर्माण की कला’ वाक्यांश के लिए एक शब्द ‘स्थापत्य कला’ है" },
+            { id: "b", text: "ये प्राचीन मंदिर कला, संगीत, नृत्य, खगोलशास्त्र और स्थापत्य के महान केंद्र थे" },
+            { id: "c", text: "विरासत संरक्षण के लिए हमें स्मारकों के परिसर में कचरा नहीं फैलाना चाहिए" },
+            { id: "d", text: "दिलवाड़ा जैन मंदिर ओडिशा राज्य में स्थित है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "स्थापत्य कला, कला-विज्ञान के केंद्र और विरासत स्वच्छता सही हैं; दिलवाड़ा मंदिर राजस्थान (माउंट आबू) में स्थित है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1771,6 +2629,84 @@ export const CLASS5_HINDI: SeedSubjectSpec = {
           explanation:
             "प्लास्टिक रोकना, जल-शोधन और वृक्षारोपण नदियों को स्वच्छ रखने के प्रभावी उपाय हैं।",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "गंगोत्री हिमनद के गोमुख से निकलने वाली गंगा की प्रारंभिक धारा को किस नाम से जाना जाता है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "यमुना" },
+            { id: "b", text: "भागीरथी" },
+            { id: "c", text: "सरस्वती" },
+            { id: "d", text: "नर्मदा" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "गोमुख से निकलने वाली धारा को पहले ‘भागीरथी’ कहा जाता है, जो देवप्रयाग में अलकनंदा से मिलकर ‘गंगा’ बनती है।",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "‘गंगा की धारा पहाड़ों से तेज़ी से नीचे उतरती है।’ इस वाक्य में ‘तेज़ी से’ कौन-सा व्याकरणिक पद है?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "व्यक्तिवाचक संज्ञा" },
+            { id: "b", text: "रीतिवाचक क्रियाविशेषण" },
+            { id: "c", text: "प्रश्नवाचक सर्वनाम" },
+            { id: "d", text: "योजक चिह्न" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘तेज़ी से’ शब्द ‘उतरती है’ क्रिया के होने का ढंग (रीति) बता रहा है, इसलिए यह रीतिवाचक क्रियाविशेषण है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘गंगा’ और ‘नदी’ शब्दों के सही पर्यायवाची समूह चुनिए:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "गंगा — भागीरथी, जाह्नवी, सुरसरि; नदी — सरिता, तटिनी, तरंगिणी" },
+            { id: "b", text: "गंगा — धरा, वसुधा; नदी — अंबर, गगन" },
+            { id: "c", text: "गंगा — रवि, भानु; नदी — सरोवर, ताल" },
+            { id: "d", text: "गंगा — रश्मि, अंशु; नदी — मीन, मत्स्य" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "‘भागीरथी, जाह्नवी, सुरसरि, मंदाकिनी’ गंगा के तथा ‘सरिता, तटिनी, तरंगिणी’ नदी के पर्यायवाची हैं।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "पहाड़ों से उतरकर गंगा नदी सर्वप्रथम ‘हरिद्वार’ में मैदानी भाग में प्रवेश करती है।",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "सही (True)" },
+            { id: "false", text: "गलत (False)" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "सही! गोमुख व देवप्रयाग से होकर उतरने के बाद गंगा हरिद्वार में मैदानी क्षेत्र में आती है।",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "‘गंगा की कहानी’ पाठ से जुड़े सभी सही कथन चुनिए:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "यह पाठ आत्मकथात्मक शैली में लिखा गया है जिसमें स्वयं माँ गंगा अपनी यात्रा बताती हैं" },
+            { id: "b", text: "हरिद्वार, प्रयागराज, वाराणसी और पटना गंगा के प्रमुख पड़ाव हैं जहाँ यमुना जैसी सहायक नदियाँ मिलती हैं" },
+            { id: "c", text: "सुंदरवन डेल्टा होते हुए गंगा अंत में बंगाल की खाड़ी (गंगासागर) में समाहित होती है" },
+            { id: "d", text: "गंगा भारत की सबसे छोटी मौसमी नदी है" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "आत्मकथात्मक शैली, प्रमुख मैदानी पड़ाव और बंगाल की खाड़ी में मिलन सही हैं; गंगा भारत की सबसे लंबी और पावन नदी है।",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

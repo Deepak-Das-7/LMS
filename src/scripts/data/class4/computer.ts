@@ -282,6 +282,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
             "HDD, Pen Drive, and Cloud Storage keep files permanently even when your computer is turned off; RAM is volatile.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What does ROM stand for, and what is its main job inside a computer?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Read-Only Memory — stores permanent startup instructions to boot the computer" },
+            { id: "b", text: "Random Open Memory — deletes all files every night" },
+            { id: "c", text: "Rapid Online Mouse — controls pointer speed" },
+            { id: "d", text: "Removable Output Media — prints photos on paper" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "ROM stands for Read-Only Memory. It is non-volatile primary memory that keeps permanent boot instructions even without power.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option arranges these storage sizes correctly from SMALLEST to LARGEST: 500 MB, 2 TB, 400 KB, 8 GB?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "400 KB < 500 MB < 8 GB < 2 TB" },
+            { id: "b", text: "500 MB < 400 KB < 8 GB < 2 TB" },
+            { id: "c", text: "8 GB < 2 TB < 400 KB < 500 MB" },
+            { id: "d", text: "2 TB < 8 GB < 500 MB < 400 KB" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Following the memory ladder KB < MB < GB < TB, 400 KB is smallest, followed by 500 MB, 8 GB, and 2 TB.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Aarav drew in Paint for 20 minutes without clicking Save, and his laptop battery died completely. Why was his drawing lost when he turned it back on?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "His drawing was only in volatile RAM and was never saved to permanent SSD/HDD storage" },
+            { id: "b", text: "His ROM erased the Paint app permanently" },
+            { id: "c", text: "Monitor screens delete saved files when unplugged" },
+            { id: "d", text: "Pen drives erase pictures whenever batteries run low" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Unsaved work stays in temporary, volatile RAM. Clicking Save copies the file onto non-volatile secondary storage like an SSD or HDD.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "1 Kilobyte (KB) is equal to 1,024 Bytes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Computer storage units increase in steps of 1,024: 1 KB = 1,024 Bytes, 1 MB = 1,024 KB, and so on.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements comparing Primary Memory and Secondary Storage:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "RAM acts like a temporary study desk holding open apps for fast CPU access" },
+            { id: "b", text: "Cloud Storage lets you access saved homework over the Internet from different devices" },
+            { id: "c", text: "Memory cards (SD cards) are portable storage commonly used in cameras and smartphones" },
+            { id: "d", text: "RAM keeps all unsaved work forever even when power is switched off" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "RAM is a fast temporary workspace, Cloud Storage works online across devices, and SD cards store data for cameras/phones. RAM is volatile and clears when power turns off.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -469,6 +547,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
             "Subfolders, Search, and .jpg/.png extensions are all valid File Explorer concepts; always wait and safely eject a Pen Drive after copying finishes.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Where does a file go when you delete it normally using the Delete key (without holding Shift)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To the Recycle Bin, where it can still be restored" },
+            { id: "b", text: "Straight onto a Pen Drive" },
+            { id: "c", text: "Into the Control Panel" },
+            { id: "d", text: "It is converted into an .mp3 audio file" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A normal Delete moves the file to the Recycle Bin so you can restore it if you deleted it by mistake.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In File Explorer, what does the Address Bar at the top of the window display?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Your exact current folder path, such as Documents > Class 4 > Science" },
+            { id: "b", text: "Your home postal address" },
+            { id: "c", text: "The battery percentage of your laptop" },
+            { id: "d", text: "Only files that have been permanently erased" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Address Bar shows the breadcrumb path of folders leading to your currently opened location.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Kabir wants to put a copy of 'RepublicDay.png' onto his Pen Drive while ALSO keeping the original on his home computer. Which shortcuts should he use?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ctrl + C (Copy) and Ctrl + V (Paste)" },
+            { id: "b", text: "Ctrl + X (Cut) and Ctrl + V (Paste)" },
+            { id: "c", text: "Shift + Delete" },
+            { id: "d", text: "F2 followed by Backspace" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Copy (Ctrl + C) and Paste (Ctrl + V) creates a duplicate on the Pen Drive while keeping the original file on the computer.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pressing Shift + Delete sends a file to the Recycle Bin so you can easily restore it later.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Shift + Delete bypasses the Recycle Bin and deletes the file permanently.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL correct matches between file extensions and their file types:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: ".docx — Word Processor Document" },
+            { id: "b", text: ".mp3 — Audio or music recording" },
+            { id: "c", text: ".pdf — Portable Document Format book or sheet" },
+            { id: "d", text: ".mp4 — Scratch 3 coding project" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            ".docx is a Word document, .mp3 is audio, and .pdf is a Portable Document Format file. .mp4 is a video file (Scratch 3 uses .sb3).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -655,6 +811,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Numbered lists show step order, Justify aligns both edges, and corner resizing prevents distortion. Margins add (not remove) clean white border space.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which type of list is best when writing items whose order does NOT matter, such as fruits to pack for a picnic?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bulleted List" },
+            { id: "b", text: "Numbered List" },
+            { id: "c", text: "Landscape Orientation" },
+            { id: "d", text: "Right Alignment" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Bulleted lists use dots or symbols for unordered items, whereas Numbered lists (1, 2, 3...) are used for ordered steps.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which feature lets paragraph text flow neatly around an inserted picture instead of leaving big blank gaps?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Text Wrapping (such as Square or Tight)" },
+            { id: "b", text: "Page Margins" },
+            { id: "c", text: "Caps Lock" },
+            { id: "d", text: "Shift + Delete" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Setting Text Wrapping to Square or Tight wraps paragraph lines smoothly beside the picture.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Diya is typing a 2-page school essay and wants the date neatly aligned to the right edge at the top. Which alignment shortcut and page orientation should she use?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ctrl + R for Right Align, and Portrait orientation for the essay" },
+            { id: "b", text: "Ctrl + L for Right Align, and Landscape orientation for the essay" },
+            { id: "c", text: "Ctrl + E for Right Align, and Square Wrapping for the essay" },
+            { id: "d", text: "Ctrl + J for Right Align, and Spacebar for centering" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Ctrl + R aligns text like dates or page numbers to the right edge, and Portrait (taller than wide) is standard for essays and letters.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In a Word Processor, Ctrl + L aligns text to the Left margin.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Ctrl + L applies Left alignment, which is used for standard paragraphs and letters.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL good formatting practices when creating a school science report in a Word Processor:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Keep Page Margins so printed text has clean white borders around the edges" },
+            { id: "b", text: "Use a Numbered List for step-by-step experiment instructions" },
+            { id: "c", text: "Apply Center alignment (Ctrl + E) to the main report heading" },
+            { id: "d", text: "Drag only the side handle of a photo so the image looks squished or stretched" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Margins protect page borders, Numbered lists show exact step order, and Ctrl+E centres titles cleanly. Always resize photos from corner handles to keep proportions natural.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -849,6 +1083,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
             "Themes keep design consistent, Slide Sorter helps reorder slides, and Ctrl+M adds a new slide. High contrast (dark on light or light on dark) is needed for readability.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which Slide Layout is usually chosen for Slide 1 to display the main presentation title and the presenter's name?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Title Slide" },
+            { id: "b", text: "Two Content" },
+            { id: "c", text: "Blank Slide" },
+            { id: "d", text: "Slide Sorter" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Title Slide layout gives prominent placeholders for the main topic title and subtitle (name and class).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the difference between pressing Ctrl + M and Ctrl + N in presentation software?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ctrl + M adds a new slide to the current deck, while Ctrl + N opens a brand-new presentation file" },
+            { id: "b", text: "Ctrl + M deletes a slide, while Ctrl + N starts the Slide Show" },
+            { id: "c", text: "Ctrl + M changes the font colour, while Ctrl + N prints the deck" },
+            { id: "d", text: "Both shortcuts do the exact same thing" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Ctrl + M inserts a new slide inside your open deck, whereas Ctrl + N creates an entirely new presentation file.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Rohan wants to show 3 short facts about Saturn on the left side of a slide and a photo of Saturn on the right side. Which Slide Layout is built for this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Two Content" },
+            { id: "b", text: "Title Slide" },
+            { id: "c", text: "Slide Show View" },
+            { id: "d", text: "Portrait Layout" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The Two Content layout places two side-by-side placeholders, ideal for pairing bullet points with an image or comparing two items.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pressing the Esc key exits full-screen Slide Show mode and returns you to editing mode.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! F5 starts the full-screen Slide Show from Slide 1, and Esc exits Slide Show view.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL design choices that make a presentation easy to read for classmates sitting at the back of the classroom:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Using short bullet points (around 5 to 7 words each) instead of long paragraphs" },
+            { id: "b", text: "Keeping body text at 24 pt or larger" },
+            { id: "c", text: "Using high-contrast colours such as dark text on a light background" },
+            { id: "d", text: "Placing bright yellow text on a plain white background" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Short bullets, large 24 pt+ fonts, and high-contrast colours ensure clear readability. Yellow on white has poor contrast and is hard to see.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1037,6 +1349,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
             "Key-press events, repeat(10), and 4x90=360 square loops are all correct. Changing x moves left/right; changing y moves up/down.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which colour-coded block category in Scratch contains Hat blocks like 'when green flag clicked' and 'when this sprite clicked'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Events (Yellow)" },
+            { id: "b", text: "Motion (Blue)" },
+            { id: "c", text: "Looks (Purple)" },
+            { id: "d", text: "Sound (Pink)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Event blocks are yellow hat blocks that sit at the top of a script and wait for triggers like clicks or key presses.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Using the polygon formula (Turn Angle = 360° ÷ Number of Sides), how many degrees should a Scratch sprite turn after each side to draw a regular Pentagon (5 equal sides)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "60 degrees" },
+            { id: "b", text: "72 degrees" },
+            { id: "c", text: "90 degrees" },
+            { id: "d", text: "120 degrees" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A pentagon has 5 sides, so Turn Angle = 360° ÷ 5 = 72 degrees inside a 'repeat (5)' loop.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What happens if you put a 'next costume' block directly inside a 'forever' loop WITHOUT adding any 'wait' block?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The sprite switches costumes super fast and flickers rapidly" },
+            { id: "b", text: "The sprite stops moving permanently" },
+            { id: "c", text: "Scratch automatically draws a hexagon" },
+            { id: "d", text: "The costume changes only once after 10 seconds" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Without a small 'wait (0.15) secs' block inside the forever loop, Scratch runs 'next costume' many times per second, causing rapid flickering.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Scratch, running 'change x by (-10)' moves a sprite to the LEFT on the Stage.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Positive changes in x move a sprite right, while negative changes in x move it left.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL polygon loops in Scratch where Repeat Count × Turn Angle equals 360° to draw a closed regular shape:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Equilateral Triangle: repeat (3) and turn 120 degrees" },
+            { id: "b", text: "Square: repeat (4) and turn 90 degrees" },
+            { id: "c", text: "Regular Hexagon: repeat (6) and turn 60 degrees" },
+            { id: "d", text: "Regular Pentagon: repeat (5) and turn 90 degrees" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "3×120=360, 4×90=360, and 6×60=360 all close neatly into regular polygons. For 5 sides, 5×90=450 (not 360); a pentagon needs 72 degrees.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1223,6 +1613,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
             "Back, Bookmarks, and Home Page work as described; you must always verify online facts with trusted sources.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What does the Refresh / Reload button (circular arrow or F5) in a web browser do?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Reloads the current webpage if it got stuck or updated" },
+            { id: "b", text: "Deletes all saved bookmarks forever" },
+            { id: "c", text: "Turns off your computer's Wi-Fi" },
+            { id: "d", text: "Renames a file in File Explorer" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Refresh / Reload fetches the current webpage again so updated content loads or a stalled page recovers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What does the small Padlock icon next to 'https://' in a web browser's Address Bar tell you?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The connection between your browser and the website is encrypted and safer" },
+            { id: "b", text: "The website is completely offline and has no Internet" },
+            { id: "c", text: "Your keyboard is locked and cannot type" },
+            { id: "d", text: "You must pay money to open the Home Page" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The HTTPS padlock shows that data travelling between your browser and that website is encrypted.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which option correctly matches an example to Web Browser, Website, and Search Engine?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Google Chrome = Web Browser; NCERT portal = Website; DuckDuckGo = Search Engine" },
+            { id: "b", text: "Google = Web Browser; Microsoft Edge = Search Engine; URL = Website" },
+            { id: "c", text: "Kiddle = Web Browser; Apple Safari = Search Engine; Webpage = Router" },
+            { id: "d", text: "Hyperlink = Web Browser; Mozilla Firefox = Search Engine; Tab = Website" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Chrome, Edge, Firefox, and Safari are Web Browser apps; NCERT is a Website; Google, Bing, DuckDuckGo, and Kiddle are Search Engines.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pressing Ctrl + T in a web browser opens a New Tab inside the same browser window.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Ctrl + T opens a new tab so you can keep multiple webpages open neatly in one window.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL applications that are Web Browsers:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Google Chrome" },
+            { id: "b", text: "Microsoft Edge" },
+            { id: "c", text: "Apple Safari" },
+            { id: "d", text: "Google Search (a search engine website)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Chrome, Edge, and Safari (along with Firefox) are Web Browser apps installed on devices. Google Search is a search engine website opened inside a browser.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1402,6 +1870,84 @@ export const CLASS4_COMPUTER: SeedSubjectSpec = {
           explanation:
             "Strong passwords, updated software/antivirus, and avoiding suspicious attachments protect you; personal details should never be posted publicly.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why should you NEVER post your full home address, phone number, or family travel plans publicly online?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They are private Personal Information (PII) that strangers could misuse" },
+            { id: "b", text: "Posting addresses makes your computer screen turn black" },
+            { id: "c", text: "It uses up 1 TB of RAM immediately" },
+            { id: "d", text: "Web browsers cannot display numbers" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Protecting Personal Information (PII) like your address, phone number, and school badge keeps you and your family safe online.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "You receive a strange email from an unknown sender with an attachment named 'FreeGame.exe'. What should you do?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Do not open or download it; delete it and inform a parent or teacher" },
+            { id: "b", text: "Double-click it immediately to see what game opens" },
+            { id: "c", text: "Forward the .exe file to all your friends" },
+            { id: "d", text: "Save it into your school homework folder" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Unknown .exe attachments from strangers can contain harmful malware or viruses. Never open them—alert a trusted adult.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the T-H-I-N-K rule for online posting, what does the letter 'N' remind you to check?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Is it Necessary — do I really need to post this, or could it embarrass someone?" },
+            { id: "b", text: "Is it New — was it written today?" },
+            { id: "c", text: "Is it Noisy — does it use ALL CAPS?" },
+            { id: "d", text: "Is it Numeric — does it have numbers?" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "T-H-I-N-K stands for True, Helpful, Inspiring, Necessary, and Kind. Checking if a post is Necessary prevents hurtful or pointless comments.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Typing a message in ALL CAPITAL LETTERS online feels like shouting and is considered poor digital manners.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! ALL CAPS reads like shouting at people; normal polite sentences show digital kindness.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL steps in the 3-Step Anti-Cyberbullying Shield if someone sends a mean or threatening message online:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Stop and do NOT reply with angry or hurtful messages" },
+            { id: "b", text: "Ask an adult to help save or screenshot the message as proof" },
+            { id: "c", text: "Block the sender and tell a parent, guardian, or teacher right away" },
+            { id: "d", text: "Forward the mean message to every classmate as a joke" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Do not retaliate, save evidence, and block & tell a trusted adult. Forwarding mean messages spreads cyberbullying further.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

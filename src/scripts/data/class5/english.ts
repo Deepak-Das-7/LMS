@@ -280,6 +280,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
             "'under', 'behind', and 'inside' show location/place, whereas 'happy' is an adjective.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What does the word 'perched' mean in 'Papa's Spectacles'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Hidden deep inside a dark drawer" },
+            { id: "b", text: "Resting lightly on top of something" },
+            { id: "c", text: "Broken into tiny pieces" },
+            { id: "d", text: "Thrown far across the yard" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Perched' means resting lightly on top of something (for example, a sparrow perched on a windowsill or spectacles perched on Papa's head).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the prepositions that correctly complete: 'The ball rolled ______ the bed, while Papa's glasses sat ______ his head.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "under ... on" },
+            { id: "b", text: "on ... between" },
+            { id: "c", text: "inside ... under" },
+            { id: "d", text: "behind ... inside" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A ball rolls 'under' (directly below) a bed, and glasses rest 'on' (atop) a surface such as Papa's head.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did searching every corner of the room fail to help Papa find his spectacles?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because someone had locked them inside the mailbox" },
+            { id: "b", text: "Because he had pushed them onto his own head, so they moved everywhere he went" },
+            { id: "c", text: "Because all the lights in the house were turned off" },
+            { id: "d", text: "Because he forgot what spectacles look like" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Since the spectacles were resting on Papa's own forehead/head, they moved along with him wherever he searched.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the sentence 'A pair of spectacles ______ on the table', the correct verb is 'are' because 'spectacles' is plural.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! When 'a pair of' is used, the singular noun 'pair' is the subject, so the correct sentence is 'A pair of spectacles IS on the table.'",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about vocabulary and grammar in 'Papa's Spectacles':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Chuckle' means a quiet, warm laugh" },
+            { id: "b", text: "'Frantic' means hurried and worried in a confused way" },
+            { id: "c", text: "Writing 'Papas spectacles' without an apostrophe misses the sign of ownership" },
+            { id: "d", text: "Nouns made of two joined parts like 'scissors' and 'trousers' always take 'is'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'Chuckle' and 'frantic' match their meanings, and possessive singular nouns require 's (Papa's); pair-nouns like scissors and trousers take plural verbs (are/were) unless preceded by 'a pair of'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -455,6 +533,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
             "'went', 'rode', and 'fell' change their spelling without '-ed', making them irregular verbs; 'walked' is regular.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why is it dangerous for a child to touch the accelerator or brake of a parked scooter unsupervised?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The paint on the handlebars will peel off" },
+            { id: "b", text: "Its engine or slope gravity can make the scooter roll suddenly and cause injury" },
+            { id: "c", text: "The scooter's horn stops working permanently" },
+            { id: "d", text: "It turns a regular verb into an irregular verb" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Even a parked vehicle can roll or lurch suddenly if controls are touched, putting the child and bystanders at risk.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option correctly rewrites 'The children run to the gate and shout for help.' in the Simple Past Tense?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The children runned to the gate and shout for help." },
+            { id: "b", text: "The children ran to the gate and shouted for help." },
+            { id: "c", text: "The children running to the gate and shouted for help." },
+            { id: "d", text: "The children ran to the gate and shouteed for help." },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Run' has the irregular past form 'ran', and 'shout' takes regular '-ed' to become 'shouted'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How is the Simple Past Tense of the regular verb 'stop' spelled, and what spelling rule applies?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'stoped' — just add '-ed' without changing the word" },
+            { id: "b", text: "'stopped' — double the final consonant 'p' before adding '-ed'" },
+            { id: "c", text: "'stope' — drop the final letter" },
+            { id: "d", text: "'stoppt' — replace '-ed' with '-t'" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "For short one-syllable verbs ending in consonant-vowel-consonant like 'stop', double the final consonant before adding '-ed' -> 'stopped'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'Gone with the Scooter', speaking the truth honestly and apologising politely helps resolve unexpected mishaps.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! True courage means staying calm during a mishap and honestly owning up to one's mistake afterwards.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL sentences that use Simple Past Tense verbs accurately:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The scooter went down the lane before anyone could stop it." },
+            { id: "b", text: "She apologised honestly for touching the parked scooter." },
+            { id: "c", text: "He never rode a scooter without wearing a helmet again." },
+            { id: "d", text: "He keeped quiet and falled near the gate." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'Went', 'apologised', and 'rode' are correct past-tense forms; 'keeped' and 'falled' are wrong—the irregular forms are 'kept' and 'fell'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -624,6 +780,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
           explanation:
             "The poem celebrates natural beauty, comparing river bridges with the rainbow arching from earth to sky. Clouds are described as prettier than ships, not the reverse.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Who is the poet of 'The Rainbow', which compares boats, ships, and bridges with clouds and a rainbow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Christina Rossetti" },
+            { id: "b", text: "Rabindranath Tagore" },
+            { id: "c", text: "Munshi Premchand" },
+            { id: "d", text: "Sarojini Naidu" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Christina Rossetti wrote the famous nature lyric 'The Rainbow', celebrating the beauty of clouds and rainbows over human-made things.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do short adjectives ending in a consonant + 'y' (such as 'pretty' and 'happy') form their Comparative and Superlative degrees?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Keep the 'y' and add '-er' and '-est' (prettyer, prettyest)" },
+            { id: "b", text: "Drop the 'y' and add '-ier' and '-iest' (prettier, prettiest)" },
+            { id: "c", text: "Always use 'more' and 'most' (more pretty, most pretty)" },
+            { id: "d", text: "Add '-ly' to the end" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Short adjectives ending in consonant + y change 'y' to 'i' before adding '-er' / '-est': pretty -> prettier -> prettiest.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does the poet describe the rainbow as building 'a road from earth to sky'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because cars can drive up into the clouds on it" },
+            { id: "b", text: "Because its glowing curve arches high into the sky while appearing to touch the treetops and horizon like a bridge" },
+            { id: "c", text: "Because boats sail along the rainbow instead of rivers" },
+            { id: "d", text: "Because workers built it out of stones over a stream" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The rainbow's colourful arch spans from the distant horizon/treetops into the heavens, resembling a magical bridge or pathway.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The comparative degree of the adjective 'colourful' is 'colourfuller'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Longer adjectives like 'colourful' form their comparative and superlative degrees using 'more colourful' and 'most colourful'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about rainbows and Degrees of Comparison:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "VIBGYOR stands for Violet, Indigo, Blue, Green, Yellow, Orange, and Red" },
+            { id: "b", text: "'A rainbow is brighter than grey clouds' correctly uses the comparative degree" },
+            { id: "c", text: "Rainbows appear when sunlight passes through tiny raindrops after rain" },
+            { id: "d", text: "According to the poem, bridges on rivers are prettier than the rainbow" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "VIBGYOR names the 7 colours formed by sunlight in raindrops, and 'brighter than' compares two things correctly; the poem says the rainbow is far prettier than river bridges.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -797,6 +1031,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "'wisely', 'cleverly', and 'calmly' are standard adverbs. 'Fast' stays 'fast' as an adverb ('fastly' is not a standard English word).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which word is the correct antonym (opposite) of 'precious'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Valuable" },
+            { id: "b", text: "Worthless" },
+            { id: "c", text: "Wise" },
+            { id: "d", text: "Brave" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Precious' means of great value (synonym: valuable); its opposite is 'worthless'.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which word is a synonym (similar in meaning) for 'wise' in 'The Wise Parrot'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Foolish" },
+            { id: "b", text: "Clever and sensible" },
+            { id: "c", text: "Imprisoned" },
+            { id: "d", text: "Timid" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Wise' means having good judgement and knowledge—similar to 'clever' or 'sensible', while 'foolish' is its antonym.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does 'The Wise Parrot' teach that even a golden cage is still a prison for a bird?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because gold is heavier than iron" },
+            { id: "b", text: "Because wealth cannot replace a creature's freedom to fly under the open sky with its flock" },
+            { id: "c", text: "Because birds cannot see golden bars" },
+            { id: "d", text: "Because cages only hold water" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The merchant learns that comfort or gold inside a cage never equals natural freedom in the sky and forest.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The word 'bravery' is an antonym (opposite) of 'courage'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! 'Bravery' is a synonym of 'courage'; the antonym (opposite) is 'cowardice'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true rules for Direct Speech punctuation and character qualities in 'The Wise Parrot':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Place a comma after the reporting verb (e.g., The parrot said,) before opening quotation marks" },
+            { id: "b", text: "Capitalise the first word inside the spoken quotation marks" },
+            { id: "c", text: "Calm observation and presence of mind are stronger than brute force" },
+            { id: "d", text: "Exact spoken words should never be enclosed inside quotation marks" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Direct speech requires a comma before opening quotation marks, a capital letter to begin the quote, and quotation marks around exact spoken words.",
           difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
@@ -974,6 +1286,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
             "(a) uses possessive 'its'; (b) and (d) use 'it's' = 'it is'. In (c), 'on it is log' is incorrect—it should be 'its log'.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In the poem 'The Frog', how does the frog behave whenever his mother calls him to help?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He leaps up immediately and finishes all chores" },
+            { id: "b", text: "He pretends to be hard of hearing and stays curled up on his log" },
+            { id: "c", text: "He hops across the pond to visit his school" },
+            { id: "d", text: "He sings songs to cheer up passers-by" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The lazy frog pretends not to hear whenever work is mentioned, though he curiously opens one eye when someone passes by.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which poetic technique is shown when the frog refuses to help his mother yet curiously peeks at anyone passing nearby?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Contrast and humorous exaggeration" },
+            { id: "b", text: "Scientific definition" },
+            { id: "c", text: "Imperative command" },
+            { id: "d", text: "Silent dialogue" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The poet creates comic contrast between pretending to be deaf to chores and being wide awake out of curiosity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the expanded form of the sentence: \"He's asleep and doesn't hear a word.\"?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He was asleep and did not hear a word." },
+            { id: "b", text: "He is asleep and does not hear a word." },
+            { id: "c", text: "He has asleep and do not hear a word." },
+            { id: "d", text: "His asleep and will not hear a word." },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The contraction 'He's' expands here to 'He is', and 'doesn't' expands to 'does not'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the contraction 'I'm', the apostrophe replaces the missing letter 'a' from 'I am'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Combining 'I' + 'am' drops the 'a' and puts an apostrophe in its place: 'I'm'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL rhyming word pairs from the sound patterns studied in 'The Frog':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "log — frog" },
+            { id: "b", text: "heap — asleep" },
+            { id: "c", text: "by — eye" },
+            { id: "d", text: "log — heap" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'log/frog', 'heap/asleep', and 'by/eye' share identical ending sounds, whereas 'log' and 'heap' do not rhyme.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1149,6 +1539,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
             "Clean rooftops, filtration layers, and tidy surroundings preserve water quality; leaving a tank uncovered invites dust and insects.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In a traditional rainwater harvesting system (tanka), what is the purpose of the 'Catchment' (rooftop or courtyard)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To collect falling rainwater and direct it toward the filter channel" },
+            { id: "b", text: "To evaporate stored water quickly" },
+            { id: "c", text: "To turn rainwater into salt" },
+            { id: "d", text: "To block monsoon clouds from raining" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The rooftop or courtyard acts as the Catchment that catches rainwater, which is why it is swept clean before the first monsoon showers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Identify the sentence type: 'When does the monsoon arrive in our town?'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Declarative sentence" },
+            { id: "b", text: "Interrogative sentence" },
+            { id: "c", text: "Imperative sentence" },
+            { id: "d", text: "Exclamatory sentence" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Sentences that ask a question and end with a question mark (?) are Interrogative sentences.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which option correctly rewrites the statement 'This tank is very clean and deep.' as an Exclamatory sentence?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Is this tank very clean and deep?" },
+            { id: "b", text: "How clean and deep this tank is!" },
+            { id: "c", text: "Clean this deep tank right now." },
+            { id: "d", text: "This tank is clean and deep?" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Exclamatory sentences express strong wonder using 'How...' or 'What a...' and end with an exclamation mark (!).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Exclamatory sentences that begin with 'What a...' or 'How...' (such as 'What a clever design!') should end with a question mark (?).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Sentences beginning with 'What a...' or 'How...' that express surprise or admiration are exclamatory and end with an exclamation mark (!).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about underground tankas and sentence types in 'What a Tank!':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Storing rainwater underground reduces evaporation during hot summers" },
+            { id: "b", text: "Filter channels use sand, pebbles, and charcoal layers to remove leaves and debris" },
+            { id: "c", text: "'The tank stores clean rainwater.' is a Declarative sentence" },
+            { id: "d", text: "An Imperative sentence always ends with a question mark" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Underground storage stops evaporation, filter channels clean incoming rain, and statements are Declarative; Imperative sentences give commands/requests ending with a period (or !).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1312,6 +1780,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Honesty, graciousness, and inclusivity show true sportsmanship; unfair arguing spoils the spirit of the game.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the traditional game of Gilli Danda, what is the 'gilli'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The long bat-like stick held by the batter" },
+            { id: "b", text: "The short, tapered wooden peg that is flicked and struck" },
+            { id: "c", text: "The chalk line drawn on the boundary" },
+            { id: "d", text: "A plastic ball filled with air" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Gilli Danda uses two wooden pieces: a short tapered peg called the 'gilli' and a long stick called the 'danda'.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Identify ALL action verbs in the sentence: 'Meera lifted the danda, struck the gilli high, and sprinted across the ground.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Meera, danda, ground" },
+            { id: "b", text: "lifted, struck, sprinted" },
+            { id: "c", text: "the, high, across" },
+            { id: "d", text: "gilli, high, sprinted" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "'Lifted', 'struck', and 'sprinted' describe physical actions, making them action verbs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the verb that agrees correctly with the singular collective noun: 'Our team of players ______ ready to start the match!'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "is" },
+            { id: "b", text: "are" },
+            { id: "c", text: "were" },
+            { id: "d", text: "have" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "A collective noun ('team') represents one single unit acting together, so it takes the singular verb 'is'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A collective noun (such as 'a bundle of sticks' or 'a crowd of spectators') names one whole group of things or people.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! Collective nouns like team, crowd, bundle, bunch, and flock refer to a whole collection as one noun.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate facts about Collective Nouns and traditional games in 'Gilli Danda':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'A bunch of keys' and 'a flock of birds' are correct collective noun phrases" },
+            { id: "b", text: "Outdoor games like Gilli Danda build hand-eye coordination, stamina, and mental calculation" },
+            { id: "c", text: "Simple natural wooden toys avoid plastic waste and encourage fresh-air play" },
+            { id: "d", text: "Good sportsmanship means leaving younger friends out of the game" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Collective nouns, fitness/hand-eye benefits, and eco-friendliness are highlighted; inclusivity (giving everyone a fair turn) is key to sportsmanship.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1490,6 +2036,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
           explanation:
             "'unfair', 'dishonest', and 'injustice' are standard English words; the opposite of 'possible' is 'impossible', not 'unpossible'.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "India's tradition of fair village justice highlighted in 'The Decision of the Panchayat' is reminiscent of which famous story?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Munshi Premchand's 'Panch Parmeshwar'" },
+            { id: "b", text: "Christina Rossetti's 'The Rainbow'" },
+            { id: "c", text: "Rabindranath Tagore's 'Vocation'" },
+            { id: "d", text: "The Three Bears" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The theme of 'Panch Parmeshwar' by Munshi Premchand celebrates how the voice of a fair Panch rises above personal friendship.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Combine these two contrasting sentences with the best conjunction: 'He loved his friend. He spoke the truth against unfairness.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He loved his friend, because he spoke the truth against unfairness." },
+            { id: "b", text: "He loved his friend, but he spoke the truth against unfairness." },
+            { id: "c", text: "He loved his friend, so he spoke against truth." },
+            { id: "d", text: "He loved his friend or he spoke the truth." },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "The conjunction 'but' joins two contrasting ideas—affection for a friend versus duty to speak the truth.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why should we choose 'so' instead of 'because' in 'The verdict was honest, ______ both sides accepted it.'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'so' introduces the result, whereas 'because' introduces the reason" },
+            { id: "b", text: "'because' can only appear at the very start of a poem" },
+            { id: "c", text: "'so' is a negative prefix" },
+            { id: "d", text: "'so' always shows disagreement" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Use 'because' before a reason ('They accepted it because it was honest') and 'so' before a result ('It was honest, so they accepted it').",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When a Panch sits in the seat of justice, personal friendship should be placed above fairness and truth.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! A true judge must set aside personal bias or favouritism and uphold truth so that everyone trusts the Panchayat.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL sentences that use conjunctions correctly:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The villagers gathered and listened quietly." },
+            { id: "b", text: "She felt relieved because justice was done." },
+            { id: "c", text: "They were close friends, but truth came first." },
+            { id: "d", text: "He worked hard, because he won the match." },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'and' adds similar ideas, 'because' introduces a reason, and 'but' shows contrast; sentence (d) needs 'so' before the result ('He worked hard, so he won').",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1674,6 +2298,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
             "The three stanzas describe the hawker in the morning, the gardener in the afternoon, and the watchman at night.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "At what time of day does the schoolboy in 'Vocation' watch the gardener digging the soil with a spade?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 p.m. in the afternoon" },
+            { id: "b", text: "Midnight" },
+            { id: "c", text: "6 a.m. at sunrise" },
+            { id: "d", text: "10 a.m. in the morning" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "In Tagore's poem, the boy sees the hawker at 10 a.m., the gardener at 4 p.m. on his way home from school, and the watchman at night.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why did the child envy the gardener in the afternoon?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because the gardener sold colourful crystal bangles" },
+            { id: "b", text: "Because nobody scolded the gardener if his clothes got dusty or wet in the rain while digging" },
+            { id: "c", text: "Because the gardener walked with a glowing lantern all night" },
+            { id: "d", text: "Because the gardener never had to work" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Unlike a child who is told to stay clean and indoors, the gardener can soil his clothes freely in sun or rain while working with his spade.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does Rabindranath Tagore repeat the phrase 'I wish I were a...' across all three stanzas of 'Vocation'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To create rhythm and show the child's changing daydreams of freedom at different hours" },
+            { id: "b", text: "Because the poet forgot the names of the workers" },
+            { id: "c", text: "To make the poem look like a shopping list" },
+            { id: "d", text: "To teach irregular past-tense verbs" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Repetition reinforces the musical flow of the poem and highlights how the child imagines freedom in each profession he observes.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the third stanza of 'Vocation', the watchman walks along dark, silent lanes at night carrying a swinging lantern.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True! At night, instead of sleeping early, the child wishes to walk the dark street with a lantern like the watchman.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about Tagore's poem 'Vocation':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The poem is taken from Rabindranath Tagore's collection 'The Crescent Moon'" },
+            { id: "b", text: "'The street-lamp stands like a giant with one red eye' is a Simile" },
+            { id: "c", text: "The poem honours the dignity of labour in everyday occupations" },
+            { id: "d", text: "A 'hawker' is someone who guards buildings silently at midnight" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "'The Crescent Moon', the giant street-lamp simile, and dignity of labour are central to 'Vocation'; a hawker sells goods (crystal bangles) on the street, while the watchman guards at night.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1817,6 +2519,84 @@ export const CLASS5_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Glass bangles can be shimmering, delicate, and vibrant, whereas 'fluffy' describes soft items like wool or clouds.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which Indian city is famously known as the 'City of Bangles' for its traditional glass bangle workshops?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Firozabad" },
+            { id: "b", text: "Shimla" },
+            { id: "c", text: "Shillong" },
+            { id: "d", text: "Kochi" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "Firozabad is renowned across India as the 'City of Bangles' for its skilled glass-bangle artisans.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the very first step artisans perform when crafting handmade glass bangles?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Painting gold patterns on finished bangles" },
+            { id: "b", text: "Melting glass in a blazing furnace until it glows red-orange" },
+            { id: "c", text: "Sorting bangles into boxes for shops" },
+            { id: "d", text: "Wrapping bangles in newspaper" },
+          ],
+          correctAnswers: ["b"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "First, glass must be melted in a hot furnace until it turns glowing red-orange and workable.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Arrange these bangle-making steps in exact order: (1) Cut the spiral into rings and join open ends over a flame; (2) Melt glass in a furnace; (3) Polish and paint designs; (4) Wind molten glass onto a rotating spiral rod.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(2) -> (4) -> (1) -> (3)" },
+            { id: "b", text: "(4) -> (2) -> (3) -> (1)" },
+            { id: "c", text: "(1) -> (2) -> (4) -> (3)" },
+            { id: "d", text: "(2) -> (1) -> (4) -> (3)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "First melt the glass (2); Next wind molten glass into coils (4); Then cut and join the rings over a flame (1); Finally polish and paint designs (3).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Molten glass remains soft and easy to bend even after it has cooled down completely.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False! Glass is workable only at very high heat; once it cools, it turns hard and brittle, so artisans must work swiftly and carefully.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about sequencing words and descriptive language in 'Glass Bangles':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Words like 'First, Next, Then, Finally' clearly organise the steps of a craft process" },
+            { id: "b", text: "Artisans wind thin molten glass onto a rotating spiral rod to shape coils" },
+            { id: "c", text: "Adjectives such as 'glowing', 'shimmering', and 'delicate' create vivid sensory imagery" },
+            { id: "d", text: "Handmade glass bangles are carved out of cold tree bark by one person alone" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 2,
+          negativeMarks: 0,
+          explanation:
+            "Sequencing words, winding molten glass coils, and vivid adjectives are key takeaways; glass bangles require molten glass and teamwork across many skilled artisans.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
