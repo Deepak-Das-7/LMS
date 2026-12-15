@@ -223,6 +223,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) capture the story's core values; Rama always worked for the kingdom's harmony (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How does 'wit' differ from 'sarcasm' as contrasted in the study of 'The Wit that Won Hearts'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wit always involves shouting; sarcasm is always silent" },
+            { id: "b", text: "Both mean cruel mockery aimed at embarrassing rivals" },
+            { id: "c", text: "Wit is quick, good-natured humour that enlightens and bonds people, whereas sarcasm uses biting irony meant to wound or belittle" },
+            { id: "d", text: "Sarcasm is diplomatic praise, while wit is angry punishment" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "True wit shines gentle light on human folly while preserving everyone's dignity; sarcasm wounds with sharp irony.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Combine the two sentences accurately using an adverb clause of reason: 'Tenali Rama used gentle humour. Nobody felt insulted.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Although Tenali Rama used gentle humour, nobody felt insulted." },
+            { id: "b", text: "Because Tenali Rama used gentle humour, nobody felt insulted." },
+            { id: "c", text: "Unless Tenali Rama used gentle humour, nobody felt insulted." },
+            { id: "d", text: "Wherever Tenali Rama used gentle humour, nobody felt insulted." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Because' (or 'Since') introduces a subordinate adverb clause of reason explaining why nobody felt insulted.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Court flatterers often failed to soothe Emperor Krishnadevaraya's anger, whereas Tenali Rama restored harmony smoothly. Reason (R): Unlike courtiers who either flattered insincerely or feared speaking truth, Tenali Rama staged harmless, witty parallels that let the king laugh and see the truth himself.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rama understood human psychology—using playful surprise and analogy disarmed royal pride without causing defensive resentment.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Tenali Rama's diplomatic approach, the listener's pride hardens and produces bitter resentment toward the court.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Hardened pride and resentment result from direct confrontation; diplomatic wit disarms anger and invites willing reconciliation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate literary and grammatical facts from 'The Wit that Won Hearts':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Emperor Krishnadevaraya is characterized as proud yet fair-minded" },
+            { id: "b", text: "Tenali Rama was celebrated as a sharp-witted poet-jester (Ashtadiggaja) in Vijayanagara" },
+            { id: "c", text: "In 'Since Rama smiled, the court relaxed', 'Since Rama smiled' is a noun clause" },
+            { id: "d", text: "Wise humour uses timing and analogy to heal strained relationships" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; 'Since Rama smiled' is an adverb clause of reason, not a noun clause (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -349,6 +427,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "Wordplay (a), playful irony (b), and brisk rhyme (c) power comic poetry; dry legal jargon (d) does not.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In the humorous poem 'A Concrete Example', who proudly builds the quirky garden rockery that sparks the wordplay?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Major Somnath" },
+            { id: "b", text: "Mrs. Jones" },
+            { id: "c", text: "Claribel" },
+            { id: "d", text: "Velu" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Mrs. Jones is the enthusiastic homeowner whose misguided concrete garden renovation inspires the poem's gentle satire.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In which pair of sentences is the homonym 'fair' used in two genuinely distinct meanings and parts of speech?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The fair was crowded. / We enjoyed the noisy fair." },
+            { id: "b", text: "The judge was fair. / The referee made a fair call." },
+            { id: "c", text: "The umpire gave a fair decision (adjective: impartial). / We visited the village book fair (noun: public exhibition)." },
+            { id: "d", text: "The fare was twenty rupees. / The bus fare increased." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Option (c) demonstrates two distinct homonymous meanings of 'fair' (just/impartial vs public festival/market), whereas (d) uses the homophone 'fare'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the concluding punchline 'a concrete example' produce comic irony in the poem?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It proves that cement melts easily in winter rain" },
+            { id: "b", text: "It turns the poem into an architecture textbook" },
+            { id: "c", text: "It shows that flowers grow faster inside solid bricks" },
+            { id: "d", text: "The idiom normally means a clear real-world illustration, yet here the speaker's example is literally built out of solid cement—satirizing overly artificial taste" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The collision between the figurative idiom ('a tangible illustration') and the literal material ('solid cement') delivers the satirical twist.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the sentences 'Waves rock the boat' and 'A heavy rock blocked the path', the word 'rock' acts as a noun in the first sentence and a verb in the second.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. In 'Waves rock the boat', 'rock' is an action verb; in 'A heavy rock blocked the path', 'rock' is a noun.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about poetic devices and tone in 'A Concrete Example':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A pun plays on two meanings of a single word or similar-sounding words" },
+            { id: "b", text: "Light conversational narration softens the satire of overly artificial garden design" },
+            { id: "c", text: "The poem is a mournful elegy lamenting a ruined castle in blank verse" },
+            { id: "d", text: "Comic exaggeration highlights the mismatch between grand intentions and comical outcomes" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) describe light humorous verse accurately; the poem is playful and rhymed, not a mournful elegy (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -474,6 +630,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Patience (a), fairness (b), and composure (c) define wisdom; impulsive pride (d) leads to folly.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How does 'wisdom' differ from mere 'knowledge' as discussed in 'Wisdom Paves the Way'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Knowledge is only memorized in science, while wisdom belongs only to sports" },
+            { id: "b", text: "Knowledge supplies memorized facts, whereas wisdom applies those facts calmly, ethically, and thoughtfully in real human situations" },
+            { id: "c", text: "Wisdom requires ignoring all facts completely" },
+            { id: "d", text: "Both terms have zero difference in meaning" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Memorizing facts alone does not 'pave the way'—wisdom uses ethical foresight and calm judgment to turn facts into fair solutions.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the sentence that correctly uses a modal verb of ethical obligation:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A fair leader ought to listen carefully to every side before judging." },
+            { id: "b", text: "A fair leader oughts listening carefully to every side." },
+            { id: "c", text: "A fair leader musted to listen carefully to every side." },
+            { id: "d", text: "A fair leader coulds listened carefully to every side." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'ought to + base verb (listen)' is grammatically correct for expressing moral duty; modals do not take '-s', '-ed', or '-ing' inflections.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In a dramatic or moral narrative like 'Wisdom Paves the Way', what turning point typically reveals the wise character at the climax?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The wise character runs away from the dispute silently" },
+            { id: "b", text: "Everyone agrees to settle the argument through physical fighting" },
+            { id: "c", text: "The villain unexpectedly wins without any challenge" },
+            { id: "d", text: "A seemingly tangled conflict—where others push for force or greed—is peacefully resolved through a simple, fair test or perceptive question" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Wise protagonists cut through deadlock not with brute force, but with calm inquiry and an illuminating test that exposes the truth fairly.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the sentence 'If people thought carefully before speaking, many quarrels would vanish', the speaker uses a Type 2 hypothetical conditional.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. 'If + simple past (thought), ... would + base verb (vanish)' is the exact structure of a Type 2 hypothetical conditional.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate thematic and grammatical links across Unit 1 ('Wit and Wisdom'):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Unit 1 progresses from diplomatic wit ('The Wit that Won Hearts') to wordplay ('A Concrete Example') and ethical foresight ('Wisdom Paves the Way')" },
+            { id: "b", text: "Examining cause-and-effect clarifies character motivations during disputes" },
+            { id: "c", text: "The sentence 'If he listened wisely, he will avoid trouble' follows standard Type 2 conditional tense agreement" },
+            { id: "d", text: "Modals like 'must', 'might', and 'could' express degrees of logical deduction and possibility" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; Type 2 conditionals require 'would avoid' rather than 'will avoid' in the main clause (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -629,6 +863,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) accurately honour his valour; he never retreated (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Why was defending Badgam on 3 November 1947 strategically decisive for Jammu & Kashmir?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Badgam housed India's main naval port" },
+            { id: "b", text: "Holding Badgam for ~6 hours blocked raiders from seizing Srinagar airfield so IAF Dakotas could land reinforcements and supplies" },
+            { id: "c", text: "It was a summer trade fair along the coast" },
+            { id: "d", text: "Raiders surrendered there before crossing any border" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Had raiders captured Srinagar airstrip, Indian Air Force Dakotas could not have flown in troops and ammunition; D Company's stand saved Srinagar Valley.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Convert Major Somnath Sharma's radio message accurately into indirect speech: Major Sharma radioed, \"We are heavily outnumbered, but I shall not withdraw an inch.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Major Sharma radioed that we are heavily outnumbered, but I will not withdraw an inch." },
+            { id: "b", text: "Major Sharma radioed if they were heavily outnumbered, but he shall not withdraw an inch." },
+            { id: "c", text: "Major Sharma radioed that they were heavily outnumbered, but he would not withdraw an inch." },
+            { id: "d", text: "Major Sharma radioed that they had been heavily outnumbered, and he did not withdraw." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In indirect speech after a past reporting verb ('radioed'), 'We are' shifts to 'they were' and 'I shall' shifts to 'he would'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How did Major Somnath Sharma sustain firepower and air support for his outnumbered soldiers under heavy mortar fire despite his left arm being in a plaster cast?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He directed operations safely from an office kilometres behind Srinagar" },
+            { id: "b", text: "He sent every machine-gunner away and fought completely alone" },
+            { id: "c", text: "He waited silently in a bunker for darkness without firing" },
+            { id: "d", text: "He dashed across exposed trenches filling Light Machine Gun (LMG) magazines with his right hand and laid white cloth strips on the ground to guide IAF aircraft" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Moving fearlessly among exposed positions, Major Sharma loaded LMG magazines one-handed and laid ground-to-air marker strips until a mortar hit nearby ammunition.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Because his left arm was fractured in a plaster cast, Major Somnath Sharma was excused from frontline combat, yet he voluntarily insisted on leading his company himself.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. He refused medical exemption because he would not send his soldiers into mortal danger without their commander.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL historically and grammatically accurate statements from 'A Tale of Valour':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Major Somnath Sharma led D Company of the 4th Battalion, Kumaon Regiment" },
+            { id: "b", text: "His last radio message was sent when enemies were roughly 50 yards away" },
+            { id: "c", text: "Over 700 Indian soldiers defended Badgam against only 50 tribal raiders" },
+            { id: "d", text: "The passive form of 'He guided the aircraft' is 'The aircraft were guided by him'" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; it was Major Sharma's small company of ~50–90 soldiers that held off over 700 heavily armed raiders (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -766,6 +1078,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) define the poem's noble moral; the boy helped selflessly without seeking payment (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Who wrote the narrative poem 'Somebody's Mother', and how does the opening imagery portray the elderly woman?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sarojini Naidu; wearing royal silk robes in a sunny garden" },
+            { id: "b", text: "Mary Dow Brine; 'old and ragged and gray', bent with winter chill and trembling on slippery snow" },
+            { id: "c", text: "Walter de la Mare; examining moss under a glass lens" },
+            { id: "d", text: "Kamakshi Balasubramanian; resting in a dry village field" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "American poet Mary Dow Brine highlights the woman's frailty and isolation in winter snow before contrasting it with the boy's warmth.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In the poetic phrases 'trembling feet', 'crowded street', and 'bent figure', what grammatical function do 'trembling', 'crowded', and 'bent' serve?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Finite main verbs in future tense" },
+            { id: "b", text: "Prepositions showing place" },
+            { id: "c", text: "Participles acting as descriptive adjectives modifying nouns" },
+            { id: "d", text: "Abstract collective nouns" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Trembling' is a present participle and 'crowded'/'bent' are past participles used adjectivally to describe 'feet', 'street', and 'figure'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The boy felt quiet pride and satisfaction after guiding the frail woman safely across the snowy street. Reason (R): He recognized that treating an elderly stranger with dignity honours the same care he hopes another stranger will one day show his own mother.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The boy's Golden Rule of Empathy—seeing our own loved ones in every stranger—explains both his gentle action and his inner joy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "At the close of 'Somebody's Mother', the elderly woman forgets the boy immediately after reaching the opposite pavement.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. That night she bows her head in prayer: 'God be kind to the noble boy, who is somebody's son and pride and joy!'",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate literary details from 'Somebody's Mother':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The indifference of hurried pedestrians contrasts sharply with the one boy who pauses to help" },
+            { id: "b", text: "The schoolboys rushing out are described as 'glad and gay'" },
+            { id: "c", text: "The entire poem takes place during a scorching tropical summer afternoon" },
+            { id: "d", text: "The ending links 'somebody's mother' with 'somebody's son' in reciprocal human kindness" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; the poem is set on a cold, snowy winter street crossing (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -896,6 +1286,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Farmer ownership (a), women's empowerment (b), and indigenous tech (c) define Amul/Operation Flood.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Alongside Dr. Verghese Kurien, which Indian dairy technologist helped achieve the breakthrough of making skim-milk powder from buffalo milk?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "M.S. Swaminathan" },
+            { id: "b", text: "H.M. Dalaya" },
+            { id: "c", text: "Patrick Blackett" },
+            { id: "d", text: "D.M. Bose" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "H.M. Dalaya and Verghese Kurien proved to sceptical Western experts that skim-milk powder and condensed milk could be manufactured from buffalo milk.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the grammatically correct passive-voice transformation of: 'Small dairy farmers own and manage the Anand cooperative.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Anand cooperative was owned and managed by small dairy farmers." },
+            { id: "b", text: "The Anand cooperative is owning and managing by small dairy farmers." },
+            { id: "c", text: "The Anand cooperative is owned and managed by small dairy farmers." },
+            { id: "d", text: "Small dairy farmers are owned by the Anand cooperative." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Simple present active ('own and manage') transforms to simple present passive ('is owned and managed by') while preserving singular subject agreement.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why was converting surplus winter buffalo milk into milk powder and butter economically transformative for village farmers in Anand?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because buffaloes stop giving milk in cities" },
+            { id: "b", text: "Because powder weighs more than fresh liquid milk" },
+            { id: "c", text: "Because milk powder could only be exported for weapons" },
+            { id: "d", text: "Because fresh winter surpluses previously spoiled or fetched dirt-cheap prices from middlemen, whereas processing allowed long storage and year-round fair sales to distant cities" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Preserving flush-season buffalo milk as powder and butter ended seasonal wastage and freed farmers from middlemen exploitation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "India's Green Revolution in grain crops was spearheaded by Dr. Verghese Kurien, while Operation Flood was led by M.S. Swaminathan.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It is the reverse: Dr. Verghese Kurien led the White Revolution / Operation Flood (dairy), while M.S. Swaminathan led the Green Revolution (grains).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true biographical and institutional facts about Dr. Verghese Kurien:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Despite US engineering training, Kurien found purpose working as an 'employee of farmers' in Gujarat" },
+            { id: "b", text: "The Anand pattern was scaled across India through the National Dairy Development Board (NDDB)" },
+            { id: "c", text: "Kurien loved dusty Anand immediately on his first day and never thought of leaving" },
+            { id: "d", text: "Under Operation Flood, India grew from milk scarcity to the world's largest milk producer" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; initially Kurien disliked dusty Anand and counted the days until he could leave, until Tribhuvandas Patel's integrity changed his mind (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1028,6 +1496,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "Close observation (a), verifying alibis (b), and filtering red herrings (c) solve mysteries; ignoring contradictions (d) fails.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How does a skilled detective apply the method of elimination when investigating multiple suspects?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By guessing the tallest suspect immediately" },
+            { id: "b", text: "By testing each suspect's alibi and physical constraints objectively to rule out impossible suspects until only the logical explanation remains" },
+            { id: "c", text: "By throwing away all verbal messages" },
+            { id: "d", text: "By relying strictly on red herrings" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Deductive elimination compares verified timelines, physical limits, and alibis to systematically rule out innocent suspects.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the modal verb of strong logical certainty to complete the deduction: 'The muddy footprints end directly at the open window; the intruder _____ escaped that way.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ought not have" },
+            { id: "b", text: "might not" },
+            { id: "c", text: "must have" },
+            { id: "d", text: "shall have" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'must have + past participle' expresses near-certain logical deduction drawn from clear physical evidence.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did the cryptic four-word note initially mislead onlookers in 'The Case of the Fifth Word' before the fifth word was uncovered?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because the fifth word was written in ancient Greek numerals" },
+            { id: "b", text: "Because four words can never form an English phrase" },
+            { id: "c", text: "Because detectives refuse to read more than three words at a time" },
+            { id: "d", text: "Because partial messages alter grammatical subject, location, or intention, and the overlooked fifth word flipped the meaning completely" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Just as incomplete data skews a conclusion, missing one key word or punctuation detail inverted the note's real meaning until carefully re-read.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In mystery solving, finding a single dramatic clue is sufficient reason to accuse a suspect without checking alibis or other facts together.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Single clues can be red herrings or misread fragments; detectives must verify all facts together for logical consistency.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate mystery-analysis and grammar principles from 'The Case of the Fifth Word':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Changes in punctuation or word order can dramatically alter a clue's meaning" },
+            { id: "b", text: "An alibi is a forged cipher written on a locked drawer" },
+            { id: "c", text: "'Could not have' is a modal expression showing logical impossibility" },
+            { id: "d", text: "Verifiable physical or verbal evidence must be separated from misleading red herrings" },
+          ],
+          correctAnswers: ["a", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (c), and (d) are true; an alibi is proof that a suspect was elsewhere when an event occurred (b is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1153,6 +1699,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) express the poem's central themes; art powerfully inspires hope (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When the greedy tyrant tried to force the young artist to paint endless wealth, how did the artist outwit him with the magic brush?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He broke the brush into splinters" },
+            { id: "b", text: "He painted a staircase to the Moon" },
+            { id: "c", text: "He painted a distant island of gold surrounded by a roaring tempest that swept the greedy ruler away" },
+            { id: "d", text: "He painted gold coins inside the palace treasury" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Using wit and courage, the artist lured the greedy tyrant toward a painted island of gold and conjured storm waves that humbled his greed.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Combine the two sentences cleanly using a possessive relative pronoun: 'The young artist possessed a magic brush. Its strokes came alive.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The young artist possessed a magic brush whom strokes came alive." },
+            { id: "b", text: "The young artist possessed a magic brush whose strokes came alive." },
+            { id: "c", text: "The young artist possessed a magic brush where strokes came alive." },
+            { id: "d", text: "The young artist possessed a magic brush what strokes came alive." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Whose' serves as the possessive relative pronoun connecting 'a magic brush' to 'its strokes'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the poet use sensory imagery in 'The Magic Brush of Dreams' to show painted scenes leaping into real life?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By listing numerical measurements of paint cans" },
+            { id: "b", text: "By using strictly monotone black-and-white descriptions without motion" },
+            { id: "c", text: "By removing all adjectives and verbs from every stanza" },
+            { id: "d", text: "By turning flat lines into vibrant colour, warmth, steam rising from food bowls, and splashing waves" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Multi-sensory visual, thermal, and auditory details make the transformation from static ink to living abundance feel immediate.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'The Magic Brush of Dreams', whenever the greedy landlord steals the brush for selfish riches, the magic works smoothly and grants him lasting peace.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Talent and magic work harmoniously only when guided by kindness and generosity; greed causes the brush to backfire into hazards.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate thematic and grammatical points from 'The Magic Brush of Dreams':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The artist painted practical farm aids—ploughs, oxen, and waterwheels—for poor villagers" },
+            { id: "b", text: "Creative skill becomes a true blessing when exercised with empathy and responsibility" },
+            { id: "c", text: "The greedy tyrant freely distributed half his palace treasure to peasants at the start" },
+            { id: "d", text: "In 'a brush that brought warmth', 'that brought warmth' is a defining relative clause" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; the greedy ruler wanted mountains of gold strictly for himself (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1290,6 +1914,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) are true; plastic waste harms ecosystems (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Indian geological marvel in Maharashtra was carved ~50,000 years ago by a hyper-velocity meteorite striking basalt rock?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Valley of Flowers" },
+            { id: "b", text: "Lonar Crater Lake" },
+            { id: "c", text: "Cherrapunji Root Bridge" },
+            { id: "d", text: "Loktak Floating Lake" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Lonar Crater Lake in Maharashtra is one of Earth's rarest impact craters formed in volcanic basalt rock by a meteorite.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Complete the sentence with grammatically correct superlative adjective forms: 'The Valley of Flowers is one of the _____ alpine valleys, and Lonar is among the _____ basalt craters.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "more colourful ... rarer" },
+            { id: "b", text: "colourfullest ... most rare" },
+            { id: "c", text: "most colourful ... rarest" },
+            { id: "d", text: "most colourfuller ... rare" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Multi-syllable adjectives ('colourful') take 'most' in the superlative ('most colourful'), while short adjectives like 'rare' take '-st' ('rarest').",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do Khasi and Jaintia communities' Living Root Bridges (Ficus elastica) outperform cut-timber and iron bridges in Meghalaya's heavy-rainfall valleys?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because iron dissolves in sunlight" },
+            { id: "b", text: "Because dead timber grows taller every monsoon" },
+            { id: "c", text: "Because Ficus elastica roots are coated in plastic" },
+            { id: "d", text: "Because dead timber rots and iron rusts quickly in extreme humidity, whereas living aerial fig roots grow thicker, interlock tighter, and endure 500+ years" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Guided over decades across mountain streams, living rubber-fig roots gain strength with age and thrive in intense monsoon humidity.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Bioluminescence along coastal shores occurs because marine planktons (dinoflagellates) emit cold blue light via a chemical luciferin reaction rather than burning heat.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Bioluminescence is cold biochemical light generated inside living organisms such as dinoflagellates and fireflies.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about non-fiction literacy and conservation in 'Spectacular Wonders':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Headings, captions, and comparison tables help organize scientific travel facts clearly" },
+            { id: "b", text: "Leave-no-trace tourism avoids plastic litter and respects indigenous conservation wisdom" },
+            { id: "c", text: "The Valley of Flowers lies in the coastal deserts of Gujarat" },
+            { id: "d", text: "Indigenous engineering like Jingkieng Jri works sustainably with local ecology" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are accurate; the Valley of Flowers is a high-altitude Himalayan meadow in Uttarakhand (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1426,6 +2128,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) happen in the story; Grandfather deeply loved the tree and rested in its shade (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In which Himalayan town does Ruskin Bond set 'The Cherry Tree', and how old was Rakesh when he pressed the cherry seed into the garden soil?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shimla; ten years old" },
+            { id: "b", text: "Mussoorie; six years old" },
+            { id: "c", text: "Darjeeling; twelve years old" },
+            { id: "d", text: "Nainital; four years old" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Six-year-old Rakesh walks home from the Mussoorie bazaar eating cherries before planting the final seed in his grandfather's garden.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Identify the grammatical role of the '-ing' words in: (1) 'Planting trees brings joy.' and (2) 'The blooming tree attracted bees.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both are present continuous main verbs" },
+            { id: "b", text: "(1) Present participle adjective; (2) Gerund noun" },
+            { id: "c", text: "(1) Gerund (verbal noun acting as subject); (2) Present participle (adjective modifying 'tree')" },
+            { id: "d", text: "Both are abstract adverbs" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Planting' acts as a noun subject (gerund), while 'blooming' modifies the noun 'tree' (present participle).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Lying beneath the dappled cherry shade at the end of the story, why does Rakesh whisper, \"Is this what it feels to be God?\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because he wanted to sell the garden timber for wealth" },
+            { id: "b", text: "Because he felt superior to his classmates in Mussoorie" },
+            { id: "c", text: "Because Grandfather promised to crown him mayor" },
+            { id: "d", text: "Because he marvelled how one tiny seed he pressed into soil had survived setbacks to multiply into shade, blossoms, fruit, and a living habitat for insects and birds" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rakesh experiences quiet awe at having nurtured a tiny seed into a miniature ecosystem hosting a praying mantis, bees, bulbuls, and scarlet minivets.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When Rakesh showed him the cherry seed, Grandfather advised him to wrap it in silk and keep it in his pocket as a lucky charm.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Grandfather told Rakesh: 'Nothing is lucky if you put it away. If you want luck, you must put it to some use—plant it in the earth!'",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true ecological and literary insights from 'The Cherry Tree':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Even after a monsoon grass-cutter's scythe sliced the stem, strong roots sent up fresh side shoots" },
+            { id: "b", text: "One single cherry tree enriched the garden biodiversity with praying mantises, bees, bulbuls, and minivets" },
+            { id: "c", text: "In 'The blooming tree', 'blooming' functions as a finite past-tense main verb" },
+            { id: "d", text: "Though its very first cherry tasted sour, Rakesh cherished the tree deeply" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; 'blooming' is a present participle adjective modifying 'tree', not a finite main verb (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1556,6 +2336,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) characterize Naidu's celebratory hymn; there is no bitterness in the poem (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Sarojini Naidu's 'Harvest Hymn', what poetic epithets address Surya (Sun) and Varuna (Rain/Water) respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'Lord of the Mountains' and 'King of Steel'" },
+            { id: "b", text: "'Lord of the Lotus' (Surya) and 'Lord of the Rainbow' (Varuna)" },
+            { id: "c", text: "'Queen of Oceans' and 'Master of Snow'" },
+            { id: "d", text: "'Ruler of Thunderbolts' and 'Spirit of Winds'" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Naidu invokes Surya as 'Lord of the Lotus' (giving golden sunlight) and Varuna as 'Lord of the Rainbow' (bringing rain and gentle dew).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which combination of poetic techniques makes 'Harvest Hymn' sound like an authentic Indian festival song?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Silent prose footnotes and dry statistics" },
+            { id: "b", text: "Unrhymed monologue from a single speaker" },
+            { id: "c", text: "Alternating chorus voices (Men's, Women's, All), sound words (cymbals, tabors, flutes), alliteration, and rhythmic refrains ('We bring thee...')" },
+            { id: "d", text: "Strict scientific equations and medical terminology" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Musical instrumentation, refrains, alliteration, and choral alternation turn the lyric into a communal harvest celebration.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do the villagers in 'Harvest Hymn' offer gratitude to Surya, Varuna, and Prithvi before celebrating their own hard work?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because they did not actually sow or harvest any fields" },
+            { id: "b", text: "Because village elders forbade people from singing about crops" },
+            { id: "c", text: "Because they wished to stop farming permanently after one season" },
+            { id: "d", text: "Because agriculture is a humble partnership with nature—without sunlight, timely rain, and fertile earth, human toil alone cannot sprout a single seed" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Gratitude toward ecological forces reminds communities that prosperity depends on respecting nature's rhythm.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In older poetic English used in hymns, 'Thou' means 'Your' (possessive), while 'Thy' is the subject pronoun meaning 'You'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It is the reverse: 'Thou' is the subject pronoun ('You'), 'Thee' is the object pronoun ('You'), and 'Thy/Thine' mean 'Your/Yours'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate cultural and literary facts about Sarojini Naidu's 'Harvest Hymn':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sarojini Naidu was widely known as 'The Nightingale of India'" },
+            { id: "b", text: "The poem echoes India's real harvest festivals such as Pongal, Baisakhi, Makar Sankranti, and Onam" },
+            { id: "c", text: "The hymn is a sombre funeral dirge mourning a failed monsoon" },
+            { id: "d", text: "Mother Earth (Prithvi) is praised for nurturing seeds into corn, rice, and fruit" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; 'Harvest Hymn' is a joyful thanksgiving celebration, not a funeral dirge (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1688,6 +2546,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) capture the story's compassion and ecological insight.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Why did Velu set out walking toward the nearby town during the prolonged drought in 'Waiting for the Rain'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To open a luxury restaurant in the city" },
+            { id: "b", text: "Because he could not sit idle watching his cracked fields lie barren and wanted to look for temporary work" },
+            { id: "c", text: "To visit an amusement park with friends" },
+            { id: "d", text: "Because his family ordered him never to farm again" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Velu loved working the soil and felt deeply restless watching clouds pass without rain, prompting him to seek temporary work in town.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the single most accurate word to replace the underlined phrase: 'The farmland had become completely dry and cracked due to lack of water.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "waterlogged" },
+            { id: "b", text: "abundant" },
+            { id: "c", text: "parched" },
+            { id: "d", text: "lush" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Parched' (or 'arid') precisely describes soil dried and cracked from severe drought.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Unlike city dwellers who often view rain merely as traffic inconvenience, Velu watches every dark cloud with prayer and deep longing. Reason (R): For small rain-fed farmers, timely monsoon drops sustain both their family's livelihood and the nation's food supply.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The story contrasts urban annoyance at rain with the quiet dignity and life-or-death dependence of small Indian farmers on the monsoon.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "At the end of 'Waiting for the Rain', the sky stays completely cloudless and Velu sells his farm permanently.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. After the wise woman's comforting words, a cool breeze brings the first welcome raindrops and restores Velu's hope.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true insights connecting 'Waiting for the Rain' with Unit 4 (Environment):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kamakshi Balasubramanian honours the quiet dignity and perseverance of Indian farmers" },
+            { id: "b", text: "The elderly woman resting beneath a dusty tree compares resting soil to resting limbs after labour" },
+            { id: "c", text: "The elderly woman advises Velu to chop down every shade tree on his road" },
+            { id: "d", text: "Paired with 'Harvest Hymn', the story presents both anxious waiting for rain and joyful harvest gratitude" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; the old woman teaches patience and harmony with nature, never destroying shade trees (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1814,6 +2750,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) happen in the story; the failure of the expensive alarm showed technology isn't infallible (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What does the historical idiom 'a canary in a coal mine'—which inspired Claribel's life-saving role—mean?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A decorative birdcage hung inside luxury hotels" },
+            { id: "b", text: "An early warning signal of invisible danger, since birds react faster to toxic gases than humans" },
+            { id: "c", text: "A tool for digging coal underground" },
+            { id: "d", text: "A radio code for turning off station lights" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Historically, miners carried canaries into tunnels because a bird's rapid metabolism reacts quickly to carbon monoxide or low oxygen, giving early warning.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Identify the subordinate clause and its function in: 'When Claribel fainted again, we suddenly realized the air was contaminated.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'the air was contaminated' — adjective clause modifying 'Claribel'" },
+            { id: "b", text: "'we suddenly realized' — prepositional phrase" },
+            { id: "c", text: "'When Claribel fainted again' — adverb clause of time modifying 'realized'" },
+            { id: "d", text: "'When Claribel' — gerund phrase acting as object" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Introduced by subordinating conjunction 'When', 'When Claribel fainted again' answers 'when did we realize?', making it an adverb clause of time.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What technical fault disabled the space station's half-million-dollar alarm system in 'Feathered Friend', and what engineering lesson does it illustrate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Claribel chewed through the alarm wire; pets should never travel" },
+            { id: "b", text: "The crew forgot to pay their electricity bill; solar panels are weak" },
+            { id: "c", text: "The station ran out of fuel completely; astronauts need bigger rockets" },
+            { id: "d", text: "An eclipse froze part of the air purifier while a hidden single-circuit fault silenced the alarm—proving complex engineering benefits from independent backups" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Even expensive automated electronics can fail due to unanticipated edge cases (an eclipse freeze + circuit fault), highlighting the value of redundancy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Space station rules officially encouraged pets, which is why Sven Olsen openly registered Claribel on the crew manifest.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Regulations banned pets aboard the station, so Sven smuggled Claribel in secretly and the crew kept her hidden because she cheered everyone up.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true scientific and narrative details from Arthur C. Clarke's 'Feathered Friend':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Claribel folded her wings and glided gracefully in microgravity without getting exhausted" },
+            { id: "b", text: "The narrator woke up with a splitting headache before noticing Claribel unconscious" },
+            { id: "c", text: "Claribel's massive body weight threatened to drag the orbital station down to Earth" },
+            { id: "d", text: "Claribel's cheerful singing boosted crew morale in the lonely, mechanical orbital station" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; Claribel weighed almost nothing, which was another reason her secret presence caused no weight issue (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1945,6 +2959,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) highlight backyard micro-discovery; no rocket is needed (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In Walter de la Mare's poem 'Magnifying Glass', what do an ordinary patch of moss and a tiny dewdrop transform into beneath the lens?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A barren desert and a lump of coal" },
+            { id: "b", text: "A towering miniature forest/jungle and a sparkling crystal jewel or tiny universe" },
+            { id: "c", text: "A brick wall and a metal coin" },
+            { id: "d", text: "An empty mirror and a dark shadow" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Through metaphor and visual imagery, moss becomes a jungle of spires and a single drop of water gleams like a luminous world.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which set consists entirely of vivid compound adjectives well suited to describing magnified scenes in 'Magnifying Glass'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "quickly, silently, softly" },
+            { id: "b", text: "moss, beetle, droplet" },
+            { id: "c", text: "jewel-bright, crystal-clear, emerald-green, silver-winged" },
+            { id: "d", text: "under, beside, through" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Hyphenated compound adjectives like 'jewel-bright', 'crystal-clear', 'emerald-green', and 'silver-winged' compress rich sensory detail into single modifiers.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Holding a pocket magnifying glass closer than its focal length to an insect's wing shows the eye an upright, enlarged image. Reason (R): A convex (converging) lens bends light rays from a nearby object inside its focal length to produce a virtual, erect, magnified image.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Poetry and physics unite here: a convex lens held within its focal length produces the enlarged upright virtual image celebrated in the poem.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Walter de la Mare insists that true natural magic can only be glimpsed through expensive astronomical observatories, never in a backyard garden.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The poem celebrates how a simple handheld magnifying glass reveals astonishing beauty right in a square inch of backyard grass and moss.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true literary and scientific points connecting poetry and optics in 'Magnifying Glass':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Great poets and great scientists both practice close, patient observation of details others overlook" },
+            { id: "b", text: "A magnifying glass uses a convex lens that is thicker at the centre than at its edges" },
+            { id: "c", text: "A magnifying glass relies on a diverging concave mirror to shrink images" },
+            { id: "d", text: "Under magnification, a fly's wing gleams like stained glass with intricate scales" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true; a magnifying glass is a converging convex lens, NOT a concave mirror (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2090,6 +3182,84 @@ export const CLASS8_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) accurately honour her life and achievements.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Working with her mentor D.M. Bose in the 1940s, what detector technique did Dr. Bibha Chowdhuri use at Sandakphu and Darjeeling to capture subatomic cosmic-ray tracks?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Giant superconducting particle colliders" },
+            { id: "b", text: "Special Ilford halftone photographic emulsions (plates) exposed at high mountain altitudes" },
+            { id: "c", text: "Submarine sonar arrays" },
+            { id: "d", text: "Infrared space telescopes" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Long before modern particle accelerators existed, Bibha Chowdhuri and D.M. Bose used sensitive photographic emulsion plates to record tracks of mesons.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Combine the biographical sentences smoothly using an accurate time connector: 'She earned her doctorate in Manchester. She returned to India to join TIFR.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Before earning her doctorate in Manchester, she returned to India to join TIFR." },
+            { id: "b", text: "Unless earning her doctorate in Manchester, she returned to India to join TIFR." },
+            { id: "c", text: "After earning her doctorate in Manchester, she returned to India to join TIFR." },
+            { id: "d", text: "Although earning her doctorate in Manchester, she returned to India to join TIFR." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'After earning her doctorate in Manchester...' preserves the exact chronological sequence of her Manchester PhD (1945–49) followed by TIFR.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Dr. Bibha Chowdhuri trek to high Himalayan peaks like Sandakphu to expose photographic plates, and what wartime hurdle delayed global recognition of her meson discovery?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mountain tops have stronger gravity; she misplaced her notebooks on a train" },
+            { id: "b", text: "Cosmic rays only strike India during summer; electricity failed in Kolkata" },
+            { id: "c", text: "Photographic plates freeze at sea level; she refused to publish in English" },
+            { id: "d", text: "Primary cosmic rays interact high in the atmosphere so mountain altitudes capture fresh tracks before decay; wartime shortages blocked access to thicker, more sensitive emulsions" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Higher altitudes maximize cosmic-ray track density before particles decay, while WWII supply shortages prevented obtaining thicker emulsions needed for even sharper measurements.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Under Nobel Laureate Patrick Blackett at Manchester, Dr. Bibha Chowdhuri researched extensive air showers, and later conducted deep-underground muon and neutrino experiments at the Kolar Gold Fields (KGF).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. From Himalayan peaks to Manchester and the deep underground Kolar Gold Fields, she contributed across frontiers of particle physics.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate milestones of Dr. Bibha Chowdhuri's life and legacy:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "In Bengali and Sanskrit, 'Bibha' means 'beam of light', symbolizing both cosmic rays and her trailblazing path for women" },
+            { id: "b", text: "She was the first Indian woman to earn a PhD in physics from Manchester University" },
+            { id: "c", text: "She refused to collaborate with Bose Institute, TIFR, or PRL throughout her career" },
+            { id: "d", text: "In 2019, the International Astronomical Union named yellow-white dwarf star HD 86081 'Bibha' in her honour" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (d) are true historical milestones; she researched at Bose Institute (Kolkata), TIFR (Mumbai), and PRL (Ahmedabad) (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

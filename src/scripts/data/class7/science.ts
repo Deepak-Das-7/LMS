@@ -221,6 +221,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "Curiosity (a), honest data recording (b), and interdisciplinary thinking (c) define scientific inquiry; blind acceptance (d) does not.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "How does the study of photosynthesis in plants unite Biology, Chemistry, and Physics into one interconnected phenomenon?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Plants only use physical magnets to lift soil minerals" },
+            { id: "b", text: "Living leaves (Biology) capture sunlight energy (Physics) to convert CO₂ and water into glucose and oxygen (Chemistry)" },
+            { id: "c", text: "Roots turn soil stones into electric motors" },
+            { id: "d", text: "Leaves generate plastic polymers using moonlight" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Natural phenomena rarely stay inside one textbook subject: chlorophyll-filled leaf cells (Biology) harvest solar radiation (Physics) to drive a chemical synthesis reaction (Chemistry).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student tests whether seedlings grow taller under blue light than red light. She places Seedling A under blue light in rich compost with 50 mL of water daily, and Seedling B under red light in dry sand with 10 mL of water daily. Why is this experiment NOT a fair test?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Seedlings cannot grow indoors under coloured lamps" },
+            { id: "b", text: "She should have watered Seedling B with salt water" },
+            { id: "c", text: "She varied multiple factors simultaneously (light colour, soil type, and water volume), so the cause of any growth difference cannot be isolated" },
+            { id: "d", text: "Scientific experiments should never measure plant height" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In a controlled experiment, ONLY the independent variable being tested (light colour) may vary; soil type, watering amount, temperature, and seed variety must stay strictly identical.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): An experiment whose measured results contradict a scientist's initial hypothesis is still scientifically valuable. Reason (R): Disproving an incorrect hypothesis rules out false explanations and guides investigators toward stronger, evidence-based models.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Science advances by honest testing rather than forcing results to match guesses. Unexpected data reveals where earlier assumptions fall short.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Modern instruments such as electron microscopes and space telescopes allow scientists to gather deeper evidence and refine earlier scientific theories.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Improved tools expand what humans can observe and measure, driving the ever-evolving refinement of scientific knowledge.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL practices needed to conduct a fair experiment comparing how quickly ice melts in steel, glass, and wooden bowls:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Using ice cubes of identical mass, shape, and starting temperature in all three bowls" },
+            { id: "b", text: "Placing all three bowls in the same room at the same air temperature" },
+            { id: "c", text: "Timing each bowl with the same stopwatch criterion until zero solid ice remains" },
+            { id: "d", text: "Putting the wooden bowl inside a freezer and the steel bowl in bright sunlight" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Keeping ice mass (a), room conditions (b), and timing rules (c) constant ensures ONLY the bowl material varies; changing surroundings (d) invalidates the comparison.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -391,6 +469,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "Citric (a), lactic (b), and acetic (c) acids match correctly. Tamarind contains tartaric acid; sodium hydroxide is a strong synthetic base (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which organic acid occurs naturally in tamarind (imli), and what colour does phenolphthalein indicator turn in a basic solution?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Formic acid; phenolphthalein turns bright green" },
+            { id: "b", text: "Lactic acid; phenolphthalein stays colourless" },
+            { id: "c", text: "Tartaric acid; phenolphthalein turns pink" },
+            { id: "d", text: "Acetic acid; phenolphthalein turns blue" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Tamarind contains tartaric acid (vinegar has acetic acid, curd has lactic acid, ant sting has formic acid). Synthetic indicator phenolphthalein is colourless in acid/neutral and turns pink in bases.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "You have three unlabelled test tubes containing Hydrochloric acid, Sodium hydroxide, and Distilled water, and ONLY one strip of red litmus paper. Dipping the red strip in Tube X turns it blue. Dipping that now-blue strip into Tube Y leaves it blue, and dipping it into Tube Z turns it back to red. Identify X, Y, and Z.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "X = Hydrochloric acid, Y = Sodium hydroxide, Z = Distilled water" },
+            { id: "b", text: "X = Sodium hydroxide, Y = Distilled water, Z = Hydrochloric acid" },
+            { id: "c", text: "X = Distilled water, Y = Hydrochloric acid, Z = Sodium hydroxide" },
+            { id: "d", text: "X = Sodium hydroxide, Y = Hydrochloric acid, Z = Distilled water" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Only a base turns red litmus blue, so X = Sodium hydroxide. Step 2: Dipping the blue strip into neutral distilled water keeps it blue (Y = Distilled water). Step 3: Dipping it into an acid turns blue litmus red (Z = Hydrochloric acid).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): A yellow turmeric curry stain on a white shirt turns reddish-brown when washed with soap, and turns yellow again when rubbed with lemon juice. Reason (R): Soap is basic (turning turmeric reddish-brown), whereas citric acid in lemon juice neutralizes the soap and restores turmeric's original yellow colour.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Turmeric (haldi) is a natural indicator that stays yellow in acidic or neutral media and turns reddish-brown in basic soap solutions.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Farmers treat overly acidic agricultural soil with quicklime (calcium oxide) or slaked lime (calcium hydroxide) to neutralize excess acidity.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Quicklime and slaked lime are basic compounds that neutralize excess soil acids so crops grow properly.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about indicators and neutralization in chemistry and daily life:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Neutralization produces a salt and water while releasing heat (Acid + Base → Salt + Water + Heat)" },
+            { id: "b", text: "Milk of magnesia (magnesium hydroxide) acts as an antacid to neutralize excess stomach hydrochloric acid" },
+            { id: "c", text: "China rose (gudhal) indicator turns dark pink/magenta in acidic lemon juice" },
+            { id: "d", text: "Unknown laboratory chemicals should always be tasted with the tongue before using litmus paper" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Neutralization is exothermic (a), milk of magnesia neutralizes stomach HCl (b), and china rose turns magenta in acids (c). Never taste unknown chemicals (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -538,6 +694,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Metals like copper (a), aluminium (b), and non-metal carbon in graphite form (c) conduct electricity; rubber (d) is an insulator.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a circuit diagram, how should two 1.5 V electric cells be connected in series to construct a working 3 V battery?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Short thick (-) terminal of cell 1 connected to long thin (+) terminal of cell 2" },
+            { id: "b", text: "Long thin (+) terminal of cell 1 pressed directly against long thin (+) terminal of cell 2" },
+            { id: "c", text: "Short thick (-) terminal of cell 1 joined directly to short thick (-) terminal of cell 2" },
+            { id: "d", text: "Wrapped completely inside thick rubber tape without touching metal terminals" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Series battery connections join the positive (+) terminal of one cell to the negative (-) terminal of the next so their voltages add up (1.5 V + 1.5 V = 3 V).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A student loads two fresh 1.5 V dry cells into a pocket torch, accidentally placing both brass positive (+) caps facing against each other (+ touching +). What net voltage reaches the torch bulb?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3.0 V — the bulb shines extra brightly" },
+            { id: "b", text: "1.5 V — the bulb glows dimly" },
+            { id: "c", text: "4.5 V — the bulb filament fuses immediately" },
+            { id: "d", text: "0 V — the opposing voltages cancel out and the bulb stays dark" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Facing (+) against (+) puts the two 1.5 V cells in opposition: 1.5 V - 1.5 V = 0 V net voltage, so no current flows around the circuit.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A student completes a simple loop with a fresh 3 V battery, wires, a closed switch, and a traditional incandescent bulb, yet the bulb does not glow. Which pair of checks accurately diagnoses why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Check if the battery colour is blue and whether the room lights are switched off" },
+            { id: "b", text: "Check if the bulb's tungsten filament is broken (fused) or if plastic insulation was left unstripped at a wire connection" },
+            { id: "c", text: "Reverse the two wires on the incandescent bulb because filament bulbs are polarized" },
+            { id: "d", text: "Replace copper wires with glass rods to boost electron flow" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A broken (fused) filament interrupts the internal metal path inside the bulb, and unstripped plastic insulation blocks electrical contact at terminals. Filament bulbs glow with either polarity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "LED bulbs are more energy-efficient than traditional incandescent bulbs because filament bulbs waste a large share of electrical energy as heat, whereas LEDs convert much more energy directly into light.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Incandescent bulbs heat a thin tungsten filament white-hot (wasting energy as heat), whereas LEDs emit bright light at far lower wattage and last significantly longer.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL valid electrical safety practices and circuit facts:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Always use 1.5 V–6 V dry cells for classroom experiments—never 230 V wall mains sockets" },
+            { id: "b", text: "Plastic and rubber sleeves around copper wires act as protective insulators" },
+            { id: "c", text: "Tap water and salt water conduct electricity, making wet-hand switch handling dangerous" },
+            { id: "d", text: "Dry glass and air are strong electrical conductors used inside household cables" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Using low-voltage dry cells (a), insulating wire coatings (b), and avoiding wet hands near switches (c) are vital safety rules. Glass and dry air are insulators (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -699,6 +933,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) are genuine textbook exceptions. Coal is brittle, not ductile (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which physical property explains why temple bells and wind chimes are cast from bronze rather than made from blocks of sulphur or coal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Brittleness" },
+            { id: "b", text: "Malleability" },
+            { id: "c", text: "Sonority (producing a ringing sound when struck)" },
+            { id: "d", text: "Low density" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Metals are sonorous—they vibrate cleanly to produce a sustained ringing sound when struck, whereas non-metals like coal or sulphur give a dull thud and shatter.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A student burns a clean magnesium ribbon in air to obtain white ash (2Mg + O₂ → 2MgO), dissolves the ash in warm water, and tests it with red and blue litmus paper. What happens and why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Blue litmus turns red because magnesium oxide forms a strong acid" },
+            { id: "b", text: "Red litmus turns blue because magnesium oxide dissolves to form basic magnesium hydroxide Mg(OH)₂" },
+            { id: "c", text: "Neither litmus strip changes colour because metal oxides are always neutral" },
+            { id: "d", text: "Both litmus strips catch fire instantly" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Metal oxides are basic in nature. Dissolving MgO in water forms magnesium hydroxide Mg(OH)₂, a base that turns red litmus paper blue.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why is sodium metal kept submerged in a bottle of kerosene oil in chemistry laboratories instead of open air or water?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sodium reacts vigorously with both atmospheric oxygen and water—generating enough heat to catch fire—and kerosene blocks contact with air and moisture" },
+            { id: "b", text: "Sodium evaporates into a gas unless refrigerated in kerosene" },
+            { id: "c", text: "Kerosene turns soft sodium into shiny diamond crystals" },
+            { id: "d", text: "Sodium is completely unreactive and would rust slowly in kerosene" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Sodium is an extremely reactive soft metal that ignites upon reacting with water or moist air; inert kerosene forms a protective barrier around it.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Pure iron objects rust rapidly when placed in a sealed jar containing dry oxygen gas with zero moisture or water vapour.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Rusting of iron (Fe₂O₃·xH₂O) requires BOTH oxygen (from air) AND water/moisture simultaneously.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate facts about metals, non-metals, and corrosion protection:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Ductility allows copper to be stretched into long thin electrical wires" },
+            { id: "b", text: "Galvanization coats iron with zinc, protecting iron from rusting even near small scratches" },
+            { id: "c", text: "Diamond (a form of carbon) is a non-metal yet the hardest natural substance known" },
+            { id: "d", text: "Non-metal oxides typically dissolve in water to form basic solutions turning red litmus blue" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Ductility (a), zinc galvanization (b), and diamond's extreme hardness (c) are accurate. Non-metal oxides are acidic (turning blue litmus red), not basic (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -834,6 +1146,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "Rusting (a), digestion (b), and burning (c) create new substances. Dissolving sugar (d) is physical because sugar can be recovered unchanged.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is preparing pure blue copper sulphate crystals by cooling a hot saturated solution classified as a physical change?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It emits loud explosions and smoke" },
+            { id: "b", text: "No new chemical substance forms; dissolved copper sulphate simply organizes into pure solid crystals of the same compound" },
+            { id: "c", text: "Copper turns permanently into metallic iron" },
+            { id: "d", text: "Crystallization always produces carbon dioxide bubbles" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In crystallization, only the physical arrangement and purity change—the chemical formula CuSO₄·5H₂O remains identical before dissolving and after crystal formation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When vinegar (acetic acid) reacts with baking soda (NaHCO₃), the evolved CO₂ gas is bubbled through clear lime water Ca(OH)₂, turning it milky. Which insoluble white precipitate causes this milkiness?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sodium chloride (NaCl)" },
+            { id: "b", text: "Copper sulphate (CuSO₄)" },
+            { id: "c", text: "Calcium carbonate (CaCO₃)" },
+            { id: "d", text: "Magnesium hydroxide Mg(OH)₂" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Carbon dioxide reacts with calcium hydroxide (lime water) via CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O, producing insoluble white calcium carbonate particles that make the liquid look milky.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): Burning a wax candle displays both a physical change and a chemical change simultaneously. Reason (R): Solid wax melting into liquid near the rim is a physical change of state, while wax vapour burning at the wick forms new substances (CO₂, water vapour, heat, and light) in a chemical change.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Melting wax re-solidifies unchanged as wax (physical), whereas combustion inside the wick flame converts hydrocarbon vapour into new gases and energy (chemical).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Every irreversible change—such as shattering a glass tumbler or sawing a log of wood—is automatically a chemical change.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Reversibility is only a helpful clue, not the defining test. Shattered glass and cut wood remain chemically identical (glass and wood), so they are irreversible physical changes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL observable clues that commonly indicate a chemical change has taken place:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Evolution of gas bubbles (effervescence)" },
+            { id: "b", text: "A lasting colour change or formation of a solid precipitate" },
+            { id: "c", text: "Absorption or release of heat, light, sound, or a new smell" },
+            { id: "d", text: "Stretching an elastic rubber band slightly and letting it relax" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Gas bubbles (a), new colour/precipitate (b), and heat/light/odour shifts (c) are hallmarks of chemical reactions; stretching rubber (d) is a reversible physical change.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
@@ -977,6 +1367,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "Balanced nutrition (a), cleanliness (b), and physical exercise (c) support adolescent growth; junk-only diets (d) cause deficiencies.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which primary sex hormones are secreted by the testes in boys and the ovaries in girls during puberty?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Insulin by testes; adrenaline by ovaries" },
+            { id: "b", text: "Testosterone by testes; estrogen by ovaries" },
+            { id: "c", text: "Amylase by testes; pepsin by ovaries" },
+            { id: "d", text: "Thyroxine by testes; bile by ovaries" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Stimulated by the pituitary gland, testes release testosterone (driving male secondary traits like deeper voice and facial hair) while ovaries release estrogen (driving female adolescent development).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why does an adolescent boy's voice sometimes crack or squeak temporarily before settling into a noticeably deeper adult tone?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Drinking cold water freezes the Adam's apple permanently" },
+            { id: "b", text: "The oesophagus narrows temporarily during winter" },
+            { id: "c", text: "The rapidly enlarging larynx (voice box) lengthens and thickens the vocal cords, and neck muscles take time to adjust control" },
+            { id: "d", text: "Sweat glands inside the nose block sound waves" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Testosterone causes the cartilage of the voice box (larynx) to grow quickly. As muscles adapt to the larger vocal cords, brief voice cracking fades naturally into a steadier deep voice.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A 13-year-old adolescent experiences persistent tiredness, dizziness, and pale nail beds during a rapid growth spurt and monthly menstrual cycle. Which deficiency is most likely, and what dietary step helps?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Iron deficiency (anaemia) reducing blood haemoglobin; countered by eating iron-rich foods like spinach, jaggery, and pulses" },
+            { id: "b", text: "Excess protein from eating too many lentils" },
+            { id: "c", text: "Vitamin D overdose caused by morning sunlight" },
+            { id: "d", text: "Lack of carbonated sodas and deep-fried chips" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Adolescent blood volume growth and menstrual blood loss raise iron requirements substantially to synthesize haemoglobin and prevent nutritional anaemia.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Increased activity of sweat and sebaceous (oil) glands during puberty often leads to pimples and acne, making daily skin hygiene essential.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Hormonal changes stimulate sebaceous and sweat glands; gentle daily washing and clean clothes help keep pores clear.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL scientifically accurate statements about adolescence (ages 10–19):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Menstruation is a healthy, natural ~28-day reproductive cycle rather than a disease or taboo" },
+            { id: "b", text: "Calcium, vitamin D, and protein are vital during growth spurts to strengthen bones and muscles" },
+            { id: "c", text: "Refusing tobacco, alcohol, and addictive drugs protects developing brains and long-term health" },
+            { id: "d", text: "All physical height growth ends permanently at age 9 before puberty starts" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Healthy menstrual awareness (a), bone/muscle nutrients (b), and avoiding addictive substances (c) are core NCERT concepts; puberty triggers major height growth spurts between ages 10 and 18 (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1115,6 +1583,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are true. In conduction, solid particles vibrate in place and pass energy to neighbours without migrating across the rod (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Along a seashore at night, the land cools much faster than the sea. Which breeze results, and in which direction does the cool air move?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sea breeze, blowing from sea toward land" },
+            { id: "b", text: "Land breeze, blowing from cooler land toward the warmer sea as warm air over the sea rises" },
+            { id: "c", text: "Mountain breeze, blowing vertically downward into the ocean floor" },
+            { id: "d", text: "Zero air movement occurs after sunset" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "At night, seawater retains heat longer than soil. Warm air above the sea rises and cooler denser air from the land rushes seaward to replace it, creating a land breeze.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Inside a double-walled vacuum thermos flask, what specific mode of heat transfer is blocked by the shiny silvered mirror coating on the glass walls?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Conduction through the cork stopper" },
+            { id: "b", text: "Convection currents inside the liquid" },
+            { id: "c", text: "Thermal radiation (infrared rays reflected back into the liquid)" },
+            { id: "d", text: "Evaporation through solid glass" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The vacuum gap already stops conduction and convection. The mirror-like silvered lining reflects infrared heat radiation back inside hot beverages (or outward away from chilled water).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): Using two thin woollen blankets together keeps you warmer in winter than one single woollen blanket of twice the thickness. Reason (R): The extra layer of still air trapped between the two thin blankets acts as an effective thermal insulator, reducing conductive and convective heat loss.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Trapped still air is a poor conductor of heat; layering creates an additional insulating air cushion that slows body heat escape.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Thermal energy naturally flows from a colder body to a hotter body until the hotter body freezes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Heat always flows spontaneously from a hotter object to a colder object until both reach thermal equilibrium at the same temperature.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL practical applications correctly based on heat transfer principles:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Wearing white or light-coloured cotton clothes in summer to reflect incoming solar radiation" },
+            { id: "b", text: "Fitting cooking pans with wooden or Bakelite handles because they are poor thermal conductors" },
+            { id: "c", text: "Placing room heaters near the floor so heated air rises and sets up warm convection currents" },
+            { id: "d", text: "Painting solar water-heater collector pipes bright white to maximize radiant heat absorption" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Reflective summer clothing (a), insulating handles (b), and floor-level convection heaters (c) apply physics accurately; solar collectors are painted matte black to absorb maximum radiation (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1275,6 +1821,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) are accurate. 36 km/h = 36 × 5/18 = 10 m/s, not 20 m/s (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which two vehicle dashboard instruments respectively show instantaneous speed at a given moment and cumulative total distance travelled?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Thermometer and barometer" },
+            { id: "b", text: "Speedometer and odometer" },
+            { id: "c", text: "Sundial and quartz watch" },
+            { id: "d", text: "Odometer and ammeter" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A speedometer indicates the vehicle's current speed (in km/h), while an odometer tracks the total distance covered (in km).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A school bus odometer reads 14,210 km at 8:30 a.m. and 14,345 km at 11:00 a.m. What is its average speed expressed in km/h and in m/s?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "45 km/h and 12.5 m/s" },
+            { id: "b", text: "54 km/h and 15 m/s" },
+            { id: "c", text: "54 km/h and 19.4 m/s" },
+            { id: "d", text: "60 km/h and 16.7 m/s" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Distance = 14,345 - 14,210 = 135 km. Step 2: Time = 11:00 - 8:30 = 2.5 hours. Step 3: Speed = 135 / 2.5 = 54 km/h. Step 4: Convert to m/s: 54 × (5/18) = 15 m/s.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A cyclist's distance–time graph shows a straight slanted line from 0 to 10 min, a flat horizontal line from 10 to 15 min, and a steeper straight slanted line from 15 to 25 min. Which interpretation is correct?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The cyclist moved backward from 10 to 15 min and slowed down after 15 min" },
+            { id: "b", text: "The cyclist sped up continuously during the horizontal segment" },
+            { id: "c", text: "The cyclist rested (speed = 0) from 10 to 15 min, then cycled faster from 15 to 25 min than in the first 10 min" },
+            { id: "d", text: "Distance–time graphs cannot show rest intervals" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A horizontal line means distance does not change as time passes (object is at rest). A steeper upward slope from 15 to 25 min means greater distance per minute, hence higher uniform speed.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Doubling the mass of a simple pendulum's brass bob while keeping the string length unchanged doubles its time period.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. For small swings, a simple pendulum's time period depends on its length and gravity—not on the bob's mass.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate unit rules, conversions, and motion graph facts:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "SI unit symbols never use a plural 's'—write 25 km and 12 s, not 25 kms or 12 secs" },
+            { id: "b", text: "A curved distance–time graph shows non-uniform motion with changing speed" },
+            { id: "c", text: "A speed of 20 m/s is equivalent to 72 km/h (20 × 18/5)" },
+            { id: "d", text: "A car moving steadily at 90 km/h covers 45 km in 20 minutes" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Singular SI symbols (a), curved non-uniform graphs (b), and 20 × 18/5 = 72 km/h (c) are correct. In 20 min (1/3 h) at 90 km/h, distance is 90 × 1/3 = 30 km, not 45 km (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1417,6 +2041,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) are true. Bile is produced by the liver (not the stomach) and stored in the gall bladder (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which digestive secretion contains no enzymes of its own, yet emulsifies large fat globules into tiny droplets in the small intestine?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Salivary amylase" },
+            { id: "b", text: "Hydrochloric acid" },
+            { id: "c", text: "Bile juice (produced by the liver and stored in the gall bladder)" },
+            { id: "d", text: "Gastric mucus" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Bile juice from the liver breaks bulky fat droplets into microscopic droplets (emulsification), increasing surface area so pancreatic enzymes can digest fats efficiently.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How are grass-eating ruminants like cows and deer able to digest tough plant cellulose, whereas humans cannot?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ruminants chew their food only once and dissolve cellulose in pure water" },
+            { id: "b", text: "Ruminants swallow grass quickly into the rumen where microbes ferment cellulose into cud, return cud for re-chewing, and use caecum bacteria to complete digestion" },
+            { id: "c", text: "Ruminants absorb cellulose directly through their skin" },
+            { id: "d", text: "Cows digest cellulose inside their windpipe using oxygen" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ruminants possess specialized rumen and caecum chambers hosting cellulose-digesting bacteria, combined with cud-chewing (rumination) to mechanically break tough plant walls.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): The inner wall of the human small intestine has thousands of finger-like outgrowths called villi. Reason (R): Villi vastly increase surface area and contain dense blood capillary networks to absorb digested nutrients rapidly into the bloodstream.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Without villi, a smooth intestinal wall would provide far too little surface area, causing valuable sugars and amino acids to pass unabsorbed.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the human stomach, hydrochloric acid helps kill harmful bacteria entering with food while mucus protects the stomach's inner lining from acid damage.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Gastric glands secrete HCl (sterilizing food and creating an acidic environment for pepsin), digestive enzymes, and protective mucus.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate respiratory organs or cellular respiration facts in animals:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Earthworms exchange oxygen and carbon dioxide directly through their moist skin" },
+            { id: "b", text: "Fish extract dissolved oxygen from water using gills richly supplied with blood vessels" },
+            { id: "c", text: "Frogs can breathe through lungs on land as well as moist skin in water" },
+            { id: "d", text: "Normal aerobic cellular respiration inside cells converts glucose into lactic acid without any oxygen" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Earthworm moist skin (a), fish gills (b), and frog lungs/skin (c) are accurate. Aerobic respiration requires oxygen to produce CO₂, H₂O, and full energy; lactic acid forms during anaerobic sprinting (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1555,6 +2257,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
             "Photosynthesis uses CO₂ (a), H₂O (b), and light energy trapped by chlorophyll (c) to synthesize glucose and release O₂.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which vascular tissue transports prepared sugars (food) bidirectionally from green leaves to roots, fruits, and growing buds?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Phloem" },
+            { id: "b", text: "Xylem" },
+            { id: "c", text: "Guard cells" },
+            { id: "d", text: "Root hairs" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Phloem carries dissolved sugars (translocation) both upward and downward to every growing or storage organ, whereas xylem conducts water and minerals unidirectionally upward.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Before testing whether sunlight is required for photosynthesis, why is a potted green plant kept in a completely dark room for 48 hours prior to covering part of a leaf with black paper?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To freeze the chlorophyll so it turns blue permanently" },
+            { id: "b", text: "To kill all root hairs before watering" },
+            { id: "c", text: "To destarch the leaves so any starch detected later with iodine proves fresh photosynthesis occurred only in sunlit areas" },
+            { id: "d", text: "To convert xylem tubes into phloem tubes" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "During 48 hours of darkness, the plant consumes pre-existing leaf starch. When returned to sunlight with a black-paper strip, ONLY the uncovered sunlit region forms new starch and turns blue-black with iodine.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): Although transpiration releases large amounts of water vapour from leaves, it is vital for tall trees. Reason (R): Water evaporating through stomata generates a continuous suction pull that lifts water and minerals through xylem to high branches while cooling leaves.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Transpiration pull works like drinking through a straw: evaporation from leaf surfaces pulls a continuous column of water upward from the roots.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Bean-shaped guard cells surround each stoma on a leaf surface and regulate its opening and closing to control carbon dioxide entry and water vapour loss.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Guard cells swell to open stomatal pores for gas exchange during photosynthesis and shrink to close them when conserving water.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about photosynthesis, respiration, and plant nutrition:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The balanced photosynthesis equation is 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ in sunlight and chlorophyll" },
+            { id: "b", text: "During daylight, leaves release net oxygen because photosynthesis proceeds faster than continuous respiration" },
+            { id: "c", text: "Symbiotic soil bacteria like Rhizobium convert atmospheric nitrogen into soluble nitrates absorbed by roots" },
+            { id: "d", text: "Plants absorb nitrogen gas directly through stomata to manufacture glucose" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "The balanced equation (a), net daytime O₂ release (b), and bacterial nitrogen fixation (c) are accurate. Plants cannot convert gaseous N₂ entering stomata into carbohydrates (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1690,6 +2470,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Plane mirror images are virtual, erect (a), same size (b), and laterally inverted (c). Convex—not plane—mirrors form smaller images (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why are convex mirrors fitted as side-view / rear-view mirrors on cars and motorcycles instead of plane or concave mirrors?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Convex mirrors turn vehicles upside down" },
+            { id: "b", text: "Convex mirrors create real images on the dashboard" },
+            { id: "c", text: "Convex mirrors always form erect, diminished images with a much wider field of view of traffic behind" },
+            { id: "d", text: "Convex mirrors block all headlights from reaching the driver" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Outward-curved convex mirrors diverge reflected rays, letting drivers monitor multiple lanes of upright traffic across a wide rear field of view.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Meera stands 3.5 m in front of a vertical plane mirror. She walks 1.5 m closer toward the mirror. What is the NEW distance between Meera and her reflection?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2.0 m" },
+            { id: "b", text: "4.0 m" },
+            { id: "c", text: "5.0 m" },
+            { id: "d", text: "7.0 m" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Meera's new distance in front of the mirror = 3.5 - 1.5 = 2.0 m. Step 2: Her image forms at an equal distance 2.0 m behind the mirror. Step 3: Total distance between Meera and her image = 2.0 + 2.0 = 4.0 m.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why is the word AMBULANCE painted mirror-reversed across the front bonnet of emergency vehicles?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Plane rear-view mirrors cause lateral inversion (left–right swap), flipping the reversed paint back into upright readable text for drivers ahead" },
+            { id: "b", text: "To allow helicopters to read it upside down from the sky" },
+            { id: "c", text: "Because red paint fades slower when written backward" },
+            { id: "d", text: "Convex windshields invert vertical letters top-to-bottom" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because plane mirrors swap left and right (lateral inversion), writing AMBULANCE laterally reversed ensures it reads left-to-right correctly inside a car driver's mirror.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A simple pinhole camera produces an upright virtual image on its tracing-paper screen because light bends freely around the pinhole.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Because light travels in straight lines (rectilinear propagation), rays from the top and bottom of an object cross at the pinhole to form an INVERTED REAL image on the screen.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements comparing real images, virtual images, and curved mirrors:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A real image can be projected onto a physical screen and is typically inverted" },
+            { id: "b", text: "A concave mirror forms a magnified, erect virtual image when an object is held very close to it" },
+            { id: "c", text: "Concave parabolic reflectors inside car headlights focus light into a strong forward beam" },
+            { id: "d", text: "A plane mirror shrinks an image to half size when you step 3 metres back" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Real images focus onto screens (a), close objects appear enlarged in concave mirrors (b), and headlight reflectors use concave curves (c). Plane mirror images always remain the exact same size as the object (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1846,6 +2704,84 @@ export const CLASS7_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are true. Because the Moon's orbit is tilted ~5°, eclipses do not occur every month (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does the Sun appear to rise in the East and set in the West each day, and why does sunrise occur earlier in Arunachal Pradesh than in Gujarat?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Sun orbits Earth from East to West every 12 hours" },
+            { id: "b", text: "Earth rotates on its axis from West to East every ~24 hours, turning eastern regions toward sunlight before western regions" },
+            { id: "c", text: "The Moon pushes sunlight toward the Himalayas first" },
+            { id: "d", text: "Gujarat is at higher latitude than Arunachal Pradesh" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Earth spins West-to-East once per day (~24 hours). Consequently, eastern Indian states like Arunachal Pradesh rotate into morning sunlight roughly two hours before western Gujarat.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do solar and lunar eclipses NOT happen during every single New Moon and Full Moon month?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Clouds block the Moon's shadow for eleven months each year" },
+            { id: "b", text: "The Sun switches off half of its light during summer" },
+            { id: "c", text: "The Moon's orbit around Earth is tilted by about 5° relative to Earth's orbit around the Sun, so their shadows miss alignment most months" },
+            { id: "d", text: "Earth stops revolving around the Sun every leap year" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because of the ~5° orbital tilt, on most New Moons the Moon passes slightly above or below the Sun in the sky, and on most Full Moons it passes slightly above or below Earth's shadow.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Assertion (A): India experiences summer in June even though Earth is slightly farther from the Sun in early July than in January. Reason (R): Earth's 23.5° tilted North Pole leans toward the Sun in June, delivering more direct overhead sunlight and longer days to the Northern Hemisphere.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Seasons depend on axial tilt (23.5°) during Earth's revolution—NOT distance from the Sun! Direct sunlight angle and longer daylight warm India in June while Australia tilts away into winter.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Watching a lunar eclipse with bare eyes is safe because you view dim sunlight reflected off the Moon, whereas viewing a solar eclipse directly without certified filters can permanently injure the eye's retina.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. During a solar eclipse, intense infrared and ultraviolet solar rays can burn retinal cells painlessly; certified eclipse glasses or indirect pinhole projection must be used.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about lunar phases, alignments, and Earth's annual revolution:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "One complete lunar phase cycle from New Moon (Amavasya) to the next takes about 29.5 days" },
+            { id: "b", text: "The alignment during a Solar Eclipse is Sun – Moon – Earth (S–M–E)" },
+            { id: "c", text: "Earth's ~365.25-day revolution explains why an extra day is added every fourth year (Leap Year)" },
+            { id: "d", text: "During a Lunar Eclipse, the Moon sits directly between the Sun and Earth at noon" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "The ~29.5-day synodic month (a), S–M–E solar eclipse alignment (b), and 365.25-day leap year cycle (c) are accurate. A lunar eclipse occurs at night on Full Moon with alignment S–E–M (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

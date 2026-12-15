@@ -290,6 +290,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Controlling variables, eliminating parallax, and taking multiple trials improve scientific reliability. Modifying raw data violates scientific integrity.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How do Accuracy and Precision differ when evaluating experimental measurements in a science laboratory?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Accuracy means repeating a wrong value consistently, while Precision means closeness to true value" },
+            { id: "b", text: "Both terms mean using an uncalibrated scale without zero-error correction" },
+            { id: "c", text: "Accuracy measures closeness to the true accepted value, whereas Precision measures consistency among repeated measurements" },
+            { id: "d", text: "Precision applies only to temperature while Accuracy applies only to length" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A measurement is accurate when close to the true value and precise when repeated trials cluster tightly together; good science strives for both.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A student measures a wooden block on a broken ruler starting at the 1.8 cm mark and reads 11.4 cm vertically at the far edge. Separately, a stopwatch records 36.4 s, 36.6 s, and 36.2 s for 20 pendulum oscillations. Find the true block length and mean time period T:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "9.6 cm; 1.82 s" },
+            { id: "b", text: "11.4 cm; 36.4 s" },
+            { id: "c", text: "13.2 cm; 1.82 s" },
+            { id: "d", text: "9.6 cm; 3.64 s" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "True length = 11.4 − 1.8 = 9.6 cm. Mean time for 20 oscillations = (36.4 + 36.6 + 36.2)/3 = 36.4 s, so time period T = 36.4 / 20 = 1.82 s.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: To test whether nitrogen fertiliser accelerates tomato seedling growth, a student gives 0 g, 2 g, and 4 g of fertiliser to identical pots receiving identical soil, daily water, and sunlight, plotting fertiliser mass on the x-axis. What role does the 0 g pot play, and why must soil and water stay identical?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The 0 g pot is the dependent variable; soil must vary randomly" },
+            { id: "b", text: "The 0 g pot measures parallax error; water acts as the independent variable" },
+            { id: "c", text: "Soil and water must vary with fertiliser so all pots grow at identical speed" },
+            { id: "d", text: "The 0 g pot serves as the baseline Control Group, and fixing soil/water removes confounding factors so height change isolates fertiliser's effect" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A fair controlled investigation varies only one independent variable (fertiliser) while comparing outcomes against an untreated control group (0 g).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A scientific hypothesis is simply an unguided blind guess that need not be testable or capable of being disproved by experiment.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A scientific hypothesis must be grounded in prior observation and phrased as a falsifiable prediction testable via controlled experiments.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate SI unit rules, conversion relations, and metric prefixes:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Converting Celsius to Kelvin uses T(K) = t(°C) + 273.15 (so 27 °C = 300.15 K)" },
+            { id: "b", text: "The standard SI base unit of mass is kilogram (kg) and electric current is ampere (A)" },
+            { id: "c", text: "A cm ruler divided into 10 equal subdivisions per cm has Least Count = 0.1 cm (1 mm)" },
+            { id: "d", text: "The prefix micro- represents 10^-3 whereas milli- represents 10^-6" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are exact. In metric prefixes, milli- = 10^-3 and micro- = 10^-6 (nano- = 10^-9).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -495,6 +573,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Plant cells possess cellulose cell walls, plastids, and a large central vacuole. Centrioles are characteristic of animal cells (and lower plants).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which scientist expanded Cell Theory in 1855 with the principle 'Omnis cellula-e-cellula', establishing that all new cells arise from pre-existing cells?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Robert Hooke" },
+            { id: "b", text: "Rudolf Virchow" },
+            { id: "c", text: "Robert Brown" },
+            { id: "d", text: "Antonie van Leeuwenhoek" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rudolf Virchow (1855) added that cells arise only from pre-existing cells, completing the Cell Theory formulated earlier by Schleiden and Schwann.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which pair correctly identifies the organelle that synthesises lipids and detoxifies poisons in vertebrate liver cells, and the organelle that packages ER products and forms lysosomes?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rough ER; Central Vacuole" },
+            { id: "b", text: "Nucleolus; Centrosome" },
+            { id: "c", text: "Smooth Endoplasmic Reticulum (SER); Golgi Apparatus" },
+            { id: "d", text: "Chromoplast; Cell Wall" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "SER lacks ribosomes and synthesises lipids while detoxifying drugs/poisons; the Golgi apparatus modifies, packages, and dispatches ER molecules and produces lysosomes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Placed in pure distilled water (hypotonic), dried raisins swell and stay intact, whereas human Red Blood Cells (RBCs) swell and burst (haemolysis). Reason (R): Plant cells in raisins possess a rigid cellulose cell wall that exerts counteracting wall pressure, whereas animal RBCs lack a cell wall around their plasma membrane.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Endosmosis drives water into both cells, but the cellulose cell wall prevents lysis in raisins by building turgor balance, whereas naked animal RBCs rupture.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Mitosis is a reductional cell division producing four haploid (n) gametes for sexual reproduction.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Mitosis is equational division forming 2 identical diploid (2n) daughter cells for growth/repair; Meiosis produces 4 haploid (n) gametes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding osmosis, cell organelles, and Cell Theory:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Osmosis is net water diffusion across a selectively permeable membrane from dilute to concentrated solution" },
+            { id: "b", text: "Mitochondria and chloroplasts both hold circular DNA and 70S ribosomes as semi-autonomous organelles" },
+            { id: "c", text: "Viruses lack cellular membranes and independent metabolism outside a host, forming exceptions to Cell Theory" },
+            { id: "d", text: "Lysosomes contain stacked green chlorophyll grana to execute photosynthesis" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are accurate; lysosomes hold hydrolytic digestive enzymes ('suicide bags'), whereas chloroplasts house chlorophyll.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -685,6 +841,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Cardiac and smooth muscles are both involuntary. Skeletal muscles are voluntary and striated; cardiac muscles are striated, branched, and uninucleate.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which type of meristematic tissue along the sides of stems and roots (cambium) increases the girth/thickness of a plant?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Apical meristem" },
+            { id: "b", text: "Intercalary meristem" },
+            { id: "c", text: "Xylem parenchyma" },
+            { id: "d", text: "Lateral meristem" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Apical meristem lengthens tips, intercalary meristem regrows leaf bases/internodes, and lateral meristem (cambium) expands stem/root girth.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "On prepared animal tissue slides, Slide X displays extremely thin, flat tile-like cells lining lung alveoli for gas exchange, while Slide Y shows tall cells bearing hair-like projections sweeping mucus along the trachea. Identify Slide X and Slide Y:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Simple squamous epithelium; Ciliated columnar epithelium" },
+            { id: "b", text: "Adipose tissue; Tendon" },
+            { id: "c", text: "Cartilage; Stratified squamous epithelium" },
+            { id: "d", text: "Cardiac muscle; Areolar connective tissue" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Thin simple squamous epithelium enables rapid diffusion in alveoli and blood vessels, whereas ciliated columnar epithelium clears respiratory mucus.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Mature phloem sieve-tube elements lack a nucleus yet remain alive, and phloem transport can occur both upward and downward unlike strictly upward xylem flow. How do sieve tubes survive without a nucleus, and why is phloem transport bidirectional?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They turn into dead lignified sclerenchyma and rely on root pressure alone" },
+            { id: "b", text: "Nucleated companion cells support sieve tubes metabolically, and soluble sugars move from source leaves either down to roots or up to growing buds" },
+            { id: "c", text: "Sieve tubes rely on atmospheric oxygen entering directly through cork" },
+            { id: "d", text: "Companion cells pump water upward only during winter months" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Sieve tubes and companion cells form a functional living unit; sugar translocation direction shifts dynamically between source leaves and seasonal sinks.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In mature woody stems, the protective outer cork (phellem) is made of living green photosynthetic cells that freely absorb rainwater.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Cork cells are dead at maturity, tightly packed without intercellular spaces, and coated with suberin making them impervious to water and gases.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements regarding plant and animal tissues:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Collenchyma has living cells with irregularly thickened corners granting stems flexibility without snapping" },
+            { id: "b", text: "Aerenchyma is specialised parenchyma with large air cavities giving aquatic plants buoyancy" },
+            { id: "c", text: "Tendons attach muscle to bone via tough fibrous collagen, whereas cartilage uses flexible chondrin matrix" },
+            { id: "d", text: "Plants contain abundant dead mechanical tissue because plants actively walk and hunt for food" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are correct. Plants rely heavily on dead supportive tissues precisely because they are stationary and conserve maintenance energy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -857,6 +1091,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Along a single straight direction, distance = |displacement| and average speed = |average velocity|. Displacement can never exceed total distance.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "An athlete completes exactly 3.5 laps around a circular track of diameter 200 m. What is the magnitude of the athlete's net displacement from the starting point?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0 m" },
+            { id: "b", text: "2200 m" },
+            { id: "c", text: "200 m" },
+            { id: "d", text: "100 m" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Distance covered is 2200 m, but after 3.5 laps the athlete ends up diametrically opposite the start—so shortest straight-line displacement equals the diameter = 200 m.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A train moving at 72 km/h applies brakes producing a uniform retardation of 0.5 m/s^2. How far does it travel before stopping, and how long does it take?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "400 m in 40 s" },
+            { id: "b", text: "200 m in 20 s" },
+            { id: "c", text: "800 m in 40 s" },
+            { id: "d", text: "144 m in 20 s" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "u = 72 × (5/18) = 20 m/s, v = 0, a = -0.5 m/s^2. From v = u + at: t = 20 / 0.5 = 40 s. From v^2 - u^2 = 2as: 0 - 400 = -1.0 * s => s = 400 m.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A car drives from town A to town B at 40 km/h and returns from B to A along the same straight highway at 60 km/h. What are its average speed and average velocity for the complete round trip?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "50 km/h; 50 km/h" },
+            { id: "b", text: "48 km/h; 48 km/h" },
+            { id: "c", text: "50 km/h; 0 km/h" },
+            { id: "d", text: "48 km/h; 0 km/h" },
+          ],
+          correctAnswers: ["d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Total distance = 2d; total time = d/40 + d/60 = d/24 -> Average speed = 2d / (d/24) = 48 km/h (NOT 50). Net displacement = 0 -> Average velocity = 0 km/h.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "On a distance–time (s–t) graph, a straight horizontal line parallel to the time axis indicates that the body is moving with constant non-zero speed.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A horizontal s–t line has zero slope, meaning distance does not change over time—the object is completely at rest.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "For a body starting with velocity u under uniform acceleration a for time t to reach velocity v, select ALL valid kinematic statements:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Slope of the velocity–time (v–t) graph equals acceleration a = (v - u)/t" },
+            { id: "b", text: "Area of the trapezium under the v–t graph yields s = 1/2(u + v)t = ut + 1/2 a t^2" },
+            { id: "c", text: "Eliminating t produces the third kinematic equation v^2 - u^2 = 2as" },
+            { id: "d", text: "Converting speed from km/h to m/s requires multiplying by 18/5" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are exact graph-based derivations; converting km/h to m/s multiplies by 5/18 (1000 m / 3600 s), not 18/5.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1032,6 +1344,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Crystallisation avoids charring, chromatography separates based on differential solubility/adsorption, and brass is a solid solution. Neither salt nor sugar sublimes.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "When iron filings and sulphur powder are strongly heated together to form black iron(II) sulphide (FeS), how does the product behave with a magnet and dilute HCl?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Iron clings to the magnet and releases odourless H2 gas" },
+            { id: "b", text: "A compound forms that is non-magnetic and reacts with dilute HCl to evolve rotten-egg smelling H2S gas" },
+            { id: "c", text: "Sulphur dissolves freely in water leaving magnetic iron" },
+            { id: "d", text: "No chemical bond forms and components stay visibly separated" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Heating creates the compound FeS whose properties differ entirely from its elements: it is non-magnetic and yields H2S gas with dilute HCl.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A student dissolves 40 g of common salt completely in 360 g of water. Calculate the mass-by-mass percentage concentration of the resulting solution:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "11.1%" },
+            { id: "b", text: "9.0%" },
+            { id: "c", text: "10.0%" },
+            { id: "d", text: "12.5%" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Total mass of solution = Mass of solute + Mass of solvent = 40 + 360 = 400 g. Mass % = (40 / 400) × 100 = 10.0%.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: You are handed a dry mixture of ammonium chloride (NH4Cl), common salt (NaCl), and fine sand. Which three-step laboratory sequence cleanly separates all three substances?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(1) Sublimation under an inverted funnel for NH4Cl -> (2) Dissolve residue in water and filter insoluble sand -> (3) Crystallise/evaporate filtrate to recover NaCl" },
+            { id: "b", text: "(1) Separating funnel -> (2) Fractional distillation -> (3) Centrifugation" },
+            { id: "c", text: "(1) Paper chromatography -> (2) Sublimation of sand -> (3) Magnet separation" },
+            { id: "d", text: "(1) Simple filtration of dry solids -> (2) Centrifugation -> (3) Evaporation of sand" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "NH4Cl sublimes directly on gentle heating; adding water dissolves NaCl so filtration isolates sand, and crystallisation recovers NaCl.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Burning a wax candle represents purely a physical change because molten wax simply cools back into solid wax with no new products formed.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Burning a candle involves BOTH changes: melting of wax is physical, while combustion of wax vapour into CO2 and H2O is chemical.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Compare True Solutions, Colloids, and Suspensions. Select ALL accurate properties:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Colloidal particles (1 nm–1000 nm) scatter light (Tyndall effect) and pass through regular filter paper" },
+            { id: "b", text: "Suspensions have particles larger than 1000 nm that settle on standing and can be filtered" },
+            { id: "c", text: "Immiscible liquids of different densities (such as kerosene and water) are separated with a separating funnel" },
+            { id: "d", text: "Clear salt water (a true solution) exhibits a strong Tyndall scattering beam" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are accurate; true solution particles (< 1 nm) are too small to scatter visible light.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1191,6 +1581,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Inertia depends on mass, shaken leaves resist motion due to inertia of rest, and momentum unit is kg·m/s. By Newton's 1st law, zero net force is needed to maintain uniform velocity.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When a hanging carpet is beaten with a stick, dust particles fall out, and when a moving bus brakes abruptly, standing passengers lean forward. Which two types of inertia do these events illustrate respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Inertia of motion; Inertia of direction" },
+            { id: "b", text: "Inertia of direction; Inertia of rest" },
+            { id: "c", text: "Both show only unbalanced friction" },
+            { id: "d", text: "Inertia of rest (dust stays at rest); Inertia of motion (upper body continues moving forward)" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Beating moves the carpet backward while dust stays at rest due to inertia of rest; braking stops the feet while the upper body stays moving forward due to inertia of motion.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A 500 g hammer moving at 50 m/s strikes a nail and comes to rest in 0.01 s. What is the magnitude of the retarding force exerted by the nail on the hammer?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "250 N" },
+            { id: "b", text: "500 N" },
+            { id: "c", text: "2500 N" },
+            { id: "d", text: "25000 N" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "m = 0.5 kg, u = 50 m/s, v = 0, t = 0.01 s. F = m(v - u)/t = 0.5(0 - 50)/0.01 = -25 / 0.01 = -2500 N, giving magnitude 2500 N.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A 4 kg laboratory trolley moving at 5 m/s collides and sticks together with a stationary 6 kg trolley on a frictionless track. What is their common velocity right after the collision?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2.0 m/s" },
+            { id: "b", text: "3.3 m/s" },
+            { id: "c", text: "2.5 m/s" },
+            { id: "d", text: "5.0 m/s" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "By conservation of momentum (F_ext = 0): m1*u1 + m2*u2 = (m1 + m2)*v => (4 × 5) + (6 × 0) = (4 + 6)v => 20 = 10v => v = 2.0 m/s.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A heavy stationary freight truck possesses far greater inertia than a fast-moving light bicycle because inertia is determined by mass rather than speed.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Mass is the sole quantitative measure of translational inertia.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements and applications of Newton's Laws of Motion:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Newton's Second Law yields F = ma = Δp/Δt, where 1 N = 1 kg × 1 m/s^2" },
+            { id: "b", text: "Car airbags and high-jump cushions lengthen impact duration Δt to reduce peak force on the body" },
+            { id: "c", text: "Stepping forward onto a shore pushes an unmoored rowing boat backward via Newton's Third Law" },
+            { id: "d", text: "Mud flies off a spinning tyre directly toward the wheel's centre" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are accurate; mud flies off tangentially (not radially inward) due to inertia of direction.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1371,6 +1839,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "By conservation of mechanical energy, KE + PE = mgh stays constant throughout free fall. At h/2, PE = mgh/2 so KE = mgh/2 as well.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "When a wooden crate slides 5 m forward across a rough floor, what sign does the work done by kinetic friction carry, and why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Positive, because friction moves the crate forward" },
+            { id: "b", text: "Negative (-Fs), because friction acts opposite to displacement at angle 180 deg" },
+            { id: "c", text: "Zero, because friction acts perpendicular to the floor" },
+            { id: "d", text: "Infinite, because rough floors stop motion" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In W = F * s * cos(theta), friction opposes displacement so theta = 180 deg and cos(180 deg) = -1, giving negative work (-Fs).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Calculate the net work required to increase the velocity of a 1500 kg car from 36 km/h to 72 km/h on a horizontal road:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "75 kJ" },
+            { id: "b", text: "150 kJ" },
+            { id: "c", text: "225 kJ" },
+            { id: "d", text: "300 kJ" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "u = 36*(5/18) = 10 m/s and v = 72*(5/18) = 20 m/s. Work = ΔKE = 1/2 * m * (v^2 - u^2) = 1/2 * 1500 * (400 - 100) = 225,000 J = 225 kJ.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "An electric room heater rated 1500 W operates for 4 hours daily during the 30 days of April. How many commercial units (kWh) are consumed, and what is the cost at ₹6 per unit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "180 units; ₹1,080" },
+            { id: "b", text: "18 units; ₹108" },
+            { id: "c", text: "1800 units; ₹10,800" },
+            { id: "d", text: "150 units; ₹900" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "P = 1.5 kW, total time = 4 × 30 = 120 h. Energy = 1.5 × 120 = 180 kWh = 180 units. Total bill = 180 × ₹6 = ₹1,080.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A real-world simple machine experiencing friction can achieve over 100% mechanical efficiency by multiplying total work output.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Machines can multiply force (MA > 1) by increasing effort distance, never work; friction ensures real efficiency is always < 100%.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL mathematically valid relations and unit equivalences for Work, Energy, Power, and Machines:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "1 kilowatt-hour (1 kWh) equals 3.6 × 10^6 Joules" },
+            { id: "b", text: "Mechanical Advantage MA = Load / Effort, and Efficiency η = (MA / VR) × 100%" },
+            { id: "c", text: "Power P = W / t = F · v with SI unit Watt (1 J/s)" },
+            { id: "d", text: "Raising a stationary block to height h stores Kinetic Energy equal to mgh" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are exact. Height h against gravity stores Gravitational Potential Energy (PE = mgh), not Kinetic Energy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1540,6 +2086,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c are Rutherford's conclusions. Discrete quantized non-radiating orbits were introduced later by Niels Bohr.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which neutral subatomic particle was discovered by James Chadwick in 1932 and is completely absent in a Hydrogen-1 (protium) atom?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Electron" },
+            { id: "b", text: "Proton" },
+            { id: "c", text: "Neutron" },
+            { id: "d", text: "Alpha particle" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "James Chadwick discovered the uncharged neutron (mass ~1 u) in 1932; ordinary protium (1_1 H) has 1 proton and 0 neutrons.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Chlorine occurs naturally as 75% Cl-35 and 25% Cl-37. Separately, an atom X has atomic number Z = 13 and mass number A = 27. Find Chlorine's average atomic mass and the neutron count and valency of X respectively:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "36.0 u; 13 neutrons, valency 5" },
+            { id: "b", text: "35.5 u; 14 neutrons, valency 3" },
+            { id: "c", text: "35.5 u; 27 neutrons, valency 3" },
+            { id: "d", text: "36.5 u; 14 neutrons, valency 1" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Cl average mass = 35(0.75) + 37(0.25) = 26.25 + 9.25 = 35.5 u. For X (Aluminium), neutrons = 27 − 13 = 14, configuration is (2, 8, 3), giving valency 3.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Potassium (Z = 19) has electronic configuration (2, 8, 8, 1) instead of (2, 8, 9), even though the M-shell (n = 3) has maximum formula capacity 2(3)^2 = 18. Reason (R): By Bohr–Bury rules, the outermost shell cannot hold more than 8 electrons, so the 19th electron opens the N-shell before the M-shell expands beyond 8.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both statements are accurate: the outermost valence limit of 8 electrons forces Potassium into (2, 8, 8, 1) and Calcium into (2, 8, 8, 2).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Rutherford's gold-foil experiment, about 1 in every 12,000 alpha particles rebounded by 180 deg, revealing that positive charge and mass occupy a tiny, dense central nucleus.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Most alpha particles passed straight through empty space, while rare direct rebounds pinpointed a dense positive nucleus.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about atomic structure, valency, and isotope applications:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Isotopes share the same atomic number Z and chemical properties, differing in neutron count and mass number A" },
+            { id: "b", text: "Cobalt-60 is used in cancer radiation therapy, and Iodine-131 is used in treating goitre" },
+            { id: "c", text: "Neon (Z = 10, configuration 2, 8) has a full octet and valency 0" },
+            { id: "d", text: "A proton carries relative charge -1 and orbits outside the atomic nucleus" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are correct. Protons carry +1 charge and reside inside the nucleus, while electrons (-1) orbit outside.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1713,6 +2337,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Avogadro's constant is 6.022 × 10²³, NH₃ mass ratio is 14 : 3(1) = 14:3, and 2Mg + O₂ → 2MgO is balanced. Ozone (O₃) is triatomic, not diatomic.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What is the atomicity (number of atoms per molecule) of elemental Phosphorus (P₄) and Sulphur (S₈) respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Monoatomic (1) and Diatomic (2)" },
+            { id: "b", text: "Diatomic (2) and Tetra-atomic (4)" },
+            { id: "c", text: "Triatomic (3) and Hexa-atomic (6)" },
+            { id: "d", text: "Tetra-atomic (4) and Polyatomic (8)" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A single phosphorus molecule consists of 4 atoms (tetra-atomic, P₄), while elemental sulphur forms 8-atom ring molecules (polyatomic, S₈).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Calculate the formula unit mass of CaCl₂ and the number of CO₂ molecules present in 88 g of CO₂ (Atomic masses: Ca = 40, Cl = 35.5, C = 12, O = 16 u; N_A = 6.022 × 10²³):",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "75.5 u; 6.022 × 10²³ molecules" },
+            { id: "b", text: "111 u; 1.2044 × 10²⁴ molecules" },
+            { id: "c", text: "111 u; 3.011 × 10²³ molecules" },
+            { id: "d", text: "115.5 u; 2.4088 × 10²⁴ molecules" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Formula unit mass of CaCl₂ = 40 + 2(35.5) = 111 u. Molar mass of CO₂ = 44 g/mol, so 88 g = 2 moles = 2 × 6.022 × 10²³ = 1.2044 × 10²⁴ molecules.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When 3.0 g of carbon burns in 8.0 g of oxygen, 11.0 g of CO₂ forms completely. How much CO₂ will form when 3.0 g of carbon is burnt in 50.0 g of oxygen, and which chemical law governs this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "53.0 g CO₂; Law of Conservation of Volume" },
+            { id: "b", text: "22.0 g CO₂; Avogadro's Law" },
+            { id: "c", text: "11.0 g CO₂ (42.0 g O₂ stays unreacted); Law of Constant Proportions" },
+            { id: "d", text: "8.0 g CO₂; Law of Multiple Proportions" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "By Proust's Law of Constant Proportions, C and O combine strictly in a 3 : 8 mass ratio in CO₂, so 3 g C reacts only with 8 g O₂ to yield 11 g CO₂, leaving 42 g O₂ unreacted.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Writing Calcium Hydroxide as CaOH₂ without parentheses is chemically equivalent to Ca(OH)₂.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Without parentheses around the polyatomic hydroxide group (OH⁻), the subscript 2 multiplies only hydrogen, not oxygen.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurately written chemical formulas and balanced equations:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Ammonium nitrate formed from NH₄⁺ and NO₃⁻ has formula NH₄NO₃" },
+            { id: "b", text: "Sodium carbonate formed from Na⁺ and CO₃²⁻ has formula Na₂CO₃" },
+            { id: "c", text: "2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂ is completely balanced" },
+            { id: "d", text: "3Fe + 2H₂O → Fe₃O₄ + 4H₂ is completely balanced" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are exact; option d is unbalanced because Fe₃O₄ contains 4 oxygen atoms and 4H₂ requires 4H₂O (3Fe + 4H₂O → Fe₃O₄ + 4H₂).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1872,6 +2574,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Audible range is 20 Hz–20 kHz, pitch correlates with frequency, loudness with amplitude, and cochlea converts sound to electrical signals. Because the Moon lacks air, sound cannot propagate there.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How do a Compression (C) and a Rarefaction (R) differ as a longitudinal sound wave propagates through air?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Compression has lower pressure while Rarefaction has higher pressure" },
+            { id: "b", text: "Compression is a region of high pressure and particle density, whereas Rarefaction is a region of low pressure and density" },
+            { id: "c", text: "Compressions travel perpendicularly to the wave while Rarefactions travel in vacuum" },
+            { id: "d", text: "Both regions carry zero pressure variation" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Vibrating objects alternately crowd air molecules together (high-pressure compression) and pull them apart (low-pressure rarefaction).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A sound wave has a frequency of 2 kHz and a wavelength of 35 cm. How long will it take to travel a distance of 1.4 km?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2.0 s" },
+            { id: "b", text: "0.5 s" },
+            { id: "c", text: "4.0 s" },
+            { id: "d", text: "20.0 s" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "f = 2000 Hz and lambda = 0.35 m give speed v = f * lambda = 2000 × 0.35 = 700 m/s. Time t = 1400 m / 700 m/s = 2.0 s.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: To hear a clear echo in 22 °C air (v = 344 m/s), a reflecting wall must stand at least 17.2 m away, while concert halls install porous acoustic boards and heavy curtains. What physical principle sets 17.2 m, and what defect do the acoustic panels control?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Persistence of vision (1 s); diffraction" },
+            { id: "b", text: "Ultrasound threshold (20 kHz); resonance" },
+            { id: "c", text: "Doppler shift; pitch lowering" },
+            { id: "d", text: "Persistence of hearing (0.1 s -> 2d = 34.4 m => d = 17.2 m); excessive reverberation" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because our brain retains a sound for 0.1 s, distinct echoes need at least 34.4 m round-trip (17.2 m one way). Sound-absorbing curtains/boards damp excessive overlapping reverberations.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Waves with frequencies below 20 Hz (used by whales and elephants) are termed Ultrasound, whereas waves above 20,000 Hz are termed Infrasound.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Below 20 Hz is Infrasound (elephants, whales, earthquakes), whereas above 20,000 Hz is Ultrasound (bats, dolphins, SONAR).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding ultrasound uses and human hearing mechanics:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Ultrasound is used to detect cracks in metal blocks, perform echocardiography, and break kidney stones" },
+            { id: "b", text: "Three tiny middle-ear bones—hammer, anvil, and stirrup—amplify eardrum vibrations" },
+            { id: "c", text: "Increasing wave amplitude increases loudness (∝ A^2) without altering the sound's frequency/pitch" },
+            { id: "d", text: "Sound travels faster through cold air than through warm air" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are accurate; speed of sound in a medium increases with rising temperature, not cooling.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2029,6 +2809,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c are true. Intrauterine devices (Copper-T) prevent pregnancy but do NOT protect against STIs—only barrier methods like condoms reduce STI transmission.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do Fragmentation (in Spirogyra) and Spore Formation (in Rhizopus bread mould) operate as modes of asexual reproduction?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "In fragmentation, filaments break into pieces that each grow into new individuals; in spore formation, thick-walled spores inside sporangia survive harsh conditions" },
+            { id: "b", text: "Both modes require fusion of haploid pollen and ovules" },
+            { id: "c", text: "Rhizopus divides by binary fission inside human blood" },
+            { id: "d", text: "Spirogyra reproduces exclusively through flower petals" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Multicellular simple filaments like Spirogyra break into growing fragments, while Rhizopus releases protected microscopic spores from sporangia.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which combination accurately pairs the male stamen components, the female pistil components, and the specialised disc-like organ exchanging nutrients and wastes between mother and human foetus?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Stigma + Style; Anther + Ovary; Oviduct" },
+            { id: "b", text: "Sepal + Petal; Filament + Style; Scrotum" },
+            { id: "c", text: "Anther + Filament; Stigma + Style + Ovary; Placenta" },
+            { id: "d", text: "Ovule + Seed; Anther + Pollen; Prostate gland" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The stamen consists of anther and filament; the pistil/carpel consists of stigma, style, and ovary; the placenta mediates maternal–foetal diffusion.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Seedless fruit crops like banana, jasmine, and seedless grapes are routinely propagated through cuttings, grafting, or tissue culture rather than seed sowing. Reason (R): Vegetative propagation and micropropagation bypass seeds and generate genetically uniform, disease-free plants preserving desirable parent traits rapidly.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Since seedless varieties lack viable seeds, vegetative methods preserve exact high-yield traits consistently across clones.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pollination and fertilisation denote the exact same biological step—namely the nuclear fusion of sperm and egg inside the anther.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Pollination is only pollen transfer from anther to stigma; fertilisation occurs later inside the ovule when male and female gametes fuse.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL biologically accurate statements regarding plant and human reproduction:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Testosterone triggers sperm production at puberty, while oestrogen and progesterone govern ovulation and menstruation" },
+            { id: "b", text: "If an egg remains unfertilised, the thickened uterine lining sheds monthly as menstruation" },
+            { id: "c", text: "Sexual reproduction combines DNA from two parents via meiosis and fertilisation, boosting genetic variation" },
+            { id: "d", text: "Cross-pollination can occur only inside one isolated flower without wind, water, or animals" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c are accurate; cross-pollination moves pollen between flowers on different plants of the same species using wind, water, or pollinators.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2238,6 +3096,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
             "Options a, b, and c are accurate. Most reptiles have a three-chambered heart (crocodiles are the notable exception with four chambers).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why are Bryophytes (such as Funaria moss and Marchantia) called the 'Amphibians of the Plant Kingdom'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because they produce seeds inside woody cones" },
+            { id: "b", text: "Because they grow on damp land yet require an external film of water for flagellated male gametes to reach the egg" },
+            { id: "c", text: "Because they have well-developed xylem vessels and frogs live inside them" },
+            { id: "d", text: "Because their cell walls are made of animal chitin" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Just as amphibians live on land but need water for breeding, terrestrial mosses lack vascular tissue and depend on water for fertilisation.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A botanist inspects a flowering plant having a branching taproot and netted (reticulate) leaf veins, while a marine biologist inspects an aquatic animal featuring radial symmetry and stinging cnidoblasts. Identify the plant group and animal phylum respectively:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Monocotyledon; Phylum Porifera" },
+            { id: "b", text: "Gymnosperm; Phylum Mollusca" },
+            { id: "c", text: "Pteridophyte; Phylum Echinodermata" },
+            { id: "d", text: "Dicotyledon (Angiosperm); Phylum Coelenterata (Cnidaria)" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Taproots and reticulate venation diagnose Dicots (2 cotyledons); radial symmetry with stinging cnidoblasts diagnoses Coelenterata (Cnidaria).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Jellyfish and Starfish share 'fish' in their everyday names and inhabit oceans, yet neither is placed in Class Pisces; meanwhile bats fly with wings yet are grouped with whales in Class Mammalia. Which classification principle explains this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Alphabetical convenience in Latin dictionaries" },
+            { id: "b", text: "Body size alone determines vertebrate class" },
+            { id: "c", text: "Taxonomy relies on shared evolutionary anatomy (e.g., mammary glands, lungs, four-chambered warm-blooded heart) rather than superficial habitat or locomotion" },
+            { id: "d", text: "All ocean animals belong to Phylum Annelida" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both bats and whales share mammalian traits (viviparity, mammary glands, lung respiration, 4-chambered warm-blooded heart); jellyfish are Cnidarians and starfish are Echinoderms.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Whittaker's Five-Kingdom Classification, mushrooms (Agaricus) are placed inside Kingdom Plantae because they grow anchored in soil.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Mushrooms lack chlorophyll, feed saprotrophically, and have chitin cell walls—placing them in Kingdom Fungi.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true taxonomic statements across Whittaker's Five Kingdoms and Animalia:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kingdom Monera (e.g., bacteria, Anabaena) consists of unicellular prokaryotes lacking a nuclear membrane" },
+            { id: "b", text: "Annelids such as earthworms exhibit true body segmentation (metameres) and a true coelom" },
+            { id: "c", text: "Gymnosperms (Pinus, Cycas) produce naked seeds on cones without enclosing fruits" },
+            { id: "d", text: "In binomial nomenclature, both Genus and species names must start with capital letters" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are accurate; binomial nomenclature capitalises only the Genus (e.g., Mangifera indica) while keeping species lowercase.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2401,6 +3337,84 @@ export const CLASS9_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c are accurate. CFCs deplete the stratospheric ozone layer—they do not increase atmospheric nitrogen.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What happens during Biological Magnification when non-biodegradable toxins such as DDT or mercury enter an aquatic food chain?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Toxin levels vanish completely at the primary consumer level" },
+            { id: "b", text: "Plants convert all heavy metals into harmless oxygen" },
+            { id: "c", text: "Because the toxins cannot be broken down or excreted, their concentration increases at each successive trophic level up to apex predators" },
+            { id: "d", text: "Only producers hold the highest concentration while top carnivores contain none" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Persistent pesticides and heavy metals accumulate in fatty tissues and magnify up the food chain, harming top predators and humans most severely.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In the food chain Grass → Grasshopper → Frog → Snake → Hawk, 20,000 J of sunlight falls on the grass. If the grass captures 1% of incident sunlight and 10% passes to each next trophic level, how much energy reaches the Snake?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "20 J" },
+            { id: "b", text: "2.0 J" },
+            { id: "c", text: "0.2 J" },
+            { id: "d", text: "0.02 J" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Grass traps 1% of 20,000 J = 200 J. Grasshopper gets 20 J (10%), Frog gets 2 J (10%), and Snake receives 10% of 2 J = 0.2 J.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: High-altitude stratospheric ozone (15–50 km) shields Earth from UV-B radiation, whereas ground-level tropospheric ozone from vehicle exhaust damages lungs and crops. Meanwhile, farmers rotate cereal crops with peas and soybeans. Which pair of environmental practices matches these facts?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Increasing CFC sprays to thicken tropospheric ozone; burning crop residue" },
+            { id: "b", text: "Phasing out CFCs to protect stratospheric ozone while cutting vehicle exhausts, and rotating legumes with Rhizobium to naturally restore soil nitrates without eutrophication" },
+            { id: "c", text: "Dumping extra synthetic NPK fertilisers into lakes to boost nitrogen fixation" },
+            { id: "d", text: "Eliminating all legumes so soil stays purely mineral-free" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Eliminating CFCs preserves protective stratospheric O3, cleaner exhaust curbs toxic ground ozone, and legume rotation replenishes nitrates naturally without synthetic runoff.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Without the natural Greenhouse Effect maintained by trace atmospheric gases like CO2, methane, and water vapour, Earth's average surface temperature would plunge from about +15 °C to roughly -18 °C.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Natural greenhouse gases trap outgoing infrared radiation to keep Earth habitable (+15 °C); it is excessive human emissions that drive dangerous global warming.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements concerning Earth's interacting spheres and energy/matter flow:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Biosphere is the life-supporting zone where Lithosphere, Hydrosphere, and Atmosphere overlap" },
+            { id: "b", text: "Concrete urban paving blocks rainwater percolation, while deforestation reduces transpiration" },
+            { id: "c", text: "Food chains rarely exceed 4–5 trophic levels because ~90% of energy dissipates as metabolic heat at each step" },
+            { id: "d", text: "Ozone depletion and global warming describe the exact same mechanism of oxygen turning into nitrogen" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are accurate; ozone depletion admits UV radiation (driven by CFCs), whereas global warming traps infrared heat (driven by CO2/CH4).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

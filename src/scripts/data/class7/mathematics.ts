@@ -271,6 +271,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "10 lakhs = 10^6 = 1 million (a), 10 million = 10^7 = 1 crore (b), and 1,000 million = 10^9 = 1 billion (c). 100 thousand is only 1 lakh, not 1 crore (d).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "In the Indian place value system, how is the number 50400012 grouped with commas and written in words?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5,04,00,012 — Five crore four lakh twelve" },
+            { id: "b", text: "50,400,012 — Five crore forty lakh twelve" },
+            { id: "c", text: "5,04,00,12 — Fifty-four lakh twelve" },
+            { id: "d", text: "5,40,00,012 — Five crore forty lakh twelve" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Using the Indian 3-2-2 comma grouping from right to left gives 5,04,00,012. Notice the zero placeholders in ten-crore, ten-lakh, thousand, and hundred places, reading: Five crore four lakh twelve.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How many lakhs equal 3.2 billion, and how many crores equal 480 million?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3,200 lakhs and 4.8 crores" },
+            { id: "b", text: "32,000 lakhs and 48 crores" },
+            { id: "c", text: "320 lakhs and 480 crores" },
+            { id: "d", text: "32,000 lakhs and 4.8 crores" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: 1 billion = 10^9 and 1 lakh = 10^5, so 1 billion = 10^4 = 10,000 lakhs. Hence 3.2 billion = 3.2 × 10,000 = 32,000 lakhs. Step 2: 1 crore = 10 million, so 480 million = 480 ÷ 10 = 48 crores.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A textbook depot stores 38,420 notebooks in each of 196 crates. Rounding 38,420 to the nearest thousand and 196 to the nearest hundred, what is the estimated total number of notebooks?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "7,60,000 (7.6 lakh)" },
+            { id: "b", text: "76,00,000 (76 lakh)" },
+            { id: "c", text: "7,60,00,000 (7.6 crore)" },
+            { id: "d", text: "38,20,000 (38.2 lakh)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "38,420 rounds down to 38,000 (nearest thousand) and 196 rounds up to 200 (nearest hundred). Estimated product = 38,000 × 200 = 76,00,000 (76 lakh).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the Indian place value system, commas are placed after 3 digits from the right and then after every 2 digits, whereas the International system groups digits in threes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Indian grouping follows 3-2-2 (crores, lakhs, thousands, hundreds), while International grouping follows 3-3-3 (billions, millions, thousands, hundreds).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true powers-of-10 and large-number comparisons:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "1 crore equals 10^7" },
+            { id: "b", text: "1 arab (100 crore) equals 10^9, or 1 billion" },
+            { id: "c", text: "25 million is strictly greater than 2 crore" },
+            { id: "d", text: "100 lakhs equals 1 million" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "1 crore = 10^7 (a), 1 arab = 100 crore = 10^9 = 1 billion (b), and 25 million = 2.5 crore > 2 crore (c). 100 lakhs equals 10 million (1 crore), not 1 million (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -415,6 +493,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "25 - (9 + 4) = 25 - 13 = 12, which also equals 25 - 9 - 4. Option (d) gives 20 because it fails to distribute the minus sign.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the arithmetic expression 52 - 7 × 4 + 36 ÷ 9, how many distinct terms separated by + or - operators are present?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2" },
+            { id: "b", text: "3" },
+            { id: "c", text: "4" },
+            { id: "d", text: "5" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Terms are separated by outer + and - signs: Term 1 = 52, Term 2 = -(7 × 4), and Term 3 = +(36 ÷ 9), giving 3 terms in total.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Evaluate the nested-bracket expression: 60 - 3 × [4 + 2 × (9 - 5)] + 48 ÷ 6",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "16" },
+            { id: "b", text: "28" },
+            { id: "c", text: "32" },
+            { id: "d", text: "44" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1 (inner parentheses): 9 - 5 = 4. Step 2 (square bracket): 4 + 2 × 4 = 4 + 8 = 12. Step 3 (multiply/divide): 3 × 12 = 36 and 48 ÷ 6 = 8. Step 4 (left to right): 60 - 36 + 8 = 24 + 8 = 32.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which numerical expression correctly represents 'subtract thrice the difference of 14 and 6 from 80', and what is its value?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3 × (14 - 6) - 80 = -56" },
+            { id: "b", text: "80 - 3 × (14 - 6) = 56" },
+            { id: "c", text: "(80 - 3) × (14 - 6) = 616" },
+            { id: "d", text: "80 - 3 × 14 - 6 = 32" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Difference of 14 and 6 is (14 - 6) = 8; thrice that is 3 × (14 - 6) = 24; subtracting from 80 gives 80 - 24 = 56.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Removing the parentheses in 40 - (15 - 6) produces 40 - 15 - 6, which equals 19.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 40 - (15 - 6) = 40 - 9 = 31. Because of the minus sign before the bracket, subtracting -6 turns into +6: 40 - 15 + 6 = 31.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL arithmetic expressions whose exact value is 4,800:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "48 × 97 + 48 × 3" },
+            { id: "b", text: "(25 × 48) × 4" },
+            { id: "c", text: "48 × 105 - 48 × 5" },
+            { id: "d", text: "48 × (100 - 2)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "48 × (97 + 3) = 4,800 (a), (25 × 4) × 48 = 4,800 (b), and 48 × (105 - 5) = 4,800 (c). Meanwhile 48 × 98 = 4,704 (d).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -568,6 +724,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) accurately describe 3.408. Since 3.408 < 3.5, it lies between 3.4 and 3.5 (not 3.5 and 3.6).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How are '5 rupees 5 paise' and '9 cm 3 mm' written in decimal rupees and centimetres respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹5.50 and 9.03 cm" },
+            { id: "b", text: "₹5.05 and 9.3 cm" },
+            { id: "c", text: "₹5.005 and 9.3 cm" },
+            { id: "d", text: "₹5.05 and 9.03 cm" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Since 1 rupee = 100 paise, 5 paise = 5/100 = ₹0.05, giving ₹5.05. Since 1 cm = 10 mm, 3 mm = 3/10 = 0.3 cm, giving 9.3 cm.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Subtract 9.675 from 18.3, and then add 2.085 to the difference. What is the final decimal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10.51" },
+            { id: "b", text: "10.71" },
+            { id: "c", text: "11.71" },
+            { id: "d", text: "9.71" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Pad 18.3 as 18.300 and subtract 9.675 → 8.625. Step 2: Add 8.625 + 2.085 = 10.710 = 10.71.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which option arranges the decimals 0.608, 0.68, 0.086, and 0.6 in strictly ascending order?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.6 < 0.086 < 0.608 < 0.68" },
+            { id: "b", text: "0.086 < 0.6 < 0.608 < 0.68" },
+            { id: "c", text: "0.086 < 0.608 < 0.6 < 0.68" },
+            { id: "d", text: "0.68 < 0.608 < 0.6 < 0.086" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Convert to 3 decimal places (thousandths): 0.086, 0.600, 0.608, 0.680. Comparing left to right yields 0.086 < 0.6 < 0.608 < 0.68.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A decimal with more digits after the decimal point (such as 0.799) is always greater than a decimal with fewer digits (such as 0.8).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Writing like decimals gives 0.800 vs 0.799; comparing the tenths place (8 > 7) proves 0.8 is larger than 0.799.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate decimal unit conversions and comparisons:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "6 km 45 m = 6.045 km" },
+            { id: "b", text: "2 L 75 mL = 2.075 L" },
+            { id: "c", text: "0.405 > 0.4" },
+            { id: "d", text: "75 g = 0.75 kg" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "1 km = 1,000 m so 45 m = 0.045 km (a), 1 L = 1,000 mL so 75 mL = 0.075 L (b), and 0.405 > 0.400 (c). Since 1 kg = 1,000 g, 75 g = 0.075 kg, not 0.75 kg (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -708,6 +942,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "At x = 4: 4(4)+3 = 19 (a), 5(4)-1 = 19 (b), 27-2(4) = 19 (c), whereas 3(4)+5 = 17 (d).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the algebraic expression 9m - 4n + 11, what are the numerical coefficient of n and the constant term respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "4 and 11" },
+            { id: "b", text: "-4 and 11" },
+            { id: "c", text: "9 and -4" },
+            { id: "d", text: "-4 and 9" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Include the sign belonging to each term: the term containing n is -4n (so coefficient is -4), and the fixed number without any variable is +11.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A chain of equilateral triangles is built with matchsticks sharing edges: 1 triangle uses 3 sticks, 2 triangles use 5 sticks, and 3 triangles use 7 sticks. What algebraic formula gives sticks for k triangles, and how many sticks are needed for k = 40?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3k; 120 matchsticks" },
+            { id: "b", text: "2k + 1; 81 matchsticks" },
+            { id: "c", text: "2k - 1; 79 matchsticks" },
+            { id: "d", text: "k + 2; 42 matchsticks" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Starting from 1 initial stick, each additional triangle requires 2 more sticks, giving 2k + 1. Substituting k = 40 gives 2(40) + 1 = 81 matchsticks.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "What is the exact numerical value of the algebraic expression 6a - 4b + 12 when a = 3 and b = -5?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "10" },
+            { id: "b", text: "26" },
+            { id: "c", text: "50" },
+            { id: "d", text: "-2" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Substitute carefully using brackets: 6(3) - 4(-5) + 12 = 18 + 20 + 12 = 50.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The verbal statement '7 subtracted from three times a number y' is written algebraically as 7 - 3y.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. '7 subtracted from 3y' means starting with 3y and taking away 7, so the correct algebraic expression is 3y - 7.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL algebraic simplifications and like-term statements that are true:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "9m + 4n - 3m - 7n + 5 simplifies to 6m - 3n + 5" },
+            { id: "b", text: "4(x + 2) - 3x simplifies to x + 8" },
+            { id: "c", text: "5k and -12k are like terms whose sum is -7k" },
+            { id: "d", text: "6x + 5 simplifies to 11x" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) combine like terms accurately. 6x and constant 5 are unlike terms and cannot be merged into 11x (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -855,6 +1167,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) are true properties of parallel lines and a transversal. Vertically opposite angles are equal, not necessarily 45° each (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "When a transversal cuts two parallel lines, which letter pattern visually helps identify equal Alternate Interior Angles?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "F-shape" },
+            { id: "b", text: "Z-shape" },
+            { id: "c", text: "C-shape" },
+            { id: "d", text: "T-shape" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Alternate interior angles lie on opposite sides of the transversal between the parallel lines, tracing a Z-shape (whereas F-shape marks corresponding angles and C-shape marks co-interior angles).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Two intersecting straight lines form a pair of vertically opposite angles measuring (4x - 10)° and (2x + 34)°. Find x and the measure of each adjacent linear-pair obtuse angle.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "x = 12; adjacent angle = 142°" },
+            { id: "b", text: "x = 22; adjacent angle = 102°" },
+            { id: "c", text: "x = 22; adjacent angle = 78°" },
+            { id: "d", text: "x = 11; adjacent angle = 124°" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Vertically opposite angles are equal: 4x - 10 = 2x + 34 ⇒ 2x = 44 ⇒ x = 22. Step 2: Acute angle = 4(22) - 10 = 78°. Step 3: Adjacent linear-pair angle = 180° - 78° = 102°.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A transversal intersects lines p and q, forming same-side interior angles of 83° and 99°. Can lines p and q be parallel?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Yes, because both angles are nearly 90°" },
+            { id: "b", text: "No, because co-interior angles sum to 182° instead of 180°" },
+            { id: "c", text: "Yes, because alternate interior angles sum to 180°" },
+            { id: "d", text: "No, because parallel lines only intersect at 45°" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "By the converse test for parallel lines, co-interior angles on the same side of the transversal must sum to exactly 180°. Here 83° + 99° = 182° ≠ 180°, so p and q are not parallel.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Whenever a transversal crosses two parallel lines, every pair of co-interior (allied) angles must always be equal in measure.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Co-interior angles are supplementary (sum to 180°), not equal—except in the special case where the transversal meets the parallel lines perpendicularly at 90°.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Parallel lines l ∥ m are cut by transversal t, creating one acute angle of 52°. Select ALL true statements about the eight angles formed:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "All four acute angles in the diagram measure 52°" },
+            { id: "b", text: "All four obtuse angles in the diagram measure 128°" },
+            { id: "c", text: "Any adjacent angle pair along line l or m sums to 180°" },
+            { id: "d", text: "Each pair of vertically opposite angles sums to 180°" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "All four acute angles equal 52° (a), all four obtuse supplementary angles equal 180° - 52° = 128° (b), and adjacent linear pairs sum to 180° (c). Vertically opposite angles are equal (52°+52° = 104° ≠ 180°), so (d) is false.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -991,6 +1381,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "A number is divisible by 6 iff it is even AND digit sum is divisible by 3: 2418 (sum 15, even), 5316 (sum 15, even), 9042 (sum 15, even). 7124 has digit sum 14 (not divisible by 3).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a standard 3 × 3 magic square built using the integers 1 through 9 with equal row, column, and diagonal sums of 15, which number MUST occupy the exact centre cell?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3" },
+            { id: "b", text: "5" },
+            { id: "c", text: "6" },
+            { id: "d", text: "9" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Total sum of 1..9 is 45, so each of the 3 rows sums to 45 ÷ 3 = 15, and the middle cell must equal the average 15 ÷ 3 = 5.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Find the single digit d so that the 5-digit number 45d72 is divisible by BOTH 3 and 11.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0" },
+            { id: "b", text: "3" },
+            { id: "c", text: "6" },
+            { id: "d", text: "9" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1 (Divisibility by 11): (4 + d + 2) - (5 + 7) = (6 + d) - 12 = d - 6. For this difference to be 0 or a multiple of 11, d must be 6. Step 2 (Check divisibility by 3): 4 + 5 + 6 + 7 + 2 = 24, which is divisible by 3! Thus 45,672 works (45,672 ÷ 3 = 15,224 and ÷ 11 = 4,152).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A student tries to choose 5 odd whole numbers whose total sum is 100. How does parity immediately prove this task is impossible?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Odd whole numbers are never greater than 19" },
+            { id: "b", text: "Adding 5 odd numbers yields (Odd + Odd) + (Odd + Odd) + Odd = Even + Even + Odd = Odd, whereas 100 is Even" },
+            { id: "c", text: "Multiplying five odd numbers always gives an even number" },
+            { id: "d", text: "100 has only odd divisors" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The sum of an odd count (5) of odd integers is ALWAYS odd, so it can never equal an even target like 100.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When multiplying any finite list of integers, the product is odd ONLY if every single factor is odd; even one even factor makes the product even.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. An even factor contributes a factor of 2 to the entire product, ensuring the product is divisible by 2 (even).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true divisibility facts:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "7,312 is divisible by 8 because its last three digits (312) are divisible by 8" },
+            { id: "b", text: "85,371 is divisible by 11 because (8 + 3 + 1) - (5 + 7) = 0" },
+            { id: "c", text: "Every integer divisible by 9 is automatically divisible by 3" },
+            { id: "d", text: "Any integer ending with the digit 6 is guaranteed to be divisible by 6" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "312 ÷ 8 = 39 (a), alternating sum 0 gives divisibility by 11 (b), and 9 = 3 × 3 so multiples of 9 are multiples of 3 (c). Ending in 6 (like 16 or 26) does not guarantee divisibility by 3, hence not by 6 (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1136,6 +1604,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are valid geometric theorems. In obtuse triangles, two altitudes fall outside the triangle (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do a median and an altitude drawn from vertex A of triangle ABC differ?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A median connects A to the midpoint of side BC, whereas an altitude is perpendicular (90°) from A to the line of BC" },
+            { id: "b", text: "An altitude always connects midpoints of two sides, while a median is horizontal" },
+            { id: "c", text: "Both terms always denote the exact same segment in every triangle" },
+            { id: "d", text: "A median always lies completely outside the triangle" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A median bisects the opposite side (joining vertex to midpoint), while an altitude measures perpendicular height at 90° to the opposite side (or its extension).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In an isosceles triangle PQR with PQ = PR, the exterior angle formed by extending side QR beyond R measures 112°. What is the measure of vertex angle ∠P?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "34°" },
+            { id: "b", text: "44°" },
+            { id: "c", text: "56°" },
+            { id: "d", text: "68°" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Interior base angle ∠PRQ = 180° - 112° = 68° (linear pair). Step 2: Since PQ = PR, ∠PQR = ∠PRQ = 68°. Step 3: ∠P = 180° - (68° + 68°) = 180° - 136° = 44°.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Two wooden rods of lengths 9 cm and 15 cm are joined at one corner. Between which strict limits must the third rod length x lie to enclose a valid triangle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 cm < x < 24 cm" },
+            { id: "b", text: "9 cm < x < 15 cm" },
+            { id: "c", text: "5 cm < x < 25 cm" },
+            { id: "d", text: "6 cm <= x <= 24 cm" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "By the Triangle Inequality, |15 - 9| < x < 15 + 9, so 6 cm < x < 24 cm. Exact equality (6 or 24) collapses into a flat straight segment rather than a triangle.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A triangle can have two interior right angles (90° each) provided its third side is very short.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Since the three angles of a triangle sum to 180°, two right angles (90° + 90° = 180°) leave 0° for the third angle, making closure impossible.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid geometric properties of triangles:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sticks of lengths 5 cm, 7 cm, and 12 cm cannot close into a triangle because 5 + 7 is not strictly greater than 12" },
+            { id: "b", text: "An exterior angle equals the sum of its two interior opposite angles" },
+            { id: "c", text: "In an obtuse triangle, two of the three altitudes lie outside the triangle" },
+            { id: "d", text: "A single triangle can contain two obtuse angles (> 90°)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Triangle inequality (a), exterior angle theorem (b), and external altitudes in obtuse triangles (c) are true. Two angles > 90° would exceed 180° (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1284,6 +1830,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) are true. To multiply fractions, multiply numerators and denominators separately—never add them (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the standard rule for dividing one fraction a/b by another non-zero fraction c/d?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Flip the first fraction to b/a and multiply by c/d" },
+            { id: "b", text: "Keep the first fraction a/b unchanged and multiply it by the reciprocal d/c of the divisor" },
+            { id: "c", text: "Add (a + d) over (b + c)" },
+            { id: "d", text: "Multiply numerators straight across without inverting either fraction" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Dividing by a fraction c/d is identical to multiplying by its reciprocal d/c: (a/b) ÷ (c/d) = (a/b) × (d/c). Never flip the dividend (first fraction)!",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A school water tank holds 75 litres. On Monday, 2/5 of the water is used. On Tuesday, 1/3 of the REMAINING water is used. How many litres remain in the tank?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "15 litres" },
+            { id: "b", text: "20 litres" },
+            { id: "c", text: "30 litres" },
+            { id: "d", text: "45 litres" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1 (Monday): Used = (2/5) × 75 = 30 L, so remaining = 75 - 30 = 45 L. Step 2 (Tuesday): Used = (1/3) × 45 = 15 L. Remaining water = 45 - 15 = 30 litres.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A decorative ribbon measuring 13 1/2 metres is cut into equal pieces, each 3/4 metre long. How many complete pieces are obtained?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "9 pieces" },
+            { id: "b", text: "12 pieces" },
+            { id: "c", text: "18 pieces" },
+            { id: "d", text: "24 pieces" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Convert 13 1/2 to improper fraction 27/2. Number of pieces = (27/2) ÷ (3/4) = (27/2) × (4/3) = 9 × 2 = 18 pieces.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Multiplying any positive whole number by a proper fraction strictly less than 1 (such as 2/5) produces a result smaller than the original whole number.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Taking a proper fraction of a positive whole number takes only part of it—for example, (2/5) × 20 = 8 < 20.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL fraction expressions that simplify exactly to the whole number 6:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "2 2/5 × 2 1/2" },
+            { id: "b", text: "4 1/2 ÷ 3/4" },
+            { id: "c", text: "(3/4) of 8" },
+            { id: "d", text: "1 1/2 ÷ 1/3" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(12/5) × (5/2) = 6 (a), (9/2) × (4/3) = 6 (b), and (3/4) × 8 = 6 (c). Meanwhile (3/2) ÷ (1/3) = 9/2 = 4.5 (d).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1430,6 +2054,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "SSS, SAS, and ASA (along with AAS and RHS) guarantee congruence; AAA does not fix size.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Once two triangles are established as congruent, what does the abbreviation CPCT stand for?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Corresponding Parts of Congruent Triangles" },
+            { id: "b", text: "Common Perimeters of Curved Triangles" },
+            { id: "c", text: "Central Points of Circle Tangents" },
+            { id: "d", text: "Congruent Parallel Construction Theorem" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "CPCT stands for Corresponding Parts of Congruent Triangles, guaranteeing that every matching pair of remaining sides and angles is equal once congruence is proved.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In ΔPQR and ΔXYZ, PQ = YZ = 6 cm, ∠Q = ∠Y = 55°, and QR = XY = 9 cm. Which symbolic congruence statement and criterion are strictly correct?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ΔPQR ≅ ΔXYZ by SSS" },
+            { id: "b", text: "ΔPQR ≅ ΔZYX by SAS" },
+            { id: "c", text: "ΔPQR ≅ ΔYXZ by ASA" },
+            { id: "d", text: "ΔPQR ≅ ΔXZY by RHS" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "∠Q is included between PQ and QR, and ∠Y is included between YZ and YX. Matching vertices gives Q ↔ Y, P ↔ Z, R ↔ X, so ΔPQR ≅ ΔZYX by SAS.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Equilateral ΔABC has side 4 cm (angles 60°, 60°, 60°), and equilateral ΔDEF has side 10 cm (angles 60°, 60°, 60°). Why are ΔABC and ΔDEF NOT congruent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "AAA guarantees identical shape (similarity), but not identical size (side lengths differ)" },
+            { id: "b", text: "Equilateral triangles cannot be compared geometrically" },
+            { id: "c", text: "Congruence ignores angles completely" },
+            { id: "d", text: "Congruent triangles must always have unequal side lengths" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Congruent figures must match in BOTH shape and size. Having three equal angles (AAA) makes ΔDEF a scaled-up similar triangle, not a geometric twin of ΔABC.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Two triangles with two pairs of equal sides and one pair of equal NON-included angles (SSA) are always guaranteed to be congruent.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. For SAS congruence, the equal angle MUST be the included angle lying between the two given sides; SSA can yield two distinct triangles.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In ΔABC, AB = AC and ray AD bisects ∠BAC, meeting BC at D. Comparing ΔABD and ΔACD, select ALL valid conclusions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "ΔABD ≅ ΔACD by the SAS criterion (AB = AC, ∠BAD = ∠CAD, AD = AD)" },
+            { id: "b", text: "∠B = ∠C by CPCT (base angles opposite equal sides are equal)" },
+            { id: "c", text: "BD = DC by CPCT (the angle bisector also bisects base BC)" },
+            { id: "d", text: "ΔABD ≅ ΔCDA preserves the exact vertex correspondence" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "SAS proves ΔABD ≅ ΔACD (a), so CPCT yields ∠B = ∠C (b) and BD = DC (c). Vertex B corresponds to C and D to itself, so ΔABD ≅ ΔCDA is scrambled and false (d).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1587,6 +2289,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) are mathematically correct. Division by 0 (d) is undefined.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What is the sign of the product obtained by multiplying an odd number of negative integers together with positive integers (none equal to zero)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Always positive" },
+            { id: "b", text: "Always negative" },
+            { id: "c", text: "Always zero" },
+            { id: "d", text: "Cannot be determined" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Every pair of negative signs cancels to positive (+) while positive factors leave signs unchanged, so an odd count of negative integers always yields a negative product.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a quiz competition, +5 marks are awarded for every correct answer and -2 marks are deducted for every incorrect answer. Kabir answers 13 questions right and 7 questions wrong. What is his net score?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "41" },
+            { id: "b", text: "51" },
+            { id: "c", text: "65" },
+            { id: "d", text: "79" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Score = 13 × (+5) + 7 × (-2) = 65 - 14 = 51 marks.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Use the distributive property to evaluate (-45) × 96 + (-45) × 4 cleanly.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "-4,140" },
+            { id: "b", text: "-4,500" },
+            { id: "c", text: "+4,500" },
+            { id: "d", text: "-450" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Factor out the common integer -45: (-45) × (96 + 4) = (-45) × 100 = -4,500.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If Leh records -12°C at midnight, warms by 17°C by noon, and then cools by 8°C by evening, the evening temperature is -3°C.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. -12 + 17 = +5°C at noon; +5 - 8 = -3°C by evening.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL integer evaluations that are completely accurate:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "(-6) + (-9) = -15, whereas (-6) × (-9) = +54" },
+            { id: "b", text: "8 - (-13) = 21" },
+            { id: "c", text: "(-72) ÷ 8 = -9" },
+            { id: "d", text: "(-5) × (-4) × (-3) × (-2) = -120" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "(a), (b), and (c) follow integer rules accurately. Four negative factors multiply to a POSITIVE product: (-5)(-4)(-3)(-2) = +120, not -120 (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1725,6 +2505,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) are fundamental divisibility properties. 1 is neither prime nor composite (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which pair consists of two co-prime numbers (HCF = 1) even though both individual numbers are composite?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 and 15" },
+            { id: "b", text: "8 and 12" },
+            { id: "c", text: "9 and 16" },
+            { id: "d", text: "14 and 21" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "9 = 3² and 16 = 2⁴ share NO common prime factors, so HCF(9, 16) = 1 (co-prime). By contrast, (6, 15) share factor 3, (8, 12) share 4, and (14, 21) share 7.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Three school bells ring automatically every 18 minutes, 24 minutes, and 36 minutes. If all three bells ring together at 8:00 a.m., when will they next ring together?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "8:36 a.m." },
+            { id: "b", text: "9:00 a.m." },
+            { id: "c", text: "9:12 a.m." },
+            { id: "d", text: "9:24 a.m." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Prime factorize: 18 = 2 × 3², 24 = 2³ × 3, 36 = 2² × 3². Step 2: LCM = 2³ × 3² = 8 × 9 = 72 minutes = 1 hour 12 minutes. Step 3: 8:00 a.m. + 1 h 12 min = 9:12 a.m.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "What is the side length of the largest square marble tile that can pave an 84 cm × 120 cm rectangular floor cleanly without cutting any tile?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6 cm" },
+            { id: "b", text: "12 cm" },
+            { id: "c", text: "24 cm" },
+            { id: "d", text: "840 cm" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "We need the Highest Common Factor of 84 and 120: 84 = 2² × 3 × 7 and 120 = 2³ × 3 × 5. Taking lowest common prime powers gives HCF = 2² × 3 = 12 cm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The identity HCF × LCM = Product of the numbers holds true for any three positive integers a, b, and c.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The identity HCF(a, b) × LCM(a, b) = a × b works for TWO positive integers only—for example, for (2, 4, 6), HCF = 2 and LCM = 12, so 2 × 12 = 24 ≠ 2 × 4 × 6 = 48.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Given A = 2³ × 3² × 5 (= 360) and B = 2² × 3³ (= 108), select ALL accurate statements about A and B:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "HCF(A, B) = 2² × 3² = 36" },
+            { id: "b", text: "LCM(A, B) = 2³ × 3³ × 5 = 1,080" },
+            { id: "c", text: "HCF(A, B) × LCM(A, B) = A × B = 38,880" },
+            { id: "d", text: "LCM(A, B) is smaller than A" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Lowest common prime powers give HCF = 36 (a); highest powers of all primes give LCM = 1,080 (b); and 36 × 1,080 = 360 × 108 = 38,880 (c). LCM is always ≥ the largest number (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1856,6 +2714,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "0.24 × 10 = 2.4 (a), 240 ÷ 100 = 2.4 (b), and 0.6 × 4 = 2.4 (c). Meanwhile 0.48 ÷ 2 = 0.24 (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When computing the product 2.45 × 0.7, how many digits sit to the right of the decimal point in the unsimplified result before dropping any trailing zeros?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "1" },
+            { id: "b", text: "2" },
+            { id: "c", text: "3" },
+            { id: "d", text: "4" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "2.45 has 2 decimal places and 0.7 has 1 decimal place, so their product has 2 + 1 = 3 decimal places: 245 × 7 = 1,715 → 1.715.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Each side of a regular polygon measures 2.8 cm and its total perimeter is 25.2 cm. How many sides does the polygon have?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "7 sides" },
+            { id: "b", text: "8 sides" },
+            { id: "c", text: "9 sides" },
+            { id: "d", text: "12 sides" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Number of sides = 25.2 ÷ 2.8. Multiply numerator and denominator by 10 to clear decimals: 252 ÷ 28 = 9 sides (a nonagon).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A rectangular solar panel measures 1.45 m in length and 0.8 m in width. What is its surface area?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.116 m²" },
+            { id: "b", text: "1.16 m²" },
+            { id: "c", text: "11.6 m²" },
+            { id: "d", text: "2.25 m²" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Multiply whole integers: 145 × 8 = 1,160. Count 2 + 1 = 3 decimal places from the right → 1.160 = 1.16 m².",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Dividing a positive whole number like 6 by a positive decimal smaller than 1 (such as 0.25) always produces an answer larger than 6.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Since 0.25 = 1/4, asking how many quarters fit inside 6 gives 6 ÷ 0.25 = 600 ÷ 25 = 24, which is larger than 6.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL decimal calculations that are mathematically accurate:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "0.5 × 0.2 = 0.1" },
+            { id: "b", text: "1.68 ÷ 0.12 = 14" },
+            { id: "c", text: "4.075 × 1000 = 4,075" },
+            { id: "d", text: "0.08 ÷ 0.4 = 2.0" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "0.5 × 0.2 = 0.10 = 0.1 (a), 168 ÷ 12 = 14 (b), and shifting right 3 places gives 4,075 (c). However, 0.08 ÷ 0.4 = 0.8 ÷ 4 = 0.2, not 2.0 (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2001,6 +2937,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
             "(a), (b), and (c) are true. The mean (e.g. mean of 2 and 3 is 2.5) need not appear in the dataset itself (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which measure of central tendency is LEAST affected by one extreme outlier (such as a single unusually huge salary in a small neighbourhood)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Arithmetic Mean" },
+            { id: "b", text: "Range" },
+            { id: "c", text: "Median (the middle value after sorting)" },
+            { id: "d", text: "Maximum observation" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Outliers pull both the arithmetic mean and the range sharply upward, whereas the median depends only on the middle rank of the sorted list.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "The mean weight of 6 parcels is 16 kg. Five of the parcels weigh 13 kg, 18 kg, 14 kg, 21 kg, and 15 kg. What is the weight of the sixth parcel?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "14 kg" },
+            { id: "b", text: "15 kg" },
+            { id: "c", text: "16 kg" },
+            { id: "d", text: "17 kg" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Total weight of 6 parcels = 6 × 16 = 96 kg. Step 2: Sum of 5 known parcels = 13 + 18 + 14 + 21 + 15 = 81 kg. Step 3: Sixth parcel = 96 - 81 = 15 kg.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Find the exact median of the 6 quiz scores: 19, 11, 25, 14, 18, 22.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "18" },
+            { id: "b", text: "18.5" },
+            { id: "c", text: "19" },
+            { id: "d", text: "21.5" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "First sort ascending: 11, 14, 18, 19, 22, 25. For n = 6 (even), the median is the mean of the 3rd and 4th sorted observations: (18 + 19) ÷ 2 = 18.5.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "On a line graph tracking a patient's fever over time, a flat horizontal line segment indicates that the temperature stayed constant during that period.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Zero vertical change across horizontal time intervals represents constant value (no rise or fall).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "For the dataset 12, 16, 14, 18, 16, 20, 16 (7 scores), select ALL accurate statistical summaries:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Arithmetic Mean = 16" },
+            { id: "b", text: "Median = 16 and Mode = 16" },
+            { id: "c", text: "Range = 8" },
+            { id: "d", text: "Median = 18 because 18 sits in the middle of the unsorted list" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Sorting gives 12, 14, 16, 16, 16, 18, 20. Mean = 112 ÷ 7 = 16 (a), 4th sorted value is 16 and most frequent is 16 (b), and Range = 20 - 12 = 8 (c). Never compute median without sorting first (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -2136,6 +3150,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "60°, 90°, and 120° divide 360° evenly (6, 4, 3 tiles per vertex); 135° does not divide 360° evenly.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is a regular pentagon (interior angle 108°) unable to tile a flat floor on its own without gaps or overlaps?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "108° does not divide 360° evenly (360 ÷ 108 = 3.33...), leaving a gap or overlap around every vertex" },
+            { id: "b", text: "Polygons with five edges cannot be drawn using straight lines" },
+            { id: "c", text: "Its interior angles sum to 180° instead of 540°" },
+            { id: "d", text: "Only triangles can cover areas larger than 1 m²" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "For identical regular polygons to tile around a vertex seamlessly, their interior angle must divide a full 360° circle into an integer count of tiles. Three pentagons give 324° (36° gap); four give 432° (overlap).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "An architect arranges two regular hexagons (120° each) and two equilateral triangles (60° each) meeting at every floor vertex. What is the angle sum at each vertex, and does this create a valid gap-free tiling?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "300° — No, a 60° gap remains" },
+            { id: "b", text: "360° — Yes, it forms a seamless gap-free semi-regular tiling" },
+            { id: "c", text: "420° — No, tiles overlap by 60°" },
+            { id: "d", text: "180° — Only tiles along one straight line" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "2(120°) + 2(60°) = 240° + 120° = 360°. Because the angles sum to exactly 360° at every meeting vertex, the tiles fit tightly without gaps or overlaps.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Using ONLY an unmarked straightedge and compass (no protractor), how do you construct an exact 45° angle?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Construct a 60° arc and estimate three-quarters visually" },
+            { id: "b", text: "Construct a 90° perpendicular angle and then construct its compass angle bisector" },
+            { id: "c", text: "Draw any arbitrary angle and double it twice" },
+            { id: "d", text: "Construct a regular pentagon corner and halve it" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Perpendicular construction yields an exact 90° right angle, and bisecting it with equal compass arcs splits 90° into two exact 45° angles.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Every triangle—even an irregular scalene triangle—can tile the plane seamlessly using 180° half-turn rotations because two copies of its three angles sum to 360°.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Two adjacent triangles rotated 180° form a parallelogram, and parallelograms tile the entire plane gap-free (6 angles meeting at each vertex = 2 × 180° = 360°).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about ruler-and-compass constructions and geometric tilings:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Two regular octagons (135° each) plus one square (90°) sum to 360° and form a valid tiling" },
+            { id: "b", text: "Every quadrilateral (interior angle sum 360°) can tile a flat plane gap-free" },
+            { id: "c", text: "To construct the perpendicular bisector of a 9 cm segment, compass radius must be strictly greater than 4.5 cm" },
+            { id: "d", text: "A regular heptagon (7 sides) tiles the floor by itself with 3 tiles per vertex" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "2(135°)+90° = 360° (a), quadrilaterals tile via half-turns (b), and radius > half-length guarantees intersecting arcs (c). Regular heptagons have interior angle ≈ 128.57°, which does not divide 360° evenly (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2296,6 +3388,84 @@ export const CLASS7_MATHEMATICS: SeedSubjectSpec = {
           explanation:
             "At x = 5: 3(5)-4 = 11 (a), 2(5+1) = 12 (b), 5/5 + 7 = 8 (c). Meanwhile 4(5)+2 = 22 ≠ 18 (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When expanding 5(x - 4) = 35 before solving for x, what common mistake must be avoided on the left-hand side?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Subtracting 5 from x first" },
+            { id: "b", text: "Forgetting to multiply -4 by 5 (the expansion is 5x - 20, NOT 5x - 4)" },
+            { id: "c", text: "Leaving the equals sign unchanged" },
+            { id: "d", text: "Dividing 35 by 5 as a shortcut" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "By the distributive property, 5 multiplies BOTH terms inside the brackets: 5(x - 4) = 5x - 20 (or alternatively, dividing both sides by 5 gives x - 4 = 7 ⇒ x = 11).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Solve the linear equation for x: (3x / 4) - 2 = 7",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "x = 6" },
+            { id: "b", text: "x = 9" },
+            { id: "c", text: "x = 12" },
+            { id: "d", text: "x = 15" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Add 2 to both sides → 3x / 4 = 9. Step 2: Multiply by 4 → 3x = 36. Step 3: Divide by 3 → x = 12. Check: (3 × 12)/4 - 2 = 9 - 2 = 7.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A mother's age is 4 years more than 3 times her son's age. If the mother is 43 years old, which equation models her age and gives her son's age s?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "3s + 4 = 43; s = 13 years" },
+            { id: "b", text: "4s + 3 = 43; s = 10 years" },
+            { id: "c", text: "3s - 4 = 43; s = 15.6 years" },
+            { id: "d", text: "s + 7 = 43; s = 36 years" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "3 times son's age is 3s; 4 years more gives 3s + 4 = 43. Subtracting 4 leaves 3s = 39, so s = 13 years.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When transposing a '+ 9' term from the left-hand side of an equation across the '=' sign to the right-hand side, it becomes '- 9'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Transposing +9 to the other side is equivalent to subtracting 9 from both sides to keep the equation balanced.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL equations whose exact solution is x = -2:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "5x + 14 = 4" },
+            { id: "b", text: "3(x - 1) = -9" },
+            { id: "c", text: "8 - 2x = 12" },
+            { id: "d", text: "4x + 2 = 10" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Plug x = -2 into each: 5(-2)+14 = 4 (a), 3(-2-1) = -9 (b), and 8 - 2(-2) = 8 + 4 = 12 (c). However, 4(-2)+2 = -6 ≠ 10 (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

@@ -247,6 +247,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Lifelong learning, independence through literacy, and gratitude toward one's teacher are the core themes of the story.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Who authored the serialised Kannada novel 'Kashi Yatre' that Krishtakka eagerly listened to in the weekly magazine Karamaveera?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Subramania Bharati" },
+            { id: "b", text: "Asha Nehemiah" },
+            { id: "c", text: "Triveni" },
+            { id: "d", text: "Temsula Ao" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Triveni wrote the popular Kannada novel Kashi Yatre; Sudha Murty authored this autobiographical chapter about her grandmother Krishtakka (Avva).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the accurate Reported Speech conversion of: Grandmother said, 'I have decided to learn the Kannada alphabet from tomorrow.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Grandmother said that she had decided to learn the Kannada alphabet from the next day." },
+            { id: "b", text: "Grandmother said that she has decided to learn the Kannada alphabet from tomorrow." },
+            { id: "c", text: "Grandmother told that I had decided to learn the Kannada alphabet from the previous day." },
+            { id: "d", text: "Grandmother asked whether she had decided to learn the Kannada alphabet from the next day." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "With a past reporting verb ('said'), 'I' shifts to 'she', Present Perfect ('have decided') backshifts to Past Perfect ('had decided'), and 'tomorrow' becomes 'the next day'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Avva set herself a firm deadline of Saraswati Pooja during Dassara to master the Kannada alphabet. Reason (R): She wanted to end her embarrassing helplessness of relying on strangers when her granddaughter was away and celebrate literacy on a day honouring learning.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Feeling helpless when Karamaveera arrived during Sudha's absence sparked Avva's determination to become an independent reader by Saraswati Pooja.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Krishtakka had missed formal schooling in her childhood mainly because she lost her mother young and rural girls' education was not prioritised then.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. After losing her mother early and her busy father remarrying, she was married off young without formal schooling.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate story details and character actions from 'How I Taught My Grandmother to Read':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "While Sudha was away, Avva rubbed her hands lovingly over Karamaveera in silent frustration" },
+            { id: "b", text: "In Kashi Yatre, the protagonist donated her pilgrimage savings so an orphan girl could marry" },
+            { id: "c", text: "Sudha harshly mocked Avva and refused to teach her unless paid fees" },
+            { id: "d", text: "Sudha returned Avva's namaskara with deep respect on Saraswati Pooja day" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d accurately capture Sudha Murty's narrative; Sudha only teased Avva gently at first and tutored her patiently with affection.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -391,6 +469,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Bharati celebrates India's geography, spiritual/philosophical heritage, and courageous unity.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which poetic device does Subramania Bharati use when portraying Bharat as a nurturing mother and the Himalayas as a protective guardian?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Onomatopoeia" },
+            { id: "b", text: "Oxymoron" },
+            { id: "c", text: "Pun" },
+            { id: "d", text: "Personification" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Endowing the nation and mountains with human maternal care and sentinel vigilance is Personification, deepening emotional attachment.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Transform the poetic rhetorical question into an assertive prose sentence without altering its meaning: 'Can any mountain rival the snowy Himalayas?'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "No mountain can rival the snowy Himalayas." },
+            { id: "b", text: "Every mountain easily rivals the snowy Himalayas." },
+            { id: "c", text: "Some snowy mountains surpass the Himalayas." },
+            { id: "d", text: "The Himalayas cannot rival smaller hills." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An affirmative-looking rhetorical question ('Can any...?') implies an emphatic negative assertion ('No mountain can rival...').",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Subramania Bharati's patriotic pride in 'Bharat Our Land' encourages isolationism and hostility toward other countries. Reason (R): The poem focuses on celebrating India's towering Himalayas, sacred rivers, Upanishadic wisdom, and internal unity rather than glorifying conquest.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Assertion A is false—Bharati's nationalism celebrates spiritual openness, knowledge, and natural heritage without preaching hatred toward other lands; Reason R is true.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'Bharat Our Land', the Upanishads and ancient sages represent India's enduring intellectual and spiritual wisdom.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Bharati pairs India's physical landmarks with its philosophical heritage of the Upanishads and fearless truth-seekers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements regarding the poetry and grammar points in 'Bharat Our Land':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The poem was originally composed in Tamil as Engal Bharatham by Mahakavi Subramania Bharati" },
+            { id: "b", text: "Refrain and repetition of Bharat's peerless stature build musical cadence" },
+            { id: "c", text: "Visual imagery stretches across snow-clad mountains, flowing rivers, and sunlit plains" },
+            { id: "d", text: "In subject-verb concord, 'The Himalayas is standing tall' is preferred over 'The Himalayas stand tall'" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are accurate. Plural mountain-range names like 'The Himalayas' take plural verbs ('The Himalayas stand...').",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -530,6 +686,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Options a, b, and c accurately reflect the setting, craft process, and emotional resolution of the story.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How are traditional Naga earthen pots crafted by Arenla and Sentila in Temsula Ao's story 'The Pot Maker'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Printed with 3D ceramic printers" },
+            { id: "b", text: "Spun exclusively on electric motorised potter's wheels" },
+            { id: "c", text: "Sculpted entirely by hand using wooden beaters and paddles without a potter's wheel" },
+            { id: "d", text: "Cast inside imported metal moulds" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A distinctive cultural detail of this Naga village tradition is hand-building and shaping clay vessels with beaters and paddles rather than a wheel.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the sentence where the modal verb correctly expresses past ability as illustrated in the chapter:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sentila must shaped a symmetrical rim yesterday." },
+            { id: "b", text: "Even without a wheel, Sentila could shape a symmetrical rim patiently." },
+            { id: "c", text: "Sentila should to practice clay kneading daily." },
+            { id: "d", text: "Sentila mayed shape a clay pot last season." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Could' followed by the base verb ('shape') expresses past ability; 'must shaped', 'should to', and 'mayed' are ungrammatical.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: Rather than arguing loudly with her mother's refusal, Sentila observed elders silently, collected leftover clay, and practised shaping vessels until the village pottery season arrived. What did this quiet dedication prove to Arenla?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "That Sentila wanted to leave the village immediately" },
+            { id: "b", text: "That clay was too soft for making sturdy vessels" },
+            { id: "c", text: "That Sentila was merely avoiding school homework" },
+            { id: "d", text: "That Sentila possessed natural rhythm, endurance, and a genuine calling worth passing family wisdom to" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Watching Sentila's patience and natural grace convinced Arenla that the craft would live meaningfully in willing hands.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'The Pot Maker', Arenla initially discouraged Sentila out of selfishness because she feared competition in the local market.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Arenla acted out of maternal love—knowing the blistered hands, smoke, and low pay of pottery, she wished an easier path for Sentila.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate insights from Temsula Ao's 'The Pot Maker':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Handmade pottery blends artistic form with practical knowledge of clay tempering, sun-drying, and firing" },
+            { id: "b", text: "Village elders act as custodians of clan clay-pits and seasonal pottery traditions" },
+            { id: "c", text: "The story argues that manual artisans deserve far less respect than office clerks" },
+            { id: "d", text: "When embraced with pride, traditional skills nourish both sustainable livelihoods and cultural identity" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d align with the story's celebration of indigenous craft and dignity of labour; option c contradicts its core message.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -668,6 +902,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Gratitude, equality of dignity across professions, and pride in craftsmanship are the poem's central messages.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which poetic device uses repeated opening patterns such as 'Blessed be the hands that...' across lines to elevate ordinary labour into dignified praise?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Anaphora / Parallelism" },
+            { id: "b", text: "Irony" },
+            { id: "c", text: "Onomatopoeia" },
+            { id: "d", text: "Paradox" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Repeating the same opening phrase across consecutive clauses or stanzas is Anaphora (paired with parallel grammatical structure).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Convert the following sentence accurately into Passive Voice: 'Honest artisans sustain every thriving community.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Every thriving community was sustained by honest artisans." },
+            { id: "b", text: "Honest artisans are sustained by every thriving community." },
+            { id: "c", text: "Every thriving community is sustained by honest artisans." },
+            { id: "d", text: "Every thriving community has sustaining honest artisans." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Simple Present active ('sustain') becomes 'is + V3' ('is sustained') with 'Every thriving community' (singular) as the passive subject.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: Rabindranath Tagore urged seekers to 'leave this chanting and singing' because the divine dwells 'where the tiller is tilling the hard ground.' How does 'Gifts of Grace: Honouring Our Vocations' echo this philosophy?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By claiming farmers should abandon fields for monasteries" },
+            { id: "b", text: "By portraying honest everyday work—farming, weaving, teaching, and healing—as sacred service and nation-building" },
+            { id: "c", text: "By praising idle luxury as the goal of education" },
+            { id: "d", text: "By discouraging students from thanking manual workers" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both poems celebrate humble, faithful labour done with integrity as true spirituality and the foundation of society.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "As explained in the chapter, a 'vocation' differs from a mere job because it carries personal calling, pride in craftsmanship, and service to community well-being.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. While any job earns wages, a vocation represents meaningful, dedicated service that enriches society.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL imagery and social perspectives found in 'Gifts of Grace: Honouring Our Vocations':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sensory images like sweat on the brow, rhythmic looms, warm earthen bread, and ink-stained fingers" },
+            { id: "b", text: "An egalitarian ethic placing manual craft alongside teaching and healing" },
+            { id: "c", text: "Glorifying conquering emperors above quiet village builders" },
+            { id: "d", text: "Gratitude for unseen workers whose efforts make daily comfort possible" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d represent the poem's imagery and egalitarian tribute; the poem deliberately turns away from kings and generals (option c).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -781,6 +1093,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Formal letters require a crisp subject line, logical structure, and polite formal sign-off ('Yours truly/sincerely').",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What dual meaning does the title 'Winds of Change' express across the chapter?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only tropical cyclones hitting coastal harbours" },
+            { id: "b", text: "Solely seasonal dust storms in deserts" },
+            { id: "c", text: "Literal changing weather over degraded/restored land alongside metaphorical shifts in human attitudes toward sustainability" },
+            { id: "d", text: "Mechanical ventilation inside modern factories" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Winds of Change' works literally (erratic hot winds vs cooling breezes over green cover) and metaphorically (community shift from apathy to stewardship).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select the grammatically accurate Type 2 (hypothetical) Conditional sentence:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "If every household segregated waste, landfills would shrink dramatically." },
+            { id: "b", text: "If every household would segregate waste, landfills shrunk dramatically." },
+            { id: "c", text: "If every household segregates waste, landfills would shrink dramatically." },
+            { id: "d", text: "If every household will segregate waste, landfills would shrink dramatically." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Type 2 conditionals pair Simple Past in the if-clause ('segregated') with 'would + base verb' ('would shrink') in the main clause.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Initially, villagers in 'Winds of Change' hesitated to adopt watershed restoration because they feared short-term income loss and doubted small actions mattered. What helped dissolve their cynicism?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Forbidding elders from speaking at village meetings" },
+            { id: "b", text: "Importing concrete pavements over local farmland" },
+            { id: "c", text: "Ignoring local weather patterns completely" },
+            { id: "d", text: "Visible pilot successes—like a revived well or shaded schoolyard—uniting youth monitoring with elders' native ecological wisdom" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Tangible local wins coupled with shared youth scientific tracking and traditional ecological knowledge converted scepticism into participation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When writing an Analytical Paragraph in CBSE Class 9, students should centre their paragraph on personal family anecdotes rather than supporting observations and cohesive connectors.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. An analytical paragraph presents an objective topic sentence, 2–3 supporting data/textual observations with connectors, and a crisp conclusion without personal anecdotes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL valid rules for conditionals, analytical writing, and ecological revival in 'Winds of Change':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Never insert 'will' or 'would' inside the standard if-clause of Type 1 or Type 2 conditionals" },
+            { id: "b", text: "Connectors such as 'consequently', 'whereas', and 'notably' strengthen analytical paragraphs" },
+            { id: "c", text: "A Formal Letter to the Editor places the concise Subject line after the Receiver's Address" },
+            { id: "d", text: "Planting native drought-hardy species worsens local soil and groundwater loss" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c accurately reflect CBSE grammar and writing rules; native drought-hardy plants aid groundwater recharge and soil stability.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -918,6 +1308,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c capture the ecological stewardship and imagery of the poem.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the extended metaphor of 'Canvas of Soil', what do the monsoon rains, tree roots, and harvests symbolise?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Factory chimneys and steel machinery" },
+            { id: "b", text: "Brushes and vibrant colours painting living harvests upon the artist's canvas of fertile topsoil" },
+            { id: "c", text: "Blank concrete highways" },
+            { id: "d", text: "Dry museum statues" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The poem develops an extended metaphor where soil is the canvas, seasons/roots/rain act as brushes, and golden crops and flowers are living colours.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the sentence that correctly distinguishes the determiners 'little', 'a little', 'few', and 'a few':",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A few rain washed away little farmers in the valley." },
+            { id: "b", text: "Few water remained, so a little seeds sprouted slowly." },
+            { id: "c", text: "Little care causes erosion, whereas a little timely rain revives parched roots." },
+            { id: "d", text: "Many soil was saved by much farmers." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Care' and 'rain' are uncountable nouns requiring 'little' (scarcely any) and 'a little' (some positive amount); 'few/many' pair only with countable nouns.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Sealing green fields beneath urban concrete damages ecosystems just as tearing or staining ruins an artist's canvas. Reason (R): Unsealed living soil absorbs rainwater, cools air temperature, and houses microbes, roots, and earthworms essential to biodiversity.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both statements are true, and Reason R explains why paving over living soil destroys crucial ecological processes just like ruining a canvas.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Writing 'soil is like a canvas' uses a Simile, whereas directly naming it 'a canvas of soil' uses a Metaphor.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Similes compare indirectly with 'like' or 'as', while metaphors assert direct identification.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true poetic and ecological points highlighted in 'Canvas of Soil':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Personifying 'thirsty earth drinking rain' builds emotional empathy for soil protection" },
+            { id: "b", text: "Alliteration like 'seeds sleeping silently' creates soft musical rhythm" },
+            { id: "c", text: "Fertile topsoil regenerates completely overnight after heavy plastic dumping and chemical runoff" },
+            { id: "d", text: "Earthworms, microbes, and fallen leaves play silent yet vital roles in soil fertility" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d are accurate; fertile topsoil actually takes centuries to form and is easily degraded by chemicals and plastic.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1057,6 +1525,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Options a, b, and c capture the story's humorous critique of materialism.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why does Asha Nehemiah playfully name money 'Vitamin-M' in her story?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because coins contain mineral calcium needed by bones" },
+            { id: "b", text: "Because she advocates skipping meals to save cash" },
+            { id: "c", text: "Because characters treat wealth like an all-curing health tonic while overlooking sleep, laughter, and affection" },
+            { id: "d", text: "Because doctors prescribe currency notes in clinics" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Like real vitamins, moderate money supports needs, whereas treating wealth obsession as the secret to human vitality creates comic imbalance.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the sentence demonstrating correct Subject–Verb Concord:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A bag of shiny gold coins was sitting beside the ledger." },
+            { id: "b", text: "A bag of shiny gold coins were sitting beside the ledger." },
+            { id: "c", text: "Everyone in the two families enjoy arguing about prices." },
+            { id: "d", text: "Neither wealth nor status guarantee true inner peace." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In 'A bag of shiny gold coins', the head noun 'bag' is singular, requiring 'was'. 'Everyone' needs 'enjoys', and 'status' needs 'guarantees'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Rather than lecturing readers harshly against greed, Asha Nehemiah crafts comic misunderstandings around characters chasing 'Vitamin-M'. Why is gentle satire effective here?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It proves that money has zero practical use in buying food" },
+            { id: "b", text: "It disarms defensiveness through laughter so readers recognise exaggerated materialism pleasantly" },
+            { id: "c", text: "It conceals the story's moral so nobody understands it" },
+            { id: "d", text: "It encourages relatives to boast louder about salaries" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Lighthearted irony lets audiences laugh at exaggerated follies and reflect on balanced values without feeling scolded.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Asha Nehemiah's story argues that people should give away all earnings and ignore practical financial budgeting completely.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The story distinguishes practical money management for genuine needs from obsessive greed that poisons peace and family warmth.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid literary and grammar insights associated with 'Vitamin-M':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Verbal and situational irony gently deflate pompous wealth comparisons" },
+            { id: "b", text: "Indefinite pronouns like 'everyone' and 'each' take singular verbs" },
+            { id: "c", text: "With 'neither...nor', the verb agrees with the subject nearest to it" },
+            { id: "d", text: "Vitamin-M is an actual organic nutrient measured in Science textbooks" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are true; 'Vitamin-M' is strictly a humorous literary pun for Money, not a biological nutrient.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1195,6 +1741,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Tagore structures the three stanzas around sound (lullaby tune), smell (shiuli flowers), and sight (blue sky).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why is the title 'I Cannot Remember My Mother' considered a tender literary paradox?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because the child refuses to speak about his family" },
+            { id: "b", text: "Because while he cannot recall her face consciously, her presence lives in every tune, flower scent, and serene sky" },
+            { id: "c", text: "Because he has completely forgotten every childhood memory" },
+            { id: "d", text: "Because his mother wrote him a secret letter from abroad" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The surface statement 'cannot remember' hides a deeper truth: his mother is woven so deeply into sensory life that she is never truly forgotten.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In Tagore's sentence 'When I send my gaze into the blue of the distant sky, I feel that the stillness of my mother's gaze has spread all over the sky', what type of clause is 'When I send my gaze into the blue of the distant sky'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Relative clause of comparison" },
+            { id: "b", text: "Coordinate independent clause" },
+            { id: "c", text: "Passive participial phrase" },
+            { id: "d", text: "Adverb clause of time" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Introduced by the subordinating conjunction 'When', the clause specifies the time/occasion when the main feeling occurs, making it an adverb clause of time.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Trace the spatial expansion across Tagore's three stanzas—from cradle and toys (Stanza 1), to morning puja flowers in the autumn courtyard (Stanza 2), to the boundless distant sky (Stanza 3). What does this progression signify?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "That maternal love transcends physical rooms and mortality, expanding into nature's timeless harmony" },
+            { id: "b", text: "That the speaker dislikes staying indoors during autumn" },
+            { id: "c", text: "That the family moved into three different houses every year" },
+            { id: "d", text: "That childhood toys become irrelevant after learning astronomy" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Expanding from indoor play to courtyard worship to the infinite sky illustrates how a mother's love outgrows physical loss and fills the universe.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In 'I Cannot Remember My Mother', the child grieves because his mother moved permanently to another country for work and left him behind.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The context is early bereavement/loss of the mother (echoing Tagore's own loss of Sarada Devi in childhood), remembered serenely through sensory triggers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true biographical and poetic facts regarding 'I Cannot Remember My Mother':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Nobel laureate Rabindranath Tagore lost his own mother Sarada Devi while still a young boy" },
+            { id: "b", text: "White-and-orange shiuli blossoms bloom in autumn (Sharad) and evoke dawn temple worship" },
+            { id: "c", text: "The refrain 'I cannot remember my mother, only...' anchors all three stanzas like a gentle sigh" },
+            { id: "d", text: "The poem's final stanza centres on stormy thunder and bitter resentment" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c accurately describe Tagore's lyric; the closing mood is remarkably serene and comforting, not stormy or bitter.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1332,6 +1956,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Accessibility, supportive mentorship, and dignity create inclusive excellence.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How does 'The World of Limitless Possibilities' contrast an empowering mindset with an excluding attitude?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By advising students to avoid difficult tasks" },
+            { id: "b", text: "By lowering expectations and hiding challenges" },
+            { id: "c", text: "By pairing universal accessibility (ramps, Braille, adaptive tech) with high expectations and dignity" },
+            { id: "d", text: "By segregating classrooms permanently" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Empowerment removes environmental barriers while holding respectful, high expectations rather than offering condescending pity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Identify the grammatical role of the first word in: 'Inspired by her mentor's faith, the runner resumed daily training.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Participle (verbal adjective modifying 'the runner')" },
+            { id: "b", text: "Gerund acting as direct object" },
+            { id: "c", text: "Finite future tense verb" },
+            { id: "d", text: "Infinitive of purpose" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Inspired' is a past participle introducing a participial phrase that describes 'the runner'; it is non-finite and functions adjectivally.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Often, the greatest barrier facing a person with a disability is not their physical difference, but an unaccommodating society. Reason (R): Buildings lacking ramps, inaccessible testing formats, and biased assumptions artificially restrict fair participation.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both A and R reflect the inclusive model of disability highlighted in the unit: environmental and attitudinal obstacles create exclusion.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "CBSE exam answers on inclusion should favour respectful, affirming phrasing such as 'persons with disabilities' rather than stigmatising labels.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Affirming person-first terminology upholds dignity and aligns with NCERT/CBSE inclusive guidelines.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid thematic and grammatical points from 'The World of Limitless Possibilities':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Infinitives follow the 'to + base verb' pattern, as in 'She resolved to climb higher'" },
+            { id: "b", text: "Mentors who challenge learners respectfully spark lasting self-belief" },
+            { id: "c", text: "Genuine empathy means looking down with pity and completing every task for the learner" },
+            { id: "d", text: "Biographical paragraphs are strongest when backed by concrete actions rather than vague clichés" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d are accurate; pity and over-coddling undermine autonomy rather than expressing empathy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1472,6 +2174,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "David Roth celebrates empathy, true sportsmanship, and collective solidarity above cut-throat rivalry.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why does the closing stanza observe that the banner reading 'Special Olympics' could never have been truer?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because the stadium decorations were extraordinarily colourful" },
+            { id: "b", text: "Because a new world sprint record was set in under nine seconds" },
+            { id: "c", text: "Because extra spectators bought tickets late" },
+            { id: "d", text: "Because eight rivals sacrificing individual victory to lift a fallen runner showed extraordinary humanity" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The runners' spontaneous empathy transformed a routine athletic meet into a uniquely special testament to human solidarity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select the sentence that properly uses Past Continuous and Past Simple together to narrate the turning point of the race:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "While the athletes raced, the youngest runner was stumbling suddenly." },
+            { id: "b", text: "While all nine athletes were racing toward the tape, the youngest runner stumbled and fell." },
+            { id: "c", text: "While all nine athletes race toward the tape, the youngest runner fell yesterday." },
+            { id: "d", text: "While all nine athletes were racing, the youngest runner is falling." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ongoing background motion uses Past Continuous ('were racing'), while the sudden interrupting event uses Simple Past ('stumbled and fell').",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: A 100-metre sprint—normally decided by raw individual speed—concludes as nine competitors walk slowly holding hands yet earn the highest gold honour. Which literary device underscores this reversal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Onomatopoeia" },
+            { id: "b", text: "Pun" },
+            { id: "c", text: "Situational Irony / Contrast" },
+            { id: "d", text: "Transferred Epithet" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A sprint ending in a slow walk yet winning gold for all nine athletes creates powerful situational irony that redefines true victory.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In David Roth's poem, the runner who stumbled and cried out in frustration was the oldest and most decorated veteran in the race.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It was the youngest/smallest runner whose dreams collapsed in the dust when he stumbled on the asphalt.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate structural and textual details from 'Nine Gold Medals':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Composed in rhythmic four-line ballad stanzas (quatrains) by David Roth" },
+            { id: "b", text: "Nine runners started the race, one fell, and all eight competitors turned back to help him" },
+            { id: "c", text: "Alliteration highlights vivid moments like 'speeches...spectators' and 'dust...dreams'" },
+            { id: "d", text: "Two sprinters refused to pause and went on to claim silver and bronze" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c are accurate; every single one of the eight remaining athletes pulled up and walked together with him.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1609,6 +2389,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Discipline, cultural openness, and music's unifying power form the core message.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "How does 'Twin Melodies' distinguish genuine musical harmony from mere unison?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Unison plays the exact same note identically, whereas harmony blends different notes in proportion" },
+            { id: "b", text: "Unison uses strings while harmony forbids percussion" },
+            { id: "c", text: "Harmony requires turning off microphones on one stage" },
+            { id: "d", text: "Unison means playing louder than all partners" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Harmony celebrates diversity working together in balance—unlike unison, where every voice is forced into identical notes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the sentence that correctly uses a defining relative clause (essential identification, no separating commas):",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The musician, who listens closely, plays, the finest accompaniment." },
+            { id: "b", text: "The musician which listens closely plays the finest accompaniment." },
+            { id: "c", text: "The musician who listens closely plays the finest accompaniment." },
+            { id: "d", text: "The musician whom listens closely play the finest accompaniment." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A defining relative clause specifies which musician is meant without commas and uses 'who' for people ('which' is for things; 'whom' is object form).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Individual technical virtuosity alone cannot create rich ensemble music in 'Twin Melodies'. Reason (R): Without attentive listening to a partner's tempo, pitch, and space, solo skill becomes noisy rivalry rather than dialogue.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Listening allows performers to answer phrases, balance dynamics, and turn separate skills into a cohesive concert.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Patient daily practice (riyaaz) and humility are presented as essential partners to talent in 'Twin Melodies'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Sustained riyaaz and openness to learning resolve initial ego clashes between distinct musical styles.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate themes and grammar rules taught in 'Twin Melodies':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The title symbolises two distinct melodic threads joining smoothly like twin streams" },
+            { id: "b", text: "Non-defining relative clauses take commas and use 'which'/'who' rather than 'that'" },
+            { id: "c", text: "School teamwork similarly thrives when teammates integrate diverse strengths patiently" },
+            { id: "d", text: "True musical dialogue demands forcing one tradition to copy the other identically" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c accurately summarise the chapter's theme and relative-clause rules; diversity enriches harmony rather than erasing individuality.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1744,6 +2602,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c accurately reflect the poem's soothing mood and imagery.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does 'A Friend Found in Music' distinguish between loneliness and solitude?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Loneliness is joyful while solitude is frightening" },
+            { id: "b", text: "Loneliness feels hollow and isolated, whereas music turns quiet hours into peaceful, restorative solitude" },
+            { id: "c", text: "Both terms mean crowded social gatherings" },
+            { id: "d", text: "Solitude is only possible in loud concert halls" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Music acts as a non-judgemental companion that heals empty loneliness and transforms quiet time into nourishing solitude.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the sentence with accurate standard prepositions of agency, feeling, and musical instrument:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "She played in a flute and felt comforted from calm." },
+            { id: "b", text: "Weary minds are comforted of music and filled by peace." },
+            { id: "c", text: "He played at the flute while filled on calm." },
+            { id: "d", text: "Weary listeners are comforted by a gentle melody and filled with calm." },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Standard collocations pair 'comforted by' (agent/means) and 'filled with' (feeling/substance), and 'play the flute' or 'play on a flute'.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: The poem compares musical notes to 'stepping stones' and 'wings' lifting heavy spirits, contrasting anxious silence before a song with peaceful silence afterward. Which combination of techniques creates this healing arc?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sarcastic punning and political satire" },
+            { id: "b", text: "Statistical tables and footnotes" },
+            { id: "c", text: "Visual/kinetic metaphors ('stepping stones', 'wings') paired with evocative auditory imagery" },
+            { id: "d", text: "Rhyming definitions from a science dictionary" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Metaphor ('wings', 'stepping stones') and auditory imagery (chords, crescendos, lingering echoes) vividly convey emotional uplift.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Unlike fair-weather acquaintances who may drift away during hardship, music is portrayed in the poem as an unselfish and constant companion.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Music stays constant in both celebration and grief, soothing anxiety without demanding anything selfish.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate literary insights from 'A Friend Found in Music':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Saying 'music consoles and walks beside us' is Personification rather than a Simile" },
+            { id: "b", text: "Rhythm and melody communicate emotion even when listeners share no spoken language" },
+            { id: "c", text: "After music fades, heavy silence feels transformed into serene wholeness" },
+            { id: "d", text: "Only listeners playing costly grand pianos can feel solace in melody" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and c accurately reflect the poem; comforting music is accessible to anyone humming a simple refrain.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1882,6 +2818,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Options a, b, and c highlight the enduring emotional and ethical weight of language.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why does 'Carrier of Words' portray thoughtful handwritten letters as deeper keepsakes than hurried instant messages?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because ink dries faster than smartphone batteries" },
+            { id: "b", text: "Because postal stamps cost more than internet data" },
+            { id: "c", text: "Because writing slows thought, deepens sincerity, and leaves tangible memory families re-read for years" },
+            { id: "d", text: "Because letters never require correct spelling" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Slow, deliberate letter-writing encourages empathy and precision while creating physical keepsakes preserving family history.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Choose the sentence applying English indefinite article ('a'/'an') pronunciation rules and consistent tense accurately:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A European courier carried a heartfelt message from an honest neighbour." },
+            { id: "b", text: "An European courier carried an heartfelt message from a honest neighbour." },
+            { id: "c", text: "A European courier carries an heartfelt message yesterday." },
+            { id: "d", text: "An European courier carried a heartfelt message from a honest neighbour." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'European' begins with a /j/ consonant sound ('a European'); 'heartfelt' has an aspirated /h/ ('a heartfelt'); 'honest' has a silent 'h' ('an honest').",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Storytellers, journalists, and message-carriers bear an ethical duty beyond merely delivering sounds or paper. Reason (R): Words are never neutral—careless or distorted claims break trust, whereas truthful, empathetic words build community solidarity.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because words shape public understanding, courage, and trust, faithful communication requires accuracy and care.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In vocabulary highlighted in 'Carrier of Words', 'epistle' denotes a formal written letter and 'confide' means to share something privately in trust.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. 'Epistle', 'articulate', and 'confide' reinforce the chapter's emphasis on thoughtful, trustworthy communication.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate editing rules and thematic ideas from 'Carrier of Words':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Maintain consistent tense without erratic past-to-present jumps inside a single narrative paragraph" },
+            { id: "b", text: "Use 'an' before vowel sounds (an hour) and 'a' before consonant sounds (a university)" },
+            { id: "c", text: "Write 'an heartfelt' because every word starting with 'h' drops its sound" },
+            { id: "d", text: "Faithful messengers symbolise reliability and shared civic life across distance" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Statements a, b, and d are accurate; 'heartfelt' pronounces its initial /h/, so it takes 'a heartfelt', not 'an heartfelt'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2018,6 +3032,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Mindfulness, encouragement, and antithesis between healing and hurting words form the heart of the poem.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which poetic device is illustrated by pairing words as gentle 'balm / light' directly against words as piercing 'blades / thorns'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Alliteration" },
+            { id: "b", text: "Onomatopoeia" },
+            { id: "c", text: "Pun" },
+            { id: "d", text: "Antithesis / Juxtaposition" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Placing starkly opposing ideas side by side (healing balm vs cutting blades) is Antithesis / Juxtaposition, dramatising the moral choice in speech.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Convert the poet's direct imperative into Indirect Speech: The poet said to us, 'Speak kindly and think before you reply.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The poet asked us if we speak kindly and think before you reply." },
+            { id: "b", text: "The poet advised us to speak kindly and think before we reply." },
+            { id: "c", text: "The poet told to us speak kindly and think before we replied." },
+            { id: "d", text: "The poet ordered that we speaking kindly before reply." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Direct advice/imperatives report using 'advised/urged + object + to-infinitive' ('advised us to speak kindly...') and adjust pronouns ('you' -> 'we').",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: In 'Words', careless speech is compared to an arrow loosed from a bow or water spilled onto dry earth. Why can cruel words wound longer than physical bruises?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because bruises disappear instantly in one second" },
+            { id: "b", text: "Because spoken words physically break bone tissue" },
+            { id: "c", text: "Because bodily scrapes heal over weeks, while humiliating remarks injure self-esteem and echo in memory for years" },
+            { id: "d", text: "Because doctors forbid treating emotional hurt" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Once spoken, harsh words are irreversible and leave deep psychological scars on self-worth unless healed by sincere empathy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Praising kind words in the poem 'Words' means concealing the truth through flattery rather than speaking honestly with respect.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Honesty and kindness work together: truth should be expressed firmly and clearly without cruelty or insult.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL habits and poetic metaphors championed in 'Words':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pausing during anger before speaking prevents lifelong regret" },
+            { id: "b", text: "Verifying truth before repeating gossip keeps speech responsible" },
+            { id: "c", text: "Unspoken thoughts resemble dormant seeds while harsh insults pierce like arrows" },
+            { id: "d", text: "Words weigh nothing physically, so speech carries zero moral consequence" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c accurately summarise the poem; despite being weightless sound, words hold immense emotional and moral force.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2157,6 +3249,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
             "Perseverance, daily discipline, and learning from setbacks drive purposeful achievement.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Which statement captures Dr. A. P. J. Abdul Kalam's definition of a true dream highlighted in 'Follow That Dream'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A dream is not what you see in sleep, but a vision that keeps you awake working purposefully" },
+            { id: "b", text: "A dream is an effortless miracle waiting without planning" },
+            { id: "c", text: "A dream succeeds only when critics applaud from day one" },
+            { id: "d", text: "A dream means avoiding mentors and feedback" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Dr. Kalam famously emphasised purposeful, action-driven vision over passive sleep-time wishes—echoing the story's contrast between daydreaming and active grit.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In CBSE Class 9 Short Story Writing, which practice weakens a narrative the most?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Giving the story a crisp, evocative title" },
+            { id: "b", text: "Establishing the setting and protagonist quickly in paragraph 1" },
+            { id: "c", text: "Keeping consistent past tense throughout the narrative" },
+            { id: "d", text: "Resolving a serious conflict through an unrealistic overnight magical miracle" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "CBSE story rubrics reward believable conflict, steady character effort, and logical resolution rather than sudden magical rescues.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: After scoring poorly in a qualifying coding round, Kabir analysed which logic concepts caused errors, consulted his teacher, and practised 20 minutes daily while ignoring peers who mocked him. How does 'Follow That Dream' classify Kabir's response?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Blaming bad luck and abandoning goals" },
+            { id: "b", text: "Using setbacks as diagnostic checkpoints and separating constructive feedback from cynical discouragement" },
+            { id: "c", text: "Passive daydreaming without daily milestones" },
+            { id: "d", text: "Seeking shortcuts without building fundamentals" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Active grit turns setbacks into diagnostic feedback and filters helpful mentoring from discouraging mockery.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Breaking an ambitious goal into small, consistent daily milestones helps learners outlast early slumps and slow progress.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Steady daily steps transform tall summits into achievable routines when initial excitement meets resistance.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL principles of purposeful ambition and narrative composition covered in 'Follow That Dream':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Ambitions gain deepest purpose when mastered skills also uplift family or community" },
+            { id: "b", text: "Analysing mistakes turns temporary setbacks into stronger future foundations" },
+            { id: "c", text: "Stories need a clear turning point between initial conflict and meaningful resolution" },
+            { id: "d", text: "Waiting passively for effortless miracles guarantees mastery" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and c accurately summarise the chapter's message and story-writing technique; passive waiting yields no real growth.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2293,6 +3463,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Options a, b, and c reflect the poem's enduring call to resilience and self-confidence.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How does the concluding poem 'Believe in Yourself' (Unit 8) complete a thematic circle with Unit 1 ('How I Taught My Grandmother to Read')?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both chapters are written in Tamil verse" },
+            { id: "b", text: "Both focus exclusively on rural pottery traditions" },
+            { id: "c", text: "Both celebrate inner self-trust and lifelong courage—from 62-year-old Avva learning to read to youth trusting their quiet strength" },
+            { id: "d", text: "Both argue against listening to teachers and mentors" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Kaveri opens with Krishtakka believing she can learn at 62 and closes with an empowering invitation for students to trust their own resilience.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Combine the two sentences accurately using a connector of result: 'She trusted her steady preparation. She stayed calm during the interview.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "She trusted her steady preparation; consequently, she stayed calm during the interview." },
+            { id: "b", text: "Although she trusted her steady preparation, but she stayed calm during the interview." },
+            { id: "c", text: "She trusted her steady preparation, whereas she stayed calm during the interview." },
+            { id: "d", text: "Because she trusted her steady preparation, therefore she stayed calm." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Consequently' (or 'therefore' alone) properly links cause to result; never pair 'Although/but' or 'Because/therefore' redundantly.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): 'Believe in Yourself' warns learners not to base their self-worth solely on applause from others. Reason (R): External praise is fickle and bystanders rarely see silent daily preparation, whereas inner conviction steadies you through unfair criticism.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "When confidence rests on inner honesty and hard work rather than fickle external praise, harsh criticism cannot derail progress.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The poem 'Believe in Yourself' equates inner confidence with boastful arrogance that refuses advice from others.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The poem champions quiet, resilient self-belief—knowing you can learn and improve—explicitly distinct from boastful arrogance.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate poetic devices and grammar rules highlighted with 'Believe in Yourself':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Imperative verbs such as 'Stand', 'Rise', and 'Keep walking' build energetic forward momentum" },
+            { id: "b", text: "Light and horizon metaphors ('inner spark', 'dawn after storm') depict resilience as growth" },
+            { id: "c", text: "Pairing 'Although' with 'but' in the same sentence is standard formal grammar" },
+            { id: "d", text: "Strength means rising after stumbling and taking one more measured step forward" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 4,
+          negativeMarks: 1,
+          explanation:
+            "Options a, b, and d are accurate; never combine 'Although' and 'but' (or 'Even though' and 'yet') in the same sentence.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2477,6 +3725,84 @@ export const CLASS9_ENGLISH: SeedSubjectSpec = {
           explanation:
             "A diary entry is personal and informal (date/time, 'Dear Diary', first-person reflection), unlike a formal business letter.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Identify the grammatically corrected version of: 'Each of the boys have submitted their science project yesterday.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Each of the boys has submit their science project yesterday." },
+            { id: "b", text: "Each of the boys have submitted his science project yesterday." },
+            { id: "c", text: "Each of the boys submitted his science project yesterday." },
+            { id: "d", text: "Each of the boy has submitted his science project yesterday." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The past time marker 'yesterday' requires Simple Past ('submitted'), and singular 'Each' pairs cleanly with singular pronoun 'his'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Fill in the blank with the correct determiner: 'Don't worry—we still have _____ days left before the science exhibition, enough to test our model.'",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "a little" },
+            { id: "b", text: "a few" },
+            { id: "c", text: "much" },
+            { id: "d", text: "little" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Days' is countable plural, and the positive context ('enough to test') calls for 'a few' (some sufficient number) rather than 'few' (almost none).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which sentence applies collective-noun concord and indirect-question rules with 100% accuracy?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The jury have reached its unanimous verdict, and the judge asked where was the witness." },
+            { id: "b", text: "The jury has reached their unanimous verdict, and the judge asked where did the witness go?" },
+            { id: "c", text: "The committee are unanimous in its opinion, and she asked what is my name." },
+            { id: "d", text: "The jury has reached its unanimous verdict, and the judge asked where the witness was." },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Acting as one unit, 'The jury' takes singular verb 'has' and singular pronoun 'its'; the indirect question uses statement order ('where the witness was') with a full stop.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In CBSE Class 9 Short Story Writing, keeping a consistent past tense throughout the narrative and crafting a logical resolution are essential scoring criteria.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Shifting arbitrarily between past and present tenses breaks narrative flow, and logical resolutions outperform sudden miracles.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate CBSE Class 9 Applied Grammar and Creative Writing rules:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Under a past reporting verb, Simple Past shifts to Past Perfect (had + V3) and 'tomorrow' shifts to 'the next day'" },
+            { id: "b", text: "A Descriptive Paragraph opens with a clear topic sentence supported by vivid physical or sensory details" },
+            { id: "c", text: "Indirect reported questions keep 'do/does/did' before the subject, e.g., 'He asked where did I live'" },
+            { id: "d", text: "Modals like 'must' convey strong obligation whereas 'should/ought to' convey advice" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, b, and d are accurate; indirect reported questions drop 'do/does/did' and use normal statement word order ('He asked where I lived.').",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

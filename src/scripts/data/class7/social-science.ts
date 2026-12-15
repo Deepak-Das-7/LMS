@@ -239,6 +239,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) are true. The Thar Desert is arid (<150 mm rain); Mawsynram/Cherrapunji in Meghalaya receive the highest rainfall (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Arranged strictly from North to South, what is the correct order of the three parallel Himalayan mountain ranges?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shivalik → Himachal → Himadri" },
+            { id: "b", text: "Himadri (Greater) → Himachal (Lesser) → Shivalik (Outer)" },
+            { id: "c", text: "Himachal → Himadri → Shivalik" },
+            { id: "d", text: "Shivalik → Himadri → Himachal" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Moving southward from Tibet toward the Northern Plains, the Himalayas descend across Himadri (highest, snowbound), Himachal (middle hill stations), and Shivalik (outer foothills).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do Himalayan rivers such as the Ganga carry water all year round, whereas Peninsular rivers like the Godavari experience sharp seasonal lows in summer?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Himalayan rivers flow backward from the ocean" },
+            { id: "b", text: "Peninsular plateaus have zero rainfall during the monsoon" },
+            { id: "c", text: "Himalayan rivers are perennial—fed by both melting mountain glaciers and summer monsoon rains—while Peninsular rivers rely primarily on seasonal monsoon rain" },
+            { id: "d", text: "Only Himalayan rivers pass through soil" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Dual feeding from Himalayan snow/glaciers and monsoon downpours keeps northern rivers flowing continuously, unlike rain-fed Peninsular rivers.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A geography expedition compares India's two island groups: Island Group X lies in the Bay of Bengal and includes India's only active volcano on Barren Island, while Island Group Y lies in the Arabian Sea as low flat coral atolls. Identify X and Y.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "X = Andaman & Nicobar Islands (submerged mountain peaks); Y = Lakshadweep Islands (coral atolls)" },
+            { id: "b", text: "X = Lakshadweep Islands; Y = Andaman & Nicobar Islands" },
+            { id: "c", text: "X = Majuli River Island; Y = Rameswaram Island" },
+            { id: "d", text: "X = Sri Lanka; Y = Diu Island" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Andaman & Nicobar in the Bay of Bengal are tectonic/volcanic peaks (hosting Barren Island volcano), whereas Lakshadweep in the Arabian Sea consists of tiny coral atolls.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Indira Gandhi Canal delivers irrigation water into parts of Rajasthan's Thar Desert, where annual rainfall stays below 150 mm and the Luni is a seasonal river.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Canal irrigation transformed arid western desert belts into productive oasis farmland alongside growing solar power hubs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate comparisons among India's coastal plains, plateaus, and mountain divisions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Western Coastal Plain includes the Konkan and Malabar coasts with estuaries of Narmada and Tapi" },
+            { id: "b", text: "The wide Eastern Coastal Plain hosts fertile deltas of the Mahanadi, Godavari, Krishna, and Kaveri" },
+            { id: "c", text: "The Peninsular Plateau comprises the Central Highlands and Deccan Plateau bordered by Western and Eastern Ghats" },
+            { id: "d", text: "The Shivalik foothills are taller and colder than the Greater Himalayas (Himadri)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Western coast estuaries (a), eastern deltas (b), and Peninsular divisions (c) are accurate. Himadri is the highest snow-bound Himalayan range, not Shivalik (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -380,6 +458,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are accurate. Weather is short-term daily conditions, whereas climate is a multi-decade average (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why do weather stations enclose air thermometers inside white, slatted wooden boxes (Stevenson screens) rather than leaving them in direct sunlight?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To prevent rain from ever cooling the air" },
+            { id: "b", text: "Direct sunlight would heat the glass bulb above true shade-air temperature, whereas white louvred walls reflect solar heat while letting ambient air circulate freely" },
+            { id: "c", text: "To convert Celsius temperatures directly into millibars" },
+            { id: "d", text: "Because glass thermometers stop working in daylight" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "True meteorological air temperature must be measured in the shade with unobstructed air circulation so solar radiation does not artificially inflate the reading.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If a wind vane's pointer arrow turns directly toward the West, from which direction is the wind blowing and what is it named?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Blowing from the East (Easterly wind)" },
+            { id: "b", text: "Blowing from the North (Northerly wind)" },
+            { id: "c", text: "Blowing from the West toward the East (Westerly wind)" },
+            { id: "d", text: "There is zero wind moving" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A wind vane points into the oncoming wind, and winds are always named after the direction they blow FROM—so pointing West indicates a Westerly wind.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A coastal weather buoy in the Bay of Bengal detects a rapid, steep drop in atmospheric pressure from 1012 hPa to 984 hPa over six hours. What warning should meteorologists issue?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Warn coastal communities and fishermen of strong winds, heavy rain, or an approaching storm/cyclone caused by rapidly rising warm air" },
+            { id: "b", text: "Announce prolonged dry heatwaves with calm seas" },
+            { id: "c", text: "Expect instant freezing snowfall along the beach" },
+            { id: "d", text: "Ignore the reading because pressure never affects wind" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Sharp barometer drops signal intense low-pressure formation as warm air rises rapidly, drawing surrounding high-pressure air inward in powerful storm winds.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A rain gauge measures precipitation accurately even when placed directly underneath dense tree branches or near a building roof overhang.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Trees block rainfall or drip extra drops after rain stops, and walls deflect wind; a rain gauge must sit in an unobstructed open area.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate pairings of weather instruments with their primary measurement units:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Maximum–Minimum Thermometer — degrees Celsius (°C)" },
+            { id: "b", text: "Barometer — millibars (mb) or hectopascals (hPa)" },
+            { id: "c", text: "Hygrometer — relative humidity percentage (%)" },
+            { id: "d", text: "Anemometer — soil mineral acidity (pH)" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Thermometer (°C), Barometer (mb/hPa), and Hygrometer (%) match accurately; an anemometer measures wind speed in km/h or knots, not soil pH (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -525,6 +681,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Altitude (a), latitude (b), and monsoon winds (c) shape climate; lunar phases (d) affect tides, not regional climate.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "From which Arabic word does the term 'Monsoon' derive, and what phenomenon does it describe?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mausim, meaning 'season'—describing the seasonal reversal of winds between landmass and ocean" },
+            { id: "b", text: "Madina, meaning 'mountain ridge'" },
+            { id: "c", text: "Marhab, meaning 'desert sandstorm'" },
+            { id: "d", text: "Mizan, meaning 'ocean tide'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Arab sailors coined 'mausim' for the predictable seasonal wind reversal over the Arabian Sea that carried sailing vessels between India and West Asia.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Air temperature generally drops by ~6.5°C for every 1,000 m gain in altitude. If a town on the plains at 200 m elevation records 36°C in May, approximately what temperature would a nearby hill station at 2,200 m elevation record?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "30°C" },
+            { id: "b", text: "23°C" },
+            { id: "c", text: "16°C" },
+            { id: "d", text: "49°C" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Elevation difference = 2,200 m - 200 m = 2,000 m (2 km). Step 2: Temperature drop = 2 × 6.5°C = 13°C. Step 3: Expected hill station temperature = 36°C - 13°C = 23°C.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why does Chennai (Tamil Nadu) receive most of its annual rainfall during October–December rather than June–September?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "No moisture exists over the Indian Ocean during June–September" },
+            { id: "b", text: "Chennai sits above 3,000 m in the Himalayas" },
+            { id: "c", text: "In June–September Tamil Nadu sits in the Western Ghats rain shadow; in October–November retreating Northeast Monsoon winds cross the Bay of Bengal and strike the Coromandel Coast" },
+            { id: "d", text: "Arabian Sea winds push rain exclusively toward Ladakh" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "As land cools in autumn, retreating Northeast Monsoon winds sweep across the warm Bay of Bengal, picking up fresh moisture before drenching coastal Tamil Nadu and Andhra Pradesh.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The Southwest Monsoon (June–September) divides into the Arabian Sea branch and Bay of Bengal branch, delivering roughly 75–80% of India's yearly rainfall.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Driven by intense summer low pressure over northwestern India, moist ocean winds surge northward in two main branches from June to September.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true explanations for India's diverse regional climates:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kanyakumari (~8°N, closer to the Equator) remains warmer year-round than Amritsar (~31°N)" },
+            { id: "b", text: "Oceans moderate coastal Mumbai's temperatures while landlocked Delhi endures sharp seasonal extremes" },
+            { id: "c", text: "Mawsynram and Mahabaleshwar receive heavy rain because they sit on the windward side of hills/ghats" },
+            { id: "d", text: "High altitude makes Shimla hotter than Ludhiana every summer" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Latitude (a), maritime moderation vs continentality (b), and orographic windward rain (c) explain India's climate zones accurately; higher elevation cools Shimla well below Ludhiana (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -655,6 +889,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Iron mines (a), fertile plains (b), and forest elephants/timber (c) boosted Magadha; rivers actually gave Magadha great transport routes (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "During India's Second Urbanization (~600 BCE), what roles did 'shrenis' and silver 'Karshapanas' play in town life?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Shrenis were military forts; Karshapanas were iron ploughs" },
+            { id: "b", text: "Shrenis were organized guilds of artisans and merchants, and Karshapanas were silver punch-marked coins facilitating long-distance trade" },
+            { id: "c", text: "Shrenis were river boats; Karshapanas were clay pots" },
+            { id: "d", text: "Both terms referred to royal palace gardens" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Specialized occupational guilds (shrenis) regulated craft standards and credit, while standardized silver punch-marked coins (Karshapanas) replaced cumbersome barter.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How did governance in the Vajji Mahajanapada (capital Vaishali) differ politically from Magadha?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Vajji was ruled by foreign Greek kings" },
+            { id: "b", text: "Magadha held public referendums daily while Vajji had a single absolute monarch" },
+            { id: "c", text: "Magadha was a hereditary monarchy with centralized royal power, whereas Vajji was a gana-sangha republic where clan leaders (Rajas) met in assembly halls (santhagara) to debate and vote collectively" },
+            { id: "d", text: "Neither Magadha nor Vajji collected taxes or maintained armies" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ancient India featured both centralized monarchies (Magadha, Kosala, Avanti) and early oligarchic/republican confederacies (gana-sanghas like Vajji and Malla).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Around 600 BCE, agricultural prosperity across the Ganga plains directly spurred the growth of fortified towns and specialized crafts. Reason (R): Heavy iron axes cleared dense forests and deep iron ploughshares boosted crop yields, generating food surpluses to sustain non-farming artisans and merchants.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Iron-age agriculture created reliable grain surpluses across the Ganga basin, enabling division of labour, guild towns, and coinage.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Magadha's early capital Rajagriha was naturally defended by five surrounding hills, and its later capital Pataliputra stood strategically at river confluences.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Both hill-fortified Rajagriha and riverine Pataliputra (at the Ganga–Son–Gandak junction) gave Magadha huge defensive and commercial advantages.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL historically accurate statements about India's Janapadas and Mahajanapadas:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Small territorial clan settlements (Janapadas) gradually merged into sixteen prominent Mahajanapadas" },
+            { id: "b", text: "The Second Urbanization (~600 BCE) centred in the Ganga Plains, distinct from earlier Bronze Age Harappan cities (~2600 BCE)" },
+            { id: "c", text: "Specialized occupational groups evolved into hereditary varnas and regional jatis alongside urban guilds" },
+            { id: "d", text: "Coins were completely unknown during the Mahajanapada period" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Janapada-to-Mahajanapada consolidation (a), Ganga Iron Age urbanization (b), and guild/social changes (c) are accurate; silver/copper punch-marked coins thrived in this era (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -792,6 +1104,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) are true historical facts. Ashoka's Dhamma explicitly urged respect and tolerance toward all sects (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In Kautilya's 'Arthashastra', what does the 'Saptanga' doctrine describe, and which provincial capitals helped govern the vast Mauryan Empire?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Seven musical ragas played at temple festivals" },
+            { id: "b", text: "Seven essential limbs of a state (ruler, ministers, territory, fort, treasury, army, allies), coordinated through provincial centres like Taxila, Ujjain, Tosali, and Suvarnagiri" },
+            { id: "c", text: "Seven types of Greek sailing ships" },
+            { id: "d", text: "Seven months of monsoon rain in Magadha" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Kautilya's Saptanga theory analyzed the seven interlocking pillars of statecraft, while royal princes (kumars) oversaw major Mauryan provinces from Taxila, Ujjain, Tosali, and Suvarnagiri.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Emperor Ashoka deliberately engrave his rock and pillar edicts across India in everyday Prakrit (using Brahmi script) instead of elite Sanskrit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because Sanskrit stone cutters refused to carve rocks" },
+            { id: "b", text: "Because Greek ambassadors banned Sanskrit inside Pataliputra" },
+            { id: "c", text: "So that ordinary villagers, farmers, merchants, and travellers could understand his moral message of Dhamma directly in their spoken tongue" },
+            { id: "d", text: "Because Prakrit was spoken exclusively in Athens" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ashoka communicated in local vernacular Prakrit (and Greek/Aramaic along northwestern borders) so every subject could grasp his ethical guidance firsthand.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "After witnessing the suffering of the Kalinga War (261 BCE), how did Emperor Ashoka put 'Dhamma' into everyday public service across the Mauryan Empire?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By digging wells, building shaded roadside rest houses, opening medical hospitals for both humans and animals, and appointing Dhamma Mahamattas to promote harmony" },
+            { id: "b", text: "By shutting down all highways and forbidding internal trade" },
+            { id: "c", text: "By imposing triple war taxes on Kalinga farmers forever" },
+            { id: "d", text: "By replacing all public doctors with military recruiters" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ashoka pioneered an early welfare state grounded in compassion (ahimsa), public health for humans and beasts, highway facilities, and mutual respect among faiths.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Chandragupta Maurya established the Mauryan Empire around 321 BCE after overthrowing the Nanda dynasty and later defeated or concluded a treaty with Seleucus Nicator.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Guided by Kautilya, Chandragupta unified northern and central India and sent war elephants while receiving Megasthenes as Greek envoy at Pataliputra.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements comparing empires, Mauryan symbols, and Ashoka's Dhamma:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "An empire governs vast diverse regions and tributary kingdoms via a hierarchical bureaucracy, standardized coins, and highways" },
+            { id: "b", text: "The 24-spoked Dharma Chakra at the centre of India's National Flag comes from Ashoka's Sarnath Lion Capital" },
+            { id: "c", text: "Ashoka's Dhamma was a universal civic ethic of truthfulness, compassion, and religious tolerance—not a narrow sect" },
+            { id: "d", text: "Megasthenes authored the 'Arthashastra' after invading Taxila" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Empire structure (a), Sarnath Dharma Chakra (b), and Dhamma's universal ethic (c) are true. Megasthenes wrote 'Indica', whereas Kautilya authored 'Arthashastra' (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -927,6 +1317,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Satavahanas (a), Sangam kingdoms (b), and Kushanas (c) belong to this era; the Mughal Empire arose over a millennium later in 1526 CE (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option accurately pairs the three Sangam-age South Indian kingdoms with their famous royal emblems?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Chola — Fish; Pandya — Bow and Arrow; Chera — Tiger" },
+            { id: "b", text: "Chola — Tiger; Pandya — Fish; Chera — Bow and Arrow" },
+            { id: "c", text: "Chola — Lion; Pandya — Elephant; Chera — Lotus" },
+            { id: "d", text: "Chola — Bull; Pandya — Eagle; Chera — Trident" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Classical Tamilakam emblems match Cholas (Tiger, Kaveripattinam), Pandyas (Fish, Madurai), and Cheras (Bow and Arrow, Muziris).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do art historians distinguish Buddha sculptures of the Gandhara School from those of the Mathura School?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Gandhara used baked terracotta only; Mathura used cast bronze only" },
+            { id: "b", text: "Gandhara statues were painted exclusively bright blue; Mathura used white marble" },
+            { id: "c", text: "Gandhara used grey schist stone with Greco-Roman realism (wavy hair, folded robes), whereas Mathura used indigenous red sandstone with serene Indian iconography" },
+            { id: "d", text: "Neither school ever depicted the Buddha in human form" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both schools emerged under Kushana patronage to create India's earliest iconic Buddha images—Gandhara reflecting Greco-Roman cross-cultural fusion and Mathura rooted in Indian sculptural warmth.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Satavahana kings (such as Gautamiputra Satakarni) include maternal names in their royal titles and stamp two-masted sailing ships on coins?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Matronyms honoured maternal lineage, while two-masted ship motifs celebrated Satavahana mastery over coastal trade across the Arabian Sea and Bay of Bengal" },
+            { id: "b", text: "They banned all overland bullock carts across the Deccan" },
+            { id: "c", text: "Roman captains ordered Satavahana kings to draw ships" },
+            { id: "d", text: "Satavahana capitals floated on wooden barges in the ocean" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ruling from Pratishthana (Paithan), Satavahana 'Lords of Dakshinapatha' honoured mothers in their names and linked inland Deccan trade with busy western and eastern seaports.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Pushyamitra Sunga and King Kharavela of Kalinga (celebrated in the Hathigumpha inscription) belonged to the post-Mauryan period when Bharhut and Sanchi stupas were enlarged with stone railings.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Following Mauryan fragmentation (~185 BCE), Sunga, Chedi (Kalinga), Satavahana, and Kushana patronage enriched stupas, caves, and trade networks.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL major trade, religious, and artistic achievements of the Age of Reorganisation (~200 BCE–300 CE):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kushana control over Silk Route links helped Mahayana Buddhism spread into Central Asia and China" },
+            { id: "b", text: "Satavahanas patronized rock-cut Buddhist chaityas and viharas at Karle and Nasik" },
+            { id: "c", text: "Sangam ports like Muziris and Arikamedu traded 'black gold' (pepper), pearls, and textiles with Rome" },
+            { id: "d", text: "All Indian maritime voyages stopped completely until the 19th century" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Silk Route Buddhism (a), Satavahana rock-cut caves (b), and thriving Indo-Roman spice trade (c) made this era extraordinarily dynamic (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1067,6 +1535,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "(a), (b), and (c) belong to the Gupta Age (4th–6th century CE); the Taj Mahal was built in the 17th century under Shah Jahan (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What scientific explanation accounts for why the 1,600-year-old Iron Pillar at Mehrauli (Delhi) has remained practically rust-free?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It is painted weekly with synthetic plastic varnish" },
+            { id: "b", text: "Gupta metallurgists forged high-phosphorus wrought iron that forms a thin, protective passive oxide film (misawite) shielding the iron core from humidity" },
+            { id: "c", text: "Delhi receives zero rainfall throughout the year" },
+            { id: "d", text: "The pillar is actually carved out of black granite painted silver" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Crafted during Chandragupta II's reign, the pillar's phosphorus-rich iron chemistry naturally generates a tight protective surface film preventing deep rust.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why must historians read court inscriptions such as Harishena's Prayaga Prashasti alongside coins and independent traveller records before drawing conclusions?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because inscriptions were written in coded arithmetic formulas only" },
+            { id: "b", text: "Because coins always give exact poems about every battle" },
+            { id: "c", text: "Because a 'prashasti' ('in praise of') was composed by court poets to glorify their royal patron, so cross-checking helps separate facts from poetic exaggeration" },
+            { id: "d", text: "Because all Gupta pillars have faded beyond readability" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Critical historiography cross-verifies eulogistic prashastis with numismatics, archaeology, and foreign accounts like Faxian's travelogue.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which option accurately pairs three renowned Gupta-era scholars with their landmark contributions?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Aryabhata — Aryabhatiya (pi ≈ 3.1416, decimal place value); Kalidasa — Meghaduta & Raghuvamsha; Varahamihira — Brihat Samhita" },
+            { id: "b", text: "Aryabhata — Indica; Kalidasa — Harshacharita; Varahamihira — Arthashastra" },
+            { id: "c", text: "Aryabhata — Kitab al-Hind; Kalidasa — Kavirajamarga; Varahamihira — Sushruta Samhita" },
+            { id: "d", text: "Aryabhata — Prayaga Prashasti; Kalidasa — Ashokan Edicts; Varahamihira — Sangam Lyrics" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Gupta patronage nurtured extraordinary mathematics/astronomy (Aryabhata, Varahamihira) and classical Sanskrit poetry/drama (Kalidasa).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Chinese Buddhist pilgrim Faxian visited India during the reign of Chandragupta II (Vikramaditya) and praised its peaceful roads, charitable hospitals in Pataliputra, and flourishing monasteries.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Remember to keep the two Chinese pilgrims distinct: Faxian visited under Chandragupta II (5th c. CE), while Xuanzang visited under Harshavardhana (7th c. CE).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL landmark scientific, literary, or artistic breakthroughs of the Gupta Era (320–550 CE):",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Aryabhata proposed that Earth rotates on its own axis and that eclipses are caused by Earth and Moon shadows" },
+            { id: "b", text: "Exquisite Buddhist narrative murals flourished inside the Ajanta Caves" },
+            { id: "c", text: "Chandragupta II's court celebrated renowned scholars known as the Navaratnas (Nine Gems)" },
+            { id: "d", text: "Faxian arrived in Pataliputra as Greek ambassador to Chandragupta Maurya" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Aryabhata's astronomical explanations (a), Ajanta murals (b), and Chandragupta II's Navaratnas (c) define the Gupta Classical Age; Megasthenes—not Faxian—served as Mauryan ambassador (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1206,6 +1752,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "(a), (b), and (c) are accurate. Bodh Gaya is where Gautama Buddha attained enlightenment; Guru Nanak Dev Ji was born at Nankana Sahib (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the literal meaning of the Sanskrit word 'Tirtha', and what deeper spiritual idea does it signify?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A desert highway — symbolizing trade taxes" },
+            { id: "b", text: "A river 'ford' or crossing place — symbolizing both physical travel across India's geography and inner spiritual transformation" },
+            { id: "c", text: "A royal palace fortress — symbolizing conquest" },
+            { id: "d", text: "A sea storm — symbolizing isolation" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A tirtha marks a sacred crossing point (river, mountain, or shrine) visited in Tirtha-yatra to renew inner values and cultural bonds.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which chronological sequence accurately pairs the four principal Buddhist sacred sites with the life events of Gautama Buddha?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sarnath (birth) → Kushinagar (enlightenment) → Lumbini (first sermon) → Bodh Gaya (passing)" },
+            { id: "b", text: "Bodh Gaya (birth) → Lumbini (first sermon) → Sarnath (passing) → Kushinagar (enlightenment)" },
+            { id: "c", text: "Lumbini (birth) → Bodh Gaya (enlightenment) → Sarnath (first sermon) → Kushinagar (Mahaparinirvana)" },
+            { id: "d", text: "Lumbini (first sermon) → Sarnath (birth) → Bodh Gaya (Mahaparinirvana) → Kushinagar (enlightenment)" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Buddha was born at Lumbini, attained enlightenment beneath the Bodhi tree at Bodh Gaya, gave his first sermon at Sarnath, and passed into Mahaparinirvana at Kushinagar.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do ecologists today treasure traditional sacred groves—such as Kavu (Kerala), Devrais (Maharashtra), Orans (Rajasthan), and Law Kyntang (Meghalaya)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Community reverence and customary rules against logging or hunting preserved living banks of native trees, medicinal herbs, clean springs, and rare wildlife" },
+            { id: "b", text: "Because farmers cleared them to plant single-crop eucalyptus estates" },
+            { id: "c", text: "Because sacred groves contain only artificial concrete statues" },
+            { id: "d", text: "Because heavy mining quarries operated inside every grove" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Sacred groves unite spiritual respect for nature with grassroots biodiversity conservation and groundwater protection.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Jain pilgrimage centres like Shikharji, Shravanabelagola, and Palitana emphasize Ahimsa (non-violence), while Sikh Gurdwaras like Harmandir Sahib and Patna Sahib celebrate Langar (community meals) and equality.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. India's sacred heritage spans Hindu, Buddhist, Jain, Sikh, and indigenous traditions sharing deep ethics of compassion and community service.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL ways India's sacred geography strengthened cultural unity and environmental stewardship:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Pilgrims travelling between northern Badrinath/Varanasi and southern Rameswaram exchanged stories, crafts, and shared heritage" },
+            { id: "b", text: "Sacred river confluences like Triveni Sangam at Prayagraj host huge Kumbh Mela gatherings" },
+            { id: "c", text: "Viewing rivers like the Ganga, Yamuna, and Kaveri as sacred mothers motivates river restoration and clean-water care" },
+            { id: "d", text: "Ancient pilgrimage routes strictly prohibited citizens from travelling outside their home district" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Pan-Indian cultural exchange (a), Sangam gatherings (b), and ecological care (c) show how sacred landscapes linked India together long before modern railways (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -1358,6 +1982,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Elections (a), rule of law (b), and independent judiciary/rights (c) define democracy; banning opposition (d) belongs to dictatorship.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In a democratic government, how do the roles of the Legislature and the Executive differ?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Legislature enforces traffic rules on highways; the Executive passes constitutional bills" },
+            { id: "b", text: "The Legislature (Parliament / Vidhan Sabha) debates and makes laws, whereas the Executive (PM/CM, Ministers, Civil Servants) implements laws and runs daily governance" },
+            { id: "c", text: "Both terms refer strictly to hereditary kings" },
+            { id: "d", text: "The Legislature runs courts while the Executive cancels elections" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Separation of powers divides governance among Legislature (law-making), Executive (policy implementation), and an independent Judiciary (interpreting laws and guarding rights).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is the United Kingdom considered a democracy despite having a hereditary King, and how does India differ as a Republic?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The UK has no Parliament and India has a hereditary President" },
+            { id: "b", text: "The UK is an absolute monarchy; India is a direct oligarchy" },
+            { id: "c", text: "The UK is a Constitutional Monarchy (ceremonial monarch; elected Parliament & PM govern), whereas India is a Republic with an elected Head of State (the President)" },
+            { id: "d", text: "Neither the UK nor India holds parliamentary elections" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Constitutional Monarchy keeps a symbolic hereditary monarch under a constitution while elected leaders govern; a Republic elects its Head of State as well.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Since gathering ~100 crore Indian voters in one stadium to pass daily laws is impractical, how does India combine Representative Democracy nationally with Direct Democracy locally?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Citizens elect MPs and MLAs through universal adult franchise to legislate in assemblies, while adult villagers vote directly on local development in Gram Sabhas" },
+            { id: "b", text: "Only citizens over age 60 are allowed to vote in national elections" },
+            { id: "c", text: "Laws are decided solely by random lottery across cities" },
+            { id: "d", text: "Village Gram Sabhas are banned from discussing local budgets" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Representative democracy makes large-scale national governance workable, while Gram Sabhas preserve direct citizen participation at the village grassroots.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Under a dictatorship or oligarchy, ordinary citizens routinely remove unpopular leaders through free, peaceful multi-party elections every five years.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Dictatorships (single unchecked ruler) and oligarchies (small elite group) suppress free elections, opposition, and independent media.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL peaceful ways citizens hold an elected democratic government accountable:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Critiquing government policies openly through a free press and peaceful public debate" },
+            { id: "b", text: "Seeking judicial remedy from independent courts when rights or laws are breached" },
+            { id: "c", text: "Voting a poorly performing government out of office at the next periodic election" },
+            { id: "d", text: "Allowing elected ministers to declare themselves rulers for life without elections" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Free media scrutiny (a), independent courts (b), and peaceful electoral turnover (c) keep democratic leaders answerable to the people.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1513,6 +2215,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Equality (a), Freedom (b), and Constitutional Remedies (c) are Fundamental Rights; breaking laws is never a right (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Although the Constituent Assembly adopted India's Constitution on 26 November 1949, why did national leaders bring it into force on 26 January 1950?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because printing presses broke down for two months" },
+            { id: "b", text: "Because 26 November was not a weekday" },
+            { id: "c", text: "To honour 26 January 1930, the historic date when the Indian National Congress declared Purna Swaraj (Complete Independence) at Lahore" },
+            { id: "d", text: "Because the British monarch requested a two-month delay" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "26 November is observed as Constitution Day (adoption), while 26 January is celebrated as Republic Day (commencement) in tribute to the 1930 Purna Swaraj pledge.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which Preamble ideal guarantees that India has NO official state religion and extends equal respect and freedom of worship to followers of all faiths?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Socialist" },
+            { id: "b", text: "Secular" },
+            { id: "c", text: "Sovereign" },
+            { id: "d", text: "Monarchic" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Secularism in the Indian Constitution guarantees state neutrality across religions alongside every citizen's Right to Freedom of Religion.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Suppose a local authority unfairly denies 10-year-old children in a village admission to public elementary school. Which constitutional addition and Fundamental Right empower parents to seek justice in court?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The Right to Education (Article 21A, added via amendment to our living Constitution) enforced through the Right to Constitutional Remedies" },
+            { id: "b", text: "The Right to Foreign Travel only" },
+            { id: "c", text: "The Directive banning all rural schools" },
+            { id: "d", text: "Citizens have zero legal right to approach courts over education" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "India's Constitution is a 'living document' that added Article 21A (free compulsory education for ages 6–14), backed by the Right to Constitutional Remedies allowing citizens to petition High/Supreme Courts.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Dr. Rajendra Prasad served as President of the Constituent Assembly while Dr. B.R. Ambedkar chaired the Drafting Committee.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Together with diverse Assembly members across India, they crafted the world's longest written democratic constitution.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about Preamble ideals, Rights, and Fundamental Duties in India's Constitution:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Sovereign' means India takes internal and foreign decisions independently free from outside control" },
+            { id: "b", text: "'Fraternity' calls for brotherhood, harmony, and respect for human dignity among all citizens" },
+            { id: "c", text: "Fundamental Duties encourage citizens to protect public property, forests, and rivers alongside exercising Fundamental Rights" },
+            { id: "d", text: "Universal adult franchise restricts voting strictly to wealthy landowners" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Sovereignty (a), Fraternity (b), and balancing Rights with Fundamental Duties (c) are core constitutional pillars; universal adult franchise grants equal voting rights to every citizen aged 18+ (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1659,6 +2439,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Money serves as a medium of exchange (a), unit/measure of value (b), and store of value (c).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Arranged chronologically from earliest to most modern, which sequence accurately traces the evolution of money?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Digital UPI → Metallic Coins → Barter → Commodity Money" },
+            { id: "b", text: "Barter → Commodity Money (cowrie shells/grain) → Metallic Coins → Paper Currency → Digital UPI" },
+            { id: "c", text: "Paper Currency → Barter → Commodity Money → Metallic Coins" },
+            { id: "d", text: "Metallic Coins → Digital UPI → Commodity Money → Barter" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Trade progressed from direct barter to widely accepted commodities (shells, salt), durable stamped metallic coins, legal paper currency, and instant cashless digital systems like UPI.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why did direct barter fail so severely when a village potter tried to trade clay pots for a live ox?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Clay pots were outlawed in ancient villages" },
+            { id: "b", text: "Oxen could only be purchased using smartphone QR codes" },
+            { id: "c", text: "Not only did the potter need someone selling an ox who simultaneously wanted hundreds of pots (double coincidence of wants), but an ox could not be divided into small pieces for smaller trades" },
+            { id: "d", text: "Potters refused to measure the value of grain" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Barter struggled with matching simultaneous wants, indivisible livestock/goods, and poor storability of perishable crops.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How has Unified Payments Interface (UPI) via smartphone QR codes specifically empowered small street vendors and rural commerce in India?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Even tiny ₹15 transactions settle instantaneously into bank accounts without loose-change shortages while building formal digital transaction records" },
+            { id: "b", text: "Vendors must pay ₹500 per scan in paper stamp fees" },
+            { id: "c", text: "UPI works only for transactions exceeding ₹1,00,000" },
+            { id: "d", text: "It forces buyers to carry heavy sacks of silver coins" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Zero-friction instant QR payments eliminate small-change bottlenecks and integrate micro-merchants cleanly into the formal banking economy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Private commercial banks in India are legally permitted to design and print their own ₹500 currency notes whenever customers demand cash.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The Reserve Bank of India (RBI) holds sole legal authority to issue currency notes (while ₹1 notes/coins are minted under the Government of India) to preserve uniform trust and control inflation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about forms and functions of money:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Money acts as a 'Standard of Deferred Payment', enabling loans and monthly EMIs" },
+            { id: "b", text: "Indian Rupee notes are 'Fiat Money' backed by sovereign law rather than gold weight" },
+            { id: "c", text: "Punch-marked Karshapanas and Gupta gold dinars were key metallic coins in Indian history" },
+            { id: "d", text: "Barter completely eliminates the double coincidence of wants problem" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Deferred payments (a), fiat currency backing (b), and ancient Indian coinage (c) are accurate; barter CAUSED the double coincidence of wants hurdle (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1794,6 +2652,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) are true. Online markets allow remote digital transactions without physical proximity (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why can vendors at a weekly market (haat) typically sell everyday clothes or fresh vegetables cheaper than branded mall showrooms?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Weekly markets pay higher air-conditioning electricity bills" },
+            { id: "b", text: "Haat vendors avoid permanent showroom rents, high utility bills, and large salaried staff—often relying on family help with minimal overhead costs" },
+            { id: "c", text: "All goods in weekly markets are expired or damaged" },
+            { id: "d", text: "Showrooms do not pay wholesalers for their inventory" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because permanent malls carry steep real-estate rents, lighting, AC, and branding costs, their retail prices reflect higher overheads than temporary weekly haats.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When unseasonal floods destroy half of a region's tomato harvest while daily household demand remains unchanged, what happens to tomato prices and why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Prices drop to zero immediately" },
+            { id: "b", text: "Prices stay frozen forever because vegetables have fixed MRP" },
+            { id: "c", text: "Supply falls sharply while demand stays high, so buyers compete for fewer tomatoes and market prices rise until fresh harvests arrive" },
+            { id: "d", text: "Demand disappears completely during floods" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Market price discovery responds to supply and demand: scarcity amid steady demand pushes prices upward until supply recovers.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A consumer buys an electric kettle lacking safety certification, and finds a shopkeeper charging ₹25 for a biscuit pack printed with MRP ₹20. Which safety mark should the kettle bear, and which helpline handles MRP overcharging?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "ISI mark for electrical appliance safety; report overcharging to the National Consumer Helpline (1915)" },
+            { id: "b", text: "AGMARK for electrical kettles; report to the Reserve Bank of India" },
+            { id: "c", text: "BIS Hallmark for kettles; report only to weekly haat vendors" },
+            { id: "d", text: "FSSAI for kettles; charging above MRP is legal during summer" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Quality logos match specific domains: ISI for electrical/industrial appliances, FSSAI for packaged food, AGMARK for farm produce, and Hallmark for gold. Overcharging above MRP is illegal—call 1915.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In India, BIS Hallmark certifies the purity of gold jewellery whereas AGMARK certifies agricultural products.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Checking official certification logos, expiry dates, and printed MRP protects consumers against substandard or counterfeit goods.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about market chains and modern retail formats:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A typical supply chain runs Producer (Farmer/Factory) → Mandi / Wholesaler → Retailer → Consumer" },
+            { id: "b", text: "Shopping complexes/malls provide branded variety and fixed MRP prices under one roof" },
+            { id: "c", text: "Online e-commerce allows consumers to compare prices and read reviews 24×7" },
+            { id: "d", text: "Consumers should avoid asking for printed bills or checking expiry dates" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Supply-chain order (a), mall features (b), and e-commerce convenience (c) are accurate; responsible consumers always verify expiry dates and request bills (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1983,6 +2919,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) accurately reflect Pala learning centres, Pallava architecture, and early Tamil Bhakti; Indian merchants actively traded with Southeast Asia (making d false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Who were 'samantas' between the 6th and 10th centuries CE, and how did dynasties such as the Rashtrakutas rise through this system?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Greek sea navigators mapping the Arabian Sea" },
+            { id: "b", text: "Subordinate regional chiefs/vassals who collected revenue and maintained troops—and declared independence when central overlords weakened (e.g., Rashtrakutas rising after serving the Chalukyas)" },
+            { id: "c", text: "Village potters elected by annual lotteries" },
+            { id: "d", text: "Buddhist monks forbidden from holding any land" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "As central empires decentralized, powerful samantas like Dantidurga of the Rashtrakutas transitioned from subordinate vassals into independent sovereign kings.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option accurately pairs the Sanskrit work 'Harshacharita' and the Kannada work 'Kavirajamarga' with their historical contexts?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Harshacharita by Pulakeshin II; Kavirajamarga by Xuanzang" },
+            { id: "b", text: "Harshacharita by Kalidasa; Kavirajamarga by Narasimhavarman I" },
+            { id: "c", text: "Harshacharita by Banabhatta at Harshavardhana's court; Kavirajamarga linked to Rashtrakuta ruler Amoghavarsha" },
+            { id: "d", text: "Harshacharita by Nagabhata I; Kavirajamarga by Gopala" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Banabhatta authored the Sanskrit biography 'Harshacharita', while Rashtrakuta king Amoghavarsha authored/patronized 'Kavirajamarga', the earliest extant work on Kannada poetics.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did the Palas of Bengal, Gurjara-Pratiharas of western India, and Rashtrakutas of the Deccan wage the Tripartite Struggle specifically over Kannauj?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kannauj commanded the fertile Ganga–Yamuna plain and major overland/river trade arteries, bringing imperial prestige, agricultural taxes, and trade tolls" },
+            { id: "b", text: "Kannauj was India's deepest seaport on the Indian Ocean" },
+            { id: "c", text: "Kannauj held the only iron mine in South Asia" },
+            { id: "d", text: "Because Xuanzang ordered all three kings to live in Kannauj" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "After Harshavardhana made Kannauj the premier northern capital, controlling this central Ganga valley hub meant wealth, trade access, and political supremacy.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Chalukyas of Badami developed the Vesara style of temple architecture—blending northern Nagara and southern Dravida elements—at Aihole, Badami, and Pattadakal.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Chalukyan temple hubs in northern Karnataka became architectural laboratories combining Nagara and Dravida forms.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true cultural, political, and religious statements about 6th–10th century India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Temples functioned as community centres of education, music, art, charity, and land administration" },
+            { id: "b", text: "Female Bhakti saint-poets like Andal and Karaikkal Ammaiyar composed Tamil devotional hymns welcoming all devotees" },
+            { id: "c", text: "Gopala was the elected founder of the Pala dynasty, followed by Dharmapala who founded Vikramashila" },
+            { id: "d", text: "Harshavardhana decisively defeated Pulakeshin II and captured Manyakheta" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Temple roles (a), inclusive Tamil Bhakti hymns (b), and Pala history (c) are verified facts; Pulakeshin II halted Harshavardhana's southern advance near the Narmada (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2174,6 +3188,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Chola bronzes (a), Hoysala temples (b), and Khajuraho temples (c) belong to this era; the Taj Mahal (d) was built in the 17th century.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Rajendra Chola I dispatch a blue-water naval expedition across the Bay of Bengal to the Srivijaya kingdom (Sumatra/Malay Peninsula)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To search for polar glaciers in Southeast Asia" },
+            { id: "b", text: "To safeguard South Indian merchant guilds (like Ayyavole and Manigramam) and keep maritime trade through the Strait of Malacca open" },
+            { id: "c", text: "To flee from the Chandelas of Khajuraho" },
+            { id: "d", text: "To ban all spice exports from Tamilakam" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "When Srivijaya hindered Indian merchant guilds' access toward China and Southeast Asia, the Chola navy projected maritime power to defend open sea trade.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How did Muhammad Ghori's strategic goal in northern India contrast with Mahmud of Ghazni's earlier 17 raids?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mahmud settled permanently in Thanjavur while Ghori stayed in Sri Lanka" },
+            { id: "b", text: "Both came solely as peaceful Buddhist pilgrims" },
+            { id: "c", text: "Mahmud focused mainly on plundering treasuries (like Somnath in 1025 CE) to fund Ghazni, whereas Ghori sought permanent territorial rule after the Second Battle of Tarain (1192 CE)" },
+            { id: "d", text: "Mahmud defeated Prithviraj Chauhan in 1192 CE while Ghori fought in 1025 CE" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Mahmud annexed only Punjab while draining wealth back to Afghanistan; Ghori left commanders like Qutb ud-Din Aibak to govern conquered lands, leading to the Delhi Sultanate in 1206 CE.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which option accurately pairs three 11th–12th century monuments with their regional dynasties?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kandariya Mahadeva (Khajuraho) — Chandelas; Belur & Halebidu star-plan temples — Hoysalas; Rani ki Vav & Modhera Sun Temple — Solankis of Gujarat" },
+            { id: "b", text: "Khajuraho — Cholas; Belur — Paramaras; Rani ki Vav — Chahamanas" },
+            { id: "c", text: "Brihadeeswarar — Hoysalas; Modhera — Chandelas; Halebidu — Pallavas" },
+            { id: "d", text: "Gangaikondacholapuram — Solankis; Khajuraho — Rashtrakutas; Belur — Guptas" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Chandelas of Bundelkhand built Khajuraho, Hoysalas of southern Karnataka sculpted intricate stellate soapstone temples, and Solankis of Gujarat built Rani ki Vav and Modhera.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In Chola local administration documented at Uttaramerur, 'Ur' meant general village assemblies, 'Sabha' meant Brahmin village assemblies, and 'Nagaram' meant merchant town assemblies.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Committee members (Variyam) managing irrigation tanks, gardens, and justice were elected transparently via Kudavolai pot-tickets.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate historical facts about the 11th and 12th centuries CE in India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Rivalries among northern Indian kingdoms (like Chahamanas and Gahadavalas) hindered a unified defence against mounted Central Asian horse-archers" },
+            { id: "b", text: "Al-Biruni learned Sanskrit firsthand and translated Aryabhata and Brahmagupta while authoring Kitab al-Hind" },
+            { id: "c", text: "Chola metalworkers mastered the lost-wax (cire perdue) technique to cast cosmic Nataraja bronzes" },
+            { id: "d", text: "Prithviraj Chauhan never fought Muhammad Ghori at Tarain in 1191 CE" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Political fragmentation (a), Al-Biruni's scholarly engagement (b), and Chola lost-wax bronzes (c) are true; Prithviraj Chauhan won the First Battle of Tarain in 1191 CE before falling in 1192 CE (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2374,6 +3466,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Syriac Christians, Jews, Siddis, and Tibetans are among the many real historical communities who became part of India's diverse fabric.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which community built New Delhi's iconic Lotus Temple symbolizing the unity of faiths, and which coastal community is linked with the historic Cheraman Juma Mosque at Kodungallur (Kerala)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Armenians (Lotus Temple) and Tibetan Buddhists (Cheraman Juma Mosque)" },
+            { id: "b", text: "Bahá'ís (Lotus Temple) and Arab Mappilas (Cheraman Juma Mosque)" },
+            { id: "c", text: "Polish refugees (Lotus Temple) and Parsis (Cheraman Juma Mosque)" },
+            { id: "d", text: "Siddis (Lotus Temple) and Cochin Jews (Cheraman Juma Mosque)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The Bahá'í House of Worship (Lotus Temple) stands in New Delhi, while the Arab Mappila community along Kerala's Malabar coast built early maritime spice ties and the Cheraman Juma Mosque.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why did Kerala's Malabar coast and Gujarat's shoreline repeatedly act as India's primary maritime gateways for early Christian, Jewish, Arab, and Parsi arrivals?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because those coasts had frozen ice bridges connecting directly to Europe" },
+            { id: "b", text: "Because India's eastern coasts were uninhabited deserts" },
+            { id: "c", text: "Predictable Arabian Sea seasonal monsoon winds guided sailing ships straight between West Asia/East Africa and western Indian ports, where local kings offered hospitality and religious freedom" },
+            { id: "d", text: "Because steam railways ran across the Arabian Sea in the 1st century CE" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Seasonal monsoon navigation paired with India's ethos of Atithi Devo Bhava and Vasudhaiva Kutumbakam welcomed diverse seafarers and refugees for two millennia.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do the histories of Parsi and Tibetan communities illustrate cultural integration in India without forced assimilation?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They adopted local languages and foods while building landmark institutions (like Tata Steel, IISc, Dr. Homi Bhabha's atomic programme, and Tibetan Buddhist preservation in Dharamshala/Bylakuppe) and keeping their prayers and festivals alive" },
+            { id: "b", text: "They refused to speak any Indian language or interact with neighbours" },
+            { id: "c", text: "They were compelled by royal decrees to destroy all ancestral manuscripts" },
+            { id: "d", text: "They lived exclusively on uninhabited coral reefs" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "True to the Parsi 'sugar in milk' pledge, newcomer groups enriched India's science, industry, and arts while preserving their own heritage freely.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Siddis of East African origin settled in Gujarat, Karnataka, and Hyderabad, contributing skilled sailors, folk traditions like Dhamal dance, and famous Deccan statesman Malik Ambar.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. From medieval Indian Ocean links onward, Afro-Indian Siddi communities wove rich music, martial heritage, and administrative leadership into Indian history.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL verified historical community profiles from 'India, a Home to Many':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Armenians settled in Agra, Surat, Chennai, and Kolkata (building the 1724 Armenian Church) and contributed to trade and printing" },
+            { id: "b", text: "Indian Jewish communities (Cochin, Bene Israel, Baghdadi) received protective copper-plate grants from Kerala rulers" },
+            { id: "c", text: "The Qissa-i-Sanjan narrates how Parsi refugees landed in Gujarat under King Jadi Rana before establishing sacred fire temples like Udvada" },
+            { id: "d", text: "Polish WWII orphaned children at Balachadi were denied food and shelter by Maharaja Jam Saheb" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Armenian merchants (a), Jewish copper-plate charters (b), and the Qissa-i-Sanjan Parsi story (c) are accurate; Jam Saheb Digvijaysinhji cared warmly as 'Bapu' for ~1,000 Polish orphans (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -2584,6 +3754,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "RTI inquiries (a), local assemblies (b), and constitutional remedies (c) are vital tools of active citizenship.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Across India's three-tier federal system, which set of subjects belongs primarily to State Governments rather than the Union Government or Municipalities?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Currency printing, national defence, and foreign treaties" },
+            { id: "b", text: "Public health, state police, school education, agriculture, and local irrigation" },
+            { id: "c", text: "International space launches and airlines only" },
+            { id: "d", text: "Streetlight bulb replacement in a single village ward only" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "India divides powers across Union (defence, currency, railways, foreign affairs), State (health, police, schools, agriculture), and Local Self-Government (sanitation, local roads, streetlights).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Every State Cabinet Minister is usually an MLA, yet not every MLA is a Minister. What accurately explains this difference?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "MLAs work inside High Courts while Ministers work in Gram Sabhas" },
+            { id: "b", text: "Ministers are appointed directly from outside India without elections" },
+            { id: "c", text: "An MLA represents one constituency in the Vidhan Sabha (Legislature), whereas a Minister is an MLA chosen by the Chief Minister to also head an Executive department like Health or Education" },
+            { id: "d", text: "MLAs only vote once every twenty years" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "All elected MLAs serve in the legislative Vidhan Sabha; the Chief Minister selects a Council of Ministers from the majority group to direct executive ministries and remain accountable to the Assembly.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What constitutional safeguard applies if a State Legislature passes an Act that violates citizens' Fundamental Rights?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Under Constitutional supremacy, affected citizens can approach the State High Court or Supreme Court, which holds judicial review to strike down unconstitutional laws" },
+            { id: "b", text: "Citizens must accept every law silently because legislatures outrank the Constitution" },
+            { id: "c", text: "Only the District Collector can rewrite the Indian Constitution" },
+            { id: "d", text: "Fundamental Rights vanish whenever a State Assembly meets" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An independent Judiciary acts as guardian of the Constitution, ensuring neither State nor Union laws breach Fundamental Rights.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Every single State in India possesses a bicameral legislature containing both a lower Vidhan Sabha and an upper Vidhan Parishad.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. All Indian States have a Vidhan Sabha (Legislative Assembly), while only six States (UP, Maharashtra, Karnataka, Bihar, Andhra Pradesh, and Telangana) also maintain an upper Vidhan Parishad.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements distinguishing the State, Government, and State-level constitutional offices:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Governor is appointed by the President of India as constitutional head of a State and assents to State Bills" },
+            { id: "b", text: "The Chief Minister leads the majority party or coalition in the Vidhan Sabha" },
+            { id: "c", text: "Rural Panchayati Raj (Gram Panchayat, Block Samiti, Zila Parishad) and Urban Municipalities form India's third tier of local self-government" },
+            { id: "d", text: "When elections change the ruling party, India ceases to be the same sovereign State" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Governor's appointment (a), CM's majority leadership (b), and third-tier local bodies (c) are core facts. Governments rotate peacefully, while the State remains permanent (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2714,6 +3962,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Infrastructure lowers logistics costs (a), expands healthcare/education access (b), and supports green mobility (c); it reduces—not increases—isolation (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which collection contains ONLY examples of Physical (Economic) Infrastructure rather than Social Infrastructure?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Primary health centres, universities, and school libraries" },
+            { id: "b", text: "Expressways, electrified railways, seaports, power grids, and 5G optical-fibre networks" },
+            { id: "c", text: "Village nutrition centres and public hospitals" },
+            { id: "d", text: "Textbooks and classroom blackboards" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Physical infrastructure encompasses transport, energy, and telecom networks; schools, hospitals, and sanitation constitute Social Infrastructure.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why are highways, freight corridors, and power plants insufficient for national progress unless paired equally with Social Infrastructure (schools, clinics, sanitation)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because schools supply coal to locomotives" },
+            { id: "b", text: "Because highways cannot carry agricultural crops" },
+            { id: "c", text: "Physical networks speed up trade and industry, yet only healthy, educated, and skilled people (human capital) can innovate, operate technology safely, and lead prosperous lives" },
+            { id: "d", text: "Because hospitals consume zero electricity" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "True economic and human development depends on both physical connectivity and healthy, knowledgeable citizens.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A state replaces diesel commuter trains with electrified metro lines and builds solar parks feeding its regional power grid. Which modern infrastructure priority does this illustrate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Green and sustainable infrastructure—cutting carbon emissions and air pollution while building climate-resilient transit and power" },
+            { id: "b", text: "De-industrializing urban public transport" },
+            { id: "c", text: "Abandoning digital connectivity across villages" },
+            { id: "d", text: "Increasing reliance on imported diesel fuel" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Electrified rail, solar parks, and metro transit modernize infrastructure cleanly while reducing urban emissions.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Vandalizing public buses, train windows, or streetlamps causes zero harm to ordinary citizens because public infrastructure is paid for privately by foreign tourists.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Public infrastructure is built using Indian citizens' tax money for everyone's shared use; damaging it wastes national funds and hurts our own communities.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true examples of how Physical, Social, and Digital Public Infrastructure accelerate India's growth:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Aadhaar, UPI, and DigiLocker streamline instant digital payments, verified records, and direct benefit transfers" },
+            { id: "b", text: "All-weather rural roads enable ambulances to reach patients quickly and students to attend school during monsoons" },
+            { id: "c", text: "Reliable electricity grids power both cold storages for farmers and computer labs in schools" },
+            { id: "d", text: "Cold-storage warehouses increase vegetable spoilage before reaching city markets" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Digital Public Infrastructure (a), all-weather rural roads (b), and power grids (c) drive inclusive progress; cold storage sharply REDUCES food spoilage (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -2850,6 +4176,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) promote soil health, nutrition, and food security; unchecked groundwater depletion (d) harms long-term farming.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which brief Indian cropping season falls between March and June (between Rabi harvest and monsoon Kharif sowing) and specializes in watermelon, muskmelon, and cucumber?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kharif" },
+            { id: "b", text: "Rabi" },
+            { id: "c", text: "Zaid" },
+            { id: "d", text: "Winter Monsoon" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Zaid is the warm summer window (March–June) producing fast-maturing melons, cucumbers, and green fodder.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option correctly matches three major Indian soil types with their primary regions and signature crops?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Alluvial — Western Ghats (coffee); Laterite — Ganga plains (wheat); Red — Deccan lava (cotton)" },
+            { id: "b", text: "Alluvial — Northern Plains & coastal deltas (wheat/rice/sugarcane); Laterite — heavy-rain Western Ghats/NE hills (tea/coffee/cashew); Red & Yellow — Peninsular highlands (millets/pulses)" },
+            { id: "c", text: "Laterite — Thar dunes (paddy); Alluvial — Ladakh snows (coconut); Red — coastal swamps (cotton)" },
+            { id: "d", text: "Black — Himalayan peaks (barley); Alluvial — central desert (tea)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Riverine Alluvial Plains anchor wheat/rice/sugarcane, leached heavy-rain Laterite hills grow tea/coffee/cashew, and iron-tinted Peninsular Red/Yellow soils sustain millets and pulses.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why are dryland farmers increasingly encouraged to replace open flood irrigation with drip irrigation, cultivate Shree Anna millets, and rotate leguminous pulses?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Drip pipes deliver water straight to roots (cutting 50–70% water waste and preventing soil salinization), water-frugal millets supply iron/fibre, and pulses fix atmospheric nitrogen into depleted soil" },
+            { id: "b", text: "Because millets require deeper standing monsoon water than paddy" },
+            { id: "c", text: "Because pulses drain all nitrogen out of soil within a week" },
+            { id: "d", text: "Because drip irrigation evaporates 90% of water faster than canals" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Combining water-saving drip technology with climate-resilient millets and nitrogen-fixing legumes ensures long-term ecological and nutritional security.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "To protect families during drought years, India procures surplus wheat and rice at Minimum Support Price (MSP), stores buffer stocks in Food Corporation of India (FCI) godowns, and distributes affordable grain through the Public Distribution System (PDS).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. MSP procurement, FCI buffer reserves, and PDS ration shops together form the safety net of India's food security system.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements about Indian cropping calendars and irrigation:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Kharif crops (rice paddy, maize, jowar, bajra, cotton, groundnut) are sown with monsoon rains in June–July and harvested in Sept–Oct" },
+            { id: "b", text: "Rabi crops (wheat, barley, gram, peas, mustard) are sown in cool Oct–Nov and harvested in March–April" },
+            { id: "c", text: "Flooding open fields wastes significant water to evaporation and can leave harmful salt crusts (salinization)" },
+            { id: "d", text: "Wheat is primarily a tropical monsoon Kharif crop requiring standing flooded fields in July" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Kharif monsoon calendar (a), Rabi winter calendar (b), and flood-irrigation drawbacks (c) are accurate. Wheat is a classic Rabi crop (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -3007,6 +4411,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
             "Nepal, Bhutan, and Myanmar share direct land borders with India; Thailand lies east of Myanmar and has no direct land border with India.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "With which neighbouring nation does India share its SHORTEST international land border (~106 km across the Wakhan Corridor in northern Ladakh)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bhutan" },
+            { id: "b", text: "Afghanistan" },
+            { id: "c", text: "Myanmar" },
+            { id: "d", text: "Sri Lanka" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "While Bangladesh forms India's longest land border (~4,096 km), Afghanistan forms the shortest land frontier (~106 km) in extreme northwestern Ladakh.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which neighbour serves as India's far-eastern land gateway to Southeast Asia (Act East Policy), and which northeastern neighbour partners closely on hydropower and Gross National Happiness?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pakistan (Act East gateway) and Maldives (hydropower)" },
+            { id: "b", text: "Bangladesh (Act East gateway) and Afghanistan (Gross National Happiness)" },
+            { id: "c", text: "Myanmar (capital Naypyidaw; Act East gateway) and Bhutan (capital Thimphu; hydropower & GNH)" },
+            { id: "d", text: "Sri Lanka (far-eastern gateway) and China (Palk Strait)" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Myanmar borders Arunachal Pradesh, Nagaland, Manipur, and Mizoram to the far east, while Bhutan cooperates closely on clean Himalayan hydropower and shared Buddhist heritage.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why is transboundary river cooperation among India, Nepal, Bhutan, and Bangladesh essential during the South Asian monsoon?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because shared rivers like the Ganga, Brahmaputra, Kosi, and Gandak cross borders—making early flood warnings, water treaties, and sustainable hydropower crucial to protect millions downstream" },
+            { id: "b", text: "Because rivers reverse direction and flow uphill into Tibet during July" },
+            { id: "c", text: "Because none of these countries receive monsoon rain" },
+            { id: "d", text: "Because all Himalayan rivers dry up completely between June and September" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Geographically linked Himalayan watersheds demand shared meteorological data, flood-forecast coordination, and cooperative resource management.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "India has seven land neighbours and two southern Indian Ocean island neighbours (Sri Lanka and the Maldives), making nine immediate neighbours.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Land neighbours: Bangladesh, China, Pakistan, Nepal, Myanmar, Bhutan, Afghanistan (7) + Maritime neighbours: Sri Lanka and Maldives (2).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about India's neighbours and regional cooperation:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Bangladesh (capital Dhaka) shares India's longest land frontier (~4,096 km) and the Ganga–Brahmaputra delta" },
+            { id: "b", text: "Nepal (capital Kathmandu) shares an open border and deep Lumbini–Bodh Gaya cultural bonds" },
+            { id: "c", text: "Regional groupings like SAARC and BIMSTEC connect South and Southeast Asian neighbours on trade and disaster relief" },
+            { id: "d", text: "India's total international land frontier measures less than 500 km" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Bangladesh ties (a), Nepal cultural/open border (b), and SAARC/BIMSTEC cooperation (c) are accurate; India's total land frontier stretches roughly 15,106 km (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -3146,6 +4628,84 @@ export const CLASS7_SOCIAL_SCIENCE: SeedSubjectSpec = {
           explanation:
             "Distinguishing needs/wants (a), guarding PINs/OTPs (b), and budgeting (c) protect financial health; sharing card photos (d) invites fraud.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When preparing a monthly family or student budget, what distinguishes a 'Need' from a 'Want'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Needs cost more money than wants" },
+            { id: "b", text: "Needs are essentials for health, survival, and education (textbooks, nutritious food), whereas wants are optional desires (designer sneakers, extra video game skins)" },
+            { id: "c", text: "Wants are mandatory items required for survival" },
+            { id: "d", text: "There is no difference between needs and wants in budgeting" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Prioritizing essential needs before optional wants keeps households out of high-interest debt and builds steady emergency savings.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Riya deposits ₹6,000 in a bank savings account earning 5% simple interest per annum for 3 years. Using SI = (P × R × T) / 100, how much interest does she earn and what is her total balance?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹300 interest; ₹6,300 total" },
+            { id: "b", text: "₹900 interest; ₹6,900 total" },
+            { id: "c", text: "₹1,500 interest; ₹7,500 total" },
+            { id: "d", text: "₹90 interest; ₹6,090 total" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: SI = (6,000 × 5 × 3) / 100 = 90,000 / 100 = ₹900 interest. Step 2: Total amount = Principal + Interest = 6,000 + 900 = ₹6,900.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Aarav receives a ₹600 monthly pocket allowance. Following 'Pay Yourself First', he saves 25% immediately, spends ₹210 on stationery, and ₹140 on bus fare. How much remains for leisure?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹50" },
+            { id: "b", text: "₹100" },
+            { id: "c", text: "₹150" },
+            { id: "d", text: "₹250" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Savings = 25% of ₹600 = ₹150. Step 2: Fixed expenses = ₹210 + ₹140 = ₹350. Step 3: Remaining leisure budget = 600 - (150 + 350) = ₹100.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Storing large bundles of paper currency under a mattress at home protects purchasing power against inflation better than depositing it in a bank savings account.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Cash hidden at home earns zero interest (losing purchasing power as prices rise with inflation) and risks theft or fire, whereas bank deposits stay protected and earn interest.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL essential smart-saving and digital cyber-safety habits:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Budgeting by Income - Savings = Expenses ('Pay yourself first') instead of saving only leftovers" },
+            { id: "b", text: "Remembering that you enter a UPI PIN ONLY to send/pay money—never to receive money or refunds" },
+            { id: "c", text: "Refusing to share OTPs, ATM PINs, or CVV numbers even with callers claiming to be bank staff" },
+            { id: "d", text: "Scanning unknown refund QR codes and typing your UPI PIN to collect prize money" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Pay-yourself-first budgeting (a), PIN-to-pay rule (b), and strict OTP/PIN secrecy (c) keep money safe. Typing a UPI PIN after scanning a stranger's QR code debits your account (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
