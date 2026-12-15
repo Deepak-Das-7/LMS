@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  ChevronRight,
   Edit,
   GraduationCap,
   Loader2,
@@ -222,24 +223,31 @@ export function ClassesManager() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Class Management</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <GraduationCap className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Class Management</span>
+          </h1>
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
             Create classes, manage their status, and monitor enrolled students.
           </p>
         </div>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" />
-          Add Class
+        <Button
+          onClick={openCreate}
+          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+        >
+          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+          <span className="md:hidden">Add</span>
+          <span className="hidden md:inline">Add Class</span>
         </Button>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search classes..."
               value={search}
@@ -247,7 +255,7 @@ export function ClassesManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
           <select
@@ -256,7 +264,7 @@ export function ClassesManager() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -266,10 +274,10 @@ export function ClassesManager() {
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -284,76 +292,130 @@ export function ClassesManager() {
           }
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Order</TableHead>
-                <TableHead>Class Name</TableHead>
-                <TableHead>Subjects</TableHead>
-                <TableHead>Students</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => (
-                <TableRow key={item._id}>
-                  <TableCell className="font-mono text-xs text-muted-foreground">
-                    #{item.order}
-                  </TableCell>
-                  <TableCell>
-                    <p className="font-medium">{item.name}</p>
-                    {item.description ? (
-                      <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
-                        {item.description}
-                      </p>
-                    ) : null}
-                  </TableCell>
-                  <TableCell>{item.subjectCount}</TableCell>
-                  <TableCell>{item.studentCount}</TableCell>
-                  <TableCell>
-                    <button
-                      type="button"
-                      onClick={() => void toggleStatus(item)}
-                      className="cursor-pointer"
-                      title="Click to toggle status"
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((item) => (
+              <button
+                key={item._id}
+                type="button"
+                onClick={() => openEdit(item)}
+                aria-label={`Edit class ${item.name}`}
+                className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="h-[72px] w-[72px] rounded-lg overflow-hidden bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  {item.thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.thumbnail}
+                      alt={item.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <GraduationCap className="h-6 w-6" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <Badge variant="outline" className="font-mono">
+                      #{item.order}
+                    </Badge>
+                    <Badge
+                      variant={
+                        item.status === "ACTIVE" ? "success" : "secondary"
+                      }
                     >
-                      <Badge
-                        variant={
-                          item.status === "ACTIVE" ? "success" : "secondary"
-                        }
-                      >
-                        {item.status}
-                      </Badge>
-                    </button>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => openEdit(item)}
-                        aria-label="Edit class"
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => setDeleteTarget(item)}
-                        aria-label="Delete class"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
+                      {item.status}
+                    </Badge>
+                  </div>
+                  <p className="text-sm font-semibold leading-tight flex items-center gap-1">
+                    <GraduationCap className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span className="truncate">{item.name}</span>
+                  </p>
+                  {item.description ? (
+                    <p className="text-xs text-muted-foreground line-clamp-1">
+                      {item.description}
+                    </p>
+                  ) : null}
+                  <p className="text-[11px] text-muted-foreground">
+                    {item.subjectCount} subjects · {item.studentCount} students
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+              </button>
+            ))}
+          </div>
+
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Order</TableHead>
+                  <TableHead>Class Name</TableHead>
+                  <TableHead>Subjects</TableHead>
+                  <TableHead>Students</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+              </TableHeader>
+              <TableBody>
+                {items.map((item) => (
+                  <TableRow key={item._id}>
+                    <TableCell className="font-mono text-xs text-muted-foreground">
+                      #{item.order}
+                    </TableCell>
+                    <TableCell>
+                      <p className="font-medium">{item.name}</p>
+                      {item.description ? (
+                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
+                          {item.description}
+                        </p>
+                      ) : null}
+                    </TableCell>
+                    <TableCell>{item.subjectCount}</TableCell>
+                    <TableCell>{item.studentCount}</TableCell>
+                    <TableCell>
+                      <button
+                        type="button"
+                        onClick={() => void toggleStatus(item)}
+                        className="cursor-pointer"
+                        title="Click to toggle status"
+                      >
+                        <Badge
+                          variant={
+                            item.status === "ACTIVE" ? "success" : "secondary"
+                          }
+                        >
+                          {item.status}
+                        </Badge>
+                      </button>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => openEdit(item)}
+                          aria-label="Edit class"
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => setDeleteTarget(item)}
+                          aria-label="Delete class"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -366,8 +428,8 @@ export function ClassesManager() {
               Organize subjects, chapters, and student enrollments under this class.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="cls-name">Class Name</Label>
               <Input
                 id="cls-name"
@@ -377,7 +439,7 @@ export function ClassesManager() {
                 required
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="cls-desc">Description</Label>
               <Textarea
                 id="cls-desc"
@@ -393,8 +455,8 @@ export function ClassesManager() {
               value={thumbnailFile}
               onUploaded={setThumbnailFile}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="cls-order">Display Order</Label>
                 <Input
                   id="cls-order"
@@ -404,7 +466,7 @@ export function ClassesManager() {
                   onChange={(e) => setOrder(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="cls-status">Status</Label>
                 <select
                   id="cls-status"
@@ -412,14 +474,28 @@ export function ClassesManager() {
                   onChange={(e) =>
                     setStatus(e.target.value as "ACTIVE" | "INACTIVE")
                   }
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 >
                   <option value="ACTIVE">ACTIVE</option>
                   <option value="INACTIVE">INACTIVE</option>
                 </select>
               </div>
             </div>
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+              {editing ? (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  className="md:hidden mr-auto"
+                  onClick={() => {
+                    setDialogOpen(false);
+                    setDeleteTarget(editing);
+                  }}
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Delete
+                </Button>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"

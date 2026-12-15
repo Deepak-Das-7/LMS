@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  ChevronRight,
   Eye,
+  GraduationCap,
+  Hash,
+  Mail,
   Plus,
   Search,
   UserCheck,
@@ -77,6 +81,10 @@ export function StudentsManager() {
   const [page, setPage] = useState(1);
 
   const [enrollTarget, setEnrollTarget] = useState<StudentRow | null>(null);
+  const [mobileStudentId, setMobileStudentId] = useState<string | null>(null);
+  const mobileStudent = mobileStudentId
+    ? items.find((item) => item._id === mobileStudentId) ?? null
+    : null;
   const [selectedClassId, setSelectedClassId] = useState("");
   const [enrolling, setEnrolling] = useState(false);
 
@@ -178,18 +186,21 @@ export function StudentsManager() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Student Management</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+          <Users className="h-4 w-4 text-primary shrink-0 md:hidden" />
+          <span>Student Management</span>
+        </h1>
+        <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
           Manage registered students, class enrollments, account status, and performance.
         </p>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 md:flex-row md:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search by name, email, or enrollment #..."
               value={search}
@@ -197,43 +208,45 @@ export function StudentsManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="">All Statuses</option>
-            <option value="ACTIVE">Active</option>
-            <option value="INACTIVE">Inactive</option>
-          </select>
+          <div className="grid grid-cols-2 gap-2 md:contents">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+          </div>
         </CardContent>
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -242,104 +255,274 @@ export function StudentsManager() {
           description="Students who register on the portal will appear here for enrollment and tracking."
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Student</TableHead>
-                <TableHead>Enrollment #</TableHead>
-                <TableHead>Enrolled Classes</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Joined</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((stu) => (
-                <TableRow key={stu._id}>
-                  <TableCell>
-                    <p className="font-medium">{stu.name}</p>
-                    <p className="text-xs text-muted-foreground">{stu.email}</p>
-                  </TableCell>
-                  <TableCell className="font-mono text-xs">
-                    {stu.enrollmentNumber || "—"}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {stu.enrollments.map((enr) => (
-                        <Badge
-                          key={enr.enrollmentId}
-                          variant="secondary"
-                          className="gap-1 pr-1"
-                        >
-                          {enr.className}
-                          <button
-                            type="button"
-                            onClick={() => void removeEnrollment(enr.enrollmentId)}
-                            className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
-                            title="Remove enrollment"
-                          >
-                            <X className="h-3 w-3" />
-                          </button>
-                        </Badge>
-                      ))}
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-6 px-2 text-xs"
-                        onClick={() => {
-                          setEnrollTarget(stu);
-                          setSelectedClassId(classes[0]?._id || "");
-                        }}
-                      >
-                        <Plus className="h-3 w-3" />
-                        Assign
-                      </Button>
-                    </div>
-                  </TableCell>
-                  <TableCell>
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((stu) => (
+              <button
+                key={stu._id}
+                type="button"
+                onClick={() => setMobileStudentId(stu._id)}
+                aria-label={`Manage student ${stu.name}`}
+                className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="h-[72px] w-[72px] rounded-lg bg-primary/10 text-primary font-bold text-xl flex items-center justify-center shrink-0">
+                  {stu.name.trim().charAt(0).toUpperCase() || "S"}
+                </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-1 flex-wrap">
                     <Badge
                       variant={stu.status === "ACTIVE" ? "success" : "secondary"}
                     >
                       {stu.status}
                     </Badge>
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
-                    {format(new Date(stu.createdAt), "MMM d, yyyy")}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="icon" asChild title="View Profile">
-                        <Link href={`/teacher/students/${stu._id}`}>
-                          <Eye className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => void toggleStudentStatus(stu)}
-                        title={
-                          stu.status === "ACTIVE"
-                            ? "Deactivate student"
-                            : "Activate student"
-                        }
-                      >
-                        {stu.status === "ACTIVE" ? (
-                          <UserX className="h-4 w-4 text-amber-600" />
-                        ) : (
-                          <UserCheck className="h-4 w-4 text-emerald-600" />
-                        )}
-                      </Button>
-                    </div>
-                  </TableCell>
+                    {stu.enrollmentNumber ? (
+                      <Badge variant="outline" className="font-mono">
+                        #{stu.enrollmentNumber}
+                      </Badge>
+                    ) : null}
+                    <Badge variant="secondary">
+                      {stu.enrollments.length}{" "}
+                      {stu.enrollments.length === 1 ? "class" : "classes"}
+                    </Badge>
+                  </div>
+                  <p className="text-sm font-semibold leading-tight truncate">
+                    {stu.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
+                    <Mail className="h-3 w-3 shrink-0" />
+                    <span className="truncate">{stu.email}</span>
+                  </p>
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    {stu.enrollments.length > 0
+                      ? stu.enrollments.map((e) => e.className).join(", ")
+                      : "No classes assigned"}{" "}
+                    · {format(new Date(stu.createdAt), "MMM d, yyyy")}
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+              </button>
+            ))}
+          </div>
+
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Student</TableHead>
+                  <TableHead>Enrollment #</TableHead>
+                  <TableHead>Enrolled Classes</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Joined</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+              </TableHeader>
+              <TableBody>
+                {items.map((stu) => (
+                  <TableRow key={stu._id}>
+                    <TableCell>
+                      <p className="font-medium">{stu.name}</p>
+                      <p className="text-xs text-muted-foreground">{stu.email}</p>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">
+                      {stu.enrollmentNumber || "—"}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {stu.enrollments.map((enr) => (
+                          <Badge
+                            key={enr.enrollmentId}
+                            variant="secondary"
+                            className="gap-1 pr-1"
+                          >
+                            {enr.className}
+                            <button
+                              type="button"
+                              onClick={() => void removeEnrollment(enr.enrollmentId)}
+                              className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
+                              title="Remove enrollment"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </Badge>
+                        ))}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-6 px-2 text-xs"
+                          onClick={() => {
+                            setEnrollTarget(stu);
+                            setSelectedClassId(classes[0]?._id || "");
+                          }}
+                        >
+                          <Plus className="h-3 w-3" />
+                          Assign
+                        </Button>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={stu.status === "ACTIVE" ? "success" : "secondary"}
+                      >
+                        {stu.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {format(new Date(stu.createdAt), "MMM d, yyyy")}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button variant="ghost" size="icon" asChild title="View Profile">
+                          <Link href={`/teacher/students/${stu._id}`}>
+                            <Eye className="h-4 w-4" />
+                          </Link>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => void toggleStudentStatus(stu)}
+                          title={
+                            stu.status === "ACTIVE"
+                              ? "Deactivate student"
+                              : "Activate student"
+                          }
+                        >
+                          {stu.status === "ACTIVE" ? (
+                            <UserX className="h-4 w-4 text-amber-600" />
+                          ) : (
+                            <UserCheck className="h-4 w-4 text-emerald-600" />
+                          )}
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
+
+      <Dialog
+        open={Boolean(mobileStudent)}
+        onOpenChange={(open) => !open && setMobileStudentId(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 flex-wrap">
+              <span>{mobileStudent?.name}</span>
+              {mobileStudent ? (
+                <Badge
+                  variant={
+                    mobileStudent.status === "ACTIVE" ? "success" : "secondary"
+                  }
+                >
+                  {mobileStudent.status}
+                </Badge>
+              ) : null}
+            </DialogTitle>
+            <DialogDescription className="space-y-0.5">
+              <span className="flex items-center gap-1.5">
+                <Mail className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{mobileStudent?.email}</span>
+              </span>
+              {mobileStudent?.enrollmentNumber ? (
+                <span className="flex items-center gap-1.5 font-mono text-xs">
+                  <Hash className="h-3.5 w-3.5 shrink-0" />
+                  {mobileStudent.enrollmentNumber}
+                </span>
+              ) : null}
+            </DialogDescription>
+          </DialogHeader>
+
+          {mobileStudent ? (
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                  <GraduationCap className="h-3.5 w-3.5 text-primary" />
+                  Enrolled Classes
+                </p>
+                {mobileStudent.enrollments.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    Not enrolled in any classes yet.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {mobileStudent.enrollments.map((enr) => (
+                      <Badge
+                        key={enr.enrollmentId}
+                        variant="secondary"
+                        className="gap-1 pr-1"
+                      >
+                        {enr.className}
+                        <button
+                          type="button"
+                          onClick={() => void removeEnrollment(enr.enrollmentId)}
+                          className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
+                          title="Remove enrollment"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    setMobileStudentId(null);
+                    setEnrollTarget(mobileStudent);
+                    setSelectedClassId(classes[0]?._id || "");
+                  }}
+                >
+                  <Plus className="h-4 w-4" />
+                  Assign Class
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => void toggleStudentStatus(mobileStudent)}
+                >
+                  {mobileStudent.status === "ACTIVE" ? (
+                    <>
+                      <UserX className="h-4 w-4 text-amber-600" />
+                      Deactivate
+                    </>
+                  ) : (
+                    <>
+                      <UserCheck className="h-4 w-4 text-emerald-600" />
+                      Activate
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setMobileStudentId(null)}
+            >
+              Close
+            </Button>
+            {mobileStudent ? (
+              <Button asChild>
+                <Link href={`/teacher/students/${mobileStudent._id}`}>
+                  <Eye className="h-4 w-4" />
+                  Full Profile
+                </Link>
+              </Button>
+            ) : null}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={Boolean(enrollTarget)}
@@ -352,14 +535,14 @@ export function StudentsManager() {
               Enroll {enrollTarget?.name} into an active class.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleAssignClass} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleAssignClass} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="enr-class">Class</Label>
               <select
                 id="enr-class"
                 value={selectedClassId}
                 onChange={(e) => setSelectedClassId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 required
               >
                 <option value="">Select class</option>
@@ -370,7 +553,7 @@ export function StudentsManager() {
                 ))}
               </select>
             </div>
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
               <Button
                 type="button"
                 variant="outline"

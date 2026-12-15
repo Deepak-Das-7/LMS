@@ -48,26 +48,26 @@ export function StudentProgressChart({ data }: { data: StudentScorePoint[] }) {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-        <div>
+      <CardHeader className="flex flex-row items-center justify-between gap-2 pb-1.5 md:pb-2">
+        <div className="min-w-0">
           <CardTitle>My Test Score Trend</CardTitle>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-[11px] md:text-xs line-clamp-1 text-muted-foreground mt-0.5 md:mt-1">
             Recent assessment performance over time
           </p>
         </div>
         {latest !== null ? (
-          <Badge variant="secondary" className="rounded-full px-3">
+          <Badge variant="secondary" className="rounded-full px-2.5 md:px-3 shrink-0">
             Latest: {latest.toFixed(1)}%
           </Badge>
         ) : null}
       </CardHeader>
-      <CardContent className="pt-2">
+      <CardContent className="pt-1 md:pt-2">
         {data.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-10 text-center">
+          <p className="text-xs md:text-sm text-muted-foreground py-6 md:py-10 text-center">
             Complete your first online test to visualize your score trend here.
           </p>
         ) : (
-          <div className="h-64 w-full">
+          <div className="h-44 md:h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 data={data}

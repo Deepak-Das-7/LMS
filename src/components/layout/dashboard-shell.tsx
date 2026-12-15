@@ -89,10 +89,10 @@ function SidebarNav({
   }
 
   return (
-    <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+    <nav className="flex-1 space-y-5 max-md:space-y-3 overflow-y-auto px-3 max-md:px-2 py-4 max-md:py-2.5">
       {groups.map((group) => (
-        <div key={group.name} className="space-y-1">
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+        <div key={group.name} className="space-y-1 max-md:space-y-0.5">
+          <p className="px-3 max-md:px-2 text-[11px] max-md:text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
             {group.name}
           </p>
           {group.items.map((item) => {
@@ -109,7 +109,7 @@ function SidebarNav({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2.5 lg:py-2 text-sm font-medium transition-all",
+                  "flex items-center gap-3 max-md:gap-2.5 rounded-lg px-3 max-md:px-2.5 py-2.5 lg:py-2 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -278,8 +278,8 @@ export function DashboardShell({
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
+          <div className="flex items-center gap-1.5 md:gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -292,7 +292,7 @@ export function DashboardShell({
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[82vw] max-w-72 p-0">
-                <div className="flex h-16 items-center gap-2.5 border-b border-border px-5 pr-12">
+                <div className="flex h-12 md:h-16 items-center gap-2.5 border-b border-border px-3 md:px-5 pr-12">
                   {user.organizationLogo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -365,12 +365,12 @@ export function DashboardShell({
               </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 md:gap-2.5 min-w-0">
               <Badge variant="outline" className="hidden sm:inline-flex shrink-0">
                 {user.organizationName || portalLabel}
               </Badge>
               <span className="hidden md:inline text-muted-foreground">/</span>
-              <span className="truncate text-sm font-semibold">
+              <span className="truncate text-[13px] md:text-sm font-semibold">
                 {activeTitle}
               </span>
             </div>
@@ -435,7 +435,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-7xl">
+        <main className="flex-1 min-w-0 p-2.5 md:p-6 lg:p-8 mx-auto w-full max-w-7xl">
           {children}
         </main>
       </div>

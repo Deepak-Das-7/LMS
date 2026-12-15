@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type ColumnDef } from "@tanstack/react-table";
-import { Award, BarChart3, CheckCircle2, Eye, Users } from "lucide-react";
+import {
+  Award,
+  BarChart3,
+  CheckCircle2,
+  ChevronRight,
+  Eye,
+  Users,
+} from "lucide-react";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -229,17 +236,18 @@ export function TeacherResultsViewer() {
       : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Test Results &amp; Submissions
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+          <BarChart3 className="h-4 w-4 text-primary shrink-0 md:hidden" />
+          <span>Test Results &amp; Submissions</span>
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
           Monitor student scores, sort submissions, and inspect individual answer sheets.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
         <StatCard
           title="Total Submissions"
           value={meta.total}
@@ -252,23 +260,25 @@ export function TeacherResultsViewer() {
           icon={Award}
           tone="violet"
         />
-        <StatCard
-          title="Pass Rate (Page)"
-          value={`${passRate.toFixed(0)}%`}
-          icon={CheckCircle2}
-          tone="emerald"
-        />
+        <div className="col-span-2 md:col-span-1">
+          <StatCard
+            title="Pass Rate (Page)"
+            value={`${passRate.toFixed(0)}%`}
+            icon={CheckCircle2}
+            tone="emerald"
+          />
+        </div>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col md:flex-row gap-2 md:gap-3 md:items-center">
           <select
             value={testFilter}
             onChange={(e) => {
               setTestFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm min-w-[240px]"
+            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm w-full md:w-auto md:min-w-[240px]"
           >
             <option value="">All Tests</option>
             {tests.map((t) => (
@@ -281,9 +291,9 @@ export function TeacherResultsViewer() {
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -292,7 +302,60 @@ export function TeacherResultsViewer() {
           description="Submitted student attempts will appear here with scores and detailed answer breakdowns."
         />
       ) : (
-        <DataTable columns={columns} data={items} />
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((row) => (
+              <button
+                key={row._id}
+                type="button"
+                onClick={() => void openReview(row)}
+                aria-label={`Review submission from ${row.studentId?.name || "Student"}`}
+                className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div
+                  className={
+                    row.isPassed
+                      ? "h-[72px] w-[72px] rounded-lg bg-emerald-500/10 text-emerald-600 flex flex-col items-center justify-center shrink-0"
+                      : "h-[72px] w-[72px] rounded-lg bg-destructive/10 text-destructive flex flex-col items-center justify-center shrink-0"
+                  }
+                >
+                  <span className="text-base font-bold leading-none">
+                    {Math.round(row.percentage)}%
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase mt-1">
+                    {row.isPassed ? "Passed" : "Failed"}
+                  </span>
+                </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-1 flex-wrap">
+                    <Badge variant="outline">#{row.attemptNumber}</Badge>
+                    <Badge variant={row.isPassed ? "success" : "destructive"}>
+                      {row.isPassed ? "Passed" : "Failed"}
+                    </Badge>
+                  </div>
+                  <p className="text-sm font-semibold leading-tight truncate">
+                    {row.studentId?.name || "Student"}
+                  </p>
+                  <p className="text-xs text-muted-foreground truncate">
+                    {row.testId?.title || "Test"}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    {row.obtainedMarks}/{row.totalMarks} · {row.correctCount}✓{" "}
+                    {row.incorrectCount}✗ ·{" "}
+                    {row.submittedAt
+                      ? format(new Date(row.submittedAt), "MMM d")
+                      : "—"}
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+              </button>
+            ))}
+          </div>
+
+          <div className="hidden md:block">
+            <DataTable columns={columns} data={items} />
+          </div>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -312,13 +375,13 @@ export function TeacherResultsViewer() {
             </DialogDescription>
           </DialogHeader>
           {loadingDetail ? (
-            <Skeleton className="h-60 w-full" />
+            <Skeleton className="h-48 md:h-60 w-full" />
           ) : (
-            <div className="max-h-[65vh] overflow-y-auto space-y-3">
+            <div className="max-h-[60vh] md:max-h-[65vh] overflow-y-auto space-y-2.5 md:space-y-3">
               {review.map((r, idx) => (
                 <div
                   key={r.questionId}
-                  className="rounded-lg border border-border p-4 space-y-2"
+                  className="rounded-lg border border-border p-2.5 md:p-4 space-y-1.5 md:space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-muted-foreground">
@@ -340,15 +403,15 @@ export function TeacherResultsViewer() {
                           : "Incorrect"}
                     </Badge>
                   </div>
-                  <p className="text-sm font-medium">{r.questionText}</p>
-                  <div className="grid gap-1.5 sm:grid-cols-2">
+                  <p className="text-xs md:text-sm font-medium">{r.questionText}</p>
+                  <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2">
                     {r.options.map((opt) => {
                       const isSelected = r.selectedOptions.includes(opt.id);
                       const isCorrect = r.correctAnswers.includes(opt.id);
                       return (
                         <div
                           key={opt.id}
-                          className={`rounded-md border px-3 py-1.5 text-xs ${
+                          className={`rounded-md border px-2.5 md:px-3 py-1 md:py-1.5 text-xs ${
                             isCorrect
                               ? "border-emerald-500 bg-emerald-500/10"
                               : isSelected

@@ -36,7 +36,7 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed z-50 flex h-full w-72 flex-col bg-card p-5 text-card-foreground shadow-xl border-border",
+        "fixed z-50 flex h-full w-72 max-md:w-[80vw] flex-col bg-card p-5 max-md:p-3 text-card-foreground shadow-xl border-border",
         side === "left" ? "inset-y-0 left-0 border-r" : "inset-y-0 right-0 border-l",
         className
       )}

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, GraduationCap, Loader2, LogIn, Sparkles } from "lucide-react";
+import { Building2, GraduationCap, KeyRound, Loader2, LogIn, Mail, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -105,27 +105,27 @@ export function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-md space-y-4">
+    <div className="w-full max-w-md space-y-2.5 md:space-y-4">
       <Card className="shadow-lg border-border/80">
-        <CardHeader className="space-y-2 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <GraduationCap className="h-6 w-6" />
+        <CardHeader className="space-y-1 md:space-y-2 text-center">
+          <div className="mx-auto flex h-9 w-9 md:h-11 md:w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <GraduationCap className="h-5 w-5 md:h-6 md:w-6" />
           </div>
-          <CardTitle className="text-2xl">Sign in to EduPulse</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-lg md:text-2xl">Sign in to EduPulse</CardTitle>
+          <CardDescription className="line-clamp-1 md:line-clamp-none">
             Access your Organization&apos;s Student or Teacher portal
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-2.5 md:space-y-4">
             {serverError ? (
-              <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-2.5 py-1.5 md:px-3 md:py-2 text-xs md:text-sm text-destructive">
                 {serverError}
               </div>
             ) : null}
 
-            <div className="space-y-2">
-              <Label htmlFor="organizationSlug" className="flex items-center gap-1.5">
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="organizationSlug" className="flex items-center gap-1.5 text-xs md:text-sm">
                 <Building2 className="h-3.5 w-3.5 text-primary" />
                 Organization Workspace
               </Label>
@@ -138,7 +138,7 @@ export function LoginForm({
                       shouldValidate: true,
                     })
                   }
-                  className="flex h-11 sm:h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="flex h-10 w-full rounded-xl border border-input bg-background px-2.5 md:px-3 py-1.5 md:py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   <option value="">Auto-detect (by email / Super Admin)</option>
                   {organizations.map((org) => (
@@ -151,6 +151,7 @@ export function LoginForm({
                 <Input
                   id="organizationSlug"
                   placeholder="e.g. apex-academy (optional)"
+                  className="max-md:text-base"
                   {...register("organizationSlug")}
                 />
               )}
@@ -161,13 +162,17 @@ export function LoginForm({
               ) : null}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="email">Email address</Label>
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="email" className="flex items-center gap-1.5 text-xs md:text-sm">
+                <Mail className="h-3.5 w-3.5 text-muted-foreground" />
+                Email address
+              </Label>
               <Input
                 id="email"
                 type="email"
                 placeholder="you@example.com"
                 autoComplete="email"
+                className="max-md:text-base"
                 {...register("email")}
               />
               {errors.email ? (
@@ -177,13 +182,17 @@ export function LoginForm({
               ) : null}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="password" className="flex items-center gap-1.5 text-xs md:text-sm">
+                <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
                 placeholder="••••••••"
                 autoComplete="current-password"
+                className="max-md:text-base"
                 {...register("password")}
               />
               {errors.password ? (
@@ -193,10 +202,10 @@ export function LoginForm({
               ) : null}
             </div>
           </CardContent>
-          <CardFooter className="flex flex-col gap-3">
+          <CardFooter className="flex flex-col gap-2 md:gap-3">
             <Button
               type="submit"
-              className="w-full min-h-11 sm:min-h-0"
+              className="w-full min-h-11 md:min-h-0"
               disabled={isSubmitting}
             >
               {isSubmitting ? (
@@ -206,7 +215,7 @@ export function LoginForm({
               )}
               {isSubmitting ? "Signing in..." : "Sign in"}
             </Button>
-            <p className="text-center text-sm text-muted-foreground">
+            <p className="text-center text-xs md:text-sm text-muted-foreground">
               New student or organization?{" "}
               <Link
                 href={
@@ -224,23 +233,23 @@ export function LoginForm({
       </Card>
 
       <Card className="bg-muted/40 border-dashed">
-        <CardContent className="p-4 space-y-2.5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+        <CardContent className="p-2.5 md:p-4 space-y-2 md:space-y-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-muted-foreground">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Seeded Demo Accounts (click to pre-fill)
+            Seeded Demo Accounts (tap to pre-fill)
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5 md:gap-2">
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto min-h-11 sm:min-h-10 w-full flex-col items-start justify-center gap-0.5 px-3 py-2 text-left"
+              className="h-auto min-h-10 w-full flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 md:px-3 md:py-2 text-left"
               onClick={() =>
                 fillDemo("teacher@edupulse.local", "Teacher@123", "apex-academy")
               }
             >
               <span className="text-xs font-semibold">Apex Teacher</span>
-              <span className="w-full truncate text-[11px] font-normal text-muted-foreground">
+              <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 apex-academy · teacher@edupulse.local
               </span>
             </Button>
@@ -248,13 +257,13 @@ export function LoginForm({
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto min-h-11 sm:min-h-10 w-full flex-col items-start justify-center gap-0.5 px-3 py-2 text-left"
+              className="h-auto min-h-10 w-full flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 md:px-3 md:py-2 text-left"
               onClick={() =>
                 fillDemo("student@edupulse.local", "Student@123", "apex-academy")
               }
             >
               <span className="text-xs font-semibold">Apex Student</span>
-              <span className="w-full truncate text-[11px] font-normal text-muted-foreground">
+              <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 apex-academy · student@edupulse.local
               </span>
             </Button>
@@ -262,13 +271,13 @@ export function LoginForm({
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto min-h-11 sm:min-h-10 w-full flex-col items-start justify-center gap-0.5 px-3 py-2 text-left"
+              className="h-auto min-h-10 w-full flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 md:px-3 md:py-2 text-left"
               onClick={() =>
                 fillDemo("student@summit.local", "Student@123", "summit-institute")
               }
             >
               <span className="text-xs font-semibold">Summit Student</span>
-              <span className="w-full truncate text-[11px] font-normal text-muted-foreground">
+              <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 summit-institute · student@summit.local
               </span>
             </Button>
@@ -276,13 +285,13 @@ export function LoginForm({
               type="button"
               variant="outline"
               size="sm"
-              className="h-auto min-h-11 sm:min-h-10 w-full flex-col items-start justify-center gap-0.5 px-3 py-2 text-left"
+              className="h-auto min-h-10 w-full flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 md:px-3 md:py-2 text-left"
               onClick={() =>
                 fillDemo("superadmin@edupulse.local", "SuperAdmin@123", "")
               }
             >
               <span className="text-xs font-semibold">Super Admin</span>
-              <span className="w-full truncate text-[11px] font-normal text-muted-foreground">
+              <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 All orgs · superadmin@edupulse.local
               </span>
             </Button>

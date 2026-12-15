@@ -1,7 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Edit, Loader2, PlayCircle, Plus, Search, Trash2 } from "lucide-react";
+import {
+  ChevronRight,
+  Edit,
+  Loader2,
+  PlayCircle,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -237,26 +245,32 @@ export function VideosManager() {
   const detectedVideoId = extractYouTubeVideoId(youtubeUrl);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Video Lecture Management
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <PlayCircle className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Video Lecture Management</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
             Add YouTube video lectures organized by class, subject, and chapter sequence.
           </p>
         </div>
-        <Button onClick={openCreate} disabled={chapters.length === 0}>
-          <Plus className="h-4 w-4" />
-          Add Video Lecture
+        <Button
+          onClick={openCreate}
+          disabled={chapters.length === 0}
+          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+        >
+          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+          <span className="md:hidden">Add</span>
+          <span className="hidden md:inline">Add Video Lecture</span>
         </Button>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search video lectures..."
               value={search}
@@ -264,7 +278,7 @@ export function VideosManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
           <select
@@ -273,7 +287,7 @@ export function VideosManager() {
               setClassFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -286,9 +300,9 @@ export function VideosManager() {
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -305,105 +319,164 @@ export function VideosManager() {
           }
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Seq</TableHead>
-                <TableHead>Lecture</TableHead>
-                <TableHead>Location</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => {
-                const cName =
-                  typeof item.classId === "object" ? item.classId?.name : "";
-                const sName =
-                  typeof item.subjectId === "object" ? item.subjectId?.name : "";
-                const chName =
-                  typeof item.chapterId === "object" ? item.chapterId?.title : "";
-
-                return (
-                  <TableRow key={item._id}>
-                    <TableCell className="font-mono text-xs">
-                      #{item.sequence}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={
-                            item.thumbnail ||
-                            `https://img.youtube.com/vi/${item.youtubeVideoId}/hqdefault.jpg`
-                          }
-                          alt={item.title}
-                          className="h-11 w-18 rounded object-cover border border-border shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <p className="font-medium truncate max-w-xs">
-                            {item.title}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            ID: {item.youtubeVideoId}
-                            {item.duration ? ` · ${item.duration}` : ""}
-                          </p>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {cName} → {sName} →{" "}
-                      <span className="text-foreground font-medium">
-                        {chName}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <button
-                        type="button"
-                        onClick={() => void togglePublish(item)}
-                        className="cursor-pointer"
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((item) => {
+              const cName =
+                typeof item.classId === "object" ? item.classId?.name : "";
+              const sName =
+                typeof item.subjectId === "object" ? item.subjectId?.name : "";
+              const chName =
+                typeof item.chapterId === "object" ? item.chapterId?.title : "";
+              return (
+                <button
+                  key={item._id}
+                  type="button"
+                  onClick={() => openEdit(item)}
+                  aria-label={`Edit video lecture ${item.title}`}
+                  className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="h-[72px] w-24 rounded-lg overflow-hidden bg-muted border border-border relative shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        item.thumbnail ||
+                        `https://img.youtube.com/vi/${item.youtubeVideoId}/hqdefault.jpg`
+                      }
+                      alt={item.title}
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25">
+                      <PlayCircle className="h-5 w-5 text-white drop-shadow" />
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-1 flex-wrap">
+                      <Badge variant="outline" className="font-mono">
+                        #{item.sequence}
+                      </Badge>
+                      <Badge
+                        variant={item.isPublished ? "success" : "warning"}
                       >
-                        <Badge
-                          variant={item.isPublished ? "success" : "warning"}
+                        {item.isPublished ? "Published" : "Draft"}
+                      </Badge>
+                      {item.duration ? (
+                        <Badge variant="secondary">{item.duration}</Badge>
+                      ) : null}
+                    </div>
+                    <p className="text-xs font-semibold leading-snug line-clamp-2">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground truncate">
+                      {[cName, sName, chName].filter(Boolean).join(" → ")}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Seq</TableHead>
+                  <TableHead>Lecture</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((item) => {
+                  const cName =
+                    typeof item.classId === "object" ? item.classId?.name : "";
+                  const sName =
+                    typeof item.subjectId === "object" ? item.subjectId?.name : "";
+                  const chName =
+                    typeof item.chapterId === "object" ? item.chapterId?.title : "";
+
+                  return (
+                    <TableRow key={item._id}>
+                      <TableCell className="font-mono text-xs">
+                        #{item.sequence}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={
+                              item.thumbnail ||
+                              `https://img.youtube.com/vi/${item.youtubeVideoId}/hqdefault.jpg`
+                            }
+                            alt={item.title}
+                            className="h-11 w-18 rounded object-cover border border-border shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="font-medium truncate max-w-xs">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              ID: {item.youtubeVideoId}
+                              {item.duration ? ` · ${item.duration}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {cName} → {sName} →{" "}
+                        <span className="text-foreground font-medium">
+                          {chName}
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <button
+                          type="button"
+                          onClick={() => void togglePublish(item)}
+                          className="cursor-pointer"
                         >
-                          {item.isPublished ? "Published" : "Draft"}
-                        </Badge>
-                      </button>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setPreviewVideo(item)}
-                          title="Watch preview"
-                        >
-                          <PlayCircle className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEdit(item)}
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteTarget(item)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </Card>
+                          <Badge
+                            variant={item.isPublished ? "success" : "warning"}
+                          >
+                            {item.isPublished ? "Published" : "Draft"}
+                          </Badge>
+                        </button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setPreviewVideo(item)}
+                            title="Watch preview"
+                          >
+                            <PlayCircle className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(item)}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => setDeleteTarget(item)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </Card>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -418,14 +491,14 @@ export function VideosManager() {
               Paste any YouTube watch, share, or embed URL. The video ID will be extracted automatically.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="vid-ch">Chapter</Label>
               <select
                 id="vid-ch"
                 value={chapterId}
                 onChange={(e) => setChapterId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 required
               >
                 <option value="">Select chapter</option>
@@ -443,7 +516,7 @@ export function VideosManager() {
               </select>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="vid-url">YouTube URL</Label>
               <Input
                 id="vid-url"
@@ -463,7 +536,7 @@ export function VideosManager() {
               ) : null}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="vid-title">Lecture Title</Label>
               <Input
                 id="vid-title"
@@ -474,7 +547,7 @@ export function VideosManager() {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="vid-desc">Description</Label>
               <Textarea
                 id="vid-desc"
@@ -484,8 +557,8 @@ export function VideosManager() {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="vid-seq">Sequence</Label>
                 <Input
                   id="vid-seq"
@@ -495,7 +568,7 @@ export function VideosManager() {
                   onChange={(e) => setSequence(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="vid-dur">Duration (optional)</Label>
                 <Input
                   id="vid-dur"
@@ -506,7 +579,7 @@ export function VideosManager() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 md:gap-2.5">
               <Switch
                 id="vid-pub"
                 checked={isPublished}
@@ -515,7 +588,35 @@ export function VideosManager() {
               <Label htmlFor="vid-pub">Publish to students</Label>
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:flex-wrap max-md:justify-end max-md:gap-1.5">
+              {editing ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setPreviewVideo(editing);
+                    }}
+                  >
+                    <PlayCircle className="h-4 w-4" />
+                    Watch
+                  </Button>
+                </>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"

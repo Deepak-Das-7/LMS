@@ -1,7 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BookOpen, Edit, Loader2, Plus, Search, Trash2 } from "lucide-react";
+import {
+  BookOpen,
+  ChevronRight,
+  Edit,
+  Loader2,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -232,26 +240,32 @@ export function SubjectsManager() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Subject Management
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <BookOpen className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Subject Management</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
             Assign subjects to classes and manage active curriculum tracks.
           </p>
         </div>
-        <Button onClick={openCreate} disabled={classes.length === 0}>
-          <Plus className="h-4 w-4" />
-          Add Subject
+        <Button
+          onClick={openCreate}
+          disabled={classes.length === 0}
+          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+        >
+          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+          <span className="md:hidden">Add</span>
+          <span className="hidden md:inline">Add Subject</span>
         </Button>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search subjects..."
               value={search}
@@ -259,7 +273,7 @@ export function SubjectsManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
           <select
@@ -268,7 +282,7 @@ export function SubjectsManager() {
               setClassFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -281,9 +295,9 @@ export function SubjectsManager() {
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -304,79 +318,139 @@ export function SubjectsManager() {
           }
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Subject</TableHead>
-                <TableHead>Class</TableHead>
-                <TableHead>Chapters</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => {
-                const className =
-                  typeof item.classId === "object" && item.classId
-                    ? item.classId.name
-                    : "Class";
-                return (
-                  <TableRow key={item._id}>
-                    <TableCell>
-                      <p className="font-medium">{item.name}</p>
-                      {item.description ? (
-                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
-                          {item.description}
-                        </p>
-                      ) : null}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{className}</Badge>
-                    </TableCell>
-                    <TableCell>{item.chapterCount}</TableCell>
-                    <TableCell>
-                      <button
-                        type="button"
-                        onClick={() => void toggleStatus(item)}
-                        className="cursor-pointer"
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((item) => {
+              const className =
+                typeof item.classId === "object" && item.classId
+                  ? item.classId.name
+                  : "Class";
+              return (
+                <button
+                  key={item._id}
+                  type="button"
+                  onClick={() => openEdit(item)}
+                  aria-label={`Edit subject ${item.name}`}
+                  className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="h-[72px] w-[72px] rounded-lg overflow-hidden bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    {item.thumbnail ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.thumbnail}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <BookOpen className="h-6 w-6" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <Badge variant="outline" className="max-w-[140px] truncate">
+                        {className}
+                      </Badge>
+                      <Badge
+                        variant={
+                          item.status === "ACTIVE" ? "success" : "secondary"
+                        }
                       >
-                        <Badge
-                          variant={
-                            item.status === "ACTIVE" ? "success" : "secondary"
-                          }
+                        {item.status}
+                      </Badge>
+                    </div>
+                    <p className="text-sm font-semibold leading-tight flex items-center gap-1">
+                      <BookOpen className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <span className="truncate">{item.name}</span>
+                    </p>
+                    {item.description ? (
+                      <p className="text-xs text-muted-foreground line-clamp-1">
+                        {item.description}
+                      </p>
+                    ) : null}
+                    <p className="text-[11px] text-muted-foreground">
+                      {item.chapterCount} chapters · Order #{item.order}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Subject</TableHead>
+                  <TableHead>Class</TableHead>
+                  <TableHead>Chapters</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((item) => {
+                  const className =
+                    typeof item.classId === "object" && item.classId
+                      ? item.classId.name
+                      : "Class";
+                  return (
+                    <TableRow key={item._id}>
+                      <TableCell>
+                        <p className="font-medium">{item.name}</p>
+                        {item.description ? (
+                          <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
+                            {item.description}
+                          </p>
+                        ) : null}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline">{className}</Badge>
+                      </TableCell>
+                      <TableCell>{item.chapterCount}</TableCell>
+                      <TableCell>
+                        <button
+                          type="button"
+                          onClick={() => void toggleStatus(item)}
+                          className="cursor-pointer"
                         >
-                          {item.status}
-                        </Badge>
-                      </button>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEdit(item)}
-                          aria-label="Edit subject"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteTarget(item)}
-                          aria-label="Delete subject"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </Card>
+                          <Badge
+                            variant={
+                              item.status === "ACTIVE" ? "success" : "secondary"
+                            }
+                          >
+                            {item.status}
+                          </Badge>
+                        </button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(item)}
+                            aria-label="Edit subject"
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => setDeleteTarget(item)}
+                            aria-label="Delete subject"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </Card>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -391,14 +465,14 @@ export function SubjectsManager() {
               Every subject belongs to a specific class.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="sub-class">Class</Label>
               <select
                 id="sub-class"
                 value={classId}
                 onChange={(e) => setClassId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 required
               >
                 <option value="">Select class</option>
@@ -409,7 +483,7 @@ export function SubjectsManager() {
                 ))}
               </select>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="sub-name">Subject Name</Label>
               <Input
                 id="sub-name"
@@ -419,7 +493,7 @@ export function SubjectsManager() {
                 required
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="sub-desc">Description</Label>
               <Textarea
                 id="sub-desc"
@@ -435,8 +509,8 @@ export function SubjectsManager() {
               value={thumbnailFile}
               onUploaded={setThumbnailFile}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="sub-order">Order</Label>
                 <Input
                   id="sub-order"
@@ -446,7 +520,7 @@ export function SubjectsManager() {
                   onChange={(e) => setOrder(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="sub-status">Status</Label>
                 <select
                   id="sub-status"
@@ -454,14 +528,28 @@ export function SubjectsManager() {
                   onChange={(e) =>
                     setStatus(e.target.value as "ACTIVE" | "INACTIVE")
                   }
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 >
                   <option value="ACTIVE">ACTIVE</option>
                   <option value="INACTIVE">INACTIVE</option>
                 </select>
               </div>
             </div>
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+              {editing ? (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  className="md:hidden mr-auto"
+                  onClick={() => {
+                    setDialogOpen(false);
+                    setDeleteTarget(editing);
+                  }}
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Delete
+                </Button>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, Loader2, UserPlus } from "lucide-react";
+import { Building2, GraduationCap, KeyRound, Loader2, Mail, Phone, User, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -187,13 +187,16 @@ export function RegisterForm({
   return (
     <Card className="w-full max-w-md shadow-lg border-border/80">
       <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-2xl">Get Started on EduPulse</CardTitle>
-        <CardDescription>
+        <CardTitle className="text-lg md:text-2xl flex items-center justify-center gap-2">
+          <GraduationCap className="h-5 w-5 text-primary md:hidden" />
+          Get Started on EduPulse
+        </CardTitle>
+        <CardDescription className="line-clamp-1 md:line-clamp-none">
           Join your institution as a student or launch a new organization workspace
         </CardDescription>
       </CardHeader>
 
-      <div className="px-6">
+      <div className="px-3 md:px-6">
         <Tabs value={tab} onValueChange={(v) => setTab(v as "student" | "org")}>
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value="student" className="gap-1.5">
@@ -206,20 +209,23 @@ export function RegisterForm({
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="student" className="mt-4">
+          <TabsContent value="student" className="mt-2.5 md:mt-4">
             <form
               onSubmit={studentForm.handleSubmit(onSubmitStudent)}
               noValidate
             >
-              <CardContent className="space-y-4 px-0">
+              <CardContent className="space-y-2.5 md:space-y-4 px-0">
                 {studentServerError ? (
-                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-2.5 py-1.5 md:px-3 md:py-2 text-xs md:text-sm text-destructive">
                     {studentServerError}
                   </div>
                 ) : null}
 
-                <div className="space-y-2">
-                  <Label htmlFor="organizationSlug">Organization</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="organizationSlug" className="flex items-center gap-1.5 text-xs md:text-sm">
+                    <Building2 className="h-3.5 w-3.5 text-primary" />
+                    Organization
+                  </Label>
                   {organizations.length > 0 ? (
                     <select
                       id="organizationSlug"
@@ -230,7 +236,7 @@ export function RegisterForm({
                         studentForm.setValue("classId", "");
                         void loadClassesForOrg(slug);
                       }}
-                      className="flex h-11 sm:h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="flex h-10 w-full rounded-xl border border-input bg-background px-2.5 md:px-3 py-1.5 md:py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                       required
                     >
                       <option value="">Select organization</option>
@@ -245,6 +251,7 @@ export function RegisterForm({
                     <Input
                       id="organizationSlug"
                       placeholder="e.g. apex-academy"
+                      className="max-md:text-base"
                       {...studentForm.register("organizationSlug")}
                     />
                   )}
@@ -255,12 +262,16 @@ export function RegisterForm({
                   ) : null}
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="name" className="flex items-center gap-1.5 text-xs md:text-sm">
+                    <User className="h-3.5 w-3.5 text-muted-foreground" />
+                    Full Name
+                  </Label>
                   <Input
                     id="name"
                     placeholder="Aarav Sharma"
                     autoComplete="name"
+                    className="max-md:text-base"
                     {...studentForm.register("name")}
                   />
                   {studentForm.formState.errors.name ? (
@@ -270,13 +281,17 @@ export function RegisterForm({
                   ) : null}
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="email" className="flex items-center gap-1.5 text-xs md:text-sm">
+                    <Mail className="h-3.5 w-3.5 text-muted-foreground" />
+                    Email Address
+                  </Label>
                   <Input
                     id="email"
                     type="email"
                     placeholder="aarav@example.com"
                     autoComplete="email"
+                    className="max-md:text-base"
                     {...studentForm.register("email")}
                   />
                   {studentForm.formState.errors.email ? (
@@ -286,42 +301,53 @@ export function RegisterForm({
                   ) : null}
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number (optional)</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    {...studentForm.register("phone")}
-                  />
+                <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="phone" className="flex items-center gap-1.5 text-xs md:text-sm">
+                      <Phone className="h-3.5 w-3.5 text-muted-foreground" />
+                      Phone (optional)
+                    </Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="+91 98765 43210"
+                      className="max-md:text-base"
+                      {...studentForm.register("phone")}
+                    />
+                  </div>
+
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="classId" className="flex items-center gap-1.5 text-xs md:text-sm">
+                      <GraduationCap className="h-3.5 w-3.5 text-muted-foreground" />
+                      Class {loadingClasses ? "(...)" : "(optional)"}
+                    </Label>
+                    <select
+                      id="classId"
+                      className="flex h-10 w-full rounded-xl border border-input bg-background px-2.5 md:px-3 py-1.5 md:py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      {...studentForm.register("classId")}
+                    >
+                      <option value="">Select class</option>
+                      {classes.map((cls) => (
+                        <option key={cls._id} value={cls._id}>
+                          {cls.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="classId">
-                    Enroll in Class {loadingClasses ? "(loading...)" : "(optional)"}
-                  </Label>
-                  <select
-                    id="classId"
-                    className="flex h-11 sm:h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                    {...studentForm.register("classId")}
-                  >
-                    <option value="">Select a class (or assign later)</option>
-                    {classes.map((cls) => (
-                      <option key={cls._id} value={cls._id}>
-                        {cls.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="password">Password</Label>
+                <div className="grid grid-cols-2 gap-2 md:gap-4">
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="password" className="flex items-center gap-1 text-xs md:text-sm">
+                      <KeyRound className="h-3 w-3 text-muted-foreground" />
+                      Password
+                    </Label>
                     <Input
                       id="password"
                       type="password"
                       placeholder="Min. 6 chars"
                       autoComplete="new-password"
+                      className="max-md:text-base"
                       {...studentForm.register("password")}
                     />
                     {studentForm.formState.errors.password ? (
@@ -331,13 +357,14 @@ export function RegisterForm({
                     ) : null}
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="confirmPassword" className="text-xs md:text-sm">Confirm Password</Label>
                     <Input
                       id="confirmPassword"
                       type="password"
-                      placeholder="Repeat password"
+                      placeholder="Repeat"
                       autoComplete="new-password"
+                      className="max-md:text-base"
                       {...studentForm.register("confirmPassword")}
                     />
                     {studentForm.formState.errors.confirmPassword ? (
@@ -348,10 +375,10 @@ export function RegisterForm({
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-3 px-0 pt-2">
+              <CardFooter className="flex flex-col gap-2 md:gap-3 px-0 pt-2">
                 <Button
                   type="submit"
-                  className="w-full min-h-11 sm:min-h-0"
+                  className="w-full min-h-11 md:min-h-0"
                   disabled={studentForm.formState.isSubmitting}
                 >
                   {studentForm.formState.isSubmitting ? (
@@ -363,7 +390,7 @@ export function RegisterForm({
                     ? "Creating account..."
                     : "Create Student Account"}
                 </Button>
-                <p className="text-center text-sm text-muted-foreground">
+                <p className="text-center text-xs md:text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link
                     href={
@@ -380,79 +407,88 @@ export function RegisterForm({
             </form>
           </TabsContent>
 
-          <TabsContent value="org" className="mt-4">
+          <TabsContent value="org" className="mt-2.5 md:mt-4">
             <form onSubmit={orgForm.handleSubmit(onSubmitOrg)} noValidate>
-              <CardContent className="space-y-4 px-0">
+              <CardContent className="space-y-2.5 md:space-y-4 px-0">
                 {orgServerError ? (
-                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-2.5 py-1.5 md:px-3 md:py-2 text-xs md:text-sm text-destructive">
                     {orgServerError}
                   </div>
                 ) : null}
 
-                <div className="space-y-2">
-                  <Label htmlFor="org-name">Organization / Institute Name</Label>
-                  <Input
-                    id="org-name"
-                    placeholder="e.g. Horizon Science Academy"
-                    {...orgForm.register("name")}
-                  />
-                  {orgForm.formState.errors.name ? (
-                    <p className="text-xs text-destructive">
-                      {orgForm.formState.errors.name.message}
-                    </p>
-                  ) : null}
+                <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="org-name" className="text-xs md:text-sm">Organization Name</Label>
+                    <Input
+                      id="org-name"
+                      placeholder="Horizon Science Academy"
+                      className="max-md:text-base"
+                      {...orgForm.register("name")}
+                    />
+                    {orgForm.formState.errors.name ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.name.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="org-slug" className="text-xs md:text-sm">Org Code (optional)</Label>
+                    <Input
+                      id="org-slug"
+                      placeholder="horizon-academy"
+                      className="max-md:text-base"
+                      {...orgForm.register("slug")}
+                    />
+                    {orgForm.formState.errors.slug ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.slug.message}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="org-slug">Organization Code (optional)</Label>
-                  <Input
-                    id="org-slug"
-                    placeholder="horizon-academy (auto-generated if blank)"
-                    {...orgForm.register("slug")}
-                  />
-                  {orgForm.formState.errors.slug ? (
-                    <p className="text-xs text-destructive">
-                      {orgForm.formState.errors.slug.message}
-                    </p>
-                  ) : null}
+                <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="admin-name" className="text-xs md:text-sm">Administrator Name</Label>
+                    <Input
+                      id="admin-name"
+                      placeholder="Dr. Meera Nair"
+                      className="max-md:text-base"
+                      {...orgForm.register("adminName")}
+                    />
+                    {orgForm.formState.errors.adminName ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.adminName.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="admin-email" className="text-xs md:text-sm">Administrator Email</Label>
+                    <Input
+                      id="admin-email"
+                      type="email"
+                      placeholder="admin@horizon.edu"
+                      className="max-md:text-base"
+                      {...orgForm.register("adminEmail")}
+                    />
+                    {orgForm.formState.errors.adminEmail ? (
+                      <p className="text-xs text-destructive">
+                        {orgForm.formState.errors.adminEmail.message}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="admin-name">Administrator Name</Label>
-                  <Input
-                    id="admin-name"
-                    placeholder="Dr. Meera Nair"
-                    {...orgForm.register("adminName")}
-                  />
-                  {orgForm.formState.errors.adminName ? (
-                    <p className="text-xs text-destructive">
-                      {orgForm.formState.errors.adminName.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="admin-email">Administrator Email</Label>
-                  <Input
-                    id="admin-email"
-                    type="email"
-                    placeholder="admin@horizon.edu"
-                    {...orgForm.register("adminEmail")}
-                  />
-                  {orgForm.formState.errors.adminEmail ? (
-                    <p className="text-xs text-destructive">
-                      {orgForm.formState.errors.adminEmail.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="admin-pass">Password</Label>
+                <div className="grid grid-cols-2 gap-2 md:gap-4">
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="admin-pass" className="text-xs md:text-sm">Password</Label>
                     <Input
                       id="admin-pass"
                       type="password"
                       placeholder="Min. 6 chars"
+                      className="max-md:text-base"
                       {...orgForm.register("adminPassword")}
                     />
                     {orgForm.formState.errors.adminPassword ? (
@@ -461,12 +497,13 @@ export function RegisterForm({
                       </p>
                     ) : null}
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="admin-pass2">Confirm</Label>
+                  <div className="space-y-1 md:space-y-2">
+                    <Label htmlFor="admin-pass2" className="text-xs md:text-sm">Confirm</Label>
                     <Input
                       id="admin-pass2"
                       type="password"
-                      placeholder="Repeat password"
+                      placeholder="Repeat"
+                      className="max-md:text-base"
                       {...orgForm.register("adminConfirmPassword")}
                     />
                     {orgForm.formState.errors.adminConfirmPassword ? (
@@ -477,10 +514,10 @@ export function RegisterForm({
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-3 px-0 pt-2">
+              <CardFooter className="flex flex-col gap-2 md:gap-3 px-0 pt-2">
                 <Button
                   type="submit"
-                  className="w-full min-h-11 sm:min-h-0"
+                  className="w-full min-h-11 md:min-h-0"
                   disabled={orgForm.formState.isSubmitting}
                 >
                   {orgForm.formState.isSubmitting ? (

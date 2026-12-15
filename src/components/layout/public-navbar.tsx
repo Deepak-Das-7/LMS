@@ -3,7 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { GraduationCap, Menu, X } from "lucide-react";
+import {
+  BookOpen,
+  GraduationCap,
+  Home,
+  Info,
+  LayoutDashboard,
+  LogIn,
+  Mail,
+  Menu,
+  UserPlus,
+  X,
+} from "lucide-react";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/common/theme-toggle";
@@ -12,10 +23,10 @@ import { STAFF_ROLES } from "@/constants/roles";
 import { cn } from "@/lib/utils/cn";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/courses", label: "Courses", icon: BookOpen },
+  { href: "/about", label: "About", icon: Info },
+  { href: "/contact", label: "Contact", icon: Mail },
 ];
 
 export function PublicNavbar() {
@@ -30,10 +41,10 @@ export function PublicNavbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-lg">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="h-5 w-5" />
+      <div className="mx-auto flex h-12 md:h-16 max-w-7xl items-center justify-between px-3 md:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 md:gap-2.5 font-bold text-base md:text-lg">
+          <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <GraduationCap className="h-4 w-4 md:h-5 md:w-5" />
           </span>
           <span>{siteConfig.name}</span>
         </Link>
@@ -87,36 +98,49 @@ export function PublicNavbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-border bg-card px-4 py-4 md:hidden space-y-3">
-          <nav className="flex flex-col gap-2">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium",
-                  pathname === item.href
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-secondary"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="border-t border-border bg-card px-3 py-2.5 md:hidden space-y-2">
+          <nav className="grid grid-cols-2 gap-1.5">
+            {links.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center gap-2 rounded-lg min-h-10 px-3 py-2 text-xs font-medium",
+                    pathname === item.href
+                      ? "bg-accent text-accent-foreground"
+                      : "text-muted-foreground hover:bg-secondary"
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
-          <div className="flex flex-col gap-2 pt-2 border-t border-border">
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border">
             {session?.user ? (
-              <Button asChild onClick={() => setOpen(false)}>
-                <Link href={dashboardHref}>Go to Dashboard</Link>
+              <Button asChild className="col-span-2" onClick={() => setOpen(false)}>
+                <Link href={dashboardHref}>
+                  <LayoutDashboard className="h-4 w-4" />
+                  Go to Dashboard
+                </Link>
               </Button>
             ) : (
               <>
                 <Button variant="outline" asChild onClick={() => setOpen(false)}>
-                  <Link href="/login">Log in</Link>
+                  <Link href="/login">
+                    <LogIn className="h-4 w-4" />
+                    Log in
+                  </Link>
                 </Button>
                 <Button asChild onClick={() => setOpen(false)}>
-                  <Link href="/register">Student Register</Link>
+                  <Link href="/register">
+                    <UserPlus className="h-4 w-4" />
+                    Register
+                  </Link>
                 </Button>
               </>
             )}

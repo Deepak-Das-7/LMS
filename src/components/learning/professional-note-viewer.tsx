@@ -129,36 +129,37 @@ export function ProfessionalNoteViewer({
     !zenMode && (headings.length > 0 || siblingNotes.length > 1);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 md:space-y-5">
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3 rounded-xl border border-border bg-card px-2.5 py-2 md:px-4 md:py-3 shadow-xs">
+        <div className="flex flex-wrap items-center gap-1 md:gap-2 min-w-0">
           <Button variant="ghost" size="sm" asChild className="-ml-1">
             <Link href="/student/notes">
               <ArrowLeft className="h-4 w-4" />
-              All Notes
+              <span className="md:hidden">Notes</span>
+              <span className="hidden md:inline">All Notes</span>
             </Link>
           </Button>
-          <span className="text-muted-foreground">/</span>
-          <Button variant="ghost" size="sm" asChild>
+          <span className="text-muted-foreground hidden md:inline">/</span>
+          <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
             <Link href={`/student/chapters/${note.chapterId}`}>
               {note.chapterTitle}
             </Link>
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
           {note.type === "HTML" ? (
             <>
-              <div className="hidden sm:flex items-center rounded-lg border border-border bg-background p-0.5">
-                <Type className="mx-2 h-3.5 w-3.5 text-muted-foreground" />
+              <div className="flex items-center rounded-lg border border-border bg-background p-0.5">
+                <Type className="mx-1.5 md:mx-2 h-3.5 w-3.5 text-muted-foreground hidden md:block" />
                 {(["sm", "md", "lg"] as const).map((sz) => (
                   <button
                     key={sz}
                     type="button"
                     onClick={() => setFontSize(sz)}
                     className={cn(
-                      "rounded-md px-2 py-1 text-xs font-medium uppercase cursor-pointer transition-colors",
+                      "rounded-md px-2 py-1 text-[11px] md:text-xs font-medium uppercase cursor-pointer transition-colors",
                       fontSize === sz
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -174,7 +175,7 @@ export function ProfessionalNoteViewer({
                 onClick={() => window.print()}
               >
                 <Printer className="h-4 w-4" />
-                <span className="hidden sm:inline">Print</span>
+                <span className="hidden md:inline">Print</span>
               </Button>
             </>
           ) : (
@@ -186,14 +187,16 @@ export function ProfessionalNoteViewer({
                   rel="noopener noreferrer"
                 >
                   <ExternalLink className="h-4 w-4" />
-                  Open Tab
+                  <span className="md:hidden">Open</span>
+                  <span className="hidden md:inline">Open Tab</span>
                 </a>
               </Button>
               {note.allowDownload ? (
                 <Button variant="outline" size="sm" asChild>
                   <a href={`/api/notes/${note._id}/file?download=1`}>
                     <Download className="h-4 w-4" />
-                    Download PDF
+                    <span className="md:hidden">PDF</span>
+                    <span className="hidden md:inline">Download PDF</span>
                   </a>
                 </Button>
               ) : null}
@@ -223,7 +226,10 @@ export function ProfessionalNoteViewer({
             onClick={() => void toggleCompleted()}
           >
             <CheckCircle2 className="h-4 w-4" />
-            {completed ? "Completed" : "Mark Completed"}
+            <span className="md:hidden">{completed ? "Done" : "Mark Done"}</span>
+            <span className="hidden md:inline">
+              {completed ? "Completed" : "Mark Completed"}
+            </span>
           </Button>
         </div>
       </div>
@@ -231,18 +237,18 @@ export function ProfessionalNoteViewer({
       {/* Main Reader Grid */}
       <div
         className={cn(
-          "grid gap-6",
+          "grid gap-3 md:gap-6",
           showSidebar ? "xl:grid-cols-[minmax(0,1fr)_300px]" : "grid-cols-1"
         )}
       >
         {/* Document Canvas */}
         <Card className="overflow-hidden border-border/80 shadow-sm">
           {/* Document Header Banner */}
-          <div className="border-b border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card px-6 py-6 sm:px-10">
-            <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div className="border-b border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card px-3.5 py-3.5 md:px-10 md:py-6">
+            <div className="flex flex-wrap items-center gap-1.5 md:gap-2 mb-2 md:mb-3">
               <Badge variant="outline">{note.className}</Badge>
               <Badge variant="secondary">{note.subjectName}</Badge>
-              <Badge variant="outline">{note.chapterTitle}</Badge>
+              <Badge variant="outline" className="max-md:max-w-[160px] truncate">{note.chapterTitle}</Badge>
               <Badge variant={note.type === "PDF" ? "warning" : "default"}>
                 {note.type} Note
               </Badge>
@@ -253,15 +259,15 @@ export function ProfessionalNoteViewer({
                 </Badge>
               ) : null}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-lg md:text-3xl font-extrabold tracking-tight">
               {note.title}
             </h1>
             {note.description ? (
-              <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
+              <p className="mt-1 md:mt-2 text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground max-w-3xl">
                 {note.description}
               </p>
             ) : null}
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-2 md:mt-3 text-[11px] md:text-xs text-muted-foreground">
               Last updated {format(new Date(note.updatedAt), "MMMM d, yyyy")}
               {note.type === "PDF" && note.fileSize
                 ? ` · PDF (${Math.max(1, Math.round(note.fileSize / 1024))} KB)`
@@ -269,12 +275,12 @@ export function ProfessionalNoteViewer({
             </p>
           </div>
 
-          <CardContent className={note.type === "PDF" ? "p-3 sm:p-5" : "p-6 sm:p-10"}>
+          <CardContent className={note.type === "PDF" ? "p-2 md:p-5" : "p-3 md:p-10"}>
             {note.type === "PDF" ? (
               <iframe
                 src={`/api/notes/${note._id}/file`}
                 title={note.title}
-                className="h-[80vh] w-full rounded-lg border border-border bg-white"
+                className="h-[65vh] md:h-[80vh] w-full rounded-lg border border-border bg-white"
               />
             ) : (
               <article
@@ -290,23 +296,23 @@ export function ProfessionalNoteViewer({
 
         {/* Sticky Outline & Chapter Notes Sidebar */}
         {showSidebar ? (
-          <aside className="space-y-5 xl:sticky xl:top-20 xl:self-start">
+          <aside className="space-y-3 md:space-y-5 xl:sticky xl:top-20 xl:self-start">
             {headings.length > 0 ? (
               <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm flex items-center gap-2">
+                <CardHeader className="pb-2 md:pb-3">
+                  <CardTitle className="text-xs md:text-sm flex items-center gap-2">
                     <List className="h-4 w-4 text-primary" />
                     On This Page
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-1.5 text-sm">
+                <CardContent className="space-y-1 text-xs md:text-sm">
                   {headings.map((h) => (
                     <a
                       key={h.id}
                       href={`#${h.id}`}
                       className={cn(
-                        "block rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-                        h.level === 3 ? "pl-5 text-xs" : "font-medium"
+                        "block rounded-md px-2 py-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground truncate",
+                        h.level === 3 ? "pl-4 text-[11px] md:text-xs" : "font-medium"
                       )}
                     >
                       {h.text}
@@ -318,13 +324,13 @@ export function ProfessionalNoteViewer({
 
             {siblingNotes.length > 0 ? (
               <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm flex items-center gap-2">
+                <CardHeader className="pb-2 md:pb-3">
+                  <CardTitle className="text-xs md:text-sm flex items-center gap-2">
                     <BookOpen className="h-4 w-4 text-primary" />
                     Chapter Notes ({siblingNotes.length})
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-1.5 md:space-y-2">
                   {siblingNotes.map((sib) => {
                     const isCurrent = sib._id === note._id;
                     return (
@@ -332,18 +338,18 @@ export function ProfessionalNoteViewer({
                         key={sib._id}
                         href={`/student/notes/${sib._id}`}
                         className={cn(
-                          "flex items-start justify-between gap-2 rounded-lg border p-2.5 text-xs transition-colors",
+                          "flex items-center justify-between gap-2 rounded-lg border p-2 md:p-2.5 text-xs transition-colors min-h-10",
                           isCurrent
                             ? "border-primary bg-accent/60 font-semibold"
                             : "border-border hover:bg-secondary/60"
                         )}
                       >
-                        <div className="flex items-start gap-2 min-w-0">
-                          <FileText className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary" />
+                        <div className="flex items-center gap-2 min-w-0">
+                          <FileText className="h-3.5 w-3.5 shrink-0 text-primary" />
                           <span className="line-clamp-2">{sib.title}</span>
                         </div>
                         {sib.isCompleted ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
                         ) : null}
                       </Link>
                     );

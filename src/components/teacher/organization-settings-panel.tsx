@@ -214,15 +214,15 @@ export function OrganizationSettingsPanel({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <Card>
-        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <CardHeader className="flex flex-col gap-2 md:gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="h-4 w-4 text-primary" />
               Organization Workspace &amp; Branding
             </CardTitle>
-            <CardDescription className="mt-1">
+            <CardDescription className="mt-1 line-clamp-1 md:line-clamp-none">
               Active tenant: <span className="font-mono font-medium">@{organization.slug}</span>{" "}
               · Public portal:{" "}
               <a
@@ -236,7 +236,7 @@ export function OrganizationSettingsPanel({
               </a>
             </CardDescription>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
             <Badge variant="outline">{organization.plan} Plan</Badge>
             <Badge
               variant={organization.status === "ACTIVE" ? "success" : "destructive"}
@@ -246,40 +246,40 @@ export function OrganizationSettingsPanel({
           </div>
         </CardHeader>
 
-        <CardContent className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-3 text-sm">
-            <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-primary" />
-                Students Enrolled
+        <CardContent className="space-y-3 md:space-y-6">
+          <div className="grid grid-cols-3 gap-2 md:gap-4 text-xs md:text-sm">
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+              <p className="text-[10px] md:text-xs text-muted-foreground flex items-center gap-1 truncate">
+                <Users className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary shrink-0" />
+                Students
               </p>
-              <p className="text-lg font-bold mt-1">
-                {organization.usage.studentCount}{" "}
-                <span className="text-xs font-normal text-muted-foreground">
-                  / {organization.settings.maxStudents} limit
+              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">
+                {organization.usage.studentCount}
+                <span className="text-[10px] md:text-xs font-normal text-muted-foreground">
+                  /{organization.settings.maxStudents}
                 </span>
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">Teachers &amp; Admins</p>
-              <p className="text-lg font-bold mt-1">
-                {organization.usage.teacherCount}{" "}
-                <span className="text-xs font-normal text-muted-foreground">
-                  / {organization.settings.maxTeachers} limit
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+              <p className="text-[10px] md:text-xs text-muted-foreground truncate">Staff</p>
+              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">
+                {organization.usage.teacherCount}
+                <span className="text-[10px] md:text-xs font-normal text-muted-foreground">
+                  /{organization.settings.maxTeachers}
                 </span>
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">Active Classes</p>
-              <p className="text-lg font-bold mt-1">{organization.usage.classCount}</p>
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+              <p className="text-[10px] md:text-xs text-muted-foreground truncate">Classes</p>
+              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">{organization.usage.classCount}</p>
             </div>
           </div>
 
           {canEditOrg ? (
-            <form onSubmit={handleSaveOrg} className="space-y-5">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="org-edit-name">Organization Name</Label>
+            <form onSubmit={handleSaveOrg} className="space-y-3 md:space-y-5">
+              <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-name" className="text-xs md:text-sm">Organization Name</Label>
                   <Input
                     id="org-edit-name"
                     value={name}
@@ -287,8 +287,8 @@ export function OrganizationSettingsPanel({
                     required
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="org-edit-slug">Organization Slug / Code</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-slug" className="text-xs md:text-sm">Organization Slug / Code</Label>
                   <Input
                     id="org-edit-slug"
                     value={slug}
@@ -298,9 +298,9 @@ export function OrganizationSettingsPanel({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3">
-                <div className="space-y-2">
-                  <Label htmlFor="org-edit-email">Contact Email</Label>
+              <div className="grid gap-2.5 md:gap-4 md:grid-cols-3">
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-email" className="text-xs md:text-sm">Contact Email</Label>
                   <Input
                     id="org-edit-email"
                     type="email"
@@ -308,16 +308,16 @@ export function OrganizationSettingsPanel({
                     onChange={(e) => setContactEmail(e.target.value)}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="org-edit-phone">Phone</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-phone" className="text-xs md:text-sm">Phone</Label>
                   <Input
                     id="org-edit-phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="org-edit-address">Address</Label>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-address" className="text-xs md:text-sm">Address</Label>
                   <Input
                     id="org-edit-address"
                     value={address}
@@ -326,18 +326,19 @@ export function OrganizationSettingsPanel({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label className="flex items-center gap-1.5">
+              <div className="grid grid-cols-2 gap-2 md:gap-4">
+                <div className="space-y-1 md:space-y-2">
+                  <Label className="flex items-center gap-1.5 text-xs md:text-sm">
                     <Palette className="h-3.5 w-3.5 text-primary" />
-                    Primary Brand Color
+                    <span className="md:hidden">Primary Color</span>
+                    <span className="hidden md:inline">Primary Brand Color</span>
                   </Label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 md:gap-2">
                     <input
                       type="color"
                       value={primaryColor}
                       onChange={(e) => setPrimaryColor(e.target.value)}
-                      className="h-10 w-14 rounded-lg border border-input bg-background p-1 cursor-pointer"
+                      className="h-10 w-10 md:w-14 shrink-0 rounded-lg border border-input bg-background p-1 cursor-pointer"
                     />
                     <Input
                       value={primaryColor}
@@ -345,14 +346,17 @@ export function OrganizationSettingsPanel({
                     />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label>Secondary Brand Color</Label>
-                  <div className="flex items-center gap-2">
+                <div className="space-y-1 md:space-y-2">
+                  <Label className="text-xs md:text-sm">
+                    <span className="md:hidden">Secondary</span>
+                    <span className="hidden md:inline">Secondary Brand Color</span>
+                  </Label>
+                  <div className="flex items-center gap-1.5 md:gap-2">
                     <input
                       type="color"
                       value={secondaryColor}
                       onChange={(e) => setSecondaryColor(e.target.value)}
-                      className="h-10 w-14 rounded-lg border border-input bg-background p-1 cursor-pointer"
+                      className="h-10 w-10 md:w-14 shrink-0 rounded-lg border border-input bg-background p-1 cursor-pointer"
                     />
                     <Input
                       value={secondaryColor}
@@ -370,11 +374,11 @@ export function OrganizationSettingsPanel({
                 onUploaded={setLogoFile}
               />
 
-              <div className="grid gap-4 sm:grid-cols-2 rounded-2xl border border-border p-4">
+              <div className="grid gap-3 md:gap-4 md:grid-cols-2 rounded-xl md:rounded-2xl border border-border p-3 md:p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium">Allow Student Self-Registration</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs md:text-sm font-medium">Allow Student Self-Registration</p>
+                    <p className="text-[11px] md:text-xs text-muted-foreground line-clamp-1 md:line-clamp-none">
                       Students can join @{organization.slug} from /register
                     </p>
                   </div>
@@ -384,8 +388,8 @@ export function OrganizationSettingsPanel({
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label htmlFor="org-def-enr">Default Self-Enrollment Status</Label>
+                <div className="space-y-1">
+                  <Label htmlFor="org-def-enr" className="text-xs md:text-sm">Default Self-Enrollment Status</Label>
                   <select
                     id="org-def-enr"
                     value={defaultEnrollmentStatus}
@@ -394,15 +398,15 @@ export function OrganizationSettingsPanel({
                         e.target.value as "ACTIVE" | "SUSPENDED"
                       )
                     }
-                    className="flex h-11 sm:h-10 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+                    className="flex h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-sm"
                   >
                     <option value="ACTIVE">ACTIVE (Instant access)</option>
-                    <option value="SUSPENDED">SUSPENDED (Requires teacher approval)</option>
+                    <option value="SUSPENDED">SUSPENDED (Requires approval)</option>
                   </select>
                 </div>
               </div>
 
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={saving} className="max-md:w-full">
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -421,44 +425,44 @@ export function OrganizationSettingsPanel({
 
       {isSuperAdmin ? (
         <Card>
-          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <CardHeader className="flex flex-col gap-2 md:gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 text-primary" />
                 Platform Organizations ({allOrganizations.length})
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="line-clamp-1 md:line-clamp-none">
                 Super Admin overview: provision new tenant organizations and manage plans or status.
               </CardDescription>
             </div>
-            <Button onClick={() => setCreateOpen(true)} size="sm">
+            <Button onClick={() => setCreateOpen(true)} size="sm" className="max-md:w-full">
               <Plus className="h-4 w-4" />
               New Organization
             </Button>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-2 md:space-y-3">
             {allOrganizations.map((item) => (
               <div
                 key={item._id}
-                className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border p-4"
+                className="flex flex-col gap-2 md:gap-3 md:flex-row md:items-center md:justify-between rounded-xl border border-border p-2.5 md:p-4"
               >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-semibold">{item.name}</p>
-                    <Badge variant="outline" className="font-mono text-xs">
+                <div className="min-w-0 space-y-0.5 md:space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
+                    <p className="font-semibold text-sm md:text-base">{item.name}</p>
+                    <Badge variant="outline" className="font-mono text-[11px] md:text-xs">
                       @{item.slug}
                     </Badge>
                     {item._id === organization._id ? (
                       <Badge variant="secondary">Active View</Badge>
                     ) : null}
                   </div>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[11px] md:text-xs text-muted-foreground">
                     {item.usage.studentCount} students · {item.usage.teacherCount} staff ·{" "}
                     {item.usage.classCount} classes
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-2 md:flex items-center gap-2">
                   <select
                     value={item.plan}
                     onChange={(e) =>
@@ -496,9 +500,9 @@ export function OrganizationSettingsPanel({
               Create an isolated organization workspace with its own Organization Admin.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleCreateOrg} className="space-y-4">
-            <div className="space-y-2">
-              <Label>Organization Name</Label>
+          <form onSubmit={handleCreateOrg} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1 md:space-y-2">
+              <Label className="text-xs md:text-sm">Organization Name</Label>
               <Input
                 value={newOrgName}
                 onChange={(e) => setNewOrgName(e.target.value)}
@@ -506,23 +510,23 @@ export function OrganizationSettingsPanel({
                 required
               />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Slug (optional)</Label>
+            <div className="grid grid-cols-2 gap-2 md:gap-4">
+              <div className="space-y-1 md:space-y-2">
+                <Label className="text-xs md:text-sm">Slug (optional)</Label>
                 <Input
                   value={newOrgSlug}
                   onChange={(e) => setNewOrgSlug(e.target.value)}
                   placeholder="zenith-coaching"
                 />
               </div>
-              <div className="space-y-2">
-                <Label>Plan</Label>
+              <div className="space-y-1 md:space-y-2">
+                <Label className="text-xs md:text-sm">Plan</Label>
                 <select
                   value={newPlan}
                   onChange={(e) =>
                     setNewPlan(e.target.value as "FREE" | "PRO" | "ENTERPRISE")
                   }
-                  className="flex h-11 sm:h-10 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-sm"
                 >
                   <option value="FREE">FREE</option>
                   <option value="PRO">PRO</option>
@@ -530,8 +534,8 @@ export function OrganizationSettingsPanel({
                 </select>
               </div>
             </div>
-            <div className="space-y-2">
-              <Label>Admin Name</Label>
+            <div className="space-y-1 md:space-y-2">
+              <Label className="text-xs md:text-sm">Admin Name</Label>
               <Input
                 value={newAdminName}
                 onChange={(e) => setNewAdminName(e.target.value)}

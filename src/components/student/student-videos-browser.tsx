@@ -139,8 +139,8 @@ export function StudentVideosBrowser() {
       </div>
 
       <Card>
-        <CardContent className="p-4 grid gap-3 md:grid-cols-4">
-          <div className="relative">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
+          <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search lectures..."
@@ -156,7 +156,7 @@ export function StudentVideosBrowser() {
               setSubjectFilter("");
               setChapterFilter("");
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -171,7 +171,7 @@ export function StudentVideosBrowser() {
               setSubjectFilter(e.target.value);
               setChapterFilter("");
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
             {subjects.map((s) => (
@@ -183,7 +183,7 @@ export function StudentVideosBrowser() {
           <select
             value={chapterFilter}
             onChange={(e) => setChapterFilter(e.target.value)}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Chapters</option>
             {chapters.map((ch) => (
@@ -196,7 +196,7 @@ export function StudentVideosBrowser() {
       </Card>
 
       {loading ? (
-        <Skeleton className="h-[420px] w-full" />
+        <Skeleton className="h-56 md:h-[420px] w-full" />
       ) : videos.length === 0 ? (
         <EmptyState
           icon={PlayCircle}
@@ -204,7 +204,7 @@ export function StudentVideosBrowser() {
           description="No published lectures match your current filter."
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-3 md:gap-6 lg:grid-cols-3">
           {/* Player */}
           <Card className="lg:col-span-2 overflow-hidden">
             {selectedVideo ? (
@@ -218,10 +218,10 @@ export function StudentVideosBrowser() {
                     allowFullScreen
                   />
                 </div>
-                <CardContent className="p-5 space-y-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                <CardContent className="p-3 md:p-5 space-y-2.5 md:space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2 md:gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
                         <Badge variant="outline">
                           Lecture #{selectedVideo.sequence}
                         </Badge>
@@ -236,7 +236,7 @@ export function StudentVideosBrowser() {
                           </Badge>
                         ) : null}
                       </div>
-                      <h2 className="text-xl font-bold pt-1">
+                      <h2 className="text-base md:text-xl font-bold pt-0.5 md:pt-1">
                         {selectedVideo.title}
                       </h2>
                     </div>
@@ -251,17 +251,17 @@ export function StudentVideosBrowser() {
                       <CheckCircle2 className="h-4 w-4" />
                       {selectedVideo.isCompleted
                         ? "Completed"
-                        : "Mark Completed"}
+                        : "Mark Done"}
                     </Button>
                   </div>
 
                   {selectedVideo.description ? (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground">
                       {selectedVideo.description}
                     </p>
                   ) : null}
 
-                  <div className="flex items-center justify-between border-t border-border pt-4">
+                  <div className="flex items-center justify-between border-t border-border pt-2.5 md:pt-4 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -272,7 +272,8 @@ export function StudentVideosBrowser() {
                       }
                     >
                       <ChevronLeft className="h-4 w-4" />
-                      Previous Lecture
+                      <span className="md:hidden">Previous</span>
+                      <span className="hidden md:inline">Previous Lecture</span>
                     </Button>
                     <Button
                       variant="outline"
@@ -285,7 +286,8 @@ export function StudentVideosBrowser() {
                         setSelectedVideo(videos[currentIdx + 1])
                       }
                     >
-                      Next Lecture
+                      <span className="md:hidden">Next</span>
+                      <span className="hidden md:inline">Next Lecture</span>
                       <ChevronRight className="h-4 w-4" />
                     </Button>
                   </div>
@@ -297,9 +299,12 @@ export function StudentVideosBrowser() {
           {/* Playlist */}
           <Card className="h-fit">
             <CardHeader>
-              <CardTitle>Playlist ({videos.length})</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <PlayCircle className="h-4 w-4 text-primary" />
+                Playlist ({videos.length})
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2 max-h-[520px] overflow-y-auto">
+            <CardContent className="space-y-1.5 md:space-y-2 max-h-72 md:max-h-[520px] overflow-y-auto">
               {videos.map((v, idx) => {
                 const active = selectedVideo?._id === v._id;
                 return (
@@ -308,20 +313,28 @@ export function StudentVideosBrowser() {
                     type="button"
                     onClick={() => setSelectedVideo(v)}
                     className={cn(
-                      "w-full flex items-start gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer",
+                      "w-full flex items-center md:items-start gap-2.5 md:gap-3 rounded-lg border p-2 md:p-2.5 text-left transition-colors cursor-pointer",
                       active
                         ? "border-primary bg-accent/50"
                         : "border-border hover:bg-secondary/60"
                     )}
                   >
-                    <span className="mt-0.5 text-xs font-mono text-muted-foreground">
+                    {/* Mobile Compact Video Thumbnail */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://img.youtube.com/vi/${v.youtubeVideoId}/mqdefault.jpg`}
+                      alt=""
+                      className="md:hidden h-12 w-20 shrink-0 rounded object-cover border border-border"
+                    />
+                    <span className="hidden md:inline mt-0.5 text-xs font-mono text-muted-foreground">
                       {idx + 1}.
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium line-clamp-2">
+                      <p className="text-xs md:text-sm font-medium line-clamp-2">
+                        <span className="md:hidden font-mono text-primary mr-1">#{idx + 1}</span>
                         {v.title}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5">
                         {v.duration || "YouTube"}
                       </p>
                     </div>

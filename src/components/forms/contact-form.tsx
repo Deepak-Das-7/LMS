@@ -33,14 +33,17 @@ export function ContactForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Send us a message</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <Send className="h-4 w-4 text-primary md:hidden" />
+          Send us a message
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {submitted ? (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-2">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />
-            <p className="font-semibold">Thank you for reaching out!</p>
-            <p className="text-sm text-muted-foreground">
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 md:p-6 text-center space-y-2">
+            <CheckCircle2 className="mx-auto h-7 w-7 md:h-8 md:w-8 text-emerald-600" />
+            <p className="font-semibold text-sm md:text-base">Thank you for reaching out!</p>
+            <p className="text-xs md:text-sm text-muted-foreground">
               Your inquiry has been received. Our academic support desk will respond via email.
             </p>
             <Button
@@ -53,10 +56,10 @@ export function ContactForm() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="c-name">Full Name</Label>
+          <form onSubmit={handleSubmit} className="space-y-2.5 md:space-y-4">
+            <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="c-name" className="text-xs md:text-sm">Full Name</Label>
                 <Input
                   id="c-name"
                   placeholder="Your name"
@@ -65,8 +68,8 @@ export function ContactForm() {
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="c-email">Email</Label>
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="c-email" className="text-xs md:text-sm">Email</Label>
                 <Input
                   id="c-email"
                   type="email"
@@ -77,8 +80,8 @@ export function ContactForm() {
                 />
               </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="c-subj">Subject</Label>
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="c-subj" className="text-xs md:text-sm">Subject</Label>
               <Input
                 id="c-subj"
                 placeholder="Class enrollment / Technical help"
@@ -86,8 +89,8 @@ export function ContactForm() {
                 onChange={(e) => setSubject(e.target.value)}
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="c-msg">Message</Label>
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="c-msg" className="text-xs md:text-sm">Message</Label>
               <Textarea
                 id="c-msg"
                 placeholder="How can we help you?"
@@ -96,7 +99,7 @@ export function ContactForm() {
                 required
               />
             </div>
-            <Button type="submit">
+            <Button type="submit" className="max-md:w-full">
               <Send className="h-4 w-4" />
               Send Message
             </Button>

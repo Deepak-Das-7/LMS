@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Download, Eye, Library, Lock, Search } from "lucide-react";
+import { ChevronRight, Download, Eye, Library, Lock, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -97,17 +97,20 @@ export function StudentBooksBrowser() {
   }, [fetchBooks]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Books &amp; Library</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <Library className="h-5 w-5 md:hidden text-primary shrink-0" />
+          Books &amp; Library
+        </h1>
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Browse textbooks and reference books assigned to your enrolled classes.
         </p>
       </div>
 
       <Card>
-        <CardContent className="p-4 grid gap-3 md:grid-cols-3">
-          <div className="relative">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-3">
+          <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search title or author..."
@@ -125,7 +128,7 @@ export function StudentBooksBrowser() {
               setClassFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -140,7 +143,7 @@ export function StudentBooksBrowser() {
               setSubjectFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
             {subjects.map((s) => (
@@ -153,9 +156,9 @@ export function StudentBooksBrowser() {
       </Card>
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-52 w-full" />
-          <Skeleton className="h-52 w-full" />
+        <div className="grid gap-2.5 md:gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Skeleton className="h-24 md:h-52 w-full" />
+          <Skeleton className="h-24 md:h-52 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -164,7 +167,7 @@ export function StudentBooksBrowser() {
           description="Books published for your enrolled classes will appear here."
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((book) => {
             const cName =
               typeof book.classId === "object" ? book.classId.name : "";
@@ -175,57 +178,109 @@ export function StudentBooksBrowser() {
             const canDownload = book.allowDownload && !book.isRestricted;
 
             return (
-              <Card key={book._id} className="flex flex-col justify-between overflow-hidden">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="outline">{cName}</Badge>
-                      {sName ? <Badge variant="secondary">{sName}</Badge> : null}
-                    </div>
-                    {!canDownload ? (
-                      <Badge variant="warning" className="gap-1 shrink-0">
-                        <Lock className="h-3 w-3" />
-                        Read Only
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <CardTitle className="pt-2 text-lg">{book.title}</CardTitle>
-                  <p className="text-xs text-muted-foreground">
-                    By {book.author} · {book.language}
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-4">
+              <div key={book._id}>
+                {/* Mobile Clickable Horizontal Media Card */}
+                <button
+                  type="button"
+                  onClick={() => setActiveBook(book)}
+                  aria-label={`Read book ${book.title} by ${book.author}`}
+                  className="md:hidden group w-full text-left flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                >
                   {book.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={book.coverImage}
                       alt={book.title}
-                      className="h-40 w-full rounded-lg object-cover border border-border"
+                      className="h-20 w-20 shrink-0 rounded-lg object-cover border border-border"
                     />
-                  ) : null}
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {book.description || "Reference book PDF."}
-                  </p>
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      className="flex-1"
-                      onClick={() => setActiveBook(book)}
-                    >
-                      <Eye className="h-4 w-4" />
-                      Read Book
-                    </Button>
-                    {canDownload ? (
-                      <Button size="sm" variant="outline" asChild>
-                        <a href={`/api/books/${book._id}/file?download=1`}>
-                          <Download className="h-4 w-4" />
-                          Download
-                        </a>
-                      </Button>
-                    ) : null}
+                  ) : (
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      <Library className="h-7 w-7" />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium">
+                        {cName}
+                      </span>
+                      {sName ? (
+                        <span className="rounded-full bg-secondary px-1.5 py-0 text-[10px] font-medium text-secondary-foreground truncate max-w-[110px]">
+                          {sName}
+                        </span>
+                      ) : null}
+                      {!canDownload ? (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-400">
+                          <Lock className="h-2.5 w-2.5" />
+                          View
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {book.title}
+                    </p>
+                    <p className="truncate text-[11px] text-muted-foreground">
+                      By {book.author} · {book.language}
+                    </p>
+                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                      {book.description || "Reference book PDF."}
+                    </p>
                   </div>
-                </CardContent>
-              </Card>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                </button>
+
+                {/* Desktop Card (Unchanged) */}
+                <Card className="hidden md:flex flex-col justify-between overflow-hidden h-full">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        <Badge variant="outline">{cName}</Badge>
+                        {sName ? <Badge variant="secondary">{sName}</Badge> : null}
+                      </div>
+                      {!canDownload ? (
+                        <Badge variant="warning" className="gap-1 shrink-0">
+                          <Lock className="h-3 w-3" />
+                          Read Only
+                        </Badge>
+                      ) : null}
+                    </div>
+                    <CardTitle className="pt-2 text-lg">{book.title}</CardTitle>
+                    <p className="text-xs text-muted-foreground">
+                      By {book.author} · {book.language}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {book.coverImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={book.coverImage}
+                        alt={book.title}
+                        className="h-40 w-full rounded-lg object-cover border border-border"
+                      />
+                    ) : null}
+                    <p className="text-sm text-muted-foreground line-clamp-2">
+                      {book.description || "Reference book PDF."}
+                    </p>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setActiveBook(book)}
+                      >
+                        <Eye className="h-4 w-4" />
+                        Read Book
+                      </Button>
+                      {canDownload ? (
+                        <Button size="sm" variant="outline" asChild>
+                          <a href={`/api/books/${book._id}/file?download=1`}>
+                            <Download className="h-4 w-4" />
+                            Download
+                          </a>
+                        </Button>
+                      ) : null}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             );
           })}
         </div>
@@ -245,13 +300,25 @@ export function StudentBooksBrowser() {
             </DialogDescription>
           </DialogHeader>
           {activeBook ? (
-            <iframe
-              src={`/api/books/${activeBook._id}/file#toolbar=${
-                activeBook.allowDownload && !activeBook.isRestricted ? 1 : 0
-              }`}
-              title={activeBook.title}
-              className="h-[68vh] w-full rounded-lg border border-border"
-            />
+            <div className="space-y-2.5">
+              {activeBook.allowDownload && !activeBook.isRestricted ? (
+                <div className="flex justify-end">
+                  <Button size="sm" variant="outline" asChild>
+                    <a href={`/api/books/${activeBook._id}/file?download=1`}>
+                      <Download className="h-4 w-4" />
+                      Download PDF
+                    </a>
+                  </Button>
+                </div>
+              ) : null}
+              <iframe
+                src={`/api/books/${activeBook._id}/file#toolbar=${
+                  activeBook.allowDownload && !activeBook.isRestricted ? 1 : 0
+                }`}
+                title={activeBook.title}
+                className="h-[60vh] md:h-[68vh] w-full rounded-lg border border-border"
+              />
+            </div>
           ) : null}
         </DialogContent>
       </Dialog>

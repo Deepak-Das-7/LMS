@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, CheckCircle2, FileText, PlayCircle, TrendingUp } from "lucide-react";
+import { Award, BookOpen, CheckCircle2, ChevronRight, FileText, PlayCircle, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -120,55 +120,58 @@ export default async function StudentProgressPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Learning Progress</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <TrendingUp className="h-5 w-5 md:hidden text-primary shrink-0" />
+          Learning Progress
+        </h1>
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Track your subject-wise completion across notes, lectures, and test scores.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-3">
         <Card>
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-                Notes Completed
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Notes Read
               </p>
-              <p className="text-2xl font-bold mt-1">
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {completedNoteIds.size} / {notes.length}
               </p>
             </div>
-            <FileText className="h-6 w-6 text-primary" />
+            <FileText className="h-5 w-5 md:h-6 md:w-6 text-primary shrink-0" />
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-                Lectures Watched
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Videos Watched
               </p>
-              <p className="text-2xl font-bold mt-1">
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {completedVideoIds.size} / {videos.length}
               </p>
             </div>
-            <PlayCircle className="h-6 w-6 text-violet-500" />
+            <PlayCircle className="h-5 w-5 md:h-6 md:w-6 text-violet-500 shrink-0" />
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
+        <Card className="col-span-2 md:col-span-1">
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
                 Avg. Test Score
               </p>
-              <p className="text-2xl font-bold mt-1">
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {avgScore.toFixed(1)}%{" "}
                 <span className="text-xs font-normal text-muted-foreground">
                   ({passedCount}/{attempts.length} passed)
                 </span>
               </p>
             </div>
-            <Award className="h-6 w-6 text-emerald-500" />
+            <Award className="h-5 w-5 md:h-6 md:w-6 text-emerald-500 shrink-0" />
           </CardContent>
         </Card>
       </div>
@@ -190,32 +193,59 @@ export default async function StudentProgressPage() {
               description="Enroll in a class to track subject completion progress."
             />
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-2 md:space-y-4">
               {subjectRows.map((row) => (
-                <div
-                  key={row._id}
-                  className="rounded-2xl bg-muted/40 p-4 space-y-2.5 transition-colors hover:bg-muted/60"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold">{row.name}</span>
-                      <Badge variant="outline">{row.className}</Badge>
+                <div key={row._id}>
+                  {/* Mobile Clickable Media Progress Card */}
+                  <Link
+                    href={`/student/subjects/${row._id}`}
+                    aria-label={`Study ${row.name} (${row.pct}% completed)`}
+                    className="md:hidden group flex items-center gap-3 rounded-xl bg-muted/40 border border-border/60 p-2.5 transition-colors hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <BookOpen className="h-4 w-4" />
+                      <span className="text-[10px] font-bold mt-0.5">{row.pct}%</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs text-muted-foreground">
-                        Notes {row.doneNotes}/{row.totalNotes} · Videos{" "}
-                        {row.doneVideos}/{row.totalVideos}
-                      </span>
-                      <Badge variant="secondary">{row.pct}%</Badge>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="truncate text-xs font-semibold text-foreground">
+                          {row.name}
+                        </p>
+                        <span className="shrink-0 rounded-full border border-border px-1.5 py-0 text-[10px] text-muted-foreground">
+                          {row.className}
+                        </span>
+                      </div>
+                      <Progress value={row.pct} className="h-1.5" />
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        Notes {row.doneNotes}/{row.totalNotes} · Videos {row.doneVideos}/{row.totalVideos}
+                      </p>
                     </div>
-                  </div>
-                  <Progress value={row.pct} />
-                  <div className="flex justify-end">
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={`/student/subjects/${row._id}`}>
-                        Continue Studying
-                      </Link>
-                    </Button>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                  </Link>
+
+                  {/* Desktop Card (Unchanged) */}
+                  <div className="hidden md:block rounded-2xl bg-muted/40 p-4 space-y-2.5 transition-colors hover:bg-muted/60">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold">{row.name}</span>
+                        <Badge variant="outline">{row.className}</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xs text-muted-foreground">
+                          Notes {row.doneNotes}/{row.totalNotes} · Videos{" "}
+                          {row.doneVideos}/{row.totalVideos}
+                        </span>
+                        <Badge variant="secondary">{row.pct}%</Badge>
+                      </div>
+                    </div>
+                    <Progress value={row.pct} />
+                    <div className="flex justify-end">
+                      <Button variant="ghost" size="sm" asChild>
+                        <Link href={`/student/subjects/${row._id}`}>
+                          Continue Studying
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 </div>
               ))}

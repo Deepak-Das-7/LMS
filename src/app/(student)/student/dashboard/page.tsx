@@ -1,11 +1,14 @@
 import Link from "next/link";
 import {
+  Award,
   BookOpen,
+  ChevronRight,
   ClipboardCheck,
   FileText,
   GraduationCap,
   Library,
   PlayCircle,
+  TrendingUp,
 } from "lucide-react";
 import {
   StudentProgressChart,
@@ -154,35 +157,48 @@ export default async function StudentDashboardPage() {
       : 0;
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/40 to-card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
+    <div className="space-y-3 md:space-y-6">
+      <div className="rounded-xl md:rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/40 to-card p-3 md:p-6 flex flex-col gap-2.5 md:gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="space-y-0.5 md:space-y-1 min-w-0">
           {user.enrollmentNumber ? (
-            <Badge variant="secondary" className="font-mono">
+            <Badge variant="secondary" className="font-mono text-[11px] md:text-xs">
               Enrollment #{user.enrollmentNumber}
             </Badge>
           ) : null}
-          <h1 className="text-2xl font-bold tracking-tight pt-1">
-            Welcome back, {user.name}
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1 flex items-center gap-2 truncate">
+            <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
+            <span className="truncate">Welcome back, {user.name}</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
             Track your enrolled classes, study materials, and upcoming online tests.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 shrink-0">
-          <Button variant="outline" asChild>
-            <Link href="/student/subjects">My Subjects</Link>
+        <div className="grid grid-cols-3 md:flex gap-1.5 md:gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
+            <Link href="/student/subjects">
+              <BookOpen className="h-3.5 w-3.5 md:hidden" />
+              <span className="md:hidden">Subjects</span>
+              <span className="hidden md:inline">My Subjects</span>
+            </Link>
           </Button>
-          <Button variant="outline" asChild>
-            <Link href="/student/progress">Learning Progress</Link>
+          <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
+            <Link href="/student/progress">
+              <TrendingUp className="h-3.5 w-3.5 md:hidden" />
+              <span className="md:hidden">Progress</span>
+              <span className="hidden md:inline">Learning Progress</span>
+            </Link>
           </Button>
-          <Button asChild>
-            <Link href="/student/tests">Attempt Tests</Link>
+          <Button size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
+            <Link href="/student/tests">
+              <ClipboardCheck className="h-3.5 w-3.5 md:hidden" />
+              <span className="md:hidden">Tests</span>
+              <span className="hidden md:inline">Attempt Tests</span>
+            </Link>
           </Button>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
         <StatCard
           title="Enrolled Classes"
           value={enrollments.length}
@@ -210,32 +226,41 @@ export default async function StudentDashboardPage() {
       </div>
 
       {/* Learning Progress & Score Trend */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <CardTitle>Overall Learning Progress</CardTitle>
-              <Badge variant="secondary">{progressPercent}% Completed</Badge>
+          <CardHeader className="pb-2 md:pb-3">
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="flex items-center gap-1.5">
+                <TrendingUp className="h-4 w-4 text-primary md:hidden" />
+                Overall Learning Progress
+              </CardTitle>
+              <Badge variant="secondary">{progressPercent}% Done</Badge>
             </div>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-2 md:space-y-3">
             <Progress value={progressPercent} />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[11px] md:text-xs line-clamp-1 md:line-clamp-none text-muted-foreground">
               Completed {completedCount} of {totalStudyItems} published notes
               &amp; video lectures across your enrolled classes.
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-              <div className="rounded-2xl bg-muted/50 p-3.5">
-                <p className="text-muted-foreground">Notes Completed</p>
-                <p className="text-lg font-bold mt-0.5">
-                  {completedNoteIds.size}/{totalNotesCount}
-                </p>
+            <div className="grid grid-cols-2 gap-2 md:gap-3 pt-1 md:pt-2 text-xs">
+              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
+                <div>
+                  <p className="text-[11px] md:text-xs text-muted-foreground">Notes Read</p>
+                  <p className="text-base md:text-lg font-bold mt-0.5">
+                    {completedNoteIds.size}/{totalNotesCount}
+                  </p>
+                </div>
+                <FileText className="h-4 w-4 text-primary md:hidden" />
               </div>
-              <div className="rounded-2xl bg-muted/50 p-3.5">
-                <p className="text-muted-foreground">Lectures Watched</p>
-                <p className="text-lg font-bold mt-0.5">
-                  {completedVideoIds.size}/{totalVideosCount}
-                </p>
+              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
+                <div>
+                  <p className="text-[11px] md:text-xs text-muted-foreground">Videos Watched</p>
+                  <p className="text-base md:text-lg font-bold mt-0.5">
+                    {completedVideoIds.size}/{totalVideosCount}
+                  </p>
+                </div>
+                <PlayCircle className="h-4 w-4 text-violet-500 md:hidden" />
               </div>
             </div>
           </CardContent>
@@ -254,7 +279,7 @@ export default async function StudentDashboardPage() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
         {/* Recent Notes */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
@@ -263,34 +288,51 @@ export default async function StudentDashboardPage() {
               Recently Added Notes
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/student/notes">Browse all</Link>
+              <Link href="/student/notes">
+                <span className="md:hidden">All</span>
+                <span className="hidden md:inline">Browse all</span>
+                <ChevronRight className="h-3.5 w-3.5 md:hidden" />
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>
             {recentNotes.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3">
+              <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
                 No notes available for your enrolled classes yet.
               </p>
             ) : (
               <div className="divide-y divide-border">
                 {recentNotes.map((note) => {
                   const sub = note.subjectId as unknown as { name?: string } | null;
+                  const noteHref = `/student/notes/${note._id.toString()}`;
                   return (
-                    <div
-                      key={note._id.toString()}
-                      className="flex items-center justify-between py-2.5 gap-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium">{note.title}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {sub?.name || "Subject"} · {note.type}
-                        </p>
+                    <div key={note._id.toString()}>
+                      <Link
+                        href={noteHref}
+                        className="md:hidden flex items-center gap-2.5 py-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                          <FileText className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-foreground">{note.title}</p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {sub?.name || "Subject"} · {note.type}
+                          </p>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                      </Link>
+                      <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{note.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {sub?.name || "Subject"} · {note.type}
+                          </p>
+                        </div>
+                        <Button variant="outline" size="sm" asChild>
+                          <Link href={noteHref}>Open</Link>
+                        </Button>
                       </div>
-                      <Button variant="outline" size="sm" asChild>
-                        <Link href={`/student/notes/${note._id.toString()}`}>
-                          Open
-                        </Link>
-                      </Button>
                     </div>
                   );
                 })}
@@ -307,34 +349,51 @@ export default async function StudentDashboardPage() {
               Recently Added Lectures
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/student/videos">Watch all</Link>
+              <Link href="/student/videos">
+                <span className="md:hidden">All</span>
+                <span className="hidden md:inline">Watch all</span>
+                <ChevronRight className="h-3.5 w-3.5 md:hidden" />
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>
             {recentVideos.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3">
+              <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
                 No video lectures available yet.
               </p>
             ) : (
               <div className="divide-y divide-border">
                 {recentVideos.map((vid) => {
                   const sub = vid.subjectId as unknown as { name?: string } | null;
+                  const vidHref = `/student/videos?videoId=${vid._id.toString()}`;
                   return (
-                    <div
-                      key={vid._id.toString()}
-                      className="flex items-center justify-between py-2.5 gap-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium">{vid.title}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {sub?.name || "Subject"}
-                        </p>
+                    <div key={vid._id.toString()}>
+                      <Link
+                        href={vidHref}
+                        className="md:hidden flex items-center gap-2.5 py-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
+                          <PlayCircle className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-foreground">{vid.title}</p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {sub?.name || "Subject"}
+                          </p>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                      </Link>
+                      <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{vid.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {sub?.name || "Subject"}
+                          </p>
+                        </div>
+                        <Button variant="outline" size="sm" asChild>
+                          <Link href={vidHref}>Watch</Link>
+                        </Button>
                       </div>
-                      <Button variant="outline" size="sm" asChild>
-                        <Link href={`/student/videos?videoId=${vid._id.toString()}`}>
-                          Watch
-                        </Link>
-                      </Button>
                     </div>
                   );
                 })}
@@ -351,35 +410,55 @@ export default async function StudentDashboardPage() {
               Upcoming &amp; Active Tests
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/student/tests">All tests</Link>
+              <Link href="/student/tests">
+                <span className="md:hidden">All</span>
+                <span className="hidden md:inline">All tests</span>
+                <ChevronRight className="h-3.5 w-3.5 md:hidden" />
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>
             {upcomingTests.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3">
+              <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
                 No upcoming tests scheduled right now.
               </p>
             ) : (
               <div className="divide-y divide-border">
-                {upcomingTests.map((t) => (
-                  <div
-                    key={t._id.toString()}
-                    className="flex items-center justify-between py-2.5 gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{t.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {t.durationMinutes} mins · {t.totalMarks} marks · Ends{" "}
-                        {format(new Date(t.endDate), "MMM d, HH:mm")}
-                      </p>
-                    </div>
-                    <Button size="sm" asChild>
-                      <Link href={`/student/tests/${t._id.toString()}`}>
-                        Details
+                {upcomingTests.map((t) => {
+                  const testHref = `/student/tests/${t._id.toString()}`;
+                  return (
+                    <div key={t._id.toString()}>
+                      <Link
+                        href={testHref}
+                        className="md:hidden flex items-center gap-2.5 py-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/12 text-amber-600 dark:text-amber-400">
+                          <ClipboardCheck className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-foreground">{t.title}</p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {t.durationMinutes}m · {t.totalMarks} marks · Ends{" "}
+                            {format(new Date(t.endDate), "MMM d")}
+                          </p>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
-                    </Button>
-                  </div>
-                ))}
+                      <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{t.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {t.durationMinutes} mins · {t.totalMarks} marks · Ends{" "}
+                            {format(new Date(t.endDate), "MMM d, HH:mm")}
+                          </p>
+                        </div>
+                        <Button size="sm" asChild>
+                          <Link href={testHref}>Details</Link>
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </CardContent>
@@ -388,37 +467,61 @@ export default async function StudentDashboardPage() {
         {/* Recent Results */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Recent Test Results</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              <Award className="h-4 w-4 text-primary" />
+              Recent Test Results
+            </CardTitle>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/student/results">Full history</Link>
+              <Link href="/student/results">
+                <span className="md:hidden">All</span>
+                <span className="hidden md:inline">Full history</span>
+                <ChevronRight className="h-3.5 w-3.5 md:hidden" />
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>
             {recentResults.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3">
+              <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
                 You haven&apos;t completed any tests yet.
               </p>
             ) : (
               <div className="divide-y divide-border">
                 {recentResults.map((res) => {
                   const test = res.testId as unknown as { title?: string } | null;
+                  const resultHref = `/student/results/${res._id.toString()}`;
                   return (
-                    <div
-                      key={res._id.toString()}
-                      className="flex items-center justify-between py-2.5 gap-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium">
-                          {test?.title || "Test"}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {res.obtainedMarks}/{res.totalMarks} (
-                          {res.percentage.toFixed(1)}%)
-                        </p>
+                    <div key={res._id.toString()}>
+                      <Link
+                        href={resultHref}
+                        className="md:hidden flex items-center justify-between gap-2.5 py-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-foreground">
+                            {test?.title || "Test"}
+                          </p>
+                          <p className="text-[11px] text-muted-foreground">
+                            {res.obtainedMarks}/{res.totalMarks} ({res.percentage.toFixed(1)}%)
+                          </p>
+                        </div>
+                        <Badge variant={res.isPassed ? "success" : "destructive"}>
+                          {res.isPassed ? "Passed" : "Failed"}
+                        </Badge>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                      </Link>
+                      <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">
+                            {test?.title || "Test"}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {res.obtainedMarks}/{res.totalMarks} (
+                            {res.percentage.toFixed(1)}%)
+                          </p>
+                        </div>
+                        <Badge variant={res.isPassed ? "success" : "destructive"}>
+                          {res.isPassed ? "Passed" : "Failed"}
+                        </Badge>
                       </div>
-                      <Badge variant={res.isPassed ? "success" : "destructive"}>
-                        {res.isPassed ? "Passed" : "Failed"}
-                      </Badge>
                     </div>
                   );
                 })}

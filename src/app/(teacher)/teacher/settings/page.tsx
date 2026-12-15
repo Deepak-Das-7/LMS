@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Settings, ShieldCheck } from "lucide-react";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
 import {
   OrganizationSettingsPanel,
@@ -93,12 +93,13 @@ export default async function TeacherSettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <Settings className="h-4 w-4 md:h-5 md:w-5 text-primary md:hidden" />
           Profile &amp; Organization Settings
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Update your account credentials, organization branding/onboarding settings, and storage configuration.
         </p>
       </div>
@@ -128,23 +129,23 @@ export default async function TeacherSettingsPage() {
             System &amp; Storage Configuration
           </CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-          <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs text-muted-foreground">Image Storage</p>
+        <CardContent className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4 text-xs md:text-sm">
+          <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-4">
+            <p className="text-[11px] md:text-xs text-muted-foreground">Image Storage</p>
             <p className="font-semibold mt-0.5">Cloudinary</p>
           </div>
-          <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs text-muted-foreground">PDF Storage</p>
+          <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-4">
+            <p className="text-[11px] md:text-xs text-muted-foreground">PDF Storage</p>
             <p className="font-semibold mt-0.5">Filebase (S3)</p>
           </div>
-          <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs text-muted-foreground">Max PDF Upload Size</p>
+          <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-4">
+            <p className="text-[11px] md:text-xs text-muted-foreground">Max PDF Upload</p>
             <p className="font-semibold mt-0.5">
               {Math.round(env.MAX_PDF_SIZE_BYTES / (1024 * 1024))} MB
             </p>
           </div>
-          <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs text-muted-foreground">Max Image Upload Size</p>
+          <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-4">
+            <p className="text-[11px] md:text-xs text-muted-foreground">Max Image Upload</p>
             <p className="font-semibold mt-0.5">
               {Math.round(env.MAX_IMAGE_SIZE_BYTES / (1024 * 1024))} MB
             </p>

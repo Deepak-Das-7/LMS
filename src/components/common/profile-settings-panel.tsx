@@ -97,7 +97,7 @@ export function ProfileSettingsPanel({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between gap-2">
@@ -110,20 +110,20 @@ export function ProfileSettingsPanel({
               <Badge variant="success">{initialUser.status}</Badge>
             </div>
           </div>
-          <CardDescription>
+          <CardDescription className="line-clamp-1 md:line-clamp-none">
             Update your display name and contact phone number.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleProfileSave} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="prof-email">Email</Label>
+          <form onSubmit={handleProfileSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="prof-email" className="text-xs md:text-sm">Email</Label>
               <Input id="prof-email" value={initialUser.email} disabled />
             </div>
 
             {initialUser.enrollmentNumber ? (
-              <div className="space-y-2">
-                <Label htmlFor="prof-enr">Enrollment Number</Label>
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-enr" className="text-xs md:text-sm">Enrollment Number</Label>
                 <Input
                   id="prof-enr"
                   value={initialUser.enrollmentNumber}
@@ -133,28 +133,30 @@ export function ProfileSettingsPanel({
               </div>
             ) : null}
 
-            <div className="space-y-2">
-              <Label htmlFor="prof-name">Full Name</Label>
-              <Input
-                id="prof-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                minLength={2}
-              />
+            <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-name" className="text-xs md:text-sm">Full Name</Label>
+                <Input
+                  id="prof-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  minLength={2}
+                />
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-phone" className="text-xs md:text-sm">Phone Number</Label>
+                <Input
+                  id="prof-phone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Optional phone number"
+                />
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="prof-phone">Phone Number</Label>
-              <Input
-                id="prof-phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Optional phone number"
-              />
-            </div>
-
-            <Button type="submit" disabled={savingProfile}>
+            <Button type="submit" disabled={savingProfile} className="max-md:w-full">
               {savingProfile ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -172,14 +174,14 @@ export function ProfileSettingsPanel({
             <KeyRound className="h-4 w-4 text-primary" />
             Change Password
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="line-clamp-1 md:line-clamp-none">
             Use a strong password with at least 6 characters.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handlePasswordSave} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="pw-cur">Current Password</Label>
+          <form onSubmit={handlePasswordSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="pw-cur" className="text-xs md:text-sm">Current Password</Label>
               <Input
                 id="pw-cur"
                 type="password"
@@ -188,29 +190,31 @@ export function ProfileSettingsPanel({
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="pw-new">New Password</Label>
-              <Input
-                id="pw-new"
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                minLength={6}
-                required
-              />
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-4">
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="pw-new" className="text-xs md:text-sm">New Password</Label>
+                <Input
+                  id="pw-new"
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  minLength={6}
+                  required
+                />
+              </div>
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="pw-conf" className="text-xs md:text-sm">Confirm Password</Label>
+                <Input
+                  id="pw-conf"
+                  type="password"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  minLength={6}
+                  required
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="pw-conf">Confirm New Password</Label>
-              <Input
-                id="pw-conf"
-                type="password"
-                value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                minLength={6}
-                required
-              />
-            </div>
-            <Button type="submit" disabled={savingPassword}>
+            <Button type="submit" disabled={savingPassword} className="max-md:w-full">
               {savingPassword ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (

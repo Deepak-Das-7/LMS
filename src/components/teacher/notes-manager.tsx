@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  ChevronRight,
   Download,
   Edit,
   Eye,
   FileText,
+  Globe,
   Loader2,
   Plus,
   Search,
@@ -285,24 +287,32 @@ export function NotesManager() {
     : subjects;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Notes Management</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <FileText className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Notes Management</span>
+          </h1>
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
             Upload PDF study notes or author HTML notes assigned to chapters.
           </p>
         </div>
-        <Button onClick={openCreate} disabled={chapters.length === 0}>
-          <Plus className="h-4 w-4" />
-          Add Note
+        <Button
+          onClick={openCreate}
+          disabled={chapters.length === 0}
+          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+        >
+          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+          <span className="md:hidden">Add</span>
+          <span className="hidden md:inline">Add Note</span>
         </Button>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 md:flex-row md:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search notes..."
               value={search}
@@ -310,47 +320,49 @@ export function NotesManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setSubjectFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={subjectFilter}
-            onChange={(e) => {
-              setSubjectFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="">All Subjects</option>
-            {filteredSubjects.map((s) => (
-              <option key={s._id} value={s._id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 gap-2 md:contents">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setPage(1);
+              }}
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {filteredSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </CardContent>
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -367,102 +379,172 @@ export function NotesManager() {
           }
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Note</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Location</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => {
-                const cName =
-                  typeof item.classId === "object" ? item.classId?.name : "";
-                const sName =
-                  typeof item.subjectId === "object" ? item.subjectId?.name : "";
-                const chName =
-                  typeof item.chapterId === "object" ? item.chapterId?.title : "";
-
-                return (
-                  <TableRow key={item._id}>
-                    <TableCell>
-                      <p className="font-medium">{item.title}</p>
-                      {item.description ? (
-                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
-                          {item.description}
-                        </p>
-                      ) : null}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{item.type}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      <div className="text-xs text-muted-foreground">
-                        {cName} → {sName} →{" "}
-                        <span className="text-foreground font-medium">
-                          {chName}
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((item) => {
+              const cName =
+                typeof item.classId === "object" ? item.classId?.name : "";
+              const sName =
+                typeof item.subjectId === "object" ? item.subjectId?.name : "";
+              const chName =
+                typeof item.chapterId === "object" ? item.chapterId?.title : "";
+              return (
+                <button
+                  key={item._id}
+                  type="button"
+                  onClick={() => openEdit(item)}
+                  aria-label={`Edit note ${item.title}`}
+                  className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="h-[72px] w-[72px] rounded-lg overflow-hidden bg-primary/10 text-primary flex flex-col items-center justify-center shrink-0">
+                    {item.thumbnail ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.thumbnail}
+                        alt={item.title}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : item.type === "HTML" ? (
+                      <>
+                        <Globe className="h-5 w-5" />
+                        <span className="text-[10px] font-semibold mt-0.5">
+                          HTML
                         </span>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <button
-                        type="button"
-                        onClick={() => void togglePublish(item)}
-                        className="cursor-pointer"
+                      </>
+                    ) : (
+                      <>
+                        <FileText className="h-5 w-5" />
+                        <span className="text-[10px] font-semibold mt-0.5">
+                          PDF
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-1 flex-wrap">
+                      <Badge variant="outline">{item.type}</Badge>
+                      <Badge
+                        variant={item.isPublished ? "success" : "warning"}
                       >
-                        <Badge
-                          variant={item.isPublished ? "success" : "warning"}
-                        >
-                          {item.isPublished ? "Published" : "Draft"}
-                        </Badge>
-                      </button>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setPreviewNote(item)}
-                          title="Preview"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                        {item.type === "PDF" ? (
-                          <Button variant="ghost" size="icon" asChild title="Download">
-                            <a href={`/api/notes/${item._id}/file?download=1`}>
-                              <Download className="h-4 w-4" />
-                            </a>
-                          </Button>
+                        {item.isPublished ? "Published" : "Draft"}
+                      </Badge>
+                    </div>
+                    <p className="text-sm font-semibold leading-tight flex items-center gap-1">
+                      <FileText className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <span className="truncate">{item.title}</span>
+                    </p>
+                    <p className="text-[11px] text-muted-foreground truncate">
+                      {[cName, sName, chName].filter(Boolean).join(" → ")}
+                    </p>
+                    {item.description ? (
+                      <p className="text-xs text-muted-foreground line-clamp-1">
+                        {item.description}
+                      </p>
+                    ) : null}
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Note</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((item) => {
+                  const cName =
+                    typeof item.classId === "object" ? item.classId?.name : "";
+                  const sName =
+                    typeof item.subjectId === "object" ? item.subjectId?.name : "";
+                  const chName =
+                    typeof item.chapterId === "object" ? item.chapterId?.title : "";
+
+                  return (
+                    <TableRow key={item._id}>
+                      <TableCell>
+                        <p className="font-medium">{item.title}</p>
+                        {item.description ? (
+                          <p className="text-xs text-muted-foreground line-clamp-1 max-w-md">
+                            {item.description}
+                          </p>
                         ) : null}
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEdit(item)}
-                          title="Edit"
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline">{item.type}</Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="text-xs text-muted-foreground">
+                          {cName} → {sName} →{" "}
+                          <span className="text-foreground font-medium">
+                            {chName}
+                          </span>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <button
+                          type="button"
+                          onClick={() => void togglePublish(item)}
+                          className="cursor-pointer"
                         >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteTarget(item)}
-                          title="Delete"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </Card>
+                          <Badge
+                            variant={item.isPublished ? "success" : "warning"}
+                          >
+                            {item.isPublished ? "Published" : "Draft"}
+                          </Badge>
+                        </button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setPreviewNote(item)}
+                            title="Preview"
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          {item.type === "PDF" ? (
+                            <Button variant="ghost" size="icon" asChild title="Download">
+                              <a href={`/api/notes/${item._id}/file?download=1`}>
+                                <Download className="h-4 w-4" />
+                              </a>
+                            </Button>
+                          ) : null}
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(item)}
+                            title="Edit"
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => setDeleteTarget(item)}
+                            title="Delete"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </Card>
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -476,14 +558,14 @@ export function NotesManager() {
               Upload a PDF document or create formatted HTML study notes.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="note-ch">Chapter</Label>
               <select
                 id="note-ch"
                 value={chapterId}
                 onChange={(e) => setChapterId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 required
               >
                 <option value="">Select chapter</option>
@@ -501,8 +583,8 @@ export function NotesManager() {
               </select>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="sm:col-span-2 space-y-2">
+            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-4">
+              <div className="md:col-span-2 space-y-1.5 md:space-y-2">
                 <Label htmlFor="note-title">Title</Label>
                 <Input
                   id="note-title"
@@ -512,13 +594,13 @@ export function NotesManager() {
                   required
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="note-type">Format</Label>
                 <select
                   id="note-type"
                   value={type}
                   onChange={(e) => setType(e.target.value as "PDF" | "HTML")}
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 >
                   <option value="PDF">PDF Upload</option>
                   <option value="HTML">HTML Note</option>
@@ -526,7 +608,7 @@ export function NotesManager() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label htmlFor="note-desc">Description</Label>
               <Textarea
                 id="note-desc"
@@ -554,11 +636,11 @@ export function NotesManager() {
                 helperText="Select a PDF document to upload"
               />
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="note-html">HTML Note Content</Label>
                 <Textarea
                   id="note-html"
-                  className="min-h-[160px] font-mono text-xs"
+                  className="min-h-[120px] md:min-h-[160px] font-mono text-xs"
                   placeholder="<h2>Key Concepts</h2><p>Write formatted HTML notes...</p>"
                   value={htmlContent}
                   onChange={(e) => setHtmlContent(e.target.value)}
@@ -567,8 +649,8 @@ export function NotesManager() {
               </div>
             )}
 
-            <div className="flex flex-wrap gap-6 pt-1">
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap gap-4 md:gap-6 pt-0.5 md:pt-1">
+              <div className="flex items-center gap-2 md:gap-2.5">
                 <Switch
                   id="note-pub"
                   checked={isPublished}
@@ -577,7 +659,7 @@ export function NotesManager() {
                 <Label htmlFor="note-pub">Publish to students</Label>
               </div>
               {type === "PDF" ? (
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2 md:gap-2.5">
                   <Switch
                     id="note-dl"
                     checked={allowDownload}
@@ -588,7 +670,35 @@ export function NotesManager() {
               ) : null}
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:flex-wrap max-md:justify-end max-md:gap-1.5">
+              {editing ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setPreviewNote(editing);
+                    }}
+                  >
+                    <Eye className="h-4 w-4" />
+                    Preview
+                  </Button>
+                </>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"
@@ -616,14 +726,24 @@ export function NotesManager() {
             <DialogDescription>{previewNote?.description}</DialogDescription>
           </DialogHeader>
           {previewNote?.type === "PDF" ? (
-            <iframe
-              src={`/api/notes/${previewNote._id}/file`}
-              title={previewNote.title}
-              className="h-[75vh] w-full rounded-lg border border-border bg-white"
-            />
+            <>
+              <iframe
+                src={`/api/notes/${previewNote._id}/file`}
+                title={previewNote.title}
+                className="h-[60vh] md:h-[75vh] w-full rounded-lg border border-border bg-white"
+              />
+              <div className="flex justify-end">
+                <Button variant="outline" size="sm" asChild>
+                  <a href={`/api/notes/${previewNote._id}/file?download=1`}>
+                    <Download className="h-3.5 w-3.5" />
+                    Download PDF
+                  </a>
+                </Button>
+              </div>
+            </>
           ) : (
             <div
-              className="lms-note-prose rounded-lg border border-border p-6 sm:p-8 max-h-[75vh] overflow-y-auto"
+              className="lms-note-prose rounded-lg border border-border p-3 md:p-8 max-h-[70vh] md:max-h-[75vh] overflow-y-auto"
               dangerouslySetInnerHTML={{
                 __html: previewNote?.htmlContent || "",
               }}

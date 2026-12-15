@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, ClipboardCheck, Clock, Search } from "lucide-react";
+import { ArrowRight, Calendar, ChevronRight, ClipboardCheck, Clock, Search } from "lucide-react";
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -86,24 +86,27 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
   const visible = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Online Test Series</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-end">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+            <ClipboardCheck className="h-5 w-5 md:hidden text-primary shrink-0" />
+            Online Test Series
+          </h1>
+          <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
             Attempt scheduled assessments for your enrolled classes and review your scores.
           </p>
         </div>
-        <Badge variant="secondary" className="w-fit">
+        <Badge variant="secondary" className="w-fit shrink-0">
           {filtered.length} {filtered.length === 1 ? "test" : "tests"}
         </Badge>
       </div>
 
       {tests.length > 0 ? (
         <Card>
-          <CardContent className="p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+          <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
+            <div className="relative col-span-2 lg:col-span-1">
+              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search test title or subject..."
                 value={search}
@@ -122,9 +125,9 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                 setSubjectFilter("");
                 setPage(1);
               }}
-              className="h-11 sm:h-10 rounded-xl border border-input bg-background px-3 text-base sm:text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
-              <option value="">All Enrolled Classes</option>
+              <option value="">All Classes</option>
               {classOptions.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -138,7 +141,7 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                 setSubjectFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-11 sm:h-10 rounded-xl border border-input bg-background px-3 text-base sm:text-sm"
+              className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Subjects</option>
               {subjectOptions.map((s) => (
@@ -154,7 +157,7 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-11 sm:h-10 rounded-xl border border-input bg-background px-3 text-base sm:text-sm"
+              className="col-span-2 lg:col-span-1 h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Statuses</option>
               <option value="LIVE">Live Now</option>
@@ -177,59 +180,114 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
         />
       ) : (
         <>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((test) => (
-              <Card key={test._id} className="flex flex-col justify-between">
-                <CardHeader className="pb-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="outline">{test.className}</Badge>
-                      <Badge variant="secondary">{test.subjectName}</Badge>
-                    </div>
-                    <Badge
-                      variant={
-                        test.availability === "LIVE"
-                          ? "success"
-                          : test.availability === "UPCOMING"
-                            ? "warning"
-                            : "secondary"
-                      }
-                    >
-                      {test.availability}
-                    </Badge>
-                  </div>
-                  <CardTitle className="pt-2 text-lg">{test.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {test.description || "Chapter assessment test."}
-                  </p>
-                  <div className="space-y-1.5 text-xs text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>
-                        {test.durationMinutes} mins · {test.questionCount} questions ·{" "}
-                        {test.totalMarks} marks
+          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visible.map((test) => {
+              const href = `/student/tests/${test._id}`;
+              return (
+                <div key={test._id}>
+                  {/* Mobile Clickable Horizontal Media Card */}
+                  <Link
+                    href={href}
+                    aria-label={`${test.inProgress ? "Resume" : "Open"} test ${test.title}`}
+                    className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                      <ClipboardCheck className="h-6 w-6" />
+                      <span className="mt-0.5 text-[10px] font-bold">
+                        {test.questionCount} Qs
                       </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5" />
-                      <span>Ends {format(new Date(test.endDate), "MMM d, yyyy HH:mm")}</span>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1">
+                        <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium">
+                          {test.className}
+                        </span>
+                        <span
+                          className={`rounded-full px-1.5 py-0 text-[10px] font-medium ${
+                            test.availability === "LIVE"
+                              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                              : test.availability === "UPCOMING"
+                                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                                : "bg-secondary text-secondary-foreground"
+                          }`}
+                        >
+                          {test.availability}
+                        </span>
+                        <span className="truncate text-[10px] text-muted-foreground max-w-[100px]">
+                          {test.subjectName}
+                        </span>
+                      </div>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {test.title}
+                      </p>
+                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
+                        <span className="inline-flex items-center gap-0.5">
+                          <Clock className="h-3 w-3" />
+                          {test.durationMinutes}m · {test.totalMarks}m
+                        </span>
+                        <span>
+                          · {test.completedAttempts}/{test.maxAttempts} att
+                          {test.inProgress ? " (Live)" : ""}
+                        </span>
+                      </div>
                     </div>
-                    <p>
-                      Attempts: {test.completedAttempts}/{test.maxAttempts}
-                      {test.inProgress ? " (1 in progress)" : ""}
-                    </p>
-                  </div>
-                  <Button className="w-full" asChild>
-                    <Link href={`/student/tests/${test._id}`}>
-                      {test.inProgress ? "Resume Test" : "View Instructions"}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                  </Link>
+
+                  {/* Desktop Card (Unchanged) */}
+                  <Card className="hidden md:flex flex-col justify-between h-full">
+                    <CardHeader className="pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          <Badge variant="outline">{test.className}</Badge>
+                          <Badge variant="secondary">{test.subjectName}</Badge>
+                        </div>
+                        <Badge
+                          variant={
+                            test.availability === "LIVE"
+                              ? "success"
+                              : test.availability === "UPCOMING"
+                                ? "warning"
+                                : "secondary"
+                          }
+                        >
+                          {test.availability}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-2 text-lg">{test.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-sm text-muted-foreground line-clamp-2">
+                        {test.description || "Chapter assessment test."}
+                      </p>
+                      <div className="space-y-1.5 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-3.5 w-3.5" />
+                          <span>
+                            {test.durationMinutes} mins · {test.questionCount} questions ·{" "}
+                            {test.totalMarks} marks
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-3.5 w-3.5" />
+                          <span>Ends {format(new Date(test.endDate), "MMM d, yyyy HH:mm")}</span>
+                        </div>
+                        <p>
+                          Attempts: {test.completedAttempts}/{test.maxAttempts}
+                          {test.inProgress ? " (1 in progress)" : ""}
+                        </p>
+                      </div>
+                      <Button className="w-full" asChild>
+                        <Link href={href}>
+                          {test.inProgress ? "Resume Test" : "View Instructions"}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              );
+            })}
           </div>
 
           <PaginationControls
