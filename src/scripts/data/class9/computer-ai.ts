@@ -283,6 +283,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
             "Cache memory (L1/L2/L3 SRAM) sits on or right next to the CPU and delivers instructions far faster than main RAM or secondary drives.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which category of software includes operating systems, language translators (compilers/interpreters), device drivers, and antivirus utilities that manage hardware and support applications?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Presentation Software" },
+            { id: "b", text: "Spreadsheet Application Software" },
+            { id: "c", text: "System Software" },
+            { id: "d", text: "Desktop Publishing Content" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "System Software (OS, device drivers, compilers, and system utilities) manages hardware and provides the platform for Application Software like presentations and spreadsheets.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student saves 8 PDF study guides of 256 MB each onto a blank 4 GB pen drive. Using the standard binary convention (1 GB = 1024 MB), how much free storage remains on the pen drive?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "2048 MB (2 GB)" },
+            { id: "b", text: "1024 MB (1 GB)" },
+            { id: "c", text: "3072 MB (3 GB)" },
+            { id: "d", text: "1536 MB (1.5 GB)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "8 files × 256 MB = 2048 MB = 2 GB used. Subtracting from 4 GB (4096 MB) leaves 4096 − 2048 = 2048 MB (2 GB) of free space.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Opening dozens of heavy applications simultaneously causes noticeable system lag even when the SSD still has 200 GB of free space. Reason (R): When physical RAM fills up, the Operating System moves inactive memory pages to slower secondary storage (virtual memory paging), increasing access latency.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Active programs reside in fast RAM. Once RAM saturates, virtual memory paging swaps data onto much slower secondary storage, directly causing sluggish performance.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Clicking 'Save' while editing a new document copies its active data from volatile RAM to permanent non-volatile secondary storage such as an SSD or hard disk.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Unsaved edits live temporarily in volatile RAM; saving writes the file permanently onto non-volatile secondary storage.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements about CPU architecture, user interfaces, and storage units:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A CLI uses typed text commands, whereas a GUI uses icons, windows, and a pointer" },
+            { id: "b", text: "The entire metal desktop cabinet housing the power supply is technically termed the CPU microprocessor" },
+            { id: "c", text: "Registers inside the CPU temporarily hold active instructions and operands for ultra-fast access" },
+            { id: "d", text: "1 Terabyte (TB) equals 1024 Gigabytes (GB) in binary storage measurement" },
+          ],
+          correctAnswers: ["a", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, c, and d are correct. Option b is a common misconception: the CPU is the microprocessor chip on the motherboard, not the outer cabinet.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -473,6 +551,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
             "Formulas require '=', Slide Master keeps branding uniform, and absolute references prevent formula drift; crowded slides hurt readability.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which spreadsheet function counts ALL non-empty cells in the range A1:A10, including text entries such as 'Absent' alongside numeric entries?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "=SUM(A1:A10)" },
+            { id: "b", text: "=COUNT(A1:A10)" },
+            { id: "c", text: "=COUNTA(A1:A10)" },
+            { id: "d", text: "=AVERAGE(A1:A10)" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "=COUNTA() counts all non-blank cells (numbers and text), whereas =COUNT() counts only numeric cells, and SUM/AVERAGE perform arithmetic on numbers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In LibreOffice Calc, cells B2, B3, and B4 contain 28, 45, and 60 respectively. Cell C2 contains =IF(B2>=33, \"Pass\", \"Fail\") and is copy-dragged down to C3 and C4. What values appear in C2, C3, and C4?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pass, Pass, Pass" },
+            { id: "b", text: "Fail, Fail, Pass" },
+            { id: "c", text: "Fail, Pass, Pass" },
+            { id: "d", text: "#VALUE!, Pass, Pass" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Relative cell referencing shifts B2 to B3 and B4: 28 < 33 returns 'Fail', while 45 >= 33 and 60 >= 33 both return 'Pass'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: A school science club wants to show how its ₹10,000 annual budget is split across 4 categories (Lab Kits 40%, Books 25%, Trips 20%, Refreshments 15%) and separately track monthly electricity usage from January to December. Which chart pair is most suitable?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Scatter plot for budget share; Pie chart for 12-month usage" },
+            { id: "b", text: "Pie chart for 12-month usage; Text table only for budget share" },
+            { id: "c", text: "Radar chart for both datasets" },
+            { id: "d", text: "Pie chart for the 4 budget shares; Line or Column chart for the 12-month trend" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Pie chart effectively represents percentage shares summing to 100% across a few categories, whereas a Line or Column chart tracks trends over 12 chronological months.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Mail Merge in a word processor operates solely inside a single document and cannot import recipient lists from an external spreadsheet data source.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Mail Merge specifically combines two components: a Main Document template and a structured Data Source (such as a Calc/Excel spreadsheet or address table).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL valid statements regarding formatting, shortcuts, and presentation design in Office tools:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Superscript (x²) and Subscript (H₂O) are Character formatting attributes" },
+            { id: "b", text: "Applying the 6×6 rule keeps slides concise and readable during presentations" },
+            { id: "c", text: "Typing SUM(A1:A5) without a leading '=' sign automatically computes the sum in Calc" },
+            { id: "d", text: "Pressing Ctrl + H opens Find and Replace, while F5 starts a Slide Show from slide 1" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, b, and d are accurate. Without a leading '=' sign, Calc treats SUM(A1:A5) as plain literal text rather than a formula.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -658,6 +814,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
             "Short-range personal device connections (~10 m via Bluetooth/USB) constitute a Personal Area Network (PAN).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which hardware device interconnects separate networks (such as linking a school LAN to an Internet Service Provider) and forwards packets along optimal routes using IP addresses?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Router" },
+            { id: "b", text: "Ethernet Switch (within a single LAN)" },
+            { id: "c", text: "Inkjet Printer" },
+            { id: "d", text: "Bluetooth Receiver" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Router connects different networks and routes packets using IP addresses, whereas a Switch connects devices within a single LAN using MAC addresses.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student uploads a school competition photo online while shopping websites quietly record the student's IP address, browser type, and cookies in the background. How are these two records classified?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both are passive digital footprints" },
+            { id: "b", text: "Both are forms of ransomware" },
+            { id: "c", text: "Uploading the photo is an active digital footprint; silent cookie/IP logging is a passive digital footprint" },
+            { id: "d", text: "Uploading the photo is a passive footprint; cookie logging is an active footprint" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Active digital footprints come from data deliberately shared by the user (posts, comments), whereas passive footprints are collected silently in the background (cookies, IP logs).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Submitting your net-banking password on a URL beginning with 'https://' is far safer on public Wi-Fi than on 'http://'. Reason (R): HTTPS encrypts data in transit with TLS, whereas HTTP transmits data in readable plaintext.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "TLS encryption under HTTPS protects credentials from eavesdroppers on shared networks, directly explaining why HTTPS is critical over plain HTTP.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "The Internet and the World Wide Web (WWW) are identical terms referring strictly to the physical fibre-optic cables buried underground.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The Internet is the global physical network of interconnected networks, whereas the WWW is the collection of hypertext webpages accessed over the Internet.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL genuine red flags that indicate a likely phishing SMS or fraudulent login webpage:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Opening https://ncert.nic.in directly from your saved school bookmark" },
+            { id: "b", text: "An unofficial lookalike link such as http://sbi-kyc-bonus.xyz requesting your PIN" },
+            { id: "c", text: "Urgent panic threats claiming your account will be blocked in 10 minutes unless you share an OTP" },
+            { id: "d", text: "Missing HTTPS encryption on a site asking for sensitive banking credentials" },
+          ],
+          correctAnswers: ["b", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Lookalike domains, artificial urgency for OTPs, and unencrypted HTTP login pages are classic phishing red flags; accessing a verified HTTPS bookmark is safe.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -791,6 +1025,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
           explanation:
             "E-waste recycling, renewable energy, water conservation, and the 5 Rs are core Green Skills for sustainable growth.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the 7 Cs of Effective Communication ensures that a message includes all necessary facts, context, and action items so the receiver needs no follow-up clarification?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Concise" },
+            { id: "b", text: "Courteous" },
+            { id: "c", text: "Complete" },
+            { id: "d", text: "Visual" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Completeness means providing every relevant detail needed for the audience to act accurately; Concise avoids wordiness, and Courteous ensures respectful tone.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "During a live online workshop, a speaker uses complex university jargon over a crackling microphone with unstable Wi-Fi. Which two communication barriers are occurring?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Only cultural barriers" },
+            { id: "b", text: "Only visual colour-blindness barriers" },
+            { id: "c", text: "Complete absence of a sender" },
+            { id: "d", text: "Physical/Technical barrier (noise and weak Wi-Fi) and Linguistic/Semantic barrier (unfamiliar jargon)" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Audio crackling and poor bandwidth are physical/technical channel barriers, while unexplained technical jargon creates a linguistic/semantic barrier.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Aarav launches a student enterprise collecting discarded notebooks from graduating seniors, binding clean unused sheets into affordable sketchpads, and selling them to art students for a modest profit. Which combination of Employability Skills does this venture best demonstrate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Purely non-verbal posture skills" },
+            { id: "b", text: "Reckless financial gambling without planning" },
+            { id: "c", text: "Entrepreneurial Skills (innovating to meet a need) combined with Green Skills (repurposing waste paper)" },
+            { id: "d", text: "Chronic distress and unscheduled time management" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Turning waste paper into useful, marketable sketchpads showcases both sustainable Green Skills (repurposing/recycling) and value-creating Entrepreneurship.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Non-verbal communication—such as eye contact, facial expressions, posture, and tone of voice—carries virtually negligible meaning and rarely influences how spoken words are interpreted.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Non-verbal cues account for over half of interpersonal meaning and strongly shape trust, clarity, and audience engagement.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements regarding Stress Management, SMART Goals, and Entrepreneurship:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Eustress is positive, motivating stress (e.g., keen focus before a competition) that boosts performance" },
+            { id: "b", text: "Adding a 14-day deadline satisfies the Time-bound ('T') criterion in a SMART goal" },
+            { id: "c", text: "The 5 Rs of Green Skills strictly forbid 'Refuse' and 'Repurpose'" },
+            { id: "d", text: "Successful entrepreneurs evaluate evidence and take calculated risks rather than blind gambles" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, b, and d are true. Option c is false because Refuse, Reduce, Reuse, Repurpose, and Recycle are all core 5 Rs of sustainability.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -994,6 +1306,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
             "The standard AI Project Cycle flows: Problem Scoping -> Data Acquisition -> Data Exploration -> Modelling -> Evaluation.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In which stage of the AI Project Cycle do teams clean missing values, spot anomalies, and plot charts to discover trends in collected datasets before training a model?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Problem Scoping" },
+            { id: "b", text: "Deployment" },
+            { id: "c", text: "Data Exploration" },
+            { id: "d", text: "Hardware Assembly" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Data Exploration focuses on cleaning, summarising, and visualising acquired data so appropriate models can be selected in the next stage.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "While scoping an AI project to cut 30 kg of daily canteen food waste, a team documents: (1) 'Hostel students and kitchen staff' and (2) 'Predicting meal demand saves food and money.' Which 4Ws Canvas blocks do (1) and (2) represent?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Who and Why respectively" },
+            { id: "b", text: "What and Where respectively" },
+            { id: "c", text: "Where and Who respectively" },
+            { id: "d", text: "Why and What respectively" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Who' identifies the stakeholders affected (students and staff), while 'Why' explains the benefit and value of solving the problem.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Measuring an AI classifier's accuracy exclusively on its Training Data gives a misleadingly optimistic score. Reason (R): Testing on Training Data checks memorisation (overfitting) rather than how well the model generalises to unseen real-world test data.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Models can memorise training examples without learning true patterns; holding out unseen Testing Data is mandatory during Evaluation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Real-time language translators, chatbots, and email spam filters primarily belong to the Natural Language Processing (NLP) domain of AI.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. NLP focuses on enabling AI systems to understand, interpret, and generate human text and speech.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid examples of AI domains or Responsible AI ethics principles in CBSE Code 417:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A speech assistant trained only on male voices failing on female speakers shows AI Bias" },
+            { id: "b", text: "A basic spring-timer toaster popping bread up after 60 seconds is an example of Deep Learning" },
+            { id: "c", text: "Transparency means users can understand why an AI system approved or rejected a decision" },
+            { id: "d", text: "Forecasting electricity bills from tabular usage records uses the Statistical Data AI domain" },
+          ],
+          correctAnswers: ["a", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, c, and d are correct. A fixed-timer mechanical toaster executes rigid non-learning rules and is NOT AI.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1143,6 +1533,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
             "Pie charts become unreadable with too many slices (stick to 3–6 parts of a whole); a, b, and c are sound practices.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "At the top of the DIKW Data Pyramid, what level is reached when insights and patterns are applied to take wise real-world action (such as issuing a heatwave school advisory)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Raw Data" },
+            { id: "b", text: "Encryption" },
+            { id: "c", text: "Nominal Label" },
+            { id: "d", text: "Wisdom" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The DIKW hierarchy rises from Data -> Information -> Knowledge -> Wisdom, where Wisdom translates knowledge into sound human action.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A school lab logs three variables: (i) Backpack mass in kg (4.65 kg), (ii) Number of computers in a room (32), and (iii) Student satisfaction grade (Low, Medium, High). Classify (i), (ii), and (iii) respectively:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Qualitative Nominal; Quantitative Continuous; Quantitative Discrete" },
+            { id: "b", text: "Quantitative Discrete; Qualitative Ordinal; Quantitative Continuous" },
+            { id: "c", text: "Quantitative Continuous; Quantitative Discrete; Qualitative Ordinal" },
+            { id: "d", text: "Qualitative Ordinal; Quantitative Discrete; Qualitative Nominal" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Backpack mass can take decimal values (Continuous), computer counts are whole integers (Discrete), and Low/Medium/High are ordered categories (Qualitative Ordinal).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: An advertisement shows a bar chart comparing Brand A (98% score) and Brand B (96% score), starting the vertical Y-axis at 95% instead of 0% so Brand A's bar looks 3× taller. What data literacy flaw is occurring?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Using a histogram for categorical labels" },
+            { id: "b", text: "Truncating the Y-axis scale to visually exaggerate a tiny 2% difference" },
+            { id: "c", text: "Applying TLS encryption to spreadsheet backups" },
+            { id: "d", text: "Sorting ordinal labels alphabetically" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Starting a bar chart's Y-axis well above zero distorts relative bar heights and misleads viewers into thinking a minor gap is huge.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Data Privacy and Data Security are strictly identical concepts: encrypting a server automatically grants legal user consent to share personal records.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Data Security uses technical safeguards (encryption, firewalls) against theft, whereas Data Privacy governs ethical rules, consent, and who is permitted to collect or share data.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements regarding Data Literacy, Quality, and Visualisation:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Quantitative Discrete data represents countable integers like number of siblings" },
+            { id: "b", text: "Collecting millions of duplicate, unlabelled rows guarantees superior AI model accuracy" },
+            { id: "c", text: "Histograms plot frequency across adjacent continuous numeric bins with touching bars" },
+            { id: "d", text: "Open government portals like data.gov.in provide verifiable public datasets" },
+          ],
+          correctAnswers: ["a", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, c, and d are valid. In AI, data quality beats raw volume—duplicate or noisy records degrade model reliability.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1283,6 +1751,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
           explanation:
             "Range equals Maximum minus Minimum, not Mean minus Mode. Statements a, b, and c are mathematically accurate.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which statistical measure is the ONLY measure of central tendency that can directly summarise purely categorical text data, such as the most popular student commute mode ('Bus', 'Cycle', 'Walk', 'Bus')?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Arithmetic Mean" },
+            { id: "b", text: "Median" },
+            { id: "c", text: "Mode" },
+            { id: "d", text: "Range" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Mode identifies the most frequent observation ('Bus'), so it works on categorical text labels as well as numbers; Mean and Median require numeric values.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "An AI calibration sensor observes the linear pairs (x, y): (1, 7), (2, 11), (3, 15), (4, 19). Using this linear pattern y = mx + c, what value of y does the model predict at x = 8?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "31" },
+            { id: "b", text: "33" },
+            { id: "c", text: "39" },
+            { id: "d", text: "35" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Each +1 increase in x raises y by +4, and at x = 0, y = 7 − 4 = 3, giving y = 4x + 3. Substituting x = 8 yields y = 4(8) + 3 = 35.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: Out of 250 test emails scanned by an AI filter, 45 are phishing spam, 30 are promotional advertisements, and the remainder are regular academic emails. If one email is picked at random, what is the probability that it is NEITHER phishing spam NOR a promotional ad?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.70 (70%)" },
+            { id: "b", text: "0.30 (30%)" },
+            { id: "c", text: "0.18 (18%)" },
+            { id: "d", text: "0.82 (82%)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Regular academic emails = 250 − (45 + 30) = 175. Therefore P(Regular) = 175 / 250 = 7 / 10 = 0.70 (70%).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "For the unsorted dataset [40, 10, 90, 20, 50], the Median is 90 because 90 appears in the middle position as originally listed.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Data must be sorted first: [10, 20, 40, 50, 90]. The middle (3rd) value is 40, not 90.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "An AI server records 5 query latencies (in ms): [100, 110, 120, 110, 560]. Select ALL mathematically correct statements:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The Mean is 200 ms (1000 / 5), inflated upward by the 560 ms outlier" },
+            { id: "b", text: "After sorting [100, 110, 110, 120, 560], the Median is 110 ms" },
+            { id: "c", text: "The Range of this dataset is 110 ms" },
+            { id: "d", text: "The Mode of this dataset is 110 ms because it appears twice" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Mean = 1000/5 = 200 ms, Median = 110 ms, and Mode = 110 ms. Range = Max − Min = 560 − 100 = 460 ms, so option c is false.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1432,6 +1978,84 @@ export const CLASS9_COMPUTER_AI: SeedSubjectSpec = {
           explanation:
             "Context, role, constraints, output format, and few-shot examples guide GenAI toward accurate, useful responses.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which Generative AI model architectures are specifically used to generate original digital artwork and illustrations from text prompts?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Linear Regression classifiers" },
+            { id: "b", text: "DNS and DHCP servers" },
+            { id: "c", text: "SQL query optimisers" },
+            { id: "d", text: "Diffusion Models and Generative Adversarial Networks (GANs)" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Diffusion Models and GANs synthesise new images from learned visual distributions, whereas linear classifiers and SQL/DNS tools do not generate artwork.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student includes two solved active-to-passive voice sentence pairs inside an AI prompt before asking the model to convert a third sentence in the same style. Which prompt engineering method is being applied?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Few-shot prompting" },
+            { id: "b", text: "Hardware paging" },
+            { id: "c", text: "Password hashing" },
+            { id: "d", text: "Axis truncation" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Providing a few input–output examples inside the prompt to guide formatting and style is known as few-shot prompting.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Assertion (A): Even when an LLM generates a fluent, confident response citing an author and publication year, students must fact-check it against NCERT textbooks. Reason (R): LLMs generate words probabilistically from learned patterns without verifying truth against real-world facts, so they can hallucinate plausible-sounding but fake citations.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A." },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A." },
+            { id: "c", text: "A is true, but R is false." },
+            { id: "d", text: "A is false, but R is true." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because LLMs predict plausible next tokens statistically rather than consulting verified ground truth, hallucinations occur smoothly—making textbook verification essential.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Creating or forwarding synthetic deepfake voice or video clips to impersonate a classmate without consent violates digital ethics and spreads harmful misinformation.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Non-consensual deepfakes cause reputational harm, fraud, and misinformation and are unethical as well as illegal in many jurisdictions.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL valid statements about Generative AI capabilities, environmental impact, and academic ethics:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Generative AI possesses genuine human consciousness, personal feelings, and moral self-awareness" },
+            { id: "b", text: "Training massive foundation models consumes large amounts of electricity and cooling water" },
+            { id: "c", text: "Submitting an AI-generated essay word-for-word as your own original work violates academic integrity" },
+            { id: "d", text: "Including Role, Task, Audience, Constraints, and Format produces far stronger prompts" },
+          ],
+          correctAnswers: ["b", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements b, c, and d are correct. GenAI models operate via statistical pattern prediction and have no consciousness or emotions.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1621,6 +2245,84 @@ print(len(high))        # 2 (82 and 91)</code></pre>
           explanation:
             "'==' checks equality, whereas '=' is for assignment. Statements a, b, and c are fundamental Python rules.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which built-in Python data type represents an ordered, mutable (changeable), zero-indexed collection that can grow dynamically using .append()?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "int" },
+            { id: "b", text: "float" },
+            { id: "c", text: "bool" },
+            { id: "d", text: "list" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Python list (e.g., marks = [88, 92, 79]) is ordered, zero-indexed, and mutable, supporting .append() and slicing; int, float, and bool store single scalar values.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What is the exact output printed by this Python code?\nnums = [12, 25, 38, 41, 50]\nnums.append(64)\nprint(nums[-1], len(nums[1:4]))",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "50 4" },
+            { id: "b", text: "64 4" },
+            { id: "c", text: "64 3" },
+            { id: "d", text: "12 3" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "nums.append(64) places 64 at the end, so nums[-1] is 64. The slice nums[1:4] includes indices 1, 2, and 3 ([25, 38, 41]), whose length is 3.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Trace the following Python code and find what it prints:\nmarks = [30, 78, 92, 45]\npoints = 0\nfor m in marks:\n    if m >= 75:\n        points += 2\n    elif m >= 40:\n        points += 1\nprint(points)",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "5" },
+            { id: "b", text: "3" },
+            { id: "c", text: "4" },
+            { id: "d", text: "6" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "30 meets neither condition (+0); 78 >= 75 adds 2 (points=2); 92 >= 75 adds 2 (points=4); 45 satisfies elif >= 40 adding 1 (points=5). Final output is 5.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Python, the expression 7 / 2 evaluates to 3.5 (float division), whereas 7 // 2 evaluates to 3 (floor integer division).",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Single slash '/' always performs true float division (3.5), while double slash '//' performs floor division returning the integer quotient (3).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate statements regarding Python data types, syntax rules, and built-in functions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "type(3.0) returns <class 'float'> while type(3) returns <class 'int'>" },
+            { id: "b", text: "Using '=' instead of '==' inside an if condition (e.g., if x = 5:) raises a SyntaxError" },
+            { id: "c", text: "Calling input() automatically converts typed digits like 42 into an integer (int)" },
+            { id: "d", text: "Mixing tabs and inconsistent spaces inside a loop triggers an IndentationError" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Statements a, b, and d are accurate. input() always returns a string (str), so you must wrap it in int() or float() before doing arithmetic.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

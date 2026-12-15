@@ -282,6 +282,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "False. Accounting records only monetary transactions; qualitative factors like employee morale or managerial skill are ignored—a major limitation of accounting.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A firm purchases a second-hand delivery van for Rs. 4,00,000, pays Rs. 35,000 on its immediate overhauling before putting it to use, and spends Rs. 8,000 on routine petrol during the first month. What total amount is debited to the Vehicles (Capital Expenditure) Account?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 4,00,000" },
+            { id: "b", text: "Rs. 4,35,000" },
+            { id: "c", text: "Rs. 4,43,000" },
+            { id: "d", text: "Rs. 4,08,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Purchase price (Rs. 4,00,000) plus all initial expenditure incurred to make the second-hand asset ready for intended use (overhauling Rs. 35,000) is capitalised, giving Rs. 4,35,000. Routine petrol (Rs. 8,000) is recurring Revenue Expenditure.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Rohan buys goods of list price Rs. 80,000 from Sohan at 15% Trade Discount and 5% Cash Discount on prompt payment. If Rohan settles the entire invoice immediately by cheque, how much amount is paid to Sohan?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 64,600" },
+            { id: "b", text: "Rs. 68,000" },
+            { id: "c", text: "Rs. 64,000" },
+            { id: "d", text: "Rs. 64,800" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Step 1: Deduct Trade Discount (15% of Rs. 80,000 = Rs. 12,000) to get Net Invoice Value = Rs. 68,000. Step 2: Calculate 5% Cash Discount on Rs. 68,000 = Rs. 3,400. Net cheque paid = 68,000 - 3,400 = Rs. 64,600.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which branch of accounting focuses specifically on ascertaining the per-unit cost of manufactured goods and controlling operational overheads?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Financial Accounting" },
+            { id: "b", text: "Cost Accounting" },
+            { id: "c", text: "Tax Accounting" },
+            { id: "d", text: "Social Responsibility Accounting" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Cost Accounting determines unit production cost and helps control material, labour, and overhead expenses; Financial Accounting determines overall profit and financial position.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following items are classified as Current Assets (convertible into cash or consumed within 12 months)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sundry Debtors (Trade Receivables)" },
+            { id: "b", text: "Closing Inventory (Stock)" },
+            { id: "c", text: "Prepaid Insurance" },
+            { id: "d", text: "Goodwill" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Debtors, Closing Inventory, and Prepaid Expenses are Current Assets realised or consumed within one operating cycle/12 months. Goodwill is a Non-Current Intangible Asset.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: A surplus earned from selling an old piece of factory land above its book value is classified as an operating 'Profit' rather than a 'Gain'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Profit arises from recurring operating activities (sales revenue minus operating expenses), whereas an incidental surplus on selling a non-operating fixed asset is termed a 'Gain'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -518,6 +596,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "False. Section 128 of the Companies Act 2013 mandates companies to maintain books on the Accrual Basis.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "A firm purchases a Rs. 250 office stapler with an expected life of 4 years and charges the entire Rs. 250 immediately to Stationery Expense instead of capitalising and depreciating it. Which accounting convention justifies this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Full Disclosure" },
+            { id: "b", text: "Materiality" },
+            { id: "c", text: "Dual Aspect" },
+            { id: "d", text: "Historical Cost" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Under the Materiality principle, items of insignificant monetary value whose separate capitalisation would not alter user decisions may be expensed immediately.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "During FY 2025-26, a trader had Cash Sales Rs. 2,40,000, Credit Sales Rs. 1,60,000, Cash Expenses paid Rs. 1,90,000 (including Rs. 25,000 prepaid for FY 2026-27), and Outstanding Wages Rs. 15,000. What is the difference between Accrual Basis Profit and Cash Basis Profit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 1,50,000 higher under Accrual Basis" },
+            { id: "b", text: "Rs. 1,70,000 higher under Accrual Basis" },
+            { id: "c", text: "Rs. 2,20,000 higher under Accrual Basis" },
+            { id: "d", text: "Rs. 1,60,000 higher under Cash Basis" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Cash Basis Profit = Cash Receipts (2,40,000) - Cash Payments (1,90,000) = Rs. 50,000. Accrual Basis Profit = Earned Revenue (2,40,000 + 1,60,000 = 4,00,000) - Incurred Expenses (1,90,000 - 25,000 + 15,000 = 1,80,000) = Rs. 2,20,000. Difference = 2,20,000 - 50,000 = Rs. 1,70,000 higher under Accrual Basis.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A trader in Jaipur (Rajasthan) sells goods worth Rs. 50,000 to a buyer in Udaipur (Rajasthan) attracting 18% GST. Which GST components are charged on the invoice?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "IGST @ 18% (Rs. 9,000)" },
+            { id: "b", text: "CGST @ 9% (Rs. 4,500) and SGST @ 9% (Rs. 4,500)" },
+            { id: "c", text: "CGST @ 18% (Rs. 9,000) only" },
+            { id: "d", text: "SGST @ 18% (Rs. 9,000) only" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Both Jaipur and Udaipur lie within Rajasthan, making it an intra-state supply. Therefore, 18% GST is split equally into 9% CGST (Rs. 4,500) and 9% SGST (Rs. 4,500).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which accounting practices are direct applications of the Matching Concept?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Adjusting Prepaid Rent at the end of the accounting year" },
+            { id: "b", text: "Recording Outstanding Salaries incurred during the year" },
+            { id: "c", text: "Charging annual Depreciation on machinery used to generate revenue" },
+            { id: "d", text: "Valuing Closing Stock at Net Realisable Value even when it exceeds cost" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Matching requires matching expenses incurred in a period against revenues earned in that same period (prepaid adjustments, outstanding expenses, and depreciation). Option (d) violates Conservatism/Prudence.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under the Consistency assumption, a company is strictly forbidden from ever changing its depreciation method even if a new Accounting Standard requires it.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Consistency prevents arbitrary year-to-year changes, but a change is permitted if required by law/Accounting Standard or for fairer presentation, provided the change and its impact are fully disclosed.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -724,6 +880,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "True. It represents the employees to whom salary is owed, making it a Representative Personal Account.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Aman started business with Cash Rs. 1,50,000 and Goods Rs. 50,000. He sold 60% of the goods for Rs. 42,000 on credit and paid Rs. 8,000 rent in cash. What is his closing Capital?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 2,04,000" },
+            { id: "b", text: "Rs. 2,12,000" },
+            { id: "c", text: "Rs. 1,92,000" },
+            { id: "d", text: "Rs. 2,34,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Opening Capital = 1,50,000 + 50,000 = Rs. 2,00,000. Cost of goods sold (60% of 50,000) = Rs. 30,000; sold for Rs. 42,000 yields Profit = +Rs. 12,000. Cash Rent paid reduces Capital by Rs. 8,000. Closing Capital = 2,00,000 + 12,000 - 8,000 = Rs. 2,04,000.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A debtor Mohan owed Rs. 20,000. He became insolvent and only 60 paise in a rupee is received as final dividend from his estate by cheque. What is the correct journal entry?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bank A/c Dr. 12,000, Discount Allowed A/c Dr. 8,000 / To Mohan 20,000" },
+            { id: "b", text: "Bank A/c Dr. 12,000, Bad Debts A/c Dr. 8,000 / To Mohan 20,000" },
+            { id: "c", text: "Mohan Dr. 20,000 / To Bank A/c 12,000, To Bad Debts A/c 8,000" },
+            { id: "d", text: "Bank A/c Dr. 12,000 / To Mohan 12,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "60 paise in a rupee equals 60% of Rs. 20,000 = Rs. 12,000 received in Bank. The irrecoverable 40% (Rs. 8,000) due to insolvency is a loss debited to Bad Debts A/c (not Discount Allowed), and Mohan's account is closed with Rs. 20,000 credit.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rs. 5,000 previously written off as bad debts two years ago is unexpectedly recovered in cash from the debtor. Which account is CREDITED?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Debtor's Personal Account" },
+            { id: "b", text: "Bad Debts Recovered Account" },
+            { id: "c", text: "Sales Account" },
+            { id: "d", text: "Provision for Doubtful Debts Account" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Once written off as bad debt, the debtor's personal account was closed. Any subsequent cash recovery is treated as an unexpected gain credited to 'Bad Debts Recovered Account' (Cash A/c Dr. / To Bad Debts Recovered A/c).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In which of the following GST transactions is 'Input CGST / SGST Account' CREDITED (reversed) rather than Input GST being debited?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Goods purchased earlier returned to the supplier (Purchases Return)" },
+            { id: "b", text: "Goods distributed as free samples for advertisement" },
+            { id: "c", text: "Goods lost by fire in the warehouse" },
+            { id: "d", text: "Fresh purchase of goods for resale on credit" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Input GST credit is reversed (credited) whenever purchased goods are returned, withdrawn by the proprietor, distributed as free samples, or lost by fire. Fresh purchases debit Input GST.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Nominal accounts (Expenses and Revenues) are balanced and carried forward to the next year's Balance Sheet via 'Balance c/d' and 'Balance b/d'.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Only Personal and Real accounts are balanced and carried forward to the Balance Sheet. Nominal accounts are closed at year-end by transferring their totals to the Trading and Profit & Loss Account.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -911,6 +1145,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
           explanation:
             "True. When goods are returned to a supplier, the buyer issues a Debit Note informing the supplier that their account has been debited.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Bought 30 tables @ Rs. 2,000 each from Alpha Furniture on credit, less 10% Trade Discount, plus 18% IGST and Rs. 1,200 packing/freight charges. What total amount is credited to Alpha Furniture in the Purchases Book?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 54,000" },
+            { id: "b", text: "Rs. 63,720" },
+            { id: "c", text: "Rs. 64,920" },
+            { id: "d", text: "Rs. 72,000" },
+          ],
+          correctAnswers: ["c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Gross value = 30 x 2,000 = Rs. 60,000. Less 10% Trade Discount (6,000) = Rs. 54,000 (Purchases column). IGST @ 18% on Rs. 54,000 = Rs. 9,720 (Input IGST column). Adding Freight Rs. 1,200 gives Total payable = 54,000 + 9,720 + 1,200 = Rs. 64,920.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Opening balances: Cash in Hand Rs. 12,000 (Dr.), Bank Overdraft Rs. 8,000 (Cr.). During the week: Cash Sales Rs. 30,000; Cash deposited into Bank Rs. 22,000; Paid supplier by cheque Rs. 9,000; Withdrew Rs. 3,000 from Bank for personal use. Find the closing Cash and Bank balances.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Cash Rs. 20,000 (Dr.); Bank Rs. 2,000 (Dr.)" },
+            { id: "b", text: "Cash Rs. 20,000 (Dr.); Bank Overdraft Rs. 2,000 (Cr.)" },
+            { id: "c", text: "Cash Rs. 17,000 (Dr.); Bank Rs. 5,000 (Dr.)" },
+            { id: "d", text: "Cash Rs. 20,000 (Dr.); Bank Overdraft Rs. 5,000 (Cr.)" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Cash Dr. = 12,000 + 30,000 = 42,000; Cash Cr. = 22,000 (bank deposit) -> Closing Cash = Rs. 20,000 (Dr.). Bank Dr. = 22,000 (deposit); Bank Cr. = 8,000 (opening OD) + 9,000 (supplier) + 3,000 (drawings) = 20,000 -> Closing Bank = 22,000 - 20,000 = Rs. 2,000 Favourable (Dr.).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When a credit customer returns defective trading goods, which source document is issued by the seller and in which subsidiary book is the return recorded?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Debit Note; Purchases Return Book" },
+            { id: "b", text: "Credit Note; Sales Return Book" },
+            { id: "c", text: "Debit Note; Sales Book" },
+            { id: "d", text: "Invoice; Journal Proper" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The seller issues a Credit Note acknowledging that the customer's account has been credited, and records the return in the Sales Return (Returns Inward) Book.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following transactions are recorded in the Journal Proper rather than special subsidiary books?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Opening entry at the start of the financial year" },
+            { id: "b", text: "Credit sale of old office computers" },
+            { id: "c", text: "Closing and year-end adjustment entries (such as depreciation)" },
+            { id: "d", text: "Cash purchase of trading stock" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Journal Proper records opening, closing, transfer, adjustment, rectification entries, and credit purchases/sales of fixed assets. Cash purchase of trading stock goes into the Cash Book.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: When a cheque received from a customer on May 3 is NOT deposited into the bank until May 7, it is debited directly to the Bank column of the Cash Book on May 3.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A cheque held in hand and deposited later is first entered via 'Cheques-in-Hand A/c' in Journal Proper (or Cash column if treated as cash) on May 3, and only debited to the Bank column when actually deposited on May 7.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1116,6 +1428,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "True. Adjusted Cash Book incorporates all omissions and errors in the Cash Book, leaving only timing differences and bank errors for the BRS.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "On 31 March 2026, Bank Pass Book shows a Credit (favourable) balance of Rs. 54,000. Comparison with Cash Book reveals: (i) Cheques issued Rs. 15,000 of which Rs. 6,000 were not presented; (ii) Cheques deposited Rs. 11,000 of which Rs. 4,000 remain uncollected; (iii) Bank charges Rs. 600 debited only in Pass Book; (iv) Interest Rs. 1,400 credited only in Pass Book. Find the Cash Book balance.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 51,200" },
+            { id: "b", text: "Rs. 56,800" },
+            { id: "c", text: "Rs. 52,800" },
+            { id: "d", text: "Rs. 55,200" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Starting with Cr. Pass Book (54,000): (-) Unpresented cheques Rs. 6,000 (already deducted in Cash Book); (+) Uncollected cheques Rs. 4,000 (already added in Cash Book); (+) Bank charges Rs. 600 (not yet deducted in Cash Book); (-) Interest credited Rs. 1,400 (not yet added in Cash Book). Cash Book Dr. = 54,000 - 6,000 + 4,000 + 600 - 1,400 = Rs. 51,200.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Unadjusted Cash Book (Bank Dr.) shows Rs. 32,000. On scrutiny: (i) Direct deposit by a customer Rs. 5,500; (ii) Dishonoured cheque omitted from Cash Book Rs. 2,500; (iii) Bank charges Rs. 300; (iv) Cheques issued but not yet presented Rs. 7,000. What is the Adjusted Cash Book balance to be shown in the Balance Sheet?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 41,700" },
+            { id: "b", text: "Rs. 34,700" },
+            { id: "c", text: "Rs. 27,700" },
+            { id: "d", text: "Rs. 37,500" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Only Cash Book omissions and errors enter the Adjusted Cash Book: 32,000 + 5,500 (direct deposit) - 2,500 (dishonoured cheque) - 300 (bank charges) = Rs. 34,700. Unpresented cheques (Rs. 7,000) are timing differences shown only in the BRS.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When preparing a BRS starting with a Favourable Debit balance as per Cash Book, how should 'Debit (Receipt) side of Cash Book Bank column overcast by Rs. 1,200' be adjusted?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Add Rs. 1,200" },
+            { id: "b", text: "Deduct Rs. 1,200" },
+            { id: "c", text: "Add Rs. 2,400" },
+            { id: "d", text: "Ignore as it is a Pass Book error" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Overcasting the Receipt side inflated the Cash Book Debit balance by Rs. 1,200 relative to the Pass Book. Therefore, deduct Rs. 1,200 to reconcile down to the Pass Book balance.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When preparing a BRS starting with Bank Overdraft as per Cash Book (unfavourable balance), which items are ADDED to the Overdraft (increasing the overdraft amount toward Pass Book Overdraft)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Cheques deposited into bank but not yet cleared" },
+            { id: "b", text: "Interest on overdraft debited by the bank in Pass Book only" },
+            { id: "c", text: "Standing instruction insurance premium paid directly by bank" },
+            { id: "d", text: "Cheques issued to suppliers but not yet presented for payment" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Uncollected deposits (a), bank overdraft interest (b), and direct bank payments (c) make the Pass Book show a larger overdraft than the Cash Book, so they are added to Cash Book OD. Unpresented cheques (d) reduce the Pass Book OD.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: A Bank Reconciliation Statement is prepared periodically by the bank and sent to customers as a mandatory statutory ledger account.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. A BRS is a memorandum reconciliation statement prepared by the customer/account holder (not the bank) and is not a ledger account in the double-entry system.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -1306,6 +1696,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
           explanation:
             "True. Returns Inward reduces Credit Sales (so Debit balance); Returns Outward reduces Debit Purchases (so Credit balance).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Credit sales to Kabir of Rs. 6,000 were wrongly recorded in the Purchases Book and posted from there to Kabir's account. What is the rectifying journal entry?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kabir Dr. 12,000 / To Sales A/c 6,000, To Purchases A/c 6,000" },
+            { id: "b", text: "Sales A/c Dr. 6,000, Purchases A/c Dr. 6,000 / To Kabir 12,000" },
+            { id: "c", text: "Kabir Dr. 6,000 / To Sales A/c 6,000" },
+            { id: "d", text: "Purchases A/c Dr. 6,000 / To Sales A/c 6,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Correct entry: Kabir Dr. 6,000 / To Sales 6,000. Wrong entry passed: Purchases Dr. 6,000 / To Kabir 6,000. To rectify: cancel wrong credit to Kabir (+6,000 Dr.) and pass right debit (+6,000 Dr.) = Kabir Dr. 12,000; credit Sales 6,000 and reverse wrong debit by crediting Purchases 6,000.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Credit purchases from Meera of Rs. 5,000 were wrongly posted to the DEBIT side of Meera's account as Rs. 500. What is the rectifying journal entry after preparing the Trial Balance?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Suspense A/c Dr. 5,500 / To Meera 5,500" },
+            { id: "b", text: "Meera Dr. 5,500 / To Suspense A/c 5,500" },
+            { id: "c", text: "Suspense A/c Dr. 4,500 / To Meera 4,500" },
+            { id: "d", text: "Suspense A/c Dr. 10,000 / To Meera 10,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Meera should have been credited Rs. 5,000, but was wrongly debited Rs. 500. To cancel the wrong Rs. 500 debit and enter the correct Rs. 5,000 credit, credit Meera with 5,000 + 500 = Rs. 5,500 and debit Suspense A/c Rs. 5,500.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If the Purchases Book is undercast by Rs. 3,000 BEFORE preparing the Trial Balance, how should this error be rectified?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Debit Suspense A/c Rs. 3,000 and Credit Purchases A/c Rs. 3,000" },
+            { id: "b", text: "Write 'To Undercasting of Purchases Book Rs. 3,000' directly on the Debit side of Purchases A/c without using Suspense A/c" },
+            { id: "c", text: "Credit Purchases A/c Rs. 3,000 directly" },
+            { id: "d", text: "No rectification is needed because the Trial Balance still tallies" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Before drafting the Trial Balance, one-sided errors are rectified via an explanatory note directly in the affected ledger (Purchases A/c Dr.) without opening a Suspense Account.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following ledger accounts normally show a CREDIT balance in a Trial Balance?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Provision for Doubtful Debts" },
+            { id: "b", text: "Returns Outward (Purchase Return)" },
+            { id: "c", text: "Bank Overdraft" },
+            { id: "d", text: "Drawings" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Provisions, Returns Outward (which reduces Purchases), and Bank Overdraft (a liability) all show Credit balances. Drawings reduces Capital and shows a Debit balance.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: If a Suspense Account still shows an unlocated Debit balance at the time of preparing final accounts, it is shown on the Assets side of the Balance Sheet.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. An unlocated Debit balance in Suspense A/c is temporarily placed on the Assets side (and an unlocated Credit balance on the Liabilities side) of the Balance Sheet until all errors are located.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -1513,6 +1981,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "False. Capital reserves arise from non-operating capital profits and are restricted by law from regular cash dividend distribution (only Revenue Reserves can fund cash dividends).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "A firm maintains a Provision for Depreciation Account. A machine bought on 1 April 2023 for Rs. 1,50,000 (depreciated @ 10% p.a. SLM) is sold on 1 October 2025 for Rs. 1,05,000. What is the Profit or Loss on sale?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Loss of Rs. 7,500" },
+            { id: "b", text: "Profit of Rs. 7,500" },
+            { id: "c", text: "Loss of Rs. 15,000" },
+            { id: "d", text: "Loss of Rs. 2,500" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Annual SLM depreciation = 10% of 1,50,000 = Rs. 15,000. Accumulated depreciation from 1 Apr 2023 to 1 Oct 2025 (2.5 years: 15,000 + 15,000 + 7,500) = Rs. 37,500. Book Value on sale date = 1,50,000 - 37,500 = Rs. 1,12,500. Sale price Rs. 1,05,000 < Book Value Rs. 1,12,500 -> Loss = Rs. 7,500.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Equipment is purchased for Rs. 2,40,000 and Rs. 10,000 is paid for installation. Estimated scrap value after 5 years is Rs. 25,000. Under SLM, what is the annual rate of depreciation on total cost?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "18%" },
+            { id: "b", text: "20%" },
+            { id: "c", text: "15%" },
+            { id: "d", text: "22%" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Total Original Cost = 2,40,000 + 10,000 = Rs. 2,50,000. Annual Depreciation = (2,50,000 - 25,000) / 5 = Rs. 45,000. Annual Rate = (45,000 / 2,50,000) x 100 = 18% p.a.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which term refers specifically to the systematic write-off of intangible assets such as Patents and Copyrights over their legal useful life?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Depletion" },
+            { id: "b", text: "Amortisation" },
+            { id: "c", text: "Obsolescence" },
+            { id: "d", text: "Fluctuation" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Amortisation writes off intangible assets (patents, copyrights, trademarks); Depreciation applies to tangible assets (machinery, buildings); Depletion applies to wasting natural assets (mines, oil wells).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following profits are transferred to a Capital Reserve rather than a Revenue Reserve?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Profit earned on sale of fixed assets (above original cost)" },
+            { id: "b", text: "Securities Premium received on issue of shares" },
+            { id: "c", text: "Profit on revaluation of fixed assets" },
+            { id: "d", text: "Net profit earned from normal sale of trading goods" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Capital reserves are created out of non-operating capital profits such as profit on fixed-asset disposal, securities premium, and asset revaluation. Normal operating profits go to Revenue Reserves.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under the Written Down Value (WDV) method at a fixed percentage below 100%, the book value of an asset can never mathematically become zero.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Because depreciation each year is a fixed percentage (<100%) of the remaining book value, the closing WDV decreases asymptotically and never reaches zero.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1677,6 +2223,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "False. A sole proprietorship has no separate legal tax identity; Income Tax is the owner's personal liability and is treated as Drawings (deducted from Capital).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Given: Opening Stock Rs. 40,000; Net Purchases Rs. 1,80,000; Wages Rs. 20,000; Closing Stock Rs. 50,000; Net Sales Rs. 2,70,000; Office Salaries Rs. 30,000; Loss by Fire Rs. 5,000; Interest Received Rs. 8,000. Calculate Operating Profit:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 80,000" },
+            { id: "b", text: "Rs. 50,000" },
+            { id: "c", text: "Rs. 53,000" },
+            { id: "d", text: "Rs. 45,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "COGS = 40,000 + 1,80,000 + 20,000 - 50,000 = Rs. 1,90,000. Gross Profit = 2,70,000 - 1,90,000 = Rs. 80,000. Operating Profit = Gross Profit (80,000) - Operating Expenses (Office Salaries 30,000) = Rs. 50,000. Non-operating items (Loss by Fire and Interest Received) adjust Operating Profit to yield Net Profit (Rs. 53,000).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Opening Stock = Rs. 25,000; Net Purchases = Rs. 1,35,000; Direct Expenses = Rs. 15,000; Net Sales = Rs. 2,00,000; Gross Profit = 25% on Sales. Find the value of Closing Stock:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 25,000" },
+            { id: "b", text: "Rs. 15,000" },
+            { id: "c", text: "Rs. 35,000" },
+            { id: "d", text: "Rs. 40,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Gross Profit = 25% of Sales (2,00,000) = Rs. 50,000. Therefore COGS = Sales - GP = 2,00,000 - 50,000 = Rs. 1,50,000. Using COGS = Op. Stock + Net Purchases + Direct Exp - Closing Stock: 1,50,000 = 25,000 + 1,35,000 + 15,000 - Closing Stock -> Closing Stock = 1,75,000 - 1,50,000 = Rs. 25,000.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When a sole trader prepares a Balance Sheet starting with Cash in Hand, followed by Bank, Debtors, Stock, Machinery, and finally Land & Building, which order of marshalling is followed?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Order of Permanence" },
+            { id: "b", text: "Order of Liquidity" },
+            { id: "c", text: "Alphabetical Order" },
+            { id: "d", text: "Order of Historical Cost" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Listing the most liquid assets (Cash) first and fixed/permanent assets last—matched by most urgent liabilities first—is the Order of Liquidity.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following items are debited to the Trading Account as Direct Expenses?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Wages and Salaries" },
+            { id: "b", text: "Factory Power, Fuel and Gas" },
+            { id: "c", text: "Octroi and Dock Dues on incoming goods" },
+            { id: "d", text: "Audit Fees and Bank Charges" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "'Wages and Salaries' (starts with Wages), factory power/fuel, and octroi/dock dues on purchases are direct production or procurement expenses debited to the Trading Account. Audit Fees and Bank Charges are indirect expenses debited to P&L A/c.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: When 'Adjusted Purchases' is given inside the Trial Balance, Opening Stock is omitted from the Trading Account and Closing Stock appears only in the Balance Sheet.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Because Adjusted Purchases = Opening Stock + Net Purchases - Closing Stock, both Opening and Closing Stock are already adjusted in it; hence only Closing Stock is shown on the Balance Sheet Assets side.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -1877,6 +2501,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
             "True. Cash discount is only allowed to good debtors expected to pay promptly, so doubtful debts must be subtracted first.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Trial Balance: Sundry Debtors Rs. 63,000; Bad Debts Rs. 1,500; Old Provision for Doubtful Debts Rs. 4,000. Adjustments: Write off Further Bad Debts Rs. 3,000 and maintain Provision for Doubtful Debts @ 5%. What net amount is shown in the Profit & Loss Account for Bad Debts & Provision?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 3,500 Debit" },
+            { id: "b", text: "Rs. 3,500 Credit" },
+            { id: "c", text: "Rs. 4,500 Debit" },
+            { id: "d", text: "Rs. 7,500 Debit" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Net Debtors = 63,000 - 3,000 (Further BD) = Rs. 60,000. New Provision = 5% of 60,000 = Rs. 3,000. Net P&L Debit = Bad Debts (1,500) + Further BD (3,000) + New Prov (3,000) - Old Prov (4,000) = 7,500 - 4,000 = Rs. 3,500 Debit.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A Trial Balance shows '12% Bank Loan (taken on 1 July 2025) Rs. 1,00,000' and 'Interest on Loan Paid Rs. 5,000' for the year ending 31 March 2026. What is the amount of Outstanding Interest to be adjusted at year-end?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 7,000" },
+            { id: "b", text: "Rs. 4,000" },
+            { id: "c", text: "Rs. 12,000" },
+            { id: "d", text: "Rs. 9,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "From 1 July 2025 to 31 March 2026 = 9 months. Total Interest incurred = 1,00,000 x 12% x (9/12) = Rs. 9,000. Since Rs. 5,000 has been paid, Outstanding Interest = 9,000 - 5,000 = Rs. 4,000 (added to Interest in P&L Dr. and shown as a Current Liability).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "If Insurance Premium paid in Trial Balance is Rs. 12,000 and Adjustment states 'Insurance Rs. 3,000 is prepaid for next year', how is this treated in Final Accounts?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Deduct Rs. 3,000 from Insurance in P&L A/c; show Rs. 3,000 on Balance Sheet Assets side" },
+            { id: "b", text: "Add Rs. 3,000 to Insurance in P&L A/c; show Rs. 3,000 on Balance Sheet Liabilities side" },
+            { id: "c", text: "Show Rs. 9,000 in Balance Sheet Assets side and Rs. 3,000 in P&L A/c" },
+            { id: "d", text: "Credit Rs. 3,000 to Trading A/c and deduct from Capital" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Prepaid (unexpired) expense relates to next year, so under the Matching Concept Rs. 3,000 is deducted from Insurance in P&L (leaving Rs. 9,000 expense) and shown as a Current Asset on the Balance Sheet.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which year-end adjustments (given OUTSIDE the Trial Balance) appear on the ASSETS side of the Balance Sheet?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Closing Stock" },
+            { id: "b", text: "Accrued Interest (earned but not yet received)" },
+            { id: "c", text: "Prepaid Rent" },
+            { id: "d", text: "Outstanding Wages" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Closing Stock, Accrued Income, and Prepaid Expenses are Current Assets placed on the Assets side of the Balance Sheet. Outstanding Wages is a Current Liability.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: If the Old Provision for Doubtful Debts exceeds the sum of Bad Debts, Further Bad Debts, and New Provision, the excess difference is credited to the Profit & Loss Account.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. When Old Provision > (Bad Debts + Further BD + New Provision), the surplus provision no longer required represents a gain and is credited to the Profit & Loss Account.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -2046,6 +2748,84 @@ export const CLASS11_ACCOUNTANCY: SeedSubjectSpec = {
           explanation:
             "False. Cash sales do not create debtors and never enter the Total Debtors Account; they are added directly to Credit Sales to get Total Sales.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "On 1 April 2025, Priya had Assets Rs. 1,80,000 and Creditors Rs. 30,000. On 31 March 2026, Assets totalled Rs. 2,45,000 and Creditors Rs. 35,000. During the year she withdrew Rs. 1,500 per month for personal use and introduced Rs. 20,000 fresh capital. After charging Rs. 6,000 depreciation on closing furniture, find her Net Profit.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 52,000" },
+            { id: "b", text: "Rs. 58,000" },
+            { id: "c", text: "Rs. 64,000" },
+            { id: "d", text: "Rs. 46,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Opening Capital = 1,80,000 - 30,000 = Rs. 1,50,000. Closing Capital (before adjustments) = 2,45,000 - 35,000 = Rs. 2,10,000. Annual Drawings = 1,500 x 12 = Rs. 18,000. Profit before depreciation = 2,10,000 + 18,000 - 20,000 - 1,50,000 = Rs. 58,000. Deducting Depreciation Rs. 6,000 yields Net Profit = Rs. 52,000.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Opening Creditors = Rs. 24,000; Cash paid to creditors = Rs. 88,000; Discount received = Rs. 2,500; Purchases Return = Rs. 3,500; Closing Creditors = Rs. 30,000. Find Credit Purchases:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 1,00,000" },
+            { id: "b", text: "Rs. 88,000" },
+            { id: "c", text: "Rs. 94,000" },
+            { id: "d", text: "Rs. 1,24,000" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "In Total Creditors A/c, Debit total = Cash paid (88,000) + Discount received (2,500) + Purchases Return (3,500) + Closing Creditors (30,000) = Rs. 1,24,000. Credit total = Opening Creditors (24,000) + Credit Purchases. Hence Credit Purchases = 1,24,000 - 24,000 = Rs. 1,00,000.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What is the primary purpose of preparing a 'Statement of Affairs' under the Single Entry System?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To check the arithmetical accuracy of double-entry ledger postings" },
+            { id: "b", text: "To estimate Opening or Closing Capital by deducting Liabilities from Assets" },
+            { id: "c", text: "To calculate Gross Profit directly without preparing a Trading Account" },
+            { id: "d", text: "To comply with the Companies Act 2013 statutory audit format" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because Capital balances are absent under incomplete records, a Statement of Affairs lists estimated assets and liabilities to ascertain Capital as the balancing figure (Assets - Liabilities).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "When ascertaining missing Credit Sales via the Total Debtors Account, which items are placed on the CREDIT side of Total Debtors A/c?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Cash and cheques received from debtors" },
+            { id: "b", text: "Discount allowed to debtors" },
+            { id: "c", text: "Sales Return (Returns Inward) from credit customers" },
+            { id: "d", text: "Opening balance of Debtors" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Cash received, Discount allowed, Sales Return, Bad debts, and Closing Debtors reduce/close debtor balances and appear on the Credit side of Total Debtors A/c. Opening Debtors sits on the Debit side.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Year-end adjustments such as depreciation on furniture or provision for doubtful debts should be deducted inside the Opening Statement of Affairs at the start of the year.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Year-end adjustments pertain to the closing period and are deducted only after computing Gross Trading Profit (and shown in the Final Closing Statement of Affairs), never in the Opening Statement of Affairs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -2298,6 +3078,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
             "True. Speculative risks offer upside as well as downside (favourable demand raises profit), whereas pure risks (fire, theft) only cause loss or no loss.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Case Study: 'Shakti BuildTech' combines limestone, gypsum, coal, and clay through intense heating to manufacture Portland cement, while 'Apex Motors' integrates pre-built engines, tyres, dashboards, and chassis into finished cars. Identify the respective types of manufacturing industries.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Analytical and Processing Industry" },
+            { id: "b", text: "Synthetical and Assembling Industry" },
+            { id: "c", text: "Processing and Extractive Industry" },
+            { id: "d", text: "Genetic and Synthetical Industry" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Combining multiple raw ingredients into a single new product (cement, paint, soap) is a Synthetical Industry, whereas integrating separately manufactured parts into a finished product (cars, laptops) is an Assembling Industry.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In ancient Indian indigenous banking, which type of Hundi was payable strictly to a respectable and trustworthy person (not just any bearer), reducing the risk of fraudulent encashment?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Dhani-jog Hundi" },
+            { id: "b", text: "Sah-jog Hundi" },
+            { id: "c", text: "Dekhan-har Hundi" },
+            { id: "d", text: "Muddati Hundi" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Sah-jog Hundi was payable only to a 'Sah' (a respectable person of known credit), providing security against unauthorised encashment, unlike Dhani-jog or Dekhan-har Hundis payable to any holder/presenter.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Dr. Kavita operates a private surgical clinic on weekdays, charging consultation fees regulated by the National Medical Commission's ethical code, while her brother Rohan works as a salaried Chief Accountant at a textile mill. Which statement accurately differentiates their economic activities?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kavita is engaged in Business because she charges money, whereas Rohan is in a Profession" },
+            { id: "b", text: "Kavita is in a Profession (prescribed degree, ethical code, fee, non-transferable), whereas Rohan is in Employment (contractual salary, zero capital risk)" },
+            { id: "c", text: "Both Kavita and Rohan can freely transfer their practice or post to their children without qualifications" },
+            { id: "d", text: "Kavita needs no minimum qualification, while Rohan needs substantial capital investment" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Medical practice requires a prescribed professional degree, council membership, and adherence to a code of conduct for a fee (Profession). Working under an appointment agreement for fixed salary with zero capital investment is Employment.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "According to NCERT, why can profit NOT be the sole objective of a business enterprise—requiring a balance of multiple objectives?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Excessive short-term profiteering causes adulteration, hoarding, and loss of customer goodwill" },
+            { id: "b", text: "Long-term survival also depends on Market Standing, Innovation, and Worker Productivity" },
+            { id: "c", text: "Businesses operate within society and must control pollution and supply quality goods fairly" },
+            { id: "d", text: "Because earning any profit is legally prohibited for private enterprises" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "While profit is essential for survival and expansion, sustainable businesses balance economic goals (market standing, innovation, productivity) with social responsibilities. Private enterprises are fully permitted to earn fair profits (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Pure business risks such as fire, theft, or workers' strike involve only the chance of loss or no loss, and are generally insurable.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Pure risks offer no upside gain—only loss if the peril strikes or no loss if avoided—making them insurable against premiums.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -2506,6 +3364,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
             "True. Only the Karta has unlimited personal liability; other coparceners' liability is capped at their share in the joint family property.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Case Study: Ritu neither invests capital nor shares profits in 'Zenith Exports', yet permits the partners to print her reputed name on their letterheads to boost bank credit. Relying on her association, a supplier grants Rs. 4 lakh credit to the firm. What type of partner is Ritu, and is she liable?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Sleeping Partner; she is NOT liable because she does not manage the firm" },
+            { id: "b", text: "Nominal Partner; she IS liable to third parties who gave credit believing her to be a partner" },
+            { id: "c", text: "Secret Partner; she shares profits silently without liability" },
+            { id: "d", text: "Minor Partner under Section 30; her liability is zero" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "A Nominal Partner lends only their name and goodwill without contributing capital or sharing profits/management, yet remains unlimitedly liable to third parties who extend credit based on that representation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Case Study: An unregistered partnership firm 'Kiran Traders' sold goods worth Rs. 2,50,000 on credit to 'Metro Mart', which later defaulted. Simultaneously, a supplier sued 'Kiran Traders' for unpaid dues of Rs. 80,000. Under Section 69 of the Indian Partnership Act 1932, what is the legal outcome?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Kiran Traders can sue Metro Mart, but the supplier cannot sue Kiran Traders" },
+            { id: "b", text: "Kiran Traders CANNOT sue Metro Mart in civil court, whereas the supplier CAN legally sue Kiran Traders" },
+            { id: "c", text: "Neither party can approach any court because the firm is unregistered" },
+            { id: "d", text: "Both suits are automatically converted into a Limited Liability Partnership" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Under Section 69 of the Partnership Act 1932, an unregistered firm cannot sue third parties or co-partners to enforce contractual claims, yet third parties retain full legal rights to sue the unregistered firm.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Before allotting shares to public applicants, a Public Limited Company must receive 'Minimum Subscription' as per SEBI guidelines within 120 days of issuing the Prospectus. What is this minimum threshold?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "51% of issued share capital" },
+            { id: "b", text: "75% of issued share capital" },
+            { id: "c", text: "90% of the size of the public issue" },
+            { id: "d", text: "100% of authorised capital" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "SEBI guidelines mandate that a public company must receive applications for at least 90% of the issued shares (Minimum Subscription) before allotment; otherwise all application money must be refunded.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which privileges are enjoyed by a Private Limited Company (Pvt. Ltd.) compared to a Public Limited Company under the Companies Act 2013?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Can be formed with only 2 members (or 1 as OPC) and minimum 2 directors" },
+            { id: "b", text: "Does not need to issue a Prospectus to the public" },
+            { id: "c", text: "Can allot shares without waiting for Minimum Subscription from the general public" },
+            { id: "d", text: "Shares are freely transferable on any recognised stock exchange" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "A Private Company requires only 2 members and 2 directors, cannot invite public subscriptions via a Prospectus, and skips public Minimum Subscription rules. However, it restricts share transfers (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under Section 30 of the Indian Partnership Act 1932, a minor cannot become a full-fledged partner with unlimited liability, though they may be admitted solely to the benefits of an existing firm with all partners' consent.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Because a minor lacks contractual capacity, they cannot assume unlimited liability; with unanimous consent of existing partners, they may share profits with liability capped at their capital share.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -2682,6 +3618,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           explanation:
             "True. Initiated under the 1991 reforms, disinvestment reduces fiscal burden and promotes private efficiency and wider public ownership.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: The National Highways Authority signs a 25-year Build-Operate-Transfer (BOT) contract with a private infrastructure consortium to construct and maintain an expressway, collecting regulated tolls before transferring ownership back to the government. Which collaborative model is this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Departmental Undertaking" },
+            { id: "b", text: "Public-Private Partnership (PPP)" },
+            { id: "c", text: "Statutory Corporation" },
+            { id: "d", text: "Cooperative Society" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Public-Private Partnership (PPP) combines public authority and land/concession rights with private capital, technical expertise, and risk-sharing to build and operate public infrastructure.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which statement accurately compares a Departmental Undertaking (e.g., India Post) with a Government Company (e.g., BHEL)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both are formed under the Companies Act 2013 and have independent legal entities" },
+            { id: "b", text: "A Departmental Undertaking's staff are government civil servants and its revenue goes into the Treasury, whereas a Government Company has its own HR policies and separate legal entity" },
+            { id: "c", text: "A Government Company cannot allow private investors to hold any shares" },
+            { id: "d", text: "A Departmental Undertaking is exempt from parliamentary accountability and annual budget approval" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Departmental Undertakings operate directly as ministry wings funded by budgets with civil servants, whereas Government Companies are incorporated under the Companies Act 2013 with separate corporate entity, own HR rules, and up to 49% private participation.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When a global coffee chain enters India by forming a 50:50 jointly owned enterprise with an Indian conglomerate to gain local real-estate expertise and share capital risk, which global entry arrangement is used?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Statutory Monopoly" },
+            { id: "b", text: "Joint Venture" },
+            { id: "c", text: "Departmental Undertaking" },
+            { id: "d", text: "Wholly Owned Departmental Wing" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Two independent companies pooling equity, brand/technology, local distribution access, and shared risk in a co-owned enterprise (such as Tata-Starbucks) exemplify a Joint Venture.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which characteristics distinctly identify Global Enterprises (Multinational Corporations / MNCs)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Huge financial resources and ability to raise capital across global markets" },
+            { id: "b", text: "Centralised control exercised by home-country headquarters over foreign branches and subsidiaries" },
+            { id: "c", text: "Advanced R&D and aggressive global product marketing" },
+            { id: "d", text: "Obligation to deposit all revenues directly into the host country's government treasury" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "MNCs are marked by massive capital resources, advanced R&D, aggressive global marketing, and centralised headquarters control. Depositing revenue in the Treasury applies to Departmental Undertakings (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under the 1991 Public Sector reforms, signing a Memorandum of Understanding (MoU) between a PSU and its administrative ministry was introduced to give PSU managers clearer performance targets and greater operational autonomy.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. The MoU system established measurable performance targets while granting PSU boards greater day-to-day operational freedom.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -2888,6 +3902,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
             "False. Services are 'inventory-less' (perishable) and inseparable—production and consumption happen simultaneously.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Case Study: A cargo ship carries apples insured against 'perils of the sea'. Rats gnaw a hole in a lead pipe inside the hull, allowing seawater to enter and ruin the cargo. Under which insurance principle is the claim ACCEPTED, and why?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mitigation of Loss, because the crew tried to catch the rats" },
+            { id: "b", text: "Proximate Cause (Causa Proxima), because the nearest and direct cause of cargo damage was seawater entry (an insured sea peril), not the distant action of rats" },
+            { id: "c", text: "Subrogation, because the insurer gets to keep the damaged apples" },
+            { id: "d", text: "Contribution, because two ships carried the cargo" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Under Causa Proxima, insurer liability depends on the nearest, direct cause of loss. Even though rats initiated the chain, seawater flooding the hold was the immediate proximate cause covered as a marine peril.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A textile trader insures his stock worth Rs. 15,00,000 with Insurer P for Rs. 9,00,000 and Insurer Q for Rs. 6,00,000. A fire causes actual damage of Rs. 5,00,000. Under the Principle of Contribution, how much will Insurer P and Insurer Q pay respectively?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "P pays Rs. 5,00,000 and Q pays Rs. 5,00,000" },
+            { id: "b", text: "P pays Rs. 3,00,000 and Q pays Rs. 2,00,000" },
+            { id: "c", text: "P pays Rs. 2,50,000 and Q pays Rs. 2,50,000" },
+            { id: "d", text: "P pays Rs. 4,00,000 and Q pays Rs. 1,00,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Total sum insured = 9,00,000 + 6,00,000 = Rs. 15,00,000. Ratio of P : Q = 9 : 6 = 3 : 2. Under Indemnity, total recovery cannot exceed actual loss Rs. 5,00,000. Thus P pays (3/5) x 5,00,000 = Rs. 3,00,000 and Q pays (2/5) x 5,00,000 = Rs. 2,00,000.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which commercial bank account is designed specifically for business firms requiring unlimited daily transactions and an overdraft facility, usually earning zero interest?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Recurring Deposit Account" },
+            { id: "b", text: "Current Account" },
+            { id: "c", text: "Fixed Deposit Account" },
+            { id: "d", text: "Public Provident Fund Account" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Current Accounts serve business establishments with unrestricted daily deposits/withdrawals and overdraft privileges, typically carrying no interest.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately reflect the unique nature of Services and E-Banking in India?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Services exhibit Inseparability because production and consumption occur simultaneously" },
+            { id: "b", text: "Services exhibit Inconsistency because service quality varies across providers and encounters" },
+            { id: "c", text: "NEFT operates 24x7 in half-hourly batches with no minimum transaction limit" },
+            { id: "d", text: "Life Insurance policies carry zero Surrender Value and strictly follow Indemnity" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Inseparability and Inconsistency are among the Five I's of services, and NEFT operates 24x7 in half-hourly batches without a minimum limit. Life Insurance DOES have a surrender value and is NOT a contract of indemnity (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under the principle of Mitigation of Loss, an insured warehouse owner may calmly watch a small electrical fire spread so they can claim the full sum assured from the insurer.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The principle of Mitigation of Loss obligates the insured to take all reasonable steps (such as alerting the fire brigade or salvaging goods) to minimise loss just as a prudent uninsured owner would.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -3063,6 +4155,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           negativeMarks: 0,
           explanation:
             "True. Bulk industrial supply-chain procurement between businesses (B2B) accounts for the lion's share of e-business volume.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Case Study: An automobile buyer logs onto 'AutoCart.com' to post a detailed 2-star review complaining about spare-part delays and requests a callback via the company's customer feedback portal, while another user sells his used laptop directly to a college student via OLX. Identify the respective e-business interactions.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Intra-B and B2B" },
+            { id: "b", text: "B2C (C2B feedback) and C2C" },
+            { id: "c", text: "B2B and Intra-B" },
+            { id: "d", text: "C2C and B2B" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Consumers interacting directly with a company through reviews, feedback, or helpline complaints fall under B2C (specifically C2B interaction), whereas a peer-to-peer sale of pre-owned goods between two consumers is C2C.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When a hacker intercepts unencrypted payment card details during online transmission, which e-business risk occurs, and which cryptographic safeguard converts plaintext data into unreadable ciphertext?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Default on order taking; Cookies" },
+            { id: "b", text: "Data storage and transmission risk; Encryption (SSL/TLS Cryptography)" },
+            { id: "c", text: "Default on delivery; Cash on Delivery" },
+            { id: "d", text: "Intra-B impersonation; Intranet" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Interception of sensitive payment information during network transit is a data transmission risk; SSL/TLS Encryption (cryptography) scrambles plaintext into ciphertext unreadable to unauthorised interceptors.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why do large manufacturing companies frequently outsource non-core activities like customer-care call centres and IT helpdesks to specialised BPO vendors?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To increase fixed showroom rent and middlemen layers" },
+            { id: "b", text: "To focus managerial attention on core competencies while cutting operational costs and scaling faster" },
+            { id: "c", text: "To eliminate all internet security safeguards" },
+            { id: "d", text: "To convert B2B into C2C transactions" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Outsourcing enables firms to concentrate on core competencies (design, core production) while harnessing specialist vendors' cost advantages and scalability for routine non-core processes.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which are recognised limitations or risks associated with E-Business and Business Process Outsourcing (BPO)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Lack of personal warmth and inability to physically touch or inspect goods before delivery" },
+            { id: "b", text: "Cyber security threats such as hacking, phishing, and order or delivery defaults" },
+            { id: "c", text: "Confidentiality leaks and ethical debates over sweatshop conditions or home-country job losses in outsourcing" },
+            { id: "d", text: "Requirement for long chains of physical retail middlemen" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Low personal touch, cyber/transaction risks, and confidentiality or job-shift concerns in BPO are key drawbacks. E-Business actually shortens supply chains through disintermediation (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: E-Business lengthens the business cycle time because paper invoices must travel physically through multiple wholesalers and retailers.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. E-Business sharply compresses cycle time and enables disintermediation through instantaneous, paperless digital workflows.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -3250,6 +4420,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           explanation:
             "False. Publishing a clear Code of Conduct (covering honesty, safety, product quality, and anti-bribery) is a key pillar of Business Ethics across enterprises of all sizes.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: 'GreenMill Textiles' voluntarily pays extra to install zero-liquid-discharge wastewater filters beyond minimum municipal rules and avoids depicting harmful stereotypes in advertisements. Which category of social responsibility is primarily demonstrated?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Purely Economic Responsibility" },
+            { id: "b", text: "Ethical Responsibility (voluntary moral standards beyond bare legal compliance)" },
+            { id: "c", text: "Shareholder Dividend Obligation" },
+            { id: "d", text: "Discretionary Disaster Relief" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ethical Responsibility covers socially expected moral behaviour—such as honest advertising and proactive pollution control—going beyond the bare minimum forced by law.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Under Section 135 of the Companies Act 2013, a qualifying large company earned net profits of Rs. 20 crore, Rs. 25 crore, and Rs. 30 crore in the preceding three financial years. What is the minimum mandatory CSR expenditure required for the current year?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 50 lakh" },
+            { id: "b", text: "Rs. 75 lakh" },
+            { id: "c", text: "Rs. 1.50 crore" },
+            { id: "d", text: "Rs. 60 lakh" },
+          ],
+          correctAnswers: ["a"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Average net profit of the preceding 3 financial years = (20 + 25 + 30) / 3 = Rs. 25 crore. Section 135 mandates spending at least 2% of this average = 2% of Rs. 25 crore = Rs. 0.50 crore = Rs. 50 lakh.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which argument is commonly cited AGAINST businesses undertaking expansive social responsibility programmes?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "It helps avoid strict government legislation" },
+            { id: "b", text: "CSR expenses often raise production costs, passing an unfair price burden onto consumers and violating profit maximisation" },
+            { id: "c", text: "It builds long-term public goodwill" },
+            { id: "d", text: "Managers hold specialised business resources" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Arguments against CSR hold that it conflicts with pure profit maximisation, managers lack social-welfare training, and CSR spending gets shifted onto consumers through higher prices.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following belong to the five essential elements of Business Ethics in an organisation?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Top Management Commitment from the CEO and Board" },
+            { id: "b", text: "Establishing Compliance Mechanisms such as ethics audits and whistleblower hotlines" },
+            { id: "c", text: "Involving employees at all levels and measuring ethical compliance results" },
+            { id: "d", text: "Concealing defective products to protect quarterly share price" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "The five pillars of Business Ethics are: Top Management Commitment, Publication of a Code, Compliance Mechanisms, Employee Involvement at all levels, and Measuring Results.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Social responsibility is narrower in scope than legal responsibility because law covers everything society expects from a firm.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Social responsibility is WIDER than legal responsibility: legal duties are the statutory floor, whereas social responsibility encompasses voluntary ethical and discretionary duties beyond law.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -3440,6 +4688,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           explanation:
             "False. Trade credit is a short-term credit facility extended by suppliers for buying raw materials and trading stock.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: 'SolarGrid Ltd.' needs Rs. 40 crore for a 10-year factory expansion. Promoters refuse to dilute their voting control, earnings fluctuate unpredictably (so mandatory fixed interest could trigger default in a lean year), yet investors want priority in dividends over equity holders. Which instrument best fits?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Trade Credit" },
+            { id: "b", text: "Preference Shares" },
+            { id: "c", text: "Secured Debentures" },
+            { id: "d", text: "Inter-Corporate Deposits (ICD)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Preference Shares meet all three needs: (1) holders have no normal voting rights (zero control dilution); (2) dividend is payable only when sufficient profits exist (avoiding default risk unlike debentures); and (3) investors receive priority over equity shareholders.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "When a European multinational bank issues Rupee-denominated depository receipts specifically inside India to raise capital from Indian investors, what is the instrument called?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "GDR (Global Depository Receipt)" },
+            { id: "b", text: "ADR (American Depository Receipt)" },
+            { id: "c", text: "IDR (Indian Depository Receipt)" },
+            { id: "d", text: "Public Deposit" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "An Indian Depository Receipt (IDR) is denominated in Indian Rupees and issued in India by a foreign company (such as Standard Chartered) to raise capital from Indian investors.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A garment exporter facing a working-capital crunch sells its Rs. 25 lakh credit receivables due in 90 days to a specialised financial agency at a small discount for immediate liquidity. Which financing service is this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Underwriting" },
+            { id: "b", text: "Factoring" },
+            { id: "c", text: "Ploughing back of profits" },
+            { id: "d", text: "Public Deposit" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Factoring is a financial service where a firm assigns/sells its accounts receivable (book debts) to a specialist 'Factor' for instant cash advances and debt-collection management.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following sources are classified under Borrowed Funds (creating a repayment obligation and interest cost)?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Debentures and Bonds" },
+            { id: "b", text: "Public Deposits (6 months to 3 years)" },
+            { id: "c", text: "Inter-Corporate Deposits (ICD) and Trade Credit" },
+            { id: "d", text: "Retained Earnings" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Debentures, Public Deposits, ICDs, Trade Credit, and Bank/DFI Loans are Borrowed Funds. Retained Earnings represent internal Owner's Funds.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Like debenture interest, fixed dividend paid to Preference Shareholders is a tax-deductible business expense that reduces the company's taxable profit.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Only interest on borrowed funds (debentures, bank loans) is tax-deductible before computing taxable income. Preference and equity dividends are appropriations paid out of after-tax profits.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -3638,6 +4964,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
             "False. The 2020 revision eliminated the distinction between manufacturing and service MSMEs, introducing unified composite investment and turnover limits.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Case Study: 'CraftTech Packaging' invested Rs. 4 crore in machinery (within the Small limit of Rs. 10 crore) but achieved an Annual Turnover of Rs. 85 crore. Under India's revised composite MSME criteria (Micro <=1/5 Cr, Small <=10/50 Cr, Medium <=50/250 Cr), how is 'CraftTech Packaging' classified?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Small Enterprise, because investment is below Rs. 10 crore" },
+            { id: "b", text: "Medium Enterprise, because crossing either ceiling (Turnover > Rs. 50 crore) upgrades the enterprise to the next tier" },
+            { id: "c", text: "Micro Enterprise" },
+            { id: "d", text: "Large Non-MSME Enterprise, because turnover exceeds Rs. 50 crore" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Under the composite MSME definition, BOTH investment AND turnover must remain within a category's ceiling. Since Turnover Rs. 85 crore crosses the Small ceiling (Rs. 50 crore) while staying within Medium limits (Inv <=50 Cr, Turnover <=250 Cr), the firm upgrades to Medium Enterprise.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "An engineer writes custom Python firmware for a smart meter and simultaneously invents a novel zero-loss mechanical valve. Which respective IPR protections apply to the software code and the mechanical valve?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Patent for software code; Trademark for the valve" },
+            { id: "b", text: "Copyright (author's life + 60 years) for the software code; Patent (20 years) for the mechanical valve" },
+            { id: "c", text: "Geographical Indication for both" },
+            { id: "d", text: "Trade Secret for the code; Copyright for the valve" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In India, literary, artistic works, and original software code are protected by Copyright (lifetime + 60 years), whereas novel, industrially useful technical inventions are protected by Patents (20 years).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A young tech startup uses founders' personal savings initially, then raises Rs. 30 lakh seed money from an affluent retired entrepreneur for early equity, and later secures Rs. 25 crore from an institutional fund for nationwide scaling. What is the correct sequence of funding used?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Venture Capital -> Angel Investment -> Bootstrapping" },
+            { id: "b", text: "Bootstrapping -> Angel Investment -> Venture Capital" },
+            { id: "c", text: "Crowdfunding -> Trade Credit -> Public Deposits" },
+            { id: "d", text: "Angel Investment -> Bootstrapping -> Debenture Issue" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Self-funding from personal savings is Bootstrapping; wealthy individuals providing early seed capital and mentorship are Angel Investors; institutional funds investing large growth capital are Venture Capitalists.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which challenges hinder the growth of MSMEs in India, and which institutions address them?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Lack of adequate collateral-free credit and delayed payments from large buyers" },
+            { id: "b", text: "Outdated machinery/technology and weak marketing networks" },
+            { id: "c", text: "Support institutions include SIDBI (finance), NSIC (machinery/marketing), and District Industries Centres (DICs)" },
+            { id: "d", text: "Legal prohibition barring MSMEs from exporting goods outside India" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Credit shortages, delayed receivables, outdated technology, and weak marketing are major MSME hurdles supported by SIDBI, NSIC, and DICs. MSMEs actually contribute roughly 45% of India's exports (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Unlike a Patent that expires after 20 years and requires public disclosure of the invention, a Trade Secret (like a confidential beverage recipe) can remain protected indefinitely as long as it is kept secret.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. A Patent grants a 20-year statutory monopoly in return for public disclosure, whereas a Trade Secret remains protected indefinitely so long as confidentiality is preserved.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -3802,6 +5206,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           explanation:
             "False. Mail order selling suits standardized, lightweight, non-perishable, graded goods that do not need demonstration or personal inspection.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Manufacturer sells goods to Wholesaler for Rs. 2,00,000 + 18% GST. Wholesaler adds a profit margin of Rs. 50,000 and sells to Retailer charging 18% GST. Retailer sells to Final Consumer for Rs. 3,00,000 + 18% GST. How much net GST does the RETAILER remit to the government?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rs. 54,000" },
+            { id: "b", text: "Rs. 9,000" },
+            { id: "c", text: "Rs. 45,000" },
+            { id: "d", text: "Rs. 36,000" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Wholesaler sells to Retailer for Rs. 2,50,000; Input Tax Credit (ITC) paid by Retailer = 18% of 2,50,000 = Rs. 45,000. Retailer's Output GST collected from Consumer = 18% of 3,00,000 = Rs. 54,000. Net GST remitted by Retailer = Output GST (54,000) - ITC (45,000) = Rs. 9,000 (18% of Retailer's Rs. 50,000 value addition).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which type of itinerant retailer hires a small temporary shop in a residential locality and shifts location whenever business prospects change?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Market Traders" },
+            { id: "b", text: "Cheap Jacks" },
+            { id: "c", text: "Departmental Stores" },
+            { id: "d", text: "Vending Machine Operators" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Cheap Jacks are petty retailers operating temporary rented shops in a locality and shifting sites as demand changes; Market Traders sell at scheduled weekly haats/markets.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How do Departmental Stores differ fundamentally from Chain Stores (Multiple Shops) in risk and customer credit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Departmental Stores sell strictly for cash across scattered branches, whereas Chain Stores occupy one central luxury building" },
+            { id: "b", text: "Departmental Stores are centrally located with high overheads and often extend credit/home delivery, whereas Chain Stores spread risk across decentralised cash-only branches" },
+            { id: "c", text: "Both formats offer unlimited credit and carry identical product lines" },
+            { id: "d", text: "Chain Stores offer 'pin to plane' luxury restaurants while Departmental Stores carry one narrow brand" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Departmental stores consolidate diverse departments under one central roof with high operating costs and customer credit/delivery amenities, whereas Chain stores spread risk across uniform cash-only branches selling standardised lines.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which functions are performed by Chambers of Commerce and Industry (such as FICCI, CII, ASSOCHAM) to promote internal trade?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Coordinating inter-state movement of goods and advocating streamlined tax/GST policies" },
+            { id: "b", text: "Harmonising weights, measures, and commercial standards" },
+            { id: "c", text: "Issuing Certificates of Origin and arbitrating commercial disputes" },
+            { id: "d", text: "Fixing mandatory retail MRP for every private grocery shop" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Chambers of Commerce facilitate internal trade through inter-state transport coordination, policy advocacy, weights/standards harmonisation, Certificates of Origin, and arbitration. They do not fix retail prices (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Under India's GST regime, tax revenue from an inter-state supply accrues to the originating manufacturing state rather than the consuming destination state.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. GST is a destination-based consumption tax, meaning the state share of IGST revenue accrues to the consuming (destination) state rather than the producing state.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },
@@ -3975,6 +5457,84 @@ export const CLASS11_BUSINESS_STUDIES: SeedSubjectSpec = {
           explanation:
             "True. WTO began operations on 1 January 1995 following the Uruguay Round, replacing GATT with a broader multilateral mandate.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Case Study: 'BrewMaster Coffee' grants an overseas partner the right to use its brand trademark, store layout, secret recipes, and operating manual in exchange for an upfront fee and ongoing royalty, whereas 'TechChip' hires a Malaysian factory strictly to assemble circuit boards under TechChip's blueprints. Identify the two entry modes.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Wholly Owned Subsidiary and Exporting" },
+            { id: "b", text: "Franchising and Contract Manufacturing (Outsourcing)" },
+            { id: "c", text: "Joint Venture and Licensing" },
+            { id: "d", text: "Licensing and Import Substitution" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Granting a complete service/business format, brand, and SOPs against royalties is Franchising, whereas contracting a host-country manufacturer to produce components or goods to strict designs is Contract Manufacturing.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Arrange the following export clearance steps in exact chronological order from customs submission to obtaining the negotiable title document:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mate's Receipt -> Shipping Bill -> Carting Order -> Bill of Lading" },
+            { id: "b", text: "Shipping Bill -> Carting Order -> Mate's Receipt -> Bill of Lading" },
+            { id: "c", text: "Bill of Lading -> Carting Order -> Shipping Bill -> Mate's Receipt" },
+            { id: "d", text: "Bill of Entry -> Mate's Receipt -> Shipping Bill -> Letter of Credit" },
+          ],
+          correctAnswers: ["b"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "First, the exporter files the Shipping Bill with Customs; second, obtains a Carting Order from the port trust to load cargo into the dock shed; third, the ship's commanding officer issues a Mate's Receipt upon loading; fourth, surrendering Mate's Receipt to the shipping company yields the Bill of Lading.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which mandatory 10-digit code must every Indian exporter and importer obtain from the Directorate General of Foreign Trade (DGFT) before engaging in cross-border trade?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "GSTIN" },
+            { id: "b", text: "IEC (Importer-Exporter Code)" },
+            { id: "c", text: "CIN (Corporate Identity Number)" },
+            { id: "d", text: "IFSC Code" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The 10-digit Importer-Exporter Code (IEC) issued by DGFT is mandatory for all customs clearances and foreign exchange remittances in Indian export-import trade.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which statements accurately describe key export-import trade documents?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Certificate of Origin certifies the country of manufacture to claim preferential tariff concessions" },
+            { id: "b", text: "Shipping Bill is the main customs clearance document filed by the EXPORTER" },
+            { id: "c", text: "Under Documents against Acceptance (D/A), the importer obtains shipping documents upon accepting a usance Bill of Exchange" },
+            { id: "d", text: "Mate's Receipt serves as the final negotiable document of title transferred to the importer" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Certificate of Origin enables tariff concessions, Shipping Bill is filed by the exporter, and D/A releases documents upon bill acceptance. Mate's Receipt is only an interim loading receipt—the Bill of Lading is the negotiable document of title (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "True or False: Establishing a Wholly Owned Subsidiary (WOS) abroad involves the lowest capital investment and lowest political risk among all international market entry modes.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Exporting requires the lowest capital investment and risk, whereas a Wholly Owned Subsidiary (100% equity via Greenfield plant or acquisition) entails the highest capital commitment and risk in exchange for full control and 100% profits.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
     },

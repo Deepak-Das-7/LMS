@@ -256,6 +256,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "The story highlights girls' right to education (a), overcoming hesitation with courage (b), and learning wisdom from nature (c). Material wealth (d) is not a theme.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What encouraging comparison does the river share with Jahnu to inspire her confidence about school?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A rock never moves from its riverbank, so children should stay home" },
+            { id: "b", text: "Just as a stream keeps flowing steadily past rocks and boulders to reach the sea, a determined learner can overcome social doubts" },
+            { id: "c", text: "Fish only swim downstream at midnight" },
+            { id: "d", text: "Water pots fill faster when nobody reads books" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The river uses the metaphor of flowing water carving its path past obstacles to show Jahnu that quiet perseverance opens doors to learning.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Convert the following sentence into accurate indirect speech: The river said to Jahnu, \"Do not be afraid to sit in the class.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The river asked Jahnu did not be afraid to sit in the class." },
+            { id: "b", text: "The river advised Jahnu to not afraid sitting in the class." },
+            { id: "c", text: "The river advised Jahnu not to be afraid to sit in the class." },
+            { id: "d", text: "The river exclaimed Jahnu should never sit in the class." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Negative imperative sentences ('Do not...') convert into indirect speech using a reporting verb + object + 'not to' + base verb: 'advised Jahnu not to be afraid...'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In the line \"The river whispered gently and wiped away her fears\", why is the literary device classified as Personification rather than a Simile?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because human actions (whispering and comforting) are attributed directly to a non-human river without using 'like' or 'as'" },
+            { id: "b", text: "Because the sentence rhymes at the end of two lines" },
+            { id: "c", text: "Because 'whispered' imitates a loud thunderclap" },
+            { id: "d", text: "Because it compares the river to an elephant using 'as'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A simile explicitly compares two things with 'like' or 'as'; personification directly gives human qualities (whispering, comforting) to a non-human entity.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In vocabulary from 'The Day the River Spoke', the verb 'muttered' means shouting loudly across an open field.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. 'Muttered' means spoke softly, indistinctly, or in a low voice (as Jahnu murmured her wish near the riverbank).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate literary and grammar facts about 'The Day the River Spoke':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The story is adapted from a work by Flora Annie Steel" },
+            { id: "b", text: "Jahnu watches her brothers cross to school while she fetches water at the riverbank" },
+            { id: "c", text: "In the vocabulary list, 'courage' is an abstract noun naming inner strength" },
+            { id: "d", text: "Jahnu refuses to listen to the river and throws her slate into the water" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Adaptation credit (a), opening scene contrast (b), and 'courage' as an abstract noun (c) are accurate. Empowered by the river, Jahnu enters the classroom eagerly (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -414,6 +492,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "The poem promotes courage (a), patience (b), and perseverance (c). It encourages learning from others' success rather than envy (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "What rhyme scheme pattern does each eight-line stanza of W.E. Hickson's poem 'Try Again' follow?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "AAAAAAAA" },
+            { id: "b", text: "ABABCCDD" },
+            { id: "c", text: "ABCDEFGH (free verse)" },
+            { id: "d", text: "AABBCCAA" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Each stanza opens with alternating rhymes (ABAB) and closes with two rhyming couplets (CCDD), creating a crisp rhythmic march.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the line \"If you find your task is hard, time will bring you your reward\", identify the conditional clause and the modal verb expressing future certainty:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Conditional clause: 'time will bring'; Modal verb: 'find'" },
+            { id: "b", text: "Conditional clause: 'your reward'; Modal verb: 'hard'" },
+            { id: "c", text: "Conditional clause: 'If you find your task is hard'; Modal verb: 'will'" },
+            { id: "d", text: "There is neither a conditional clause nor a modal verb in the line" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "This is a Type 1 real conditional: the 'If...' clause uses simple present ('find') to state the condition, while the main clause uses the modal 'will' for the assured outcome.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Which pair of poetic words from 'Try Again' respectively mean 'pay careful attention to' and 'continue steadily despite obstacles'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Heed and persevere" },
+            { id: "b", text: "Ignore and surrender" },
+            { id: "c", text: "Disgrace and fail" },
+            { id: "d", text: "Wait and hesitate" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Heed' means notice or pay close attention (opposite of ignore), while 'persevere' means persist steadily without surrendering.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Phrases such as 'conquer... courage' and 'persevere... prevail' in 'Try Again' use alliteration by repeating initial consonant sounds.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Repeating the 'c' sound in conquer/courage and the 'p' sound in persevere/prevail strengthens musical rhythm and emphasis.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about the stanzas and vocabulary of 'Try Again':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Stanza 1 urges readers to keep a clear goal and show courage after an initial setback" },
+            { id: "b", text: "'Prevail' is a synonym for triumph or overcome" },
+            { id: "c", text: "Stanza 3 reassures learners that what others have achieved can also be won with patience" },
+            { id: "d", text: "The poem teaches that instant luck matters more than steady effort" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Courage (a), meaning of prevail (b), and patient endurance (c) match the three stanzas directly; the poem stresses perseverance over luck (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -558,6 +714,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Helen emphasizes gratitude for every sense (a), prioritizes seeing Anne Sullivan (b), and devotes Day 3 to ordinary city life (c). Statement (d) contradicts her own experience.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why does Helen Keller choose to look at her dear friends and teacher Anne Sullivan on Day 1 rather than famous monuments or theatres?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because museums are closed on Mondays" },
+            { id: "b", text: "Because human love, kindness, and her gratitude to Anne Sullivan—who unlocked language for her—mean far more than grand buildings" },
+            { id: "c", text: "Because she disliked paintings and sculptures" },
+            { id: "d", text: "Because Day 1 was reserved strictly for sleeping indoors" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Helen's deepest emotional priority is beholding the warm, loving faces of the people whose friendship enriched her life—beginning with Anne Sullivan.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Form the correct abstract nouns corresponding to the four adjectives: (1) blind, (2) kind, (3) curious, (4) silent.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "blinding, kindly, curiousness, silently" },
+            { id: "b", text: "blindful, kindness, curial, silencity" },
+            { id: "c", text: "blindness, kindness, curiosity, silence" },
+            { id: "d", text: "blinds, kinder, curios, silentness" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Standard abstract noun derivations give blindness (-ness), kindness (-ness), curiosity (-ity), and silence (-ce).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What broader philosophy does Helen Keller capture in her famous sentence: \"Use your eyes as if tomorrow you would be stricken blind\"?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Every human sense—sight, hearing, touch, taste, and smell—should be cherished mindfully and never taken for granted" },
+            { id: "b", text: "People should keep their eyes shut all day to save eyesight" },
+            { id: "c", text: "Only painters need to pay attention to colours and shadows" },
+            { id: "d", text: "Sight is the only sense capable of experiencing nature" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Keller extends the exact same principle to hearing music, touching textures, and tasting food—urging full gratitude for ordinary sensory gifts.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "On Day 3 of her imagined sight, Helen Keller plans to watch dawn break and spend the afternoon inspecting natural history and art museums.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Dawn and museums are planned for Day 2. On Day 3, she wants to observe the busy everyday workaday city—commuters, workers, and theatres—before darkness returns at midnight.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true details from Helen Keller's life and 'Three Days to See':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Helen Keller lost both sight and hearing when she was nineteen months old" },
+            { id: "b", text: "She discovered leaf symmetry and silver birch bark textures vividly through touch" },
+            { id: "c", text: "Day 1 also includes seeing her loyal dogs and taking a walk in the woods" },
+            { id: "d", text: "Her sighted friend returned from a forest walk excited to list fifty bird species" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Early illness at 19 months (a), tactile observation (b), and Day 1 woods/dogs (c) are accurate. Her sighted friend casually replied she saw 'nothing in particular' (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -706,6 +940,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "Dr. Dolittle lived in Puddleby-on-the-Marsh (a), diligently recorded bird vocabulary (b), and took the Cat's-meat-Man's advice (c). He never abandoned his animals (d).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Why did human patients gradually stop visiting Dr. John Dolittle's clinic in Puddleby-on-the-Marsh?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He moved his clinic onto a sailing ship" },
+            { id: "b", text: "He charged outrageous medical fees" },
+            { id: "c", text: "His house was full of pets—like a hedgehog on the sofa and mice in the piano—driving away fussy human patients" },
+            { id: "d", text: "He forgot how to speak English completely" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Patients refused to sit next to hedgehogs or white mice in his parlour, which reduced his human practice—ultimately paving the way for his career as an animal doctor.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Supply the grammatically correct question tags for both sentences:\n(i) Polynesia can speak bird language, _____?\n(ii) The plough-horse couldn't see clearly, _____?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "(i) can she?  (ii) couldn't he?" },
+            { id: "b", text: "(i) can't she?  (ii) could he?" },
+            { id: "c", text: "(i) isn't she?  (ii) didn't he?" },
+            { id: "d", text: "(i) won't she?  (ii) shouldn't he?" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A positive clause with modal 'can' takes negative tag 'can't she?'; a negative clause with 'couldn't' takes positive tag 'could he?' (or 'could it?').",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "How did Polynesia demonstrate immediately to Dr. Dolittle that Jip the dog was already 'talking' to him?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "She explained that Jip twitching one side of his nose meant asking, 'Can't you see that it has stopped raining?'" },
+            { id: "b", text: "She handed Jip a fountain pen to write a letter" },
+            { id: "c", text: "She translated Jip's loud howling at midnight" },
+            { id: "d", text: "She showed Jip tapping Morse code with a spoon" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Polynesia revealed that animals speak extensively with ears, feet, tails, and noses—interpreting Jip's subtle nose twitch on the spot.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Polynesia casually announced that parrots speak two languages—people's language and bird language—while cracking a biscuit on the kitchen dresser.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Hugh Lofting builds gentle domestic humour as Polynesia drops this astonishing secret casually mid-snack.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate character and thematic details from 'Animals, Birds, and Dr. Dolittle':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sarah Dolittle was Dr. John Dolittle's sister who worried about losing human patients" },
+            { id: "b", text: "Dr. Dolittle valued animal companionship more than chasing wealth" },
+            { id: "c", text: "The plough-horse episode shows that listening empathetically solves problems guesswork misses" },
+            { id: "d", text: "Dr. Dolittle invented bird grammar from scratch without Polynesia's lessons" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Sarah's role (a), Dr. Dolittle's gentle values (b), and the plough-horse lesson (c) are core story elements; Polynesia taught him step-by-step starting with bird A-B-Cs (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -847,6 +1159,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "Reversing clothing (a), acrobatic hopping (b), and bouncy rhyme (c) create whimsical humour; there are no tragic battle scenes (d).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "What literary source of comedy powers Natalie Joan's nonsense poem 'A Funny Man'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Bitter sarcasm aimed at cruel villains" },
+            { id: "b", text: "Incongruity—placing everyday objects and habits upside down while maintaining cheerful politeness" },
+            { id: "c", text: "Historical war treaties written in prose" },
+            { id: "d", text: "Complex scientific equations about gravity" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Gentle nonsense verse delights readers through visual and sensory incongruity—hats on feet, shoes on head, and hand-hopping paired with smiling courtesy.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the correct prepositions to complete the description of the visitor: He balanced a hat _____ his feet, held a currant bun _____ his hand, and hopped _____ the door.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "inside, beneath, between" },
+            { id: "b", text: "across, into, beside" },
+            { id: "c", text: "upon, in, out of" },
+            { id: "d", text: "among, onto, under" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Accurate prepositions of place and movement give: upon (or on) his feet, in his hand, and out of (or through) the door.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "How did the speaker react when the funny man presented whimsical sensory mix-ups (such as offering a currant bun as a fragrant rose)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "With polite courtesy and playful amusement, enjoying the visitor's cheerful spirit" },
+            { id: "b", text: "By scolding him sternly and locking the door" },
+            { id: "c", text: "By calling the village watchman to arrest him" },
+            { id: "d", text: "By throwing the hat and bun out the window" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rather than mocking the quirky gentleman, the speaker laughs gently, responds kindly, and appreciates his sweet, whimsical manners.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rhyming word pairs such as way/day, head/said, and feet/sweet give 'A Funny Man' a crisp, bouncy tempo.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Short brisk lines and clear end-rhymes mimic the lively skipping motion of the funny man.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL topsy-turvy actions or poetic traits found in 'A Funny Man':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Wearing shoes on his head instead of his feet" },
+            { id: "b", text: "Wearing a hat perched upon his feet" },
+            { id: "c", text: "Playfully mixing up smelling a rose and eating a currant bun" },
+            { id: "d", text: "Flying away across the ocean in a hot-air balloon" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Head-shoes (a), foot-hat (b), and rose/bun sensory reversal (c) appear in the poem; at the end he hops home on his hands, not in a balloon (d is false).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -991,6 +1381,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Listening (a), tact (b), and avoiding tactless remarks (c) are essential; memorizing rigid lines out of context (d) caused Mary's blunders.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why did Mrs. Shaw's careful preparation before Mrs. Harding and Mrs. Lee arrived backfire so comically?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mary forgot to open the front door" },
+            { id: "b", text: "Mary memorized her mother's rigid list of hints too mechanically and forced them into conversation at awkward moments" },
+            { id: "c", text: "The guests refused to sit in the living room" },
+            { id: "d", text: "Mrs. Shaw spilled tea over Mary's notes" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Rather than listening naturally to the guests, Mary rigidly blurted out pre-planned remarks and private hints, producing dramatic irony and social comedy.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Convert Mrs. Shaw's instruction into accurate indirect speech: Mrs. Shaw said to Mary, \"Please be polite to our guests.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Mrs. Shaw ordered Mary you must polite to guests." },
+            { id: "b", text: "Mrs. Shaw asked Mary that be polite to our guests." },
+            { id: "c", text: "Mrs. Shaw requested Mary to be polite to their guests." },
+            { id: "d", text: "Mrs. Shaw thanked Mary for being polite to guests." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Polite imperative requests beginning with 'Please...' use 'requested + object + to + V1', and 'our' shifts to 'their' in third-person reporting.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "What theatrical function do bracketed cues like (hastily) or (laughs nervously) serve in the script of 'Say the Right Thing'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Stage directions guiding the actors' tone, facial expressions, and comic timing" },
+            { id: "b", text: "Footnotes explaining Latin poetry" },
+            { id: "c", text: "Words that performers are strictly forbidden from reading" },
+            { id: "d", text: "Secret messages sent to the audience after the play ends" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Stage directions help actors and readers visualize tone, posture, pauses, and embarrassed reactions on stage.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In polite conversation, being completely honest requires stating blunt private criticisms aloud even if it hurts a guest's feelings.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Tact means choosing sincere yet thoughtful words suited to the listener, timing, and context—never hurting feelings needlessly.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL true statements about Mary's blunders and characters in 'Say the Right Thing':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Mary clumsily asks Mrs. Harding—who has no children—how many children she has" },
+            { id: "b", text: "Mary tells the guests she is glad they are leaving, confusing blunt literalness with hospitality" },
+            { id: "c", text: "The play was written by G.C. Thornley" },
+            { id: "d", text: "Mrs. Shaw and Mary are guests visiting Mrs. Harding's estate" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Mary's awkward question about children (a), farewell blunder (b), and authorship by G.C. Thornley (c) are accurate; Mrs. Shaw and Mary are the hosts receiving Mrs. Harding and Mrs. Lee (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1141,6 +1609,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "Anita narrates (a), Anand builds from household scraps (b), and comic contrast drives the story (c). His parents did not forbid science reading (d).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "What does the word 'pandemonium' mean in the climactic scene when Anand's contraption activates at midnight?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Complete silent darkness" },
+            { id: "b", text: "Wild, noisy confusion caused by screeching sirens, flashing lights, and spooky recorded noises" },
+            { id: "c", text: "A neatly typed laboratory timetable" },
+            { id: "d", text: "A gentle afternoon breeze" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'Pandemonium' describes uproar and chaotic noise—triggered when the intruder accidentally tripped Anand's alarm circuit.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option correctly matches all three phrasal verbs from the story (set off, give up, break into) with their meanings?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "set off = stop trying; give up = enter forcefully; break into = trigger an alarm" },
+            { id: "b", text: "set off = repair a machine; give up = celebrate; break into = whisper quietly" },
+            { id: "c", text: "set off = trigger or activate an alarm; give up = stop trying; break into = enter illegally by force" },
+            { id: "d", text: "set off = sleep soundly; give up = turn on lights; break into = exit a house" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The thief tried to 'break into' the house, 'set off' Anand's noisy contraption, and Anand never 'gave up' inventing despite mishaps.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Anita was deeply sceptical when fourteen-year-old Anand announced he was building a time machine in his locked room. Reason (R): Anand's previous homemade inventions—such as a leaky burglar alarm—had backfired hilariously by drenching their own father.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is NOT the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Remembering the water-soaked father incident made Anita expect comical household trouble rather than genuine time travel.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Anand's cupboard contraption successfully transported both Anand and his sister Anita backward into the nineteenth century.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. No time travel happened; instead, the contraption's terrifying lights and alarm scared and trapped a real night burglar.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL accurate vocabulary meanings from 'My Brother's Great Invention':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Tinkering' means experimenting casually with tools, switches, and spare parts" },
+            { id: "b", text: "'Contraption' refers to an odd, makeshift mechanical device" },
+            { id: "c", text: "'Sheepishly' means acting in a bashful or mildly embarrassed manner" },
+            { id: "d", text: "'Sceptical' means accepting every wild claim blindly without doubt" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Tinkering (a), contraption (b), and sheepishly (c) match the story's glossary; 'sceptical' means doubtful or questioning, not blindly trusting (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
       ],
     },
     {
@@ -1288,6 +1834,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Options (a), (b), and (c) appear directly in Tagore's imagery; motorboats (d) do not belong to the poem.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why does the speaker write his name and the name of his village in big black letters on his paper boats?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To sell the boats at a distant harbour market" },
+            { id: "b", text: "In the innocent hope that someone in a strange faraway land will find them and know who sent them" },
+            { id: "c", text: "Because his school teacher assigned handwriting homework on paper boats" },
+            { id: "d", text: "To keep the boats from getting wet in the stream" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Writing his name and village expresses a child's tender longing for human connection and friendship across distant places.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "How do the mood and setting shift from the daytime lines to the final nighttime scene in Rabindranath Tagore's 'Paper Boats'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "From quiet fear to angry argument" },
+            { id: "b", text: "From winter snowstorms to scorching summer noon" },
+            { id: "c", text: "From bright active play (gathering dawn shiuli blooms and racing clouds) to quiet wonder as fairies of sleep sail with baskets of dreams" },
+            { id: "d", text: "From sailing ships on the ocean to driving trains through tunnels" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Daytime shows joyful outdoor observation along the running stream, while nightfall deepens into peaceful magical dreaming under the stars.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In the line \"I load my little boats with shiuli flowers from our garden\", identify the two descriptive noun phrases:",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "'my little boats' and 'shiuli flowers from our garden'" },
+            { id: "b", text: "'I load' and 'with from'" },
+            { id: "c", text: "'load my' and 'garden our'" },
+            { id: "d", text: "'little with' and 'from boats'" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'my little boats' (possessive determiner + adjective + head noun) and 'shiuli flowers from our garden' (head noun modified by prepositional phrase) are complete noun phrases.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rabindranath Tagore's 'Paper Boats' belongs to his collection 'The Crescent Moon', and shiuli flowers are fragrant dawn blossoms.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Originally composed in Bengali and translated into lyrical English prose-poetry by Tagore himself, 'Paper Boats' celebrates childhood wonder.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL poetic devices and imagery found in Tagore's 'Paper Boats':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Musical free verse without a rigid end-rhyme scheme" },
+            { id: "b", text: "Personification of puffy white clouds setting bulging sails to race the child's boats" },
+            { id: "c", text: "Visual and fragrant imagery (black letters, starry night, dawn shiuli blooms)" },
+            { id: "d", text: "Five-line humorous limericks mocking the village fishermen" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Free verse (a), cloud personification (b), and multisensory imagery (c) characterize Tagore's poem; it is gentle and lyrical, not comic limericks (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1437,6 +2061,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "(a), (b), and (c) are accurate. East—not West—lies 90 degrees clockwise from North (West is 90 degrees counter-clockwise).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "If you stand outdoors facing the rising sun in the morning, which direction lies directly behind you and which lies to your left?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "South behind you; East to your left" },
+            { id: "b", text: "West behind you; North to your left" },
+            { id: "c", text: "North behind you; West to your left" },
+            { id: "d", text: "East behind you; South to your left" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Facing East (sunrise) places West directly behind you, North on your left hand, and South on your right hand.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "In which sentence is a direction word used grammatically as an ADVERB modifying movement (rather than a noun or adjective)?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "North India experiences chilly winters." },
+            { id: "b", text: "The icy north wind rattled the shutters." },
+            { id: "c", text: "The migrating birds flew south before winter." },
+            { id: "d", text: "The East represents dawn and new beginnings." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In (c), 'south' answers 'where did the birds fly?', acting as an adverb of direction. In (a) it forms a proper region noun, in (b) an adjective modifying 'wind', and in (d) a noun subject.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why do travel poems like 'North, South, East, West' frequently pair opposite directions such as East/West and North/South?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To create rhythmic balance and evoke the vastness of the entire earth awaiting exploration" },
+            { id: "b", text: "Because compasses only work when read backward" },
+            { id: "c", text: "To warn travellers never to cross any river" },
+            { id: "d", text: "Because only two directions exist on maps" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Contrasting snowy northern peaks with warm southern shores and sunrise east with twilight west conveys global curiosity and poetic symmetry.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In standard English punctuation, general compass movements like 'walk north for two kilometres' must always be capitalized ('Walk North'), whereas region names like 'south india' stay lowercase.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Specific geographic regions ('South India', 'North-East') are capitalized as proper nouns, whereas general direction verbs/adverbs ('walk north') remain lowercase.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Moving clockwise on a compass face starting from North (top), select ALL accurate directional facts:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "East lies 90 degrees clockwise from North" },
+            { id: "b", text: "South lies 180 degrees opposite North" },
+            { id: "c", text: "NE, SE, SW, and NW are the four intercardinal points" },
+            { id: "d", text: "The Sun always sets in the East every evening" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Clockwise order is North → East → South → West (a, b), with four intercardinal midpoints (c). The Sun rises in the East and sets in the West (d is false).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
       ],
     },
     {
@@ -1578,6 +2280,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           explanation:
             "(a), (b), and (c) accurately describe the story; the train passed safely without derailing (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why was it urgently necessary for Sunder Singh and Suraj to clear the wild animal out of the railway tunnel immediately?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They wanted to build a campfire inside the tunnel" },
+            { id: "b", text: "The night mail train was due in minutes, leaving no room inside the narrow tunnel for either train or leopard to swerve" },
+            { id: "c", text: "Tourists were waiting outside to take photographs" },
+            { id: "d", text: "The animal was eating coal from Sunder Singh's lamp" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Without warning the leopard out before the oncoming mail train entered the hillside tunnel, a fatal collision would endanger both the animal and the passengers.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Transform the sentence into accurate passive voice: \"Sunder Singh inspected the dark tunnel every evening.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The dark tunnel is inspected by Sunder Singh every evening." },
+            { id: "b", text: "The dark tunnel was inspected by Sunder Singh every evening." },
+            { id: "c", text: "Sunder Singh was inspected by the dark tunnel every evening." },
+            { id: "d", text: "The dark tunnel had inspecting by Sunder Singh every evening." },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Simple past active ('inspected') becomes simple past passive ('was inspected') with the original object ('the dark tunnel') moving into the subject position.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Even though Sunder Singh carried a small axe for personal safety in the dense Himalayan forest, what shows his deep respect for jungle wildlife?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "He never hunted animals; instead, he let wildlife pass peacefully near his hut and used noise and lantern light to scare the leopard unharmed out of the tunnel" },
+            { id: "b", text: "He fed raw meat to the leopard inside the station master's office" },
+            { id: "c", text: "He chopped down every tree around the tunnel entrance" },
+            { id: "d", text: "He resigned from railway duty to join a hunting expedition" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Ruskin Bond portrays Sunder Singh as a calm guardian who protects both railway passengers and forest creatures through peaceful coexistence.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "The wild animal resting inside the cool railway tunnel in Ruskin Bond's 'The Tunnel' was a Himalayan black bear.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. The animal inside the railway tunnel was a leopard, not a bear or tiger.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL descriptive and thematic features of Ruskin Bond's 'The Tunnel':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sound imagery (onomatopoeia) like hissing steam, clanking wheels, and roaring trains" },
+            { id: "b", text: "Atmospheric contrast between the sunlit jungle outside and the damp echoing tunnel within" },
+            { id: "c", text: "Quiet, selfless courage from both an ordinary watchman and a young boy" },
+            { id: "d", text: "A thrilling car chase down a busy four-lane highway" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Onomatopoeia (a), setting contrast (b), and everyday heroism (c) define Ruskin Bond's tale; the setting is a quiet forest hillside path, not a highway (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1722,6 +2502,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "Auditory whistle (a), visual red cinders (b), and nighttime steam (c) are key images; ocean waves (d) are absent.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
+        {
+          text: "Although no railway track runs anywhere near her house, the speaker hears a distant train whistle shrieking by day. Which poetic devices combine in this effect?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Pun and sarcasm" },
+            { id: "b", text: "Auditory imagery and hyperbole expressing intense wanderlust" },
+            { id: "c", text: "Oxymoron and historical biography" },
+            { id: "d", text: "Scientific definition and stage cues" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Hearing a locomotive whistle across miles where no track exists uses exaggerated auditory imagery (hyperbole) to reveal how strongly travel fills her imagination.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In Edna St. Vincent Millay's line \"Yet there isn't a train I wouldn't take, / No matter where it's going\", how do the two negatives ('isn't' and 'wouldn't') work grammatically?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "They are a careless spelling mistake meaning she hates trains" },
+            { id: "b", text: "They cancel out to mean she only travels once every five years" },
+            { id: "c", text: "They span two clauses ('there isn't a train [that] I wouldn't take'), emphatically meaning she would board every single train" },
+            { id: "d", text: "They indicate she only likes daytime trains" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because each negative belongs to a separate clause, the structure serves as an emphatic affirmative: no train exists that she would turn down.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In Stanza 2 of 'Travel', what are the glowing 'cinders' visible against the dark night sky?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Tiny red-hot embers of burnt coal rising from steam locomotive smokestacks" },
+            { id: "b", text: "Silver raindrops freezing on pine needles" },
+            { id: "c", text: "Headlights of modern electric bullet trains" },
+            { id: "d", text: "Lanterns carried by forest watchmen" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Steam engines burned coal, sending glowing red sparks and cinders drifting upward into the night sky alongside billowing steam.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Edna St. Vincent Millay's poem 'Travel' uses ABAB-rhymed quatrains whose steady beat echoes the rhythmic clack of railway wheels.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Each four-line stanza follows an ABAB rhyme scheme with steady rhythm reminiscent of a moving train.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL emotional contrasts and tensions woven into 'Travel':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Warm loyalty toward dear friends alongside restless longing for distant horizons" },
+            { id: "b", text: "Ordinary daytime chatter interrupted by the imagined shriek of a whistle" },
+            { id: "c", text: "Quiet night hours lit by imagined red engine cinders" },
+            { id: "d", text: "Bitter resentment toward friends who refuse to buy train tickets" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Belonging vs wanderlust (a), daytime auditory contrast (b), and nighttime visual contrast (c) define the poem; the speaker declares 'better friends I'll not be knowing' (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1865,6 +2723,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "Statements (a), (b), and (c) are verified facts of her achievement; she climbed every step on foot with a prosthetic leg (d is false).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In mountaineering terminology from 'Conquering the Summit', what are 'crampons' and 'acclimatization'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Crampons are warm woollen gloves; acclimatization means taking photos at the base camp" },
+            { id: "b", text: "Crampons are spiked metal plates strapped onto boots for gripping ice; acclimatization is gradually adjusting the body to low oxygen at high altitudes" },
+            { id: "c", text: "Crampons are oxygen cylinders; acclimatization means climbing straight without resting" },
+            { id: "d", text: "Both terms refer to emergency helicopters" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Crampons prevent deadly slips on steep glaciers, while gradual acclimatization prevents altitude sickness in thin mountain air.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Choose the grammatically accurate sentence joining these two statements: \"She suffered severe pain in her prosthetic leg. She continued climbing toward the summit.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Despite of severe pain in her prosthetic leg, she continued climbing toward the summit." },
+            { id: "b", text: "Although suffering severe pain, yet she continued climbing toward the summit." },
+            { id: "c", text: "Despite severe pain in her prosthetic leg, she continued climbing toward the summit." },
+            { id: "d", text: "In spite severe pain in her prosthetic leg, she continued climbing toward the summit." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Use either 'Despite + noun phrase' or 'In spite of + noun phrase' (never 'Despite of' or 'Although... yet' together).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Why did Bachendri Pal tell Arunima Sinha during training, \"My child, you have already conquered Everest in your mind; the rest is just proving it to the world\"?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because choosing to scale the world's highest peak from a hospital bed right after losing her leg took invincible mental strength—the hardest victory of all" },
+            { id: "b", text: "Because climbing Everest requires zero physical training" },
+            { id: "c", text: "Because Arunima had already climbed Everest twice before 2011" },
+            { id: "d", text: "Because Bachendri Pal advised her to stay in Uttarkashi instead of going to Nepal" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Overcoming shock, amputation, and social doubt right from the hospital bed proved Arunima's willpower before she ever touched the icy slopes.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Arunima Sinha trained at the Nehru Institute of Mountaineering (NIM) in Uttarkashi before hoisting the Indian Tricolour on Mount Everest on 21 May 2013.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Rigorous training at NIM Uttarkashi prepared her to climb Mount Everest (8,848.86 m) on 21 May 2013.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Select ALL extreme physical challenges Arunima Sinha overcame inside the Everest 'Death Zone':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Critically dwindling oxygen supply" },
+            { id: "b", text: "Sub-zero frostbite and bone-chilling winds" },
+            { id: "c", text: "Severe pain, bleeding, and a slipping prosthetic leg heel" },
+            { id: "d", text: "Dense tropical monsoon heat at sea level" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Low oxygen (a), freezing cold (b), and prosthetic injury (c) nearly forced her Sherpa to turn back, yet she pressed onward to the summit.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
         },
       ],
@@ -2028,6 +2964,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
             "Statements (a), (b), and (c) correctly describe the chakras; the memorial is located near India Gate in New Delhi, not Bengaluru (d).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Arranged from innermost to outermost, what is the exact order of the four concentric circles of India's National War Memorial?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Rakshak Chakra → Tyag Chakra → Veerta Chakra → Amar Chakra" },
+            { id: "b", text: "Amar Chakra → Veerta Chakra → Tyag Chakra → Rakshak Chakra" },
+            { id: "c", text: "Veerta Chakra → Amar Chakra → Rakshak Chakra → Tyag Chakra" },
+            { id: "d", text: "Tyag Chakra → Veerta Chakra → Amar Chakra → Rakshak Chakra" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "From the central Eternal Flame outward, the four circles are Amar (Immortality), Veerta (Bravery), Tyag (Sacrifice), and Rakshak (Protection).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which option accurately pairs all four verbs from the chapter (pay, lay down, hoist, uphold) with their natural English noun collocations?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "pay the flag; lay down peace; hoist homage; uphold one's life" },
+            { id: "b", text: "pay peace; lay down the flag; hoist one's life; uphold homage" },
+            { id: "c", text: "pay homage; lay down one's life; hoist the flag; uphold peace" },
+            { id: "d", text: "pay a medal; lay down the flag; hoist homage; uphold war" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Idiomatic collocations pair 'pay homage', 'lay down one's life', 'hoist the flag', and 'uphold peace'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "In Ananda's letter from Chandigarh, how can ordinary school students honour the sacrifice of brave soldiers in everyday civilian life?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By studying sincerely, caring for public property, helping fellow citizens, and becoming honest contributors to India's progress" },
+            { id: "b", text: "By dropping out of school immediately in Class 7" },
+            { id: "c", text: "By writing anonymous complaints to newspapers every morning" },
+            { id: "d", text: "By travelling only to New Delhi once every ten years" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Responsible citizenship—integrity, learning, compassion, and civic care—is highlighted as the noblest everyday tribute youth can offer.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "India's highest military gallantry award, the Param Vir Chakra, was instituted on 26 January 1950, and Lance Naik Albert Ekka received it for extraordinary valour in the 1971 Battle of Gangasagar.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Both historical facts appear in Ananda's epistolary homage to Param Vir Chakra recipients.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL standard elements of an informal letter such as the letters exchanged between Soumya and Ananda:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Sender's address and date placed at the top" },
+            { id: "b", text: "A warm personal salutation such as 'Dear Ananda,'" },
+            { id: "c", text: "A friendly closing subscription like 'Yours affectionately,' followed by the writer's name" },
+            { id: "d", text: "GST tax registration numbers and legal billing columns" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Sender's address and date (a), friendly salutation (b), and warm subscription/signature (c) form the standard informal letter layout.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -2174,6 +3188,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           negativeMarks: 0.5,
           explanation:
             "(a), (b), and (c) capture Kalam's heartfelt tribute; soldiers never abandon their posts in winter (d).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why does Dr. A.P.J. Abdul Kalam contrast citizens sleeping peacefully or celebrating festivals with soldiers standing guard in wind, frost, and heat?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To complain about seasonal weather changes" },
+            { id: "b", text: "To remind citizens that ordinary peace, rest, and celebrations at home exist because of soldiers' unseen sacrifice on the frontiers" },
+            { id: "c", text: "To suggest closing schools during winter festivals" },
+            { id: "d", text: "To argue that soldiers prefer snowstorms over sunshine" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Contrasting civilian comfort with border hardship awakens deep civic gratitude and respect for armed forces personnel.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Rewrite the following negative comparative sentence in the superlative degree without changing its meaning: \"No terrain is tougher than the icy Himalayan peaks.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "The icy Himalayan peaks are tougher than few terrains." },
+            { id: "b", text: "The icy Himalayan peaks are very tough terrains." },
+            { id: "c", text: "The icy Himalayan peaks are the toughest terrain." },
+            { id: "d", text: "No other terrain is as tough as deserts." },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "'No [noun] is + comparative...' converts cleanly to '[Subject] is the + superlative [noun]': 'the toughest terrain'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "With what closing sentiment or wish does Dr. Kalam conclude 'My Dear Soldiers'?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "A heartfelt prayer asking God to bless and strengthen the soldiers while affirming the entire nation stands united behind them" },
+            { id: "b", text: "A technical manual on building rocket engines" },
+            { id: "c", text: "A warning about monsoon floods in coastal towns" },
+            { id: "d", text: "An invitation for soldiers to leave all borders unmanned" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The poem ends on a reverent blessing—invoking strength and prayers for the defenders backed by a grateful nation.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Listing diverse terrains—icy peaks, scorching deserts, oceans, and stormy skies—creates poetic parallelism emphasizing constant readiness across every frontier.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Parallel listing across geography and seasons reinforces tireless, round-the-clock vigilance.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate literary and biographical facts about 'My Dear Soldiers':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "The poem was written by Dr. A.P.J. Abdul Kalam, India's Missile Man and eleventh President" },
+            { id: "b", text: "Addressing the soldiers directly ('Oh! Defenders of borders...') demonstrates the poetic device apostrophe" },
+            { id: "c", text: "The overarching tone blends reverence, gratitude, and national unity" },
+            { id: "d", text: "The poem focuses exclusively on naval battles from the 1500s" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Authorship (a), apostrophe (b), and reverent patriotic tone (c) are key features; it celebrates modern defenders across all terrains (d is false).",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
       ],
@@ -2325,6 +3417,84 @@ export const CLASS7_ENGLISH: SeedSubjectSpec = {
           explanation:
             "Ullal's port (a), inclusive local forces (b), and alliance with the Zamorin (c) defined her resistance; she never surrendered peacefully (d).",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why were sixteenth-century Portuguese forces so determined to seize control over the coastal town of Ullal?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Ullal was a snowy Himalayan mountain pass" },
+            { id: "b", text: "Ullal was a flourishing spice, pepper, and rice port whose capture would give the Portuguese trade monopoly on the western coast" },
+            { id: "c", text: "Ullal possessed massive gold mines underground" },
+            { id: "d", text: "Portuguese ships had lost their compasses near Mangaluru" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Controlling Ullal's bustling spice commerce was crucial for Portuguese maritime dominance along the Malabar–Kanara coast.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Combine these two historical sentences cleanly into one complex cause-and-effect sentence: \"Rani Abbakka refused to pay annual tribute. The Portuguese attacked Ullal.\"",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because Rani Abbakka refused to pay annual tribute, the Portuguese attacked Ullal." },
+            { id: "b", text: "Although Rani Abbakka refused to pay tribute, therefore the Portuguese attacked Ullal." },
+            { id: "c", text: "Rani Abbakka refused to pay tribute despite the Portuguese attacked Ullal." },
+            { id: "d", text: "Because the Portuguese attacked Ullal, so Rani Abbakka refused tribute." },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Subordinating conjunction 'Because' introduces the cause ('refused to pay tribute') smoothly before the main effect clause without redundant words like 'so' or 'therefore'.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Confronted by Portuguese warships equipped with heavy European cannons, how did Rani Abbakka successfully defend Ullal for more than four decades?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "By purchasing steam battleships from England" },
+            { id: "b", text: "By abandoning Ullal completely and hiding in Delhi" },
+            { id: "c", text: "By using agile coastal boats, surprise night raids, flaming agnibaan arrows, an inclusive community army, and alliances with rulers like the Zamorin of Kozhikode" },
+            { id: "d", text: "By signing a treaty paying double annual tribute in gold" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Her tactical mastery—speed, coastal terrain knowledge, agnibaan fire arrows against wooden hulls, united local sailors, and regional diplomacy—neutralized heavier Portuguese firepower.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Rani Abbakka Chowta fought British East India Company troops during the Revolt of 1857 in central India.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Rani Abbakka fought the PORTUGUESE in the 16th century (three centuries before 1857) defending Ullal near Mangaluru in coastal Karnataka.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate historical facts and vocabulary definitions from 'Rani Abbakka':",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "'Sovereignty' means the complete authority and independence of a state to govern itself" },
+            { id: "b", text: "'Tribute' refers to forced wealth or tax paid by one ruler to a foreign power" },
+            { id: "c", text: "Even when captured through betrayal late in life, Rani Abbakka refused to bow or yield Ullal's honour" },
+            { id: "d", text: "Rani Abbakka banished fisherfolk and local coastal sailors from joining her navy" },
+          ],
+          correctAnswers: ["a", "b", "c"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Sovereignty (a), tribute (b), and her unyielding courage (c) match the biography; she actively united warriors and sailors across all castes and communities (d is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },

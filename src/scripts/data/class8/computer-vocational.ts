@@ -257,6 +257,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Dates/descriptions (a), income/expense columns (b), and reconciled running balances (c) ensure transparent bookkeeping.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In Design Thinking, which stage focuses on framing a clear problem statement from user interviews before brainstorming solutions?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Test" },
+            { id: "b", text: "Define" },
+            { id: "c", text: "Packaging" },
+            { id: "d", text: "Accounting" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "After Empathise (interviewing users), the Define stage synthesizes insights into a clear, actionable problem statement before Ideate.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A school craft team has Fixed Costs of ₹300 and Variable Cost of ₹18 per eco-pen stand. If they sell 50 pen stands at ₹30 each, what is their Net Profit?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "₹600" },
+            { id: "b", text: "₹1,200" },
+            { id: "c", text: "₹300" },
+            { id: "d", text: "₹1,500" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Total Revenue = 50 × ₹30 = ₹1,500. Total Cost = Fixed Cost (₹300) + Variable Cost (50 × ₹18 = ₹900) = ₹1,200. Net Profit = ₹1,500 − ₹1,200 = ₹300.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Forgetting hidden variable costs like packaging bags and tape while pricing handmade goods can turn an expected profit into a loss. Reason (R): Contribution margin per unit depends on subtracting all Variable Costs per unit from the Selling Price.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because contribution margin equals SP − VC, omitting per-unit packaging or tape underestimates VC, overstates profit per unit, and lowers the true break-even cushion.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "According to the 4-point visual rule for digital flyers, squeezing eight different fonts and long paragraphs onto one poster makes customers read more carefully.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Effective digital posters use a clear headline, high-contrast text on a clean layout, exact price/benefit, and a scannable QR code or stall number without font clutter.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student stall has Fixed Costs = ₹500, Variable Cost = ₹25 per item, and Selling Price = ₹50 per item. Select ALL mathematically correct statements:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Contribution margin per unit is ₹25" },
+            { id: "b", text: "Selling 20 items achieves exact break-even (₹0 profit, ₹0 loss)" },
+            { id: "c", text: "Selling 12 items yields a net profit of ₹100" },
+            { id: "d", text: "Selling 30 items yields a net profit of ₹250" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Contribution = 50 − 25 = ₹25 (a). Break-even = 500 / 25 = 20 units (b). At 30 units, Revenue = ₹1,500 and Cost = 500 + 750 = ₹1,250, giving ₹250 profit (d). At 12 units, Revenue = ₹600 vs Cost = ₹800, which is a ₹200 loss (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -427,6 +505,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "P = V × I (a), parallel current summation (b), and zero operational emissions (c) are true.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Why is a blocking diode or charge controller placed between a solar panel and a rechargeable battery in a solar lamp prototype?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "To increase the silicon cell surface area at night" },
+            { id: "b", text: "To convert solar electricity into thermal heat" },
+            { id: "c", text: "To stop current from leaking backward from the battery into the dark solar panel after sunset" },
+            { id: "d", text: "To turn Direct Current into mechanical friction" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Without a one-way blocking diode or charge controller, a charged battery can discharge backward through the dark solar panel overnight.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A rooftop solar panel delivers a steady electrical power of 400 W for 5 sunny hours. How many kilowatt-hours (kWh, electricity units) does it generate?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "0.8 kWh" },
+            { id: "b", text: "2.0 kWh" },
+            { id: "c", text: "20 kWh" },
+            { id: "d", text: "80 kWh" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Power in kW = 400 W / 1000 = 0.4 kW. Energy = 0.4 kW × 5 h = 2.0 kWh (2 electricity units).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "You have two identical 6 V, 0.5 A solar panels and need to run a 6 V DC water pump rated at 0.9 A. How should you wire the panels?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "In series, to obtain 12 V and 0.5 A" },
+            { id: "b", text: "Using only one panel at a 90° North angle" },
+            { id: "c", text: "In series, because current doubles in series circuits" },
+            { id: "d", text: "In parallel (+ to + and − to −), keeping 6 V while combining current to 1.0 A" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Parallel wiring keeps the voltage matched at 6 V while summing the two 0.5 A currents to 1.0 A, safely supplying the 0.9 A pump.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "In India, tilting a fixed rooftop solar panel at an angle roughly equal to the local city's latitude helps capture nearly perpendicular midday sunlight.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Tilting panels near the local latitude (for example ~28° in Delhi or ~13° in Bengaluru) optimizes year-round solar irradiance.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate engineering principles for solar PV prototyping:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Two 6 V, 0.5 A panels deliver 6 W total theoretical power in both series and parallel wiring" },
+            { id: "b", text: "Dust buildup on glass covers can cut panel efficiency by 15–25%" },
+            { id: "c", text: "Shading 10% of one cell in a series string barely affects output because other cells compensate" },
+            { id: "d", text: "Silicon photovoltaic cells convert sunlight photons into DC electricity with no moving parts" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Series (12 V × 0.5 A = 6 W) and parallel (6 V × 1.0 A = 6 W) yield equal theoretical power (a), dust reduces output (b), and silicon PV cells produce DC silently (d). Partial shading of a series cell can slash output by 50–80%, so (c) is false.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -613,6 +769,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Negative steps (a), pre-loop initialization (b), and nested loops for 2D patterns (c) are core Python loop techniques.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "Which Python keyword immediately terminates and exits a loop when a target condition (such as entering the right PIN) is met?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "continue" },
+            { id: "b", text: "range" },
+            { id: "c", text: "break" },
+            { id: "d", text: "pass" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "break exits the enclosing loop immediately, whereas continue only skips to the next iteration.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "What exact output is printed by the following Python snippet?\ntotal = 0\nfor k in range(1, 6, 2):\n    total += k\nprint(total)",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "6" },
+            { id: "b", text: "9" },
+            { id: "c", text: "15" },
+            { id: "d", text: "12" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "range(1, 6, 2) generates 1, 3, and 5 (stopping before 6). Adding them gives 1 + 3 + 5 = 9.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student tries to print a 4-row star triangle using nested loops, but every single '*' appears on its own separate line instead of side-by-side per row. Which fix resolves this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Replace for loops with import math" },
+            { id: "b", text: "Remove the inner loop entirely" },
+            { id: "c", text: "Set total = 0 inside the inner loop" },
+            { id: "d", text: "Use print('*', end=' ') inside the inner loop and add an empty print() at the end of the outer loop" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "By default print() ends with a newline. Passing end=' ' keeps stars on the same line within a row, and an outer print() starts the next row.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Placing total = 0 inside the body of a for loop still accumulates the correct total across all iterations.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Resetting total = 0 inside the loop wipes out previous iterations on every pass; accumulators must be initialized before the loop.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which of the following Python range() calls include the integer 10 in their generated sequence?",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "range(1, 10)" },
+            { id: "b", text: "range(2, 11, 2)" },
+            { id: "c", text: "range(10, 0, -3)" },
+            { id: "d", text: "range(0, 12, 5)" },
+          ],
+          correctAnswers: ["b", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "range(2, 11, 2) gives 2, 4, 6, 8, 10 (b); range(10, 0, -3) starts at 10 (c); range(0, 12, 5) gives 0, 5, 10 (d). range(1, 10) stops at 9 because stop is exclusive (a is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -792,6 +1026,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Reusability (a), isolated debugging (b), and clean readability (c) are the key benefits of modular functions.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In the function definition 'def rectangle_area(length, width):' and the call 'rectangle_area(8, 5)', how are (length, width) and (8, 5) distinguished?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "length and width are parameters; 8 and 5 are arguments" },
+            { id: "b", text: "length and width are arguments; 8 and 5 are parameters" },
+            { id: "c", text: "Both pairs are global constants" },
+            { id: "d", text: "8 and 5 are return keywords" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Parameters are the placeholder names listed in the function header, while arguments are the concrete values passed when calling the function.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Given 'def greet(name, msg=\"Namaste\"): return msg + \", \" + name', what does calling greet(\"Aarav\") return?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Error: missing argument msg" },
+            { id: "b", text: "None" },
+            { id: "c", text: "\"Namaste, Aarav\"" },
+            { id: "d", text: "\"Aarav, Namaste\"" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because msg has a default parameter value of \"Namaste\", omitting the second argument falls back to \"Namaste\" and returns \"Namaste, Aarav\".",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): Running 'total = 500 + print_gst(500)' crashes with a TypeError if print_gst only calls print() and omits a return statement. Reason (R): A Python function without a return statement returns None, which cannot be added to an integer.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "print() only displays output on screen and returns None implicitly; adding 500 + None triggers TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Writing a function name without parentheses (such as 'show' instead of 'show()') immediately executes the function's code.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Omitting parentheses refers to the function object itself without calling or running it.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Consider: x = 50; def test(): x = 10; return x; y = test(). Select ALL true statements about scope and Python functions:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "y receives the returned value 10" },
+            { id: "b", text: "The global variable x outside test() stays 50" },
+            { id: "c", text: "x = 10 inside test() permanently overwrites the global variable x" },
+            { id: "d", text: "Built-in library functions such as math.sqrt(49) require 'import math' first" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "test() returns local x = 10 to y (a) while global x remains 50 due to local scoping (b), and math.sqrt needs import math (d). Local assignment does not overwrite global x (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -951,6 +1263,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "<th>/<td> (a), <label> (b), and <select>/<option> (c) are standard HTML5 tags; <rowdata> does not exist.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which pair of HTML table tags separates column header rows from the main body data rows for better accessibility and print pagination?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "<top> and <bottom>" },
+            { id: "b", text: "<thead> and <tbody>" },
+            { id: "c", text: "<title> and <main>" },
+            { id: "d", text: "<header> and <footer>" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Inside <table>, <thead> groups header rows and <tbody> groups data rows cleanly.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which CSS rule applied to an HTML <table> merges adjacent cell borders into a crisp single-line grid instead of separated double borders?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "display: flex;" },
+            { id: "b", text: "border-style: double;" },
+            { id: "c", text: "border-collapse: collapse;" },
+            { id: "d", text: "grid-gap: 0;" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "border-collapse: collapse; tells browsers to merge neighbouring cell borders into clean single lines.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "A student creates an <input type='text' id='city'> inside a <form>, types 'Jaipur', and clicks Submit, yet the server receives no parameter for city. Which missing attribute caused this?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "placeholder='Jaipur'" },
+            { id: "b", text: "border-collapse" },
+            { id: "c", text: "align='center'" },
+            { id: "d", text: "name='city'" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Browsers use the name attribute as the key when serializing form data; an input without a name attribute is omitted from form submission.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Using method='GET' on a login form hides the user's password from the browser address bar and history.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. GET appends form fields directly onto the URL query string (exposing them in history/logs). Always use method='POST' for passwords or private data.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate practices for HTML5 forms and multi-page CSS Flexbox design:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Linking one shared external styles.css across index.html, projects.html, and register.html ensures consistent site styling" },
+            { id: "b", text: "Multiple radio buttons in one group must share identical id attributes instead of name attributes" },
+            { id: "c", text: "<input type='checkbox'> lets visitors pick multiple club interests simultaneously" },
+            { id: "d", text: "Applying display: flex; justify-content: space-between; on <nav> lays out links in a clean horizontal bar" },
+          ],
+          correctAnswers: ["a", "c", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Shared external CSS (a), checkboxes for multi-selection (c), and Flexbox nav alignment (d) are best practices. Every HTML id must be unique—radio buttons share 'name', not 'id' (b is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1115,6 +1505,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Packet switching (a), IPv6 capacity (b), and campus LANs (c) are core networking concepts.",
           difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Which networking device connects multiple computers inside a single Local Area Network (such as 30 school lab PCs) using hardware MAC addresses?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Modem" },
+            { id: "b", text: "Switch" },
+            { id: "c", text: "DNS Resolver" },
+            { id: "d", text: "Scanner" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "A Switch connects devices within the same LAN via MAC addresses, whereas a Router interconnects different networks (such as LAN to WAN).",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which of the following is a valid IPv4 address?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "310.45.12.8" },
+            { id: "b", text: "2001:0db8::1" },
+            { id: "c", text: "192.168.1.10" },
+            { id: "d", text: "ncert.nic.in" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "IPv4 addresses consist of four decimal octets each between 0 and 255 separated by dots, like 192.168.1.10. 310 exceeds 255, 2001:0db8::1 is IPv6, and ncert.nic.in is a domain name.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): The global Internet remains resilient and continues delivering data even if an undersea fibre-optic cable breaks. Reason (R): Packet switching divides data into independent numbered packets carrying destination IP addresses that routers can reroute along alternate paths.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because packets carry destination headers and travel independently, routers immediately redirect traffic around damaged links.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "IPv4 addresses use 128-bit hexadecimal notation, whereas IPv6 addresses use 32-bit addresses limited to about 4.3 billion devices.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. It is the reverse: IPv4 is 32-bit (~4.29 billion addresses) and IPv6 is 128-bit hexadecimal (~3.4 × 10^38 addresses).",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "When loading https://ncert.nic.in in your browser, select ALL accurate statements:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "A Modem translates signals between your ISP's fibre/phone line and digital network packets" },
+            { id: "b", text: "A city-wide cable TV or municipal fibre network is classified as a MAN" },
+            { id: "c", text: "Plain HTTP automatically encrypts passwords with TLS without needing HTTPS" },
+            { id: "d", text: "DNS translates ncert.nic.in into a numeric IP address before packets reach NCERT's server" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Modems modulate/demodulate ISP signals (a), city-wide networks are MANs (b), and DNS resolves domains to IPs (d). Plain HTTP is unencrypted; HTTPS provides TLS encryption (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1292,6 +1760,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
             "Zero-based bar axes (a), clear axis labels/units (b), and readable chart types (c) uphold visual clarity and integrity.",
           difficulty: DIFFICULTY_LEVELS.EASY,
         },
+        {
+          text: "In an expense ledger where A2:A15 holds categories (Travel, Food, Books) and B2:B15 holds amounts, which formula computes total spending ONLY on Books?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "=COUNTIF(A2:A15, \"Books\")" },
+            { id: "b", text: "=SUMIF(A2:A15, \"Books\", B2:B15)" },
+            { id: "c", text: "=IF(A2:A15=\"Books\", B2:B15)" },
+            { id: "d", text: "=AVERAGEIF(B2:B15, \"Books\", A2:A15)" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "=SUMIF(criteria_range, criteria, sum_range) checks A2:A15 for \"Books\" and adds the corresponding amounts in B2:B15.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Cells B2:B30 record class sections (\"8A\", \"8B\") and C2:C30 record Science marks. Which formula calculates the mean Science mark for section \"8A\" alone?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "=AVERAGE(C2:C30)" },
+            { id: "b", text: "=SUMIF(B2:B30, \"8A\", C2:C30)" },
+            { id: "c", text: "=AVERAGEIF(B2:B30, \"8A\", C2:C30)" },
+            { id: "d", text: "=COUNTIF(B2:B30, \"8A\")" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "=AVERAGEIF(criteria_range, criteria, avg_range) computes the mean of cells in C2:C30 only where B2:B30 matches \"8A\".",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "You write =COUNTIF(B2:B10, \">50\") in cell D2 and plan to drag it down to D3 and D4. How should you write the range so it stays locked to B2:B10?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "=COUNTIF(B2:B10, >50)" },
+            { id: "b", text: "=COUNTIF(#B2:#B10, \">50\")" },
+            { id: "c", text: "=COUNTIF(&B2:&B10, \">50\")" },
+            { id: "d", text: "=COUNTIF($B$2:$B$10, \">50\")" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Dollar signs create an absolute reference ($B$2:$B$10) that does not shift row numbers when copied or dragged downward.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "A pie chart containing 15 narrow slices makes it easier to compare small category differences accurately than a sorted horizontal bar chart.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Pie charts with many tiny slices are overcrowded and hard to read; a sorted horizontal bar chart lets viewers compare lengths cleanly.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL true statements about spreadsheet conditional functions and visual integrity:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Writing =COUNTIF(B2:B10, >50) without double quotes around >50 produces an error" },
+            { id: "b", text: "=IF(B2>=85, \"Merit\", \"Standard\") returns \"Merit\" when B2 equals 85" },
+            { id: "c", text: "Starting a bar chart's Y-axis at 95.5% instead of 0% shrinks visual differences between 96% and 98%" },
+            { id: "d", text: "Unlabelled axes hide whether numbers represent rupees, millimetres, or percentages" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Comparison criteria require quotes (a), >=85 includes 85 (b), and missing axis units create ambiguity (d). Truncating the Y-axis exaggerates differences rather than shrinking them (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
       ],
     },
     {
@@ -1461,6 +2007,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Fairness audits (a), privacy/consent (b), and human oversight (c) uphold ethical AI; deceptive deepfakes (d) are unethical and illegal.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Which branch of Machine Learning trains a robot or game-playing AI through trial-and-error rewards and penalties in an environment?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Supervised Classification" },
+            { id: "b", text: "Unsupervised Clustering" },
+            { id: "c", text: "Reinforcement Learning" },
+            { id: "d", text: "Static Spreadsheet Filtering" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Reinforcement Learning learns optimal actions by receiving rewards or penalties from an environment over repeated trials.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "A news portal groups 5,000 unlabelled articles into natural topic clusters without any pre-assigned category tags. Which Machine Learning method is used?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Supervised Learning" },
+            { id: "b", text: "Unsupervised Learning" },
+            { id: "c", text: "Reinforcement Learning" },
+            { id: "d", text: "Hardcoded IF-ELSE rules" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Finding hidden clusters or patterns in unlabelled data without known target answers is Unsupervised Learning.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Assertion (A): A dermatology AI app scored 95% accuracy on light skin tones but dropped to 58% on darker skin tones. Reason (R): Sampling bias in an imbalanced training dataset prevents an AI model from generalizing fairly to underrepresented groups.",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Both A and R are true, and R is the correct explanation of A" },
+            { id: "b", text: "Both A and R are true, but R is not the correct explanation of A" },
+            { id: "c", text: "A is true, but R is false" },
+            { id: "d", text: "A is false, but R is true" },
+          ],
+          correctAnswers: ["a"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Because ML models learn patterns strictly from training examples, underrepresentation of darker skin tones in training data causes severe accuracy drops for those groups.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Overfitting occurs when a Machine Learning model memorizes quirks of its training data so tightly that it performs poorly on fresh unseen test examples.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["true"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "True. Holding back a ~20% test split detects overfitting by measuring generalization on unseen inputs.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL responsible practices for developing or using AI in education and society:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Verifying citations and facts generated by AI chatbots before trusting them" },
+            { id: "b", text: "Minimizing collected personal data and obtaining informed user consent" },
+            { id: "c", text: "Allowing an unexplainable AI score to make final medical decisions with zero human oversight" },
+            { id: "d", text: "Testing subgroup accuracy across diverse demographics prior to deployment" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "Fact-checking hallucinations (a), data minimization/consent (b), and subgroup fairness testing (d) are key AI ethics pillars; removing human oversight in medical decisions (c) violates accountability.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
@@ -1642,6 +2266,84 @@ export const CLASS8_COMPUTER_VOCATIONAL: SeedSubjectSpec = {
           explanation:
             "Unique passphrases (a), offline backups (b), and IT Act awareness (c) build cyber resilience; pirated APKs (d) frequently carry malware.",
           difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "Under India's Information Technology (IT) Act, 2000, which cyber crime is specifically addressed under Section 66C?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Speeding on highways" },
+            { id: "b", text: "Identity theft (fraudulently using another person's password or digital signature)" },
+            { id: "c", text: "Unlicensed radio broadcasting" },
+            { id: "d", text: "Copyright in print textbooks" },
+          ],
+          correctAnswers: ["b"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "Section 66C of the IT Act, 2000 penalizes identity theft involving dishonest use of another person's electronic signature, password, or unique identification feature.",
+          difficulty: DIFFICULTY_LEVELS.EASY,
+        },
+        {
+          text: "You receive an urgent link: 'https://sbi-kyc-update.support-login.xyz/verify'. Which part is the true registered domain controlled by the site owner?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "sbi-kyc-update" },
+            { id: "b", text: "sbi.co.in" },
+            { id: "c", text: "support-login.xyz" },
+            { id: "d", text: "/verify" },
+          ],
+          correctAnswers: ["c"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "The true registered domain sits immediately before the first single slash '/': support-login.xyz. 'sbi-kyc-update' is just a deceptive subdomain placed on the left.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Why do security experts warn that reusing one password on a casual gaming forum and your bank/email enables 'Credential Stuffing' attacks?",
+          type: QUESTION_TYPES.MCQ,
+          options: [
+            { id: "a", text: "Because gaming forums automatically delete bank accounts" },
+            { id: "b", text: "Because browsers refuse to save long passphrases" },
+            { id: "c", text: "Because 2FA stops working when two sites share a password" },
+            { id: "d", text: "Because attackers test email-password pairs leaked from one breached site across banks and other important accounts" },
+          ],
+          correctAnswers: ["d"],
+          marks: 2,
+          negativeMarks: 0.5,
+          explanation:
+            "In Credential Stuffing, criminals take stolen username/password dumps from a weakly protected site and automatically replay them on high-value portals.",
+          difficulty: DIFFICULTY_LEVELS.HARD,
+        },
+        {
+          text: "Police officers in India conduct legitimate 'Digital Arrests' over video calls and ask citizens to transfer verification money using their UPI PIN.",
+          type: QUESTION_TYPES.TRUE_FALSE,
+          options: [
+            { id: "true", text: "True" },
+            { id: "false", text: "False" },
+          ],
+          correctAnswers: ["false"],
+          marks: 1,
+          negativeMarks: 0,
+          explanation:
+            "False. Police never arrest citizens via video call or demand money transfers—this is a well-known social engineering scam.",
+          difficulty: DIFFICULTY_LEVELS.MEDIUM,
+        },
+        {
+          text: "Select ALL accurate statements regarding digital safety and cyber crime reporting in India:",
+          type: QUESTION_TYPES.MULTI_SELECT,
+          options: [
+            { id: "a", text: "Entering a UPI PIN is required ONLY for sending money, never for receiving money" },
+            { id: "b", text: "Victims can file official cyber complaints at https://cybercrime.gov.in alongside calling 1930" },
+            { id: "c", text: "Leaving an external backup hard drive permanently plugged into a PC prevents ransomware from encrypting the backup" },
+            { id: "d", text: "Avoiding unencrypted open public Wi-Fi for net-banking protects login sessions" },
+          ],
+          correctAnswers: ["a", "b", "d"],
+          marks: 3,
+          negativeMarks: 0.5,
+          explanation:
+            "UPI PIN is strictly for outgoing payments (a), cybercrime.gov.in + 1930 are official Indian reporting channels (b), and avoiding open public Wi-Fi prevents sniffing (d). An always-connected drive can also get encrypted by ransomware, so backups must be disconnected offline (c is false).",
+          difficulty: DIFFICULTY_LEVELS.HARD,
         },
       ],
     },
