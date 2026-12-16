@@ -27,6 +27,8 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUiLocale } from "@/components/common/locale-provider";
 import { type StudentScorePoint } from "@/components/dashboard/student-progress-chart";
+import type { RevisionConfidence } from "@/constants/roles";
+import { CONFIDENCE_META, CONFIDENCE_OPTIONS } from "@/lib/student/confidence";
 
 const LazyStudentProgressChart = dynamic(
   () =>
@@ -45,6 +47,7 @@ export interface ChapterProgressRow {
   doneItems: number;
   totalItems: number;
   pct: number;
+  confidence?: RevisionConfidence | null;
 }
 
 export interface SubjectProgressRow {
@@ -96,6 +99,7 @@ export function StudentProgressDashboard({
   const { tp } = useUiLocale();
   const [classFilter, setClassFilter] = useState("");
   const [expandedSubjectId, setExpandedSubjectId] = useState<string | null>(null);
+  const [confidenceFilter, setConfidenceFilter] = useState<"ALL" | RevisionConfidence>("ALL");
 
   const visibleSubjects = useMemo(() => {
     if (!classFilter) return subjectRows;
@@ -345,11 +349,38 @@ export function StudentProgressDashboard({
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-primary" />
             {tp("progressBreakdownTitle")}
           </CardTitle>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setConfidenceFilter("ALL")}
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
+                confidenceFilter === "ALL"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {tp("revFilterAllTopics")}
+            </button>
+            {CONFIDENCE_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setConfidenceFilter(opt.value)}
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
+                  confidenceFilter === opt.value
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {tp(opt.labelKey)}
+              </button>
+            ))}
+          </div>
         </CardHeader>
         <CardContent>
           {visibleSubjects.length === 0 ? (
@@ -466,27 +497,48 @@ export function StudentProgressDashboard({
 
                       {isExpanded && row.chapters.length > 0 ? (
                         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pt-2 border-t border-border/60">
-                          {row.chapters.map((ch) => (
-                            <Link
-                              key={ch._id}
-                              href={`/student/chapters/${ch._id}`}
-                              className="rounded-xl border border-border bg-card p-2.5 space-y-1.5 hover:border-primary/40 transition"
-                            >
-                              <div className="flex items-center justify-between gap-2 text-xs">
-                                <span className="font-medium truncate">{ch.title}</span>
-                                <span className="font-semibold text-primary shrink-0">
-                                  {ch.pct}%
-                                </span>
-                              </div>
-                              <Progress value={ch.pct} className="h-1.5" />
-                              <p className="text-[11px] text-muted-foreground">
-                                {tp("progressChapterItemsDone", {
-                                  done: ch.doneItems,
-                                  total: ch.totalItems,
-                                })}
-                              </p>
-                            </Link>
-                          ))}
+                          {row.chapters
+                            .filter(
+                              (ch) =>
+                                confidenceFilter === "ALL" ||
+                                ch.confidence === confidenceFilter
+                            )
+                            .map((ch) => {
+                              const confMeta = ch.confidence
+                                ? CONFIDENCE_META[ch.confidence]
+                                : null;
+                              return (
+                                <Link
+                                  key={ch._id}
+                                  href={`/student/chapters/${ch._id}`}
+                                  className="rounded-xl border border-border bg-card p-2.5 space-y-1.5 hover:border-primary/40 transition"
+                                >
+                                  <div className="flex items-center justify-between gap-2 text-xs">
+                                    <span className="font-medium truncate">{ch.title}</span>
+                                    <span className="font-semibold text-primary shrink-0">
+                                      {ch.pct}%
+                                    </span>
+                                  </div>
+                                  <Progress value={ch.pct} className="h-1.5" />
+                                  <div className="flex items-center justify-between gap-1.5">
+                                    <p className="text-[11px] text-muted-foreground">
+                                      {tp("progressChapterItemsDone", {
+                                        done: ch.doneItems,
+                                        total: ch.totalItems,
+                                      })}
+                                    </p>
+                                    {confMeta ? (
+                                      <Badge
+                                        variant={confMeta.badgeVariant}
+                                        className="text-[10px] py-0 px-1.5 shrink-0"
+                                      >
+                                        {tp(confMeta.labelKey)}
+                                      </Badge>
+                                    ) : null}
+                                  </div>
+                                </Link>
+                              );
+                            })}
                         </div>
                       ) : null}
                     </div>

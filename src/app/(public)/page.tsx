@@ -32,6 +32,7 @@ import { getPublicFaqs } from "@/lib/public/faqs";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
 import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
+import { LocalizedText } from "@/components/common/localized-text";
 import { getSiteBaseUrl } from "@/config/site";
 import {
   buildCourseItemListJsonLd,
@@ -245,44 +246,58 @@ export default async function HomePage() {
             <Badge variant="secondary" className="gap-1.5 px-2.5 md:px-3.5 py-0.5 md:py-1 text-[11px] md:text-xs max-w-full truncate">
               <Sparkles className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary shrink-0" />
               <span className="truncate">
-                {activeOrgName
-                  ? `${activeOrgName} · Academic & Online Test Series Portal`
-                  : "Multi-Organization Academic & Online Test Series Portal"}
+                {activeOrgName ? (
+                  <>
+                    {activeOrgName} · <LocalizedText id="heroBadgeSuffix" />
+                  </>
+                ) : (
+                  <LocalizedText id="pubHeroMultiOrgBadge" />
+                )}
               </span>
             </Badge>
             <h1 className="text-2xl font-extrabold tracking-tight md:text-5xl lg:text-6xl leading-[1.12]">
-              Learn Smarter with{" "}
+              <LocalizedText id="pubHeroTitleBefore" />
               <span className="bg-gradient-to-r from-primary to-blue-700 bg-clip-text text-transparent">
-                Structured Content
-              </span>{" "}
-              &amp; Live Tests
+                <LocalizedText id="pubHeroTitleHighlight" />
+              </span>
+              <LocalizedText id="pubHeroTitleAfter" />
             </h1>
             <p className="text-xs md:text-lg line-clamp-2 md:line-clamp-none text-muted-foreground max-w-2xl mx-auto">
-              A unified Learning Management System where teachers publish
-              chapter-wise notes, books, video lectures, and online tests—and
-              students track every learning milestone.
+              <LocalizedText id="pubHeroDesc" />
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 pt-1 md:pt-2">
               <Button size="lg" asChild>
                 <Link href="/register">
                   <UserPlus className="h-4 w-4 md:hidden" />
-                  <span className="md:hidden">Get Started</span>
-                  <span className="hidden md:inline">Get Started as Student</span>
+                  <span className="md:hidden">
+                    <LocalizedText id="pubGetStartedShort" />
+                  </span>
+                  <span className="hidden md:inline">
+                    <LocalizedText id="pubGetStartedStudent" />
+                  </span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/courses">
                   <GraduationCap className="h-4 w-4 md:hidden" />
-                  <span className="md:hidden">Classes</span>
-                  <span className="hidden md:inline">Explore Classes</span>
+                  <span className="md:hidden">
+                    <LocalizedText id="navClasses" />
+                  </span>
+                  <span className="hidden md:inline">
+                    <LocalizedText id="pubExploreClassesBadge" />
+                  </span>
                 </Link>
               </Button>
               <Button size="lg" variant="ghost" asChild>
                 <Link href="/login">
                   <LogIn className="h-4 w-4 md:hidden" />
-                  <span className="md:hidden">Sign In</span>
-                  <span className="hidden md:inline">Teacher / Student Login</span>
+                  <span className="md:hidden">
+                    <LocalizedText id="pubSignInShort" />
+                  </span>
+                  <span className="hidden md:inline">
+                    <LocalizedText id="pubTeacherStudentLogin" />
+                  </span>
                 </Link>
               </Button>
             </div>
@@ -297,15 +312,15 @@ export default async function HomePage() {
           {/* Live Platform Metrics */}
           <div className="mx-auto mt-5 md:mt-12 grid max-w-3xl grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
             {[
-              { label: "Active Classes", value: stats.classes, icon: GraduationCap },
-              { label: "Subjects", value: stats.subjects, icon: BookOpen },
-              { label: "Notes & Lectures", value: stats.resources, icon: FileText },
-              { label: "Published Tests", value: stats.tests, icon: ClipboardCheck },
+              { labelId: "pubStatActiveClasses", value: stats.classes, icon: GraduationCap },
+              { labelId: "navSubjects", value: stats.subjects, icon: BookOpen },
+              { labelId: "pubStatNotesLectures", value: stats.resources, icon: FileText },
+              { labelId: "pubStatPublishedTests", value: stats.tests, icon: ClipboardCheck },
             ].map((item) => {
               const Icon = item.icon;
               return (
                 <div
-                  key={item.label}
+                  key={item.labelId}
                   className="rounded-xl border border-border bg-card/80 px-2.5 py-2 md:px-4 md:py-3 text-center shadow-xs backdrop-blur-xs"
                 >
                   <p className="text-lg md:text-2xl font-bold text-primary inline-flex items-center justify-center gap-1.5">
@@ -313,7 +328,7 @@ export default async function HomePage() {
                     {item.value}
                   </p>
                   <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 truncate">
-                    {item.label}
+                    <LocalizedText id={item.labelId} />
                   </p>
                 </div>
               );
@@ -332,25 +347,33 @@ export default async function HomePage() {
                   <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
                     <Layers className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-base md:text-xl min-w-0 truncate">For Teachers &amp; Admins</CardTitle>
+                  <CardTitle className="text-base md:text-xl min-w-0 truncate">
+                    <LocalizedText id="pubForTeachersTitle" />
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground min-w-0">
                 <p className="line-clamp-2 md:line-clamp-none">
-                  Build a clean curriculum hierarchy and evaluate student mastery from one central dashboard.
+                  <LocalizedText id="pubForTeachersDesc" />
                 </p>
                 <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Organize Classes → Subjects → Reorderable Chapters</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForTeachersBullet1" />
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Upload PDFs, HTML notes, YouTube lectures, and books</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForTeachersBullet2" />
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Manage Question Bank, timed Test Series, and Student analytics</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForTeachersBullet3" />
+                    </span>
                   </li>
                 </ul>
               </CardContent>
@@ -362,25 +385,33 @@ export default async function HomePage() {
                   <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                     <Users className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-base md:text-xl min-w-0 truncate">For Students</CardTitle>
+                  <CardTitle className="text-base md:text-xl min-w-0 truncate">
+                    <LocalizedText id="pubForStudentsTitle" />
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground min-w-0">
                 <p className="line-clamp-2 md:line-clamp-none">
-                  Stay focused with chapter-wise materials, built-in readers, and real exam simulations.
+                  <LocalizedText id="pubForStudentsDesc" />
                 </p>
                 <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Access notes, books, and video playlists for enrolled classes</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForStudentsBullet1" />
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Attempt timed online tests with autosave &amp; refresh recovery</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForStudentsBullet2" />
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="min-w-0 truncate md:whitespace-normal">Track subject completion progress &amp; detailed answer reviews</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">
+                      <LocalizedText id="pubForStudentsBullet3" />
+                    </span>
                   </li>
                 </ul>
               </CardContent>
@@ -395,11 +426,10 @@ export default async function HomePage() {
           <div className="mb-4 md:mb-10 max-w-2xl">
             <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
               <Sparkles className="h-4 w-4 md:hidden text-primary shrink-0" />
-              Everything needed for modern teaching and exam readiness
+              <LocalizedText id="pubFeaturesHeading" />
             </h2>
             <p className="mt-1 md:mt-2 text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
-              Built for clarity, speed, and security across desktop and mobile
-              devices.
+              <LocalizedText id="pubFeaturesSubheading" />
             </p>
           </div>
           <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -450,17 +480,20 @@ export default async function HomePage() {
             <div className="min-w-0">
               <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
                 <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
-                Available Classes &amp; Courses
+                <LocalizedText id="pubActiveClassesHeading" />
               </h2>
               <p className="mt-0.5 md:mt-1 text-xs md:text-base line-clamp-1 md:line-clamp-none text-muted-foreground">
-                Enroll during registration or request class access from your
-                teacher.
+                <LocalizedText id="pubActiveClassesSub" />
               </p>
             </div>
             <Button variant="outline" size="sm" asChild className="shrink-0 md:h-10 md:px-4 md:text-sm">
               <Link href="/courses">
-                <span className="md:hidden">All</span>
-                <span className="hidden md:inline">View all classes</span>
+                <span className="md:hidden">
+                  <LocalizedText id="commonAll" />
+                </span>
+                <span className="hidden md:inline">
+                  <LocalizedText id="pubBrowseAllCourses" />
+                </span>
                 <ChevronRight className="h-3.5 w-3.5 md:hidden" />
               </Link>
             </Button>
@@ -469,8 +502,7 @@ export default async function HomePage() {
           {activeClasses.length === 0 ? (
             <Card>
               <CardContent className="p-4 md:p-8 text-center text-xs md:text-sm text-muted-foreground">
-                Classes are being published. Log in as a teacher to create
-                classes and subjects, or register as a student to get started.
+                <LocalizedText id="pubNoClassesYet" />
               </CardContent>
             </Card>
           ) : (
@@ -565,9 +597,10 @@ export default async function HomePage() {
                       </p>
                       <Button variant="outline" className="w-full" asChild>
                         <Link href={classTargetHref}>
-                          {allowSelfRegistration
-                            ? `Enroll in ${cls.name}`
-                            : `Sign In (${cls.name})`}
+                          <LocalizedText
+                            id={allowSelfRegistration ? "pubEnrollInClass" : "pubSignInClass"}
+                            vars={{ name: cls.name }}
+                          />
                         </Link>
                       </Button>
                     </CardContent>

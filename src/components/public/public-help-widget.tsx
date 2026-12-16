@@ -63,7 +63,7 @@ export function PublicHelpWidget({
   );
 
   return (
-    <div className="fixed bottom-4 right-3 md:right-5 z-40">
+    <div className="print:hidden fixed bottom-4 right-3 md:right-5 z-40">
       {open ? (
         <div
           role="dialog"

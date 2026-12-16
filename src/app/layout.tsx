@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [
+        {
+          url: "/api/updates/rss",
+          title: `${siteConfig.name} — Syllabus Updates RSS`,
+        },
+      ],
+    },
   },
   openGraph: {
     type: "website",

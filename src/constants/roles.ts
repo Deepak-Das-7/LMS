@@ -99,6 +99,15 @@ export const ORG_STATUSES = {
   PENDING: "PENDING",
 } as const;
 
+export const REVISION_CONFIDENCE = {
+  NEEDS_REVISION: "NEEDS_REVISION",
+  PRACTICED: "PRACTICED",
+  MASTERED: "MASTERED",
+} as const;
+
+export type RevisionConfidence =
+  (typeof REVISION_CONFIDENCE)[keyof typeof REVISION_CONFIDENCE];
+
 export type OrgStatus = (typeof ORG_STATUSES)[keyof typeof ORG_STATUSES];
 
 export const ORG_SLUG_COOKIE = "lms_org_slug";

@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { Languages } from "lucide-react";
 import {
   LOCALE_STORAGE_KEY,
@@ -13,6 +20,36 @@ import {
   type PortalMessageKey,
   type UiLocale,
 } from "@/lib/i18n/translations";
+
+const LOCALE_CHANGE_EVENT = "edupulse:locale-change";
+
+function readClientLocale(): UiLocale {
+  if (typeof window === "undefined") return "en";
+  try {
+    return normalizeLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
+  } catch {
+    return "en";
+  }
+}
+
+function subscribeLocaleStore(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handleStorage = (event: StorageEvent) => {
+    if (!event.key || event.key === LOCALE_STORAGE_KEY) {
+      onStoreChange();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(LOCALE_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(LOCALE_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getServerLocaleSnapshot(): UiLocale {
+  return "en";
+}
 
 interface LocaleContextValue {
   locale: UiLocale;
@@ -40,47 +77,43 @@ const LocaleContext = createContext<LocaleContextValue>({
 });
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<UiLocale>("en");
+  const locale = useSyncExternalStore(
+    subscribeLocaleStore,
+    readClientLocale,
+    getServerLocaleSnapshot
+  );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      try {
-        const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-        const resolved = normalizeLocale(saved);
-        setLocaleState(resolved);
-        document.documentElement.lang = resolved;
-      } catch {
-        // Ignore storage errors
-      }
-    }, 0);
-    return () => clearTimeout(timer);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = useCallback((next: UiLocale) => {
+    const normalized = normalizeLocale(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, normalized);
+    } catch {
+      // Ignore storage errors (private browsing/quota)
+    }
+    document.documentElement.lang = normalized;
+    window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
   }, []);
 
-  function setLocale(next: UiLocale) {
-    setLocaleState(next);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-      document.documentElement.lang = next;
-    } catch {
-      // Ignore storage errors
-    }
-  }
+  const value = useMemo<LocaleContextValue>(
+    () => ({
+      locale,
+      setLocale,
+      t: UI_TRANSLATIONS[locale],
+      tp: (key, vars, fallback) =>
+        translatePortalMessage(locale, key, vars, fallback),
+      tNav: (title) => translateNavTitle(locale, title),
+      tGroup: (group) => translateNavGroup(locale, group),
+      ts: (status, fallback) => translateStatus(locale, status, fallback),
+    }),
+    [locale, setLocale]
+  );
 
   return (
-    <LocaleContext.Provider
-      value={{
-        locale,
-        setLocale,
-        t: UI_TRANSLATIONS[locale],
-        tp: (key, vars, fallback) =>
-          translatePortalMessage(locale, key, vars, fallback),
-        tNav: (title) => translateNavTitle(locale, title),
-        tGroup: (group) => translateNavGroup(locale, group),
-        ts: (status, fallback) => translateStatus(locale, status, fallback),
-      }}
-    >
-      {children}
-    </LocaleContext.Provider>
+    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
   );
 }
 

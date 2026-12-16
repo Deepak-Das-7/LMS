@@ -394,3 +394,58 @@ body {
     padding: 0.5rem 0.7rem;
   }
 }
+
+/* Print-Ready Study Notes & Revision Sheet Mode */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  aside,
+  header,
+  nav,
+  [data-sonner-toaster],
+  aside[aria-label="Cookie Consent Preferences"],
+  [aria-label="Admissions and Syllabus Help"],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .lms-note-prose {
+    color: #0f172a !important;
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+    max-width: none !important;
+  }
+
+  .lms-note-prose h1,
+  .lms-note-prose h2,
+  .lms-note-prose h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .lms-note-prose .note-box,
+  .lms-note-prose blockquote,
+  .lms-note-prose pre,
+  .lms-note-prose table,
+  .lms-note-prose tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

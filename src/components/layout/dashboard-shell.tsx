@@ -413,7 +413,7 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-background">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80 shrink-0">
+      <aside className="print:hidden hidden lg:flex lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80 shrink-0">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             {user.organizationLogo ? (
@@ -492,7 +492,7 @@ export function DashboardShell({
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
+        <header className="print:hidden sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-1.5 md:gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/common/empty-state";
+import { LocalizedText } from "@/components/common/localized-text";
 import { SelfEnrollClassButton } from "@/components/student/self-enroll-class-button";
 import { connectDB } from "@/lib/db/connect";
 import { Organization } from "@/models/Organization";
@@ -146,10 +147,10 @@ export default async function StudentClassesPage() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
-          My Enrolled Classes
+          <LocalizedText id="studentMyClassesHeading" />
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-          Select a class to view its subjects, progress, chapters, and study materials.
+          <LocalizedText id="studentMyClassesSub" />
         </p>
       </div>
 

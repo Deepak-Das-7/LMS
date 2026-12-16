@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
 import { createOrgSchema, type CreateOrgInput } from "@/lib/validations/organization";
+import { useUiLocale } from "@/components/common/locale-provider";
 
 interface OrgOption {
   _id: string;
@@ -50,6 +51,7 @@ export function RegisterForm({
   initialTab?: "student" | "org";
 }) {
   const router = useRouter();
+  const { tp } = useUiLocale();
   const [tab, setTab] = useState<"student" | "org">(initialTab);
   const [studentServerError, setStudentServerError] = useState<string | null>(null);
   const [orgServerError, setOrgServerError] = useState<string | null>(null);
@@ -190,10 +192,10 @@ export function RegisterForm({
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-lg md:text-2xl flex items-center justify-center gap-2">
           <GraduationCap className="h-5 w-5 text-primary md:hidden" />
-          Get Started on EduPulse
+          {tp("authRegTitle")}
         </CardTitle>
         <CardDescription className="line-clamp-1 md:line-clamp-none">
-          Join your institution as a student or launch a new organization workspace
+          {tp("authRegSubtitle")}
         </CardDescription>
       </CardHeader>
 
@@ -202,11 +204,11 @@ export function RegisterForm({
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value="student" className="gap-1.5">
               <UserPlus className="h-3.5 w-3.5" />
-              Join as Student
+              {tp("authJoinStudentTab")}
             </TabsTrigger>
             <TabsTrigger value="org" className="gap-1.5">
               <Building2 className="h-3.5 w-3.5" />
-              New Organization
+              {tp("authNewOrgTab")}
             </TabsTrigger>
           </TabsList>
 
@@ -240,7 +242,7 @@ export function RegisterForm({
                       className="flex h-10 w-full rounded-xl border border-input bg-background px-2.5 md:px-3 py-1.5 md:py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                       required
                     >
-                      <option value="">Select organization</option>
+                      <option value="">{tp("authSelectOrg")}</option>
                       {organizations.map((org) => (
                         <option key={org._id} value={org.slug}>
                           {org.name} (@{org.slug})
@@ -266,7 +268,7 @@ export function RegisterForm({
                 <div className="space-y-1 md:space-y-2">
                   <Label htmlFor="name" className="flex items-center gap-1.5 text-xs md:text-sm">
                     <User className="h-3.5 w-3.5 text-muted-foreground" />
-                    Full Name
+                    {tp("profileFullName")}
                   </Label>
                   <Input
                     id="name"
@@ -285,7 +287,7 @@ export function RegisterForm({
                 <div className="space-y-1 md:space-y-2">
                   <Label htmlFor="email" className="flex items-center gap-1.5 text-xs md:text-sm">
                     <Mail className="h-3.5 w-3.5 text-muted-foreground" />
-                    Email Address
+                    {tp("authEmailAddress")}
                   </Label>
                   <Input
                     id="email"

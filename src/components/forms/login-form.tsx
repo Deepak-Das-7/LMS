@@ -20,6 +20,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import { useUiLocale } from "@/components/common/locale-provider";
 
 interface OrgOption {
   _id: string;
@@ -37,6 +38,7 @@ export function LoginForm({
   initialOrgSlug?: string;
 }) {
   const router = useRouter();
+  const { tp } = useUiLocale();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -111,9 +113,11 @@ export function LoginForm({
           <div className="mx-auto flex h-9 w-9 md:h-11 md:w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <GraduationCap className="h-5 w-5 md:h-6 md:w-6" />
           </div>
-          <CardTitle className="text-lg md:text-2xl">Sign in to EduPulse</CardTitle>
+          <CardTitle className="text-lg md:text-2xl">
+            {tp("authSignInTitle")}
+          </CardTitle>
           <CardDescription className="line-clamp-1 md:line-clamp-none">
-            Access your Organization&apos;s Student or Teacher portal
+            {tp("authSignInSubtitle")}
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -127,7 +131,7 @@ export function LoginForm({
             <div className="space-y-1 md:space-y-2">
               <Label htmlFor="organizationSlug" className="flex items-center gap-1.5 text-xs md:text-sm">
                 <Building2 className="h-3.5 w-3.5 text-primary" />
-                Organization Workspace
+                {tp("authOrgWorkspace")}
               </Label>
               {organizations.length > 0 ? (
                 <select
@@ -140,7 +144,7 @@ export function LoginForm({
                   }
                   className="flex h-10 w-full rounded-xl border border-input bg-background px-2.5 md:px-3 py-1.5 md:py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 >
-                  <option value="">Auto-detect (by email / Super Admin)</option>
+                  <option value="">{tp("authOrgAutoDetect")}</option>
                   {organizations.map((org) => (
                     <option key={org._id} value={org.slug}>
                       {org.name} (@{org.slug})
@@ -165,7 +169,7 @@ export function LoginForm({
             <div className="space-y-1 md:space-y-2">
               <Label htmlFor="email" className="flex items-center gap-1.5 text-xs md:text-sm">
                 <Mail className="h-3.5 w-3.5 text-muted-foreground" />
-                Email address
+                {tp("authEmailAddress")}
               </Label>
               <Input
                 id="email"
@@ -186,13 +190,13 @@ export function LoginForm({
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor="password" className="flex items-center gap-1.5 text-xs md:text-sm">
                   <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
-                  Password
+                  {tp("authPassword")}
                 </Label>
                 <Link
                   href="/forgot-password"
                   className="text-[11px] md:text-xs font-medium text-primary hover:underline"
                 >
-                  Forgot password?
+                  {tp("authForgotPassword")}
                 </Link>
               </div>
               <Input
@@ -221,10 +225,10 @@ export function LoginForm({
               ) : (
                 <LogIn className="h-4 w-4" />
               )}
-              {isSubmitting ? "Signing in..." : "Sign in"}
+              {isSubmitting ? tp("authSigningIn") : tp("authSignInBtn")}
             </Button>
             <p className="text-center text-xs md:text-sm text-muted-foreground">
-              New student or organization?{" "}
+              {tp("authNewUserPrompt")}{" "}
               <Link
                 href={
                   currentOrgSlug
@@ -233,7 +237,7 @@ export function LoginForm({
                 }
                 className="font-medium text-primary hover:underline"
               >
-                Register or create workspace
+                {tp("authRegisterLink")}
               </Link>
             </p>
           </CardFooter>
@@ -244,7 +248,7 @@ export function LoginForm({
         <CardContent className="p-2.5 md:p-4 space-y-2 md:space-y-2.5">
           <div className="flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-muted-foreground">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Seeded Demo Accounts (tap to pre-fill)
+            {tp("authDemoTitle")}
           </div>
           <div className="grid grid-cols-2 gap-1.5 md:gap-2">
             <Button

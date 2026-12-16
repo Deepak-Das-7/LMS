@@ -89,6 +89,7 @@ export default async function StudentNoteReaderPage(props: {
     subjectName: sub.name,
     chapterId: ch._id.toString(),
     chapterTitle: ch.title,
+    organizationName: user.organizationName,
   };
 
   const siblingItems: SiblingNoteItem[] = siblings.map((s) => ({

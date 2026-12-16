@@ -17,8 +17,11 @@ test.describe("Catalog filters, sample preview drawer & bilingual i18n toggle", 
     await expect(toggleBtn).toContainText("हिं");
     await expect(page.locator("header nav a", { hasText: "कोर्स" }).first()).toBeVisible();
     await expect(page.locator("header").getByRole("link", { name: "लॉग इन" }).first()).toBeVisible();
+    await expect(page.getByText("व्यवस्थित सामग्री").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /छात्र के रूप में शुरू करें/i }).first()).toBeVisible();
+    await expect(page.locator("footer").getByText("प्लेटफ़ॉर्म").first()).toBeVisible();
 
-    // Verify localStorage persistence across full reload
+    // Verify localStorage persistence across full reload and client navigation to /courses
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(
       page
@@ -26,6 +29,12 @@ test.describe("Catalog filters, sample preview drawer & bilingual i18n toggle", 
         .first()
     ).toContainText("हिं");
     await expect(page.locator("header nav a", { hasText: "कोर्स" }).first()).toBeVisible();
+    await expect(page.getByText("व्यवस्थित सामग्री").first()).toBeVisible();
+
+    await page.goto("/courses", { waitUntil: "domcontentloaded" });
+    await expect(
+      page.getByRole("heading", { name: /कोर्स व पाठ्यक्रम सूची/i })
+    ).toBeVisible();
 
     // Reset cleanly back to EN
     await page
@@ -37,6 +46,9 @@ test.describe("Catalog filters, sample preview drawer & bilingual i18n toggle", 
         .locator("header button[aria-label*='Switch interface language']:visible")
         .first()
     ).toContainText("EN");
+    await expect(
+      page.getByRole("heading", { name: /Courses & Curriculum Catalog/i })
+    ).toBeVisible();
   });
 
   test("courses catalog supports grade filters, search reset & sample preview drawer", async ({
