@@ -38,7 +38,7 @@ export function PublicNavbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = useSession();
-  const { t } = useUiLocale();
+  const { t, tp } = useUiLocale();
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -221,7 +221,7 @@ export function PublicNavbar() {
             <div className="space-y-1 pb-1.5 border-b border-border">
               <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                 <Building2 className="h-3.5 w-3.5 text-primary" />
-                Active Organization
+                {tp("pubActiveOrg")}
               </label>
               <select
                 disabled={switching}
@@ -267,7 +267,7 @@ export function PublicNavbar() {
               <Button asChild className="col-span-2" onClick={() => setOpen(false)}>
                 <Link href={dashboardHref}>
                   <LayoutDashboard className="h-4 w-4" />
-                  Go to Dashboard
+                  {t.dashboard}
                 </Link>
               </Button>
             ) : (
@@ -275,13 +275,13 @@ export function PublicNavbar() {
                 <Button variant="outline" asChild onClick={() => setOpen(false)}>
                   <Link href={selectedSlug ? `/login?org=${encodeURIComponent(selectedSlug)}` : "/login"}>
                     <LogIn className="h-4 w-4" />
-                    Log in
+                    {t.login}
                   </Link>
                 </Button>
                 <Button asChild onClick={() => setOpen(false)}>
                   <Link href={selectedSlug ? `/register?org=${encodeURIComponent(selectedSlug)}` : "/register"}>
                     <UserPlus className="h-4 w-4" />
-                    Register
+                    {t.register}
                   </Link>
                 </Button>
               </>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookOpen, CheckCircle2, GraduationCap, Layers, Shield, Sparkles, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LocalizedText } from "@/components/common/localized-text";
 
 export const metadata: Metadata = {
   title: "About LMS",
@@ -42,12 +43,10 @@ export default function AboutPage() {
       <div className="space-y-2 md:space-y-4">
         <h1 className="text-2xl font-bold tracking-tight md:text-4xl flex items-center gap-2">
           <GraduationCap className="h-6 w-6 md:hidden text-primary shrink-0" />
-          About EduPulse LMS
+          <LocalizedText id="aboutTitle" />
         </h1>
         <p className="text-sm md:text-lg line-clamp-3 md:line-clamp-none text-muted-foreground">
-          EduPulse LMS is designed for educators, coaching institutes, and
-          schools that want a fast, reliable, distraction-free portal for
-          teaching and student assessment.
+          <LocalizedText id="aboutSubtitle" />
         </p>
       </div>
 

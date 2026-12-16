@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { SocialShareBar } from "@/components/public/social-share-bar";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 import type { PublicClassItem } from "@/types/public-catalog";
@@ -42,6 +43,7 @@ export function CoursePreviewDrawer({
   allowSelfRegistration = true,
   isSignedIn = false,
 }: CoursePreviewDrawerProps) {
+  const { tp } = useUiLocale();
   if (!course) return null;
 
   const sample = course.samplePreview;
@@ -58,7 +60,7 @@ export function CoursePreviewDrawer({
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="default" className="gap-1">
               <Sparkles className="h-3 w-3" />
-              Free Sample Preview
+              {tp("previewFreeBadge")}
             </Badge>
             {sample?.subjectName ? (
               <Badge variant="outline">{sample.subjectName}</Badge>
@@ -92,7 +94,7 @@ export function CoursePreviewDrawer({
           {sample?.chapterTitle ? (
             <div className="rounded-xl border border-border bg-muted/30 p-3 md:p-4 space-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                Sample Chapter
+                {tp("previewSampleChapter")}
               </p>
               <h3 className="text-sm md:text-base font-bold text-foreground">
                 {sample.chapterTitle}

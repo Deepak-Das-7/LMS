@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/common/empty-state";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { CoursePreviewDrawer } from "@/components/public/course-preview-drawer";
 import { SocialShareBar } from "@/components/public/social-share-bar";
 import {
@@ -52,6 +53,7 @@ export function PublicCoursesCatalog({
   sharePathPrefix?: string;
   initialPreviewCourseId?: string;
 }) {
+  const { tp } = useUiLocale();
   const [search, setSearch] = useState("");
   const [gradeBand, setGradeBand] = useState<GradeBandKey>("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -129,7 +131,7 @@ export function PublicCoursesCatalog({
             <div className="relative flex-1">
               <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search classes, grades, or subjects (e.g. Science, Class 10)..."
+                placeholder={tp("coursesSearchPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9 max-md:h-9"
@@ -153,6 +155,13 @@ export function PublicCoursesCatalog({
           >
             {GRADE_BAND_OPTIONS.map((band) => {
               const active = gradeBand === band.key;
+              const bandLabels: Record<GradeBandKey, string> = {
+                ALL: tp("coursesBandAll"),
+                "1-5": tp("coursesBand15"),
+                "6-8": tp("coursesBand68"),
+                "9-10": tp("coursesBand910"),
+                "11-12": tp("coursesBand1112"),
+              };
               return (
                 <button
                   key={band.key}
@@ -166,7 +175,7 @@ export function PublicCoursesCatalog({
                       : "border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
                   )}
                 >
-                  {band.label}
+                  {bandLabels[band.key] ?? band.label}
                 </button>
               );
             })}
@@ -177,7 +186,7 @@ export function PublicCoursesCatalog({
       {filtered.length === 0 ? (
         <EmptyState
           icon={Search}
-          title="No matching classes"
+          title={tp("coursesNoMatching")}
           description={
             search
               ? `Nothing matched "${search}" in this grade filter.`
@@ -192,7 +201,7 @@ export function PublicCoursesCatalog({
                 setGradeBand("ALL");
               }}
             >
-              Reset Filters
+              {tp("coursesResetFilters")}
             </Button>
           }
         />
@@ -279,7 +288,7 @@ export function PublicCoursesCatalog({
                       className="min-h-[44px] flex-1 gap-1.5 text-xs"
                     >
                       <Eye className="h-3.5 w-3.5 text-primary shrink-0" />
-                      <span>Preview Sample</span>
+                      <span>{tp("coursesPreviewSample")}</span>
                     </Button>
                     <SocialShareBar
                       url={shareUrl}
@@ -412,7 +421,7 @@ export function PublicCoursesCatalog({
                           onClick={() => setPreviewCourseId(cls._id)}
                         >
                           <Eye className="h-4 w-4 text-primary" />
-                          Preview Sample
+                          {tp("coursesPreviewSample")}
                         </Button>
                         <SocialShareBar
                           url={shareUrl}
@@ -424,16 +433,16 @@ export function PublicCoursesCatalog({
                       <Button className="w-full" variant={allowSelfRegistration ? "default" : "outline"} asChild>
                         <Link href={href}>
                           {isSignedIn ? (
-                            "Open in Student Portal"
+                            tp("coursesOpenStudentPortal")
                           ) : allowSelfRegistration ? (
                             <>
                               <UserPlus className="h-4 w-4" />
-                              Register &amp; Enroll
+                              {tp("coursesRegisterEnroll")}
                             </>
                           ) : (
                             <>
                               <LogIn className="h-4 w-4" />
-                              Sign In (Teacher Managed)
+                              {tp("coursesSignInManaged")}
                             </>
                           )}
                         </Link>

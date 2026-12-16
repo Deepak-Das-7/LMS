@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { JsonLd } from "@/components/public/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils/cn";
@@ -20,14 +21,25 @@ interface FaqSectionProps {
 
 export function FaqSection({
   items,
-  title = "Frequently Asked Questions",
-  subtitle = "Clear answers for students, parents, and institutes on enrollment, notes, online exams, and workspaces.",
+  title,
+  subtitle,
   id = "faq",
   contained = true,
   className,
 }: FaqSectionProps) {
+  const { locale } = useUiLocale();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
+  const resolvedTitle =
+    title ??
+    (locale === "hi"
+      ? "अक्सर पूछे जाने वाले प्रश्न (FAQ)"
+      : "Frequently Asked Questions");
+  const resolvedSubtitle =
+    subtitle ??
+    (locale === "hi"
+      ? "नामांकन, अध्ययन नोट्स, ऑनलाइन परीक्षाओं और कार्यक्षेत्रों पर छात्रों, अभिभावकों और संस्थानों के लिए स्पष्ट उत्तर।"
+      : "Clear answers for students, parents, and institutes on enrollment, notes, online exams, and workspaces.");
 
   if (items.length === 0) return null;
 
@@ -55,13 +67,13 @@ export function FaqSection({
         <div className="mb-4 md:mb-8 max-w-2xl space-y-1 md:space-y-2">
           <Badge variant="outline" className="gap-1.5">
             <HelpCircle className="h-3 w-3 text-primary" />
-            Help &amp; Quick Answers
+            {locale === "hi" ? "सहायता एवं त्वरित उत्तर" : "Help & Quick Answers"}
           </Badge>
           <h2 className="text-lg font-bold tracking-tight md:text-3xl">
-            {title}
+            {resolvedTitle}
           </h2>
           <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
-            {subtitle}
+            {resolvedSubtitle}
           </p>
         </div>
 

@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/common/empty-state";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { PaginationControls } from "@/components/common/pagination-controls";
 
 import type { TestAvailability } from "@/services/test-engine";
@@ -38,6 +39,7 @@ export interface StudentTestItem {
 const PAGE_SIZE = 18;
 
 export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
+  const { tp } = useUiLocale();
   const [search, setSearch] = useState("");
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
@@ -95,10 +97,10 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
         <div className="min-w-0">
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
             <ClipboardCheck className="h-5 w-5 md:hidden text-primary shrink-0" />
-            Online Test Series
+            {tp("studentTestsHeading")}
           </h1>
           <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-            Attempt scheduled assessments for your enrolled classes and review your scores.
+            {tp("studentTestsSub")}
           </p>
         </div>
         <Badge variant="secondary" className="w-fit shrink-0">
@@ -112,7 +114,7 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
             <div className="relative col-span-2 lg:col-span-1">
               <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search test title or subject..."
+                placeholder={`${tp("commonSearch")}...`}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -131,7 +133,7 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
               }}
               className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
-              <option value="">All Classes</option>
+              <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
               {classOptions.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -147,7 +149,7 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
               }}
               className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
-              <option value="">All Subjects</option>
+              <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
               {subjectOptions.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.name}

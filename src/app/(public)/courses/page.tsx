@@ -16,6 +16,7 @@ import { PublicCoursesCatalog } from "@/components/public/public-courses-catalog
 import { SocialShareBar } from "@/components/public/social-share-bar";
 import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
 import { FaqSection } from "@/components/public/faq-section";
+import { LocalizedText } from "@/components/common/localized-text";
 import { getPublicFaqs } from "@/lib/public/faqs";
 import { getSiteBaseUrl, siteConfig } from "@/config/site";
 import { getActiveSessionUser } from "@/lib/auth/rbac";
@@ -159,10 +160,12 @@ export default async function CoursesPage(props: {
             ) : null}
             <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
               <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
-              <span className="truncate">Courses &amp; Curriculum Catalog</span>
+              <span className="truncate">
+                <LocalizedText id="coursesPageTitle" />
+              </span>
             </h1>
             <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
-              Explore all active academic classes, filter by grade level, preview free sample chapters, and enroll cleanly.
+              <LocalizedText id="coursesPageSub" />
             </p>
           </div>
 
@@ -178,8 +181,12 @@ export default async function CoursesPage(props: {
               <Button asChild className="shrink-0">
                 <Link href={orgSlug ? `/register?org=${encodeURIComponent(orgSlug)}` : "/register"}>
                   <UserPlus className="h-4 w-4 md:hidden" />
-                  <span className="md:hidden">Register</span>
-                  <span className="hidden md:inline">Register as Student</span>
+                  <span className="md:hidden">
+                    <LocalizedText id="coursesRegisterShort" />
+                  </span>
+                  <span className="hidden md:inline">
+                    <LocalizedText id="coursesRegisterStudent" />
+                  </span>
                 </Link>
               </Button>
             ) : null}

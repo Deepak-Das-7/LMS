@@ -364,7 +364,7 @@ export function StudentProgressDashboard({
                   : "border-border bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              All Topics
+              {tp("revFilterAllTopics")}
             </button>
             {CONFIDENCE_OPTIONS.map((opt) => (
               <button
@@ -377,7 +377,7 @@ export function StudentProgressDashboard({
                     : "border-border bg-card text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {opt.label}
+                {tp(opt.labelKey)}
               </button>
             ))}
           </div>
@@ -532,7 +532,7 @@ export function StudentProgressDashboard({
                                         variant={confMeta.badgeVariant}
                                         className="text-[10px] py-0 px-1.5 shrink-0"
                                       >
-                                        {confMeta.shortLabel}
+                                        {tp(confMeta.labelKey)}
                                       </Badge>
                                     ) : null}
                                   </div>

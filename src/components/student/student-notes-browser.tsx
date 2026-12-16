@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { PaginationControls } from "@/components/common/pagination-controls";
 import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import type { PaginationMeta } from "@/types";
@@ -46,6 +47,7 @@ interface StudentNote {
 }
 
 export function StudentNotesBrowser() {
+  const { tp } = useUiLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialNoteId = searchParams.get("noteId");
@@ -162,10 +164,10 @@ export function StudentNotesBrowser() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <FileText className="h-5 w-5 md:hidden text-primary shrink-0" />
-          Study Notes
+          {tp("studentNotesHeading")}
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-          Read PDF and HTML notes for your enrolled classes, download allowed PDFs, and mark completed.
+          {tp("studentNotesSub")}
         </p>
       </div>
 
@@ -174,7 +176,7 @@ export function StudentNotesBrowser() {
           <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search notes..."
+              placeholder={`${tp("commonSearch")}...`}
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -193,7 +195,7 @@ export function StudentNotesBrowser() {
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
-            <option value="">All Classes</option>
+            <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
             {classes.map((c) => (
               <option key={c._id} value={c._id}>
                 {c.name}
@@ -209,7 +211,7 @@ export function StudentNotesBrowser() {
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
-            <option value="">All Subjects</option>
+            <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
             {visibleSubjects.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.name}
@@ -224,7 +226,7 @@ export function StudentNotesBrowser() {
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
-            <option value="">All Chapters</option>
+            <option value="">{tp("revFilterAll")}</option>
             {visibleChapters.map((ch) => (
               <option key={ch._id} value={ch._id}>
                 {ch.title}

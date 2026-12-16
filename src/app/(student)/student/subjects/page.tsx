@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/common/empty-state";
+import { LocalizedText } from "@/components/common/localized-text";
 import { connectDB } from "@/lib/db/connect";
 import { Enrollment } from "@/models/Enrollment";
 import { Subject } from "@/models/Subject";
@@ -105,10 +106,10 @@ export default async function StudentSubjectsPage(props: {
         <div>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
             <BookOpen className="h-5 w-5 md:hidden text-primary shrink-0" />
-            My Subjects
+            <LocalizedText id="studentMySubjectsHeading" />
           </h1>
           <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-            All active subjects across your enrolled classes with live completion progress.
+            <LocalizedText id="studentMySubjectsSub" />
           </p>
         </div>
 
@@ -120,7 +121,9 @@ export default async function StudentSubjectsPage(props: {
               asChild
               className="shrink-0"
             >
-              <Link href="/student/subjects">All Classes</Link>
+              <Link href="/student/subjects">
+                <LocalizedText id="progressClassFilterAll" />
+              </Link>
             </Button>
             {enrolledClasses.map((c) => (
               <Button

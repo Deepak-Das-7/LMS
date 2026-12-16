@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/forms/contact-form";
+import { LocalizedText } from "@/components/common/localized-text";
 import { siteConfig } from "@/config/site";
 import { connectDB } from "@/lib/db/connect";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
@@ -64,16 +65,18 @@ export default async function ContactPage() {
         {org?.name ? (
           <Badge variant="outline" className="gap-1">
             <Building2 className="h-3 w-3 text-primary" />
-            {org.name} Support Desk
+            <LocalizedText id="contactSupportDesk" vars={{ org: org.name }} />
           </Badge>
         ) : null}
         <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
           <Mail className="h-5 w-5 md:hidden text-primary shrink-0" />
-          Contact Us
+          <LocalizedText id="contactTitle" />
         </h1>
         <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
-          Need help with enrollment, course materials, or account access? Reach
-          out directly to {org?.name ? `${org.name}'s` : "our"} support team.
+          <LocalizedText
+            id="contactSubtitle"
+            vars={{ target: org?.name ? org.name : "" }}
+          />
         </p>
       </div>
 

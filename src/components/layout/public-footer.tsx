@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { CookiePrefsButton } from "@/components/public/cookie-prefs-button";
 
 export function PublicFooter({ orgSlug }: { orgSlug?: string }) {
+  const { tp } = useUiLocale();
   const blogHref = orgSlug ? `/blog?org=${encodeURIComponent(orgSlug)}` : "/blog";
   const updatesHref = orgSlug
     ? `/updates?org=${encodeURIComponent(orgSlug)}`
@@ -22,84 +26,90 @@ export function PublicFooter({ orgSlug }: { orgSlug?: string }) {
               <span>{siteConfig.name}</span>
             </div>
             <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground max-w-sm">
-              {siteConfig.description}
+              {tp("footerDesc")}
             </p>
             <div className="pt-1 space-y-1.5 max-w-md">
               <p className="text-xs font-semibold text-foreground">
-                Batch Announcements &amp; Mock Test Alerts
+                {tp("footerAlertsHeading")}
               </p>
               <NewsletterForm orgSlug={orgSlug} sourcePage="public-footer" />
             </div>
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">Platform</h4>
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+              {tp("footerPlatform")}
+            </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
                 <Link href="/courses" className="hover:text-foreground">
-                  Browse Classes &amp; Courses
+                  {tp("footerBrowseCourses")}
                 </Link>
               </li>
               <li>
                 <Link href={blogHref} className="hover:text-foreground">
-                  Articles &amp; Exam News
+                  {tp("footerArticlesNews")}
                 </Link>
               </li>
               <li>
                 <Link href={updatesHref} className="hover:text-foreground">
-                  Syllabus Updates
+                  {tp("footerSyllabusUpdates")}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-foreground">
-                  About LMS
+                  {tp("footerAboutLms")}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-foreground">
-                  Contact Support
+                  {tp("footerContactSupport")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">Portals</h4>
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+              {tp("footerPortals")}
+            </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
                 <Link href="/login" className="hover:text-foreground">
-                  Student &amp; Teacher Login
+                  {tp("footerPortalLogin")}
                 </Link>
               </li>
               <li>
                 <Link href="/register" className="hover:text-foreground">
-                  Student Registration
+                  {tp("footerStudentReg")}
                 </Link>
               </li>
               <li>
                 <Link href="/forgot-password" className="hover:text-foreground">
-                  Reset Password
+                  {tp("footerResetPw")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">Legal &amp; Trust</h4>
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+              {tp("footerLegalTrust")}
+            </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
                 <Link href="/privacy" className="hover:text-foreground">
-                  Privacy Policy
+                  {tp("footerPrivacy")}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-foreground">
-                  Terms of Service
+                  {tp("footerTerms")}
                 </Link>
               </li>
               <li>
                 <Link href="/accessibility" className="hover:text-foreground">
-                  Accessibility Statement
+                  {tp("footerAccessibility")}
                 </Link>
               </li>
               <li>
@@ -109,7 +119,7 @@ export function PublicFooter({ orgSlug }: { orgSlug?: string }) {
           </div>
         </div>
         <div className="border-t border-border pt-3 md:pt-6 text-center text-[11px] md:text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {siteConfig.name}. Built for structured digital learning.
+          © {new Date().getFullYear()} {siteConfig.name}. {tp("footerCopyright")}
         </div>
       </div>
     </footer>

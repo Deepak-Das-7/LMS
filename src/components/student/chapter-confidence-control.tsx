@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { REVISION_CONFIDENCE, type RevisionConfidence } from "@/constants/roles";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { CONFIDENCE_OPTIONS } from "@/lib/student/confidence";
 import { cn } from "@/lib/utils/cn";
 
@@ -35,6 +36,7 @@ export function ChapterConfidenceControl({
   onStatusChange,
   compact = false,
 }: ChapterConfidenceControlProps) {
+  const { locale, tp } = useUiLocale();
   const [status, setStatus] = useState<RevisionConfidence | null>(initialStatus);
   const [saving, setSaving] = useState(false);
 
@@ -73,12 +75,12 @@ export function ChapterConfidenceControl({
   return (
     <div
       role="group"
-      aria-label="Chapter revision confidence status"
+      aria-label={tp("revStatusLabel")}
       className="print:hidden flex flex-wrap items-center gap-1.5"
     >
       {!compact ? (
         <span className="text-[11px] font-medium text-muted-foreground mr-0.5">
-          Revision Status:
+          {tp("revStatusLabel")}
         </span>
       ) : null}
       {CONFIDENCE_OPTIONS.map((opt) => {
@@ -102,7 +104,9 @@ export function ChapterConfidenceControl({
             )}
           >
             <Icon className="h-3 w-3 shrink-0" />
-            <span>{compact ? opt.shortLabel : opt.label}</span>
+            <span>
+              {locale === "en" && compact ? opt.shortLabel : tp(opt.labelKey)}
+            </span>
           </button>
         );
       })}

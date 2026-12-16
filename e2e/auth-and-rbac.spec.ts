@@ -50,6 +50,21 @@ test.describe("Authentication, RBAC route guards & portal sign-in", () => {
     await expect(
       page.getByRole("heading", { name: /Sign in to EduPulse/i })
     ).toBeVisible();
+
+    // Verify /login also supports instant EN <-> हिं toggle in header without losing layout
+    const loginLangToggle = page
+      .locator("button[aria-label*='Switch interface language']:visible")
+      .first();
+    await expect(loginLangToggle).toBeVisible();
+    await loginLangToggle.click();
+    await expect(
+      page.getByRole("heading", { name: /EduPulse में साइन इन करें/i })
+    ).toBeVisible();
+    await loginLangToggle.click();
+    await expect(
+      page.getByRole("heading", { name: /Sign in to EduPulse/i })
+    ).toBeVisible();
+
     const emailInput = page.getByRole("textbox", { name: /Email address/i });
     const passwordInput = page.locator('main input[type="password"]:visible').first();
     await expect(emailInput).toBeVisible();

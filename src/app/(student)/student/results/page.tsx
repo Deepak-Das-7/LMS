@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/common/empty-state";
+import { LocalizedText } from "@/components/common/localized-text";
 import { connectDB } from "@/lib/db/connect";
 import { TestAttempt } from "@/models/TestAttempt";
 import { ATTEMPT_STATUS, ROLES } from "@/constants/roles";
@@ -40,10 +41,10 @@ export default async function StudentResultsPage() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <Award className="h-5 w-5 md:hidden text-primary shrink-0" />
-          My Test Results
+          <LocalizedText id="studentMyResultsHeading" />
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-          Review your submitted tests, scores, and detailed answer explanations.
+          <LocalizedText id="studentMyResultsSub" />
         </p>
       </div>
 

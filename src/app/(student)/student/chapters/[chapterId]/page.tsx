@@ -30,6 +30,7 @@ import { getTestAvailability } from "@/services/test-engine";
 import { buildChapterConfidenceMap } from "@/lib/student/confidence";
 import { ChapterConfidenceControl } from "@/components/student/chapter-confidence-control";
 import { PrintButton } from "@/components/common/print-button";
+import { LocalizedText } from "@/components/common/localized-text";
 
 export const metadata = {
   title: "Chapter Study Hub",
@@ -179,13 +180,13 @@ export default async function StudentChapterDetailPage(props: {
                   )}&chapterId=${encodeURIComponent(chapterId)}`}
                 >
                   <Bot className="h-3.5 w-3.5 text-primary" />
-                  Ask AI Tutor
+                  <LocalizedText id="noteAskAiTutor" />
                 </Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link href="/student/practice">
                   <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  Practice Quiz
+                  <LocalizedText id="navPracticeLab" />
                 </Link>
               </Button>
             </div>
@@ -216,7 +217,10 @@ export default async function StudentChapterDetailPage(props: {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
-              Chapter Notes ({notes.length})
+              <LocalizedText
+                id="noteChapterNotes"
+                vars={{ count: notes.length }}
+              />
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -281,7 +285,7 @@ export default async function StudentChapterDetailPage(props: {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <PlayCircle className="h-4 w-4 text-primary" />
-              Video Lectures ({videos.length})
+              <LocalizedText id="navVideoLectures" /> ({videos.length})
             </CardTitle>
           </CardHeader>
           <CardContent>

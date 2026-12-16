@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import { NoteAnnotationsPanel } from "@/components/learning/note-annotations-panel";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { cn } from "@/lib/utils/cn";
 
 export interface NoteDetailData {
@@ -93,6 +94,7 @@ export function ProfessionalNoteViewer({
   note: NoteDetailData;
   siblingNotes: SiblingNoteItem[];
 }) {
+  const { tp } = useUiLocale();
   const [completed, setCompleted] = useState(note.isCompleted);
   const [toggling, setToggling] = useState(false);
   const [generatingCards, setGeneratingCards] = useState(false);
@@ -198,8 +200,8 @@ export function ProfessionalNoteViewer({
           <Button variant="ghost" size="sm" asChild className="-ml-1">
             <Link href="/student/notes">
               <ArrowLeft className="h-4 w-4" />
-              <span className="md:hidden">Notes</span>
-              <span className="hidden md:inline">All Notes</span>
+              <span className="md:hidden">{tp("navNotes")}</span>
+              <span className="hidden md:inline">{tp("noteAllNotes")}</span>
             </Link>
           </Button>
           <span className="text-muted-foreground hidden md:inline">/</span>
@@ -235,11 +237,11 @@ export function ProfessionalNoteViewer({
                 variant="outline"
                 size="sm"
                 onClick={() => window.print()}
-                title="Print or save clean study note as PDF"
+                title={tp("printRevisionSheet")}
               >
                 <Printer className="h-4 w-4" />
-                <span className="md:hidden">Print</span>
-                <span className="hidden md:inline">Print / Save PDF</span>
+                <span className="md:hidden">{tp("printLabelShort")}</span>
+                <span className="hidden md:inline">{tp("printSavePdf")}</span>
               </Button>
             </>
           ) : (
@@ -279,7 +281,7 @@ export function ProfessionalNoteViewer({
               <Maximize2 className="h-4 w-4" />
             )}
             <span className="hidden md:inline">
-              {zenMode ? "Exit Focus" : "Focus View"}
+              {zenMode ? tp("noteExitFocus") : tp("noteFocusView")}
             </span>
           </Button>
 
@@ -298,9 +300,11 @@ export function ProfessionalNoteViewer({
             onClick={() => void toggleCompleted()}
           >
             <CheckCircle2 className="h-4 w-4" />
-            <span className="md:hidden">{completed ? "Done" : "Mark Done"}</span>
+            <span className="md:hidden">
+              {completed ? tp("noteCompleted") : tp("noteMarkDoneShort")}
+            </span>
             <span className="hidden md:inline">
-              {completed ? "Completed" : "Mark Completed"}
+              {completed ? tp("noteCompleted") : tp("noteMarkCompleted")}
             </span>
           </Button>
           {note.type === "HTML" && (
@@ -310,17 +314,17 @@ export function ProfessionalNoteViewer({
               variant="outline"
               disabled={generatingCards}
               onClick={() => void handleGenerateFlashcards()}
-              title="Extract spaced-repetition flashcards from this note"
+              title={tp("noteFlashcards")}
             >
               {generatingCards ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <Brain className="h-4 w-4 text-primary" />
               )}
-              <span className="hidden lg:inline">Flashcards</span>
+              <span className="hidden lg:inline">{tp("noteFlashcards")}</span>
             </Button>
           )}
-          <Button variant="outline" size="sm" asChild title="Ask AI Tutor about this note">
+          <Button variant="outline" size="sm" asChild title={tp("noteAskAiTutor")}>
             <Link
               href={`/student/ai-tutor?subjectId=${encodeURIComponent(
                 note.subjectId
@@ -329,7 +333,7 @@ export function ProfessionalNoteViewer({
               )}&prompt=${encodeURIComponent(`Explain key concepts from ${note.title}`)}`}
             >
               <Bot className="h-4 w-4 text-primary" />
-              <span className="hidden lg:inline">Ask AI Tutor</span>
+              <span className="hidden lg:inline">{tp("noteAskAiTutor")}</span>
             </Link>
           </Button>
         </div>
@@ -491,7 +495,7 @@ export function ProfessionalNoteViewer({
                 <CardHeader className="pb-2 md:pb-3">
                   <CardTitle className="text-xs md:text-sm flex items-center gap-2">
                     <List className="h-4 w-4 text-primary" />
-                    On This Page
+                    {tp("noteOnThisPage")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1 text-xs md:text-sm">
@@ -516,7 +520,7 @@ export function ProfessionalNoteViewer({
                 <CardHeader className="pb-2 md:pb-3">
                   <CardTitle className="text-xs md:text-sm flex items-center gap-2">
                     <BookOpen className="h-4 w-4 text-primary" />
-                    Chapter Notes ({siblingNotes.length})
+                    {tp("noteChapterNotes", { count: siblingNotes.length })}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1.5 md:space-y-2">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { LocaleToggle } from "@/components/common/locale-provider";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 
 export default function AuthLayout({
@@ -17,7 +18,10 @@ export default function AuthLayout({
           </span>
           <span>{siteConfig.name}</span>
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <LocaleToggle />
+          <ThemeToggle />
+        </div>
       </header>
       <main className="flex flex-1 items-center justify-center p-2.5 md:p-6">
         {children}

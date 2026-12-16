@@ -1,9 +1,11 @@
 import { REVISION_CONFIDENCE, type RevisionConfidence } from "@/constants/roles";
+import type { PortalMessageKey } from "@/lib/i18n/translations";
 
 export interface ConfidenceMeta {
   value: RevisionConfidence;
   label: string;
   shortLabel: string;
+  labelKey: PortalMessageKey;
   badgeVariant: "warning" | "default" | "success";
 }
 
@@ -12,18 +14,21 @@ export const CONFIDENCE_OPTIONS: ConfidenceMeta[] = [
     value: REVISION_CONFIDENCE.NEEDS_REVISION,
     label: "Needs Revision",
     shortLabel: "Revise",
+    labelKey: "revNeedsRevision",
     badgeVariant: "warning",
   },
   {
     value: REVISION_CONFIDENCE.PRACTICED,
     label: "Practiced",
     shortLabel: "Practiced",
+    labelKey: "revPracticed",
     badgeVariant: "default",
   },
   {
     value: REVISION_CONFIDENCE.MASTERED,
     label: "Mastered",
     shortLabel: "Mastered",
+    labelKey: "revMastered",
     badgeVariant: "success",
   },
 ];

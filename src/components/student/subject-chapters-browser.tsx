@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/common/empty-state";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { ChapterConfidenceControl } from "@/components/student/chapter-confidence-control";
 import { REVISION_CONFIDENCE, type RevisionConfidence } from "@/constants/roles";
 import { CONFIDENCE_META } from "@/lib/student/confidence";
@@ -40,6 +41,7 @@ export function SubjectChaptersBrowser({
 }: {
   chapters: SubjectChapterCardItem[];
 }) {
+  const { locale, tp } = useUiLocale();
   const [confidenceByChapter, setConfidenceByChapter] = useState<
     Record<string, RevisionConfidence | null>
   >(() =>
@@ -76,23 +78,23 @@ export function SubjectChaptersBrowser({
   }, [chapters, confidenceByChapter, filter]);
 
   const filterChips: Array<{ key: ConfidenceFilterKey; label: string }> = [
-    { key: "ALL", label: "All Chapters" },
-    { key: REVISION_CONFIDENCE.NEEDS_REVISION, label: "Needs Revision" },
-    { key: REVISION_CONFIDENCE.PRACTICED, label: "Practiced" },
-    { key: REVISION_CONFIDENCE.MASTERED, label: "Mastered" },
-    { key: "UNTAGGED", label: "Untagged" },
+    { key: "ALL", label: tp("revFilterAll") },
+    { key: REVISION_CONFIDENCE.NEEDS_REVISION, label: tp("revNeedsRevision") },
+    { key: REVISION_CONFIDENCE.PRACTICED, label: tp("revPracticed") },
+    { key: REVISION_CONFIDENCE.MASTERED, label: tp("revMastered") },
+    { key: "UNTAGGED", label: tp("revUntagged") },
   ];
 
   return (
     <div className="space-y-3 md:space-y-4">
       <div
         role="group"
-        aria-label="Filter chapters by revision confidence"
+        aria-label={tp("revFilterLabel")}
         className="flex items-center gap-1.5 overflow-x-auto pb-1"
       >
         <span className="inline-flex items-center gap-1 text-xs text-muted-foreground shrink-0 pr-1">
           <Filter className="h-3.5 w-3.5 text-primary" />
-          <span className="hidden sm:inline">Revision Filter:</span>
+          <span className="hidden sm:inline">{tp("revFilterLabel")}</span>
         </span>
         {filterChips.map((chip) => {
           const active = filter === chip.key;
@@ -119,11 +121,11 @@ export function SubjectChaptersBrowser({
       {filtered.length === 0 ? (
         <EmptyState
           icon={Layers}
-          title="No chapters match this revision filter"
-          description="Select another status filter or tag chapters while studying."
+          title={tp("revNoMatchTitle")}
+          description={tp("revNoMatchDesc")}
           action={
             <Button variant="outline" size="sm" onClick={() => setFilter("ALL")}>
-              Show All Chapters
+              {tp("revShowAllBtn")}
             </Button>
           }
         />
@@ -176,7 +178,9 @@ export function SubjectChaptersBrowser({
                           variant={confidenceInfo.badgeVariant}
                           className="text-[10px] py-0 px-1.5"
                         >
-                          {confidenceInfo.shortLabel}
+                          {locale === "en"
+                            ? confidenceInfo.shortLabel
+                            : tp(confidenceInfo.labelKey)}
                         </Badge>
                       ) : null}
                     </div>
@@ -238,7 +242,7 @@ export function SubjectChaptersBrowser({
                       />
                       <Button asChild className="w-full" size="sm">
                         <Link href={href}>
-                          Study Chapter
+                          {tp("revStudyChapter")}
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
