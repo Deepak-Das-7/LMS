@@ -29,6 +29,7 @@ export default async function StudentTestsPage() {
     .sort({ startDate: -1 })
     .populate("classId", "name order")
     .populate("subjectId", "name")
+    .populate("chapterIds", "title")
     .lean();
 
   const attempts = await TestAttempt.find({
@@ -59,6 +60,11 @@ export default async function StudentTestsPage() {
       _id?: { toString(): string };
       name?: string;
     } | null;
+    const chapterTitles = (
+      (test.chapterIds as unknown as Array<{ title?: string }> | undefined) ?? []
+    )
+      .map((c) => c?.title)
+      .filter((t): t is string => Boolean(t));
     const info = attemptMap.get(tid) ?? { completed: 0, inProgress: false };
 
     return {
@@ -73,6 +79,10 @@ export default async function StudentTestsPage() {
       durationMinutes: test.durationMinutes,
       questionCount: test.questionIds.length,
       totalMarks: test.totalMarks,
+      passingMarks: test.passingMarks,
+      enableNegativeMarking: test.enableNegativeMarking,
+      chapterNames: chapterTitles,
+      startDate: new Date(test.startDate).toISOString(),
       endDate: new Date(test.endDate).toISOString(),
       maxAttempts: test.maxAttempts,
       completedAttempts: info.completed,

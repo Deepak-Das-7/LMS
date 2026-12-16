@@ -21,7 +21,11 @@ export default async function StudentLayout({
 
   const unreadNotifications = await Notification.countDocuments({
     organizationId: user.organizationId,
-    $or: [{ recipientId: user.id }, { classId: { $in: enrolledClassIds } }],
+    $or: [
+      { recipientId: user.id },
+      { classId: { $in: enrolledClassIds } },
+      { recipientId: null, classId: null },
+    ],
     readBy: { $ne: user.id },
   });
 
@@ -31,7 +35,7 @@ export default async function StudentLayout({
       navItems={studentNavItems}
       portalLabel="Student Portal"
       unreadNotifications={unreadNotifications}
-      notificationsHref="/student/dashboard#notifications"
+      notificationsHref="/student/notifications"
     >
       {children}
     </DashboardShell>

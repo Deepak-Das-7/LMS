@@ -8,6 +8,7 @@ import {
   HelpCircle,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -87,7 +88,23 @@ const TRUE_FALSE_OPTIONS: QuestionOption[] = [
   { id: "false", text: "False" },
 ];
 
-export function QuestionsManager() {
+interface QuestionsManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialChapterId?: string;
+  initialDifficulty?: string;
+  initialType?: string;
+  initialSearch?: string;
+}
+
+export function QuestionsManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialChapterId = "",
+  initialDifficulty = "",
+  initialType = "",
+  initialSearch = "",
+}: QuestionsManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [chapters, setChapters] = useState<RefDoc[]>([]);
@@ -100,9 +117,12 @@ export function QuestionsManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [subjectFilter, setSubjectFilter] = useState("");
-  const [difficultyFilter, setDifficultyFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+  const [difficultyFilter, setDifficultyFilter] = useState(initialDifficulty);
+  const [typeFilter, setTypeFilter] = useState(initialType);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -146,8 +166,11 @@ export function QuestionsManager() {
         limit: "15",
       });
       if (search.trim()) params.set("search", search.trim());
+      if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (chapterFilter) params.set("chapterId", chapterFilter);
       if (difficultyFilter) params.set("difficulty", difficultyFilter);
+      if (typeFilter) params.set("type", typeFilter);
 
       const res = await fetch(`/api/questions?${params.toString()}`);
       const payload = await res.json();
@@ -158,7 +181,7 @@ export function QuestionsManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, subjectFilter, difficultyFilter]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, difficultyFilter, typeFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -331,6 +354,45 @@ export function QuestionsManager() {
     return sid === subjectId;
   });
 
+  const filterSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const filterChapters = subjectFilter
+    ? chapters.filter((ch) => {
+        const sid =
+          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+        return sid === subjectFilter;
+      })
+    : classFilter
+      ? chapters.filter((ch) => {
+          const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+          return cid === classFilter;
+        })
+      : chapters;
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+      classFilter ||
+      subjectFilter ||
+      chapterFilter ||
+      difficultyFilter ||
+      typeFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setChapterFilter("");
+    setDifficultyFilter("");
+    setTypeFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div className="flex items-start justify-between gap-2 md:items-center">
@@ -368,21 +430,71 @@ export function QuestionsManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 md:contents">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 md:flex md:flex-wrap md:items-center">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setChapterFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
             <select
               value={subjectFilter}
               onChange={(e) => {
                 setSubjectFilter(e.target.value);
+                setChapterFilter("");
                 setPage(1);
               }}
+              aria-label="Filter by subject"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Subjects</option>
-              {subjects.map((s) => (
+              {filterSubjects.map((s) => (
                 <option key={s._id} value={s._id}>
                   {s.name}
                 </option>
               ))}
+            </select>
+            <select
+              value={chapterFilter}
+              onChange={(e) => {
+                setChapterFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by chapter"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm md:max-w-[170px]"
+            >
+              <option value="">All Chapters</option>
+              {filterChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={typeFilter}
+              onChange={(e) => {
+                setTypeFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by question type"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Types</option>
+              <option value={QUESTION_TYPES.MCQ}>MCQ</option>
+              <option value={QUESTION_TYPES.TRUE_FALSE}>True/False</option>
+              <option value={QUESTION_TYPES.MULTI_SELECT}>Multi-Select</option>
             </select>
             <select
               value={difficultyFilter}
@@ -390,13 +502,26 @@ export function QuestionsManager() {
                 setDifficultyFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+              aria-label="Filter by difficulty"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Difficulties</option>
               <option value="EASY">Easy</option>
               <option value="MEDIUM">Medium</option>
               <option value="HARD">Hard</option>
             </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
           </div>
         </CardContent>
       </Card>
@@ -506,15 +631,29 @@ export function QuestionsManager() {
                   return (
                     <TableRow key={q._id}>
                       <TableCell className="max-w-md">
-                        <p className="font-medium line-clamp-2">{q.questionText}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
-                          <CheckCircle2 className="h-3 w-3 text-emerald-500" />
-                          Answer:{" "}
-                          {q.options
-                            .filter((o) => q.correctAnswers?.includes(o.id))
-                            .map((o) => o.text)
-                            .join(", ")}
-                        </p>
+                        <div className="flex items-start gap-2.5">
+                          {q.questionImage ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={q.questionImage}
+                              alt="Question diagram"
+                              className="h-10 w-10 rounded border border-border object-cover shrink-0 mt-0.5"
+                            />
+                          ) : null}
+                          <div className="min-w-0">
+                            <p className="font-medium line-clamp-2">
+                              {q.questionText}
+                            </p>
+                            <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
+                              <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0" />
+                              Answer:{" "}
+                              {q.options
+                                .filter((o) => q.correctAnswers?.includes(o.id))
+                                .map((o) => o.text)
+                                .join(", ")}
+                            </p>
+                          </div>
+                        </div>
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline">{q.type}</Badge>

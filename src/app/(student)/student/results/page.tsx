@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, Calendar, CheckCircle2, ChevronRight, Eye, XCircle } from "lucide-react";
+import { Award, Calendar, CheckCircle2, ChevronRight, Clock, Eye, XCircle } from "lucide-react";
 import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -110,8 +110,12 @@ export default async function StudentResultsPage() {
                     <p className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
                       <span>
                         {visible
-                          ? `${a.obtainedMarks}/${a.totalMarks} marks`
+                          ? `${a.obtainedMarks}/${a.totalMarks} (${a.correctCount}✓ ${a.incorrectCount}✗)`
                           : "Results pending"}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5">
+                        <Clock className="h-3 w-3" />
+                        {Math.floor((a.timeTakenSeconds || 0) / 60)}m {(a.timeTakenSeconds || 0) % 60}s
                       </span>
                       {a.submittedAt ? (
                         <span className="inline-flex items-center gap-1">
@@ -134,7 +138,8 @@ export default async function StudentResultsPage() {
                 <TableRow>
                   <TableHead>Test</TableHead>
                   <TableHead>Attempt</TableHead>
-                  <TableHead>Score</TableHead>
+                  <TableHead>Score &amp; Accuracy</TableHead>
+                  <TableHead>Time</TableHead>
                   <TableHead>Result</TableHead>
                   <TableHead>Submitted</TableHead>
                   <TableHead className="text-right">Details</TableHead>
@@ -147,21 +152,37 @@ export default async function StudentResultsPage() {
                     showResultsImmediately?: boolean;
                   } | null;
                   const visible = test?.showResultsImmediately !== false;
+                  const mins = Math.floor((a.timeTakenSeconds || 0) / 60);
+                  const secs = (a.timeTakenSeconds || 0) % 60;
                   return (
                     <TableRow key={a._id.toString()}>
                       <TableCell className="font-medium">
-                        {test?.title || "Test"}
+                        <p>{test?.title || "Test"}</p>
+                        {a.status === ATTEMPT_STATUS.AUTO_SUBMITTED ? (
+                          <span className="text-[11px] text-amber-600 dark:text-amber-400">
+                            Auto-submitted on timeout
+                          </span>
+                        ) : null}
                       </TableCell>
                       <TableCell>#{a.attemptNumber}</TableCell>
                       <TableCell>
                         {visible ? (
-                          <span>
-                            {a.obtainedMarks}/{a.totalMarks} (
-                            {a.percentage.toFixed(1)}%)
-                          </span>
+                          <div>
+                            <p className="font-medium">
+                              {a.obtainedMarks}/{a.totalMarks} (
+                              {a.percentage.toFixed(1)}%)
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {a.correctCount}✓ · {a.incorrectCount}✗ ·{" "}
+                              {a.unansweredCount} skipped
+                            </p>
+                          </div>
                         ) : (
                           <span className="text-muted-foreground">Pending</span>
                         )}
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {mins}m {secs}s
                       </TableCell>
                       <TableCell>
                         {visible ? (

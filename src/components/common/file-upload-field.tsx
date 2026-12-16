@@ -15,7 +15,7 @@ export interface UploadedFileValue {
 
 interface FileUploadFieldProps {
   label: string;
-  category: "notes" | "books" | "thumbnails" | "questions";
+  category: "notes" | "books" | "thumbnails" | "questions" | "avatars";
   accept: string;
   value?: UploadedFileValue | null;
   onUploaded: (meta: UploadedFileValue) => void;

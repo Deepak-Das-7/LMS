@@ -1,14 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowUp,
   ChevronRight,
   Edit,
+  FileText,
   Layers,
   Loader2,
+  PlayCircle,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -60,7 +64,19 @@ interface ChapterItem {
   videoCount: number;
 }
 
-export function ChaptersManager() {
+interface ChaptersManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialPublished?: string;
+  initialSearch?: string;
+}
+
+export function ChaptersManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialPublished = "",
+  initialSearch = "",
+}: ChaptersManagerProps) {
   const [classes, setClasses] = useState<RefItem[]>([]);
   const [subjects, setSubjects] = useState<RefItem[]>([]);
   const [items, setItems] = useState<ChapterItem[]>([]);
@@ -71,9 +87,10 @@ export function ChaptersManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
-  const [subjectFilter, setSubjectFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [publishedFilter, setPublishedFilter] = useState(initialPublished);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -117,6 +134,7 @@ export function ChaptersManager() {
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (publishedFilter) params.set("isPublished", publishedFilter);
 
       const res = await fetch(`/api/chapters?${params.toString()}`);
       const payload = await res.json();
@@ -127,7 +145,7 @@ export function ChaptersManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, subjectFilter]);
+  }, [page, search, classFilter, subjectFilter, publishedFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -297,7 +315,7 @@ export function ChaptersManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 md:contents">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:contents">
             <select
               value={classFilter}
               onChange={(e) => {
@@ -305,6 +323,7 @@ export function ChaptersManager() {
                 setSubjectFilter("");
                 setPage(1);
               }}
+              aria-label="Filter by class"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Classes</option>
@@ -320,6 +339,7 @@ export function ChaptersManager() {
                 setSubjectFilter(e.target.value);
                 setPage(1);
               }}
+              aria-label="Filter by subject"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Subjects</option>
@@ -329,6 +349,37 @@ export function ChaptersManager() {
                 </option>
               ))}
             </select>
+            <select
+              value={publishedFilter}
+              onChange={(e) => {
+                setPublishedFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by publish status"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="true">Published Only</option>
+              <option value="false">Draft Only</option>
+            </select>
+            {search.trim() || classFilter || subjectFilter || publishedFilter ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSearch("");
+                  setClassFilter("");
+                  setSubjectFilter("");
+                  setPublishedFilter("");
+                  setPage(1);
+                }}
+                className="col-span-2 sm:col-span-3 md:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
           </div>
         </CardContent>
       </Card>
@@ -477,7 +528,21 @@ export function ChaptersManager() {
                         </div>
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
-                        {item.noteCount} notes · {item.videoCount} videos
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/teacher/notes?chapterId=${item._id}`}
+                            className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                          >
+                            {item.noteCount} notes
+                          </Link>
+                          <span>·</span>
+                          <Link
+                            href={`/teacher/videos?chapterId=${item._id}`}
+                            className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                          >
+                            {item.videoCount} videos
+                          </Link>
+                        </div>
                       </TableCell>
                       <TableCell>
                         <button
@@ -576,13 +641,53 @@ export function ChaptersManager() {
             <div className="grid grid-cols-2 gap-2.5 md:gap-4 items-center">
               <div className="space-y-1.5 md:space-y-2">
                 <Label htmlFor="ch-order">Sequence Order</Label>
-                <Input
-                  id="ch-order"
-                  type="number"
-                  min={1}
-                  value={order}
-                  onChange={(e) => setOrder(e.target.value)}
-                />
+                <div className="flex items-center gap-1.5">
+                  <Input
+                    id="ch-order"
+                    type="number"
+                    min={1}
+                    value={order}
+                    onChange={(e) => setOrder(e.target.value)}
+                  />
+                  {editing && subjectFilter ? (
+                    (() => {
+                      const editIdx = items.findIndex((x) => x._id === editing._id);
+                      if (editIdx === -1) return null;
+                      return (
+                        <div className="flex shrink-0 md:hidden">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="h-9 w-8"
+                            disabled={editIdx === 0}
+                            onClick={() => {
+                              setDialogOpen(false);
+                              void moveChapter(editIdx, -1);
+                            }}
+                            aria-label="Move chapter up"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="h-9 w-8 ml-1"
+                            disabled={editIdx === items.length - 1}
+                            onClick={() => {
+                              setDialogOpen(false);
+                              void moveChapter(editIdx, 1);
+                            }}
+                            aria-label="Move chapter down"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      );
+                    })()
+                  ) : null}
+                </div>
               </div>
               <div className="flex items-center gap-2.5 md:gap-3 pt-4 md:pt-5">
                 <Switch
@@ -593,20 +698,44 @@ export function ChaptersManager() {
                 <Label htmlFor="ch-pub">Publish to students</Label>
               </div>
             </div>
-            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+            <DialogFooter className="max-md:flex-wrap max-md:justify-end max-md:gap-2">
               {editing ? (
-                <Button
-                  type="button"
-                  variant="destructive"
-                  className="md:hidden mr-auto"
-                  onClick={() => {
-                    setDialogOpen(false);
-                    setDeleteTarget(editing);
-                  }}
-                >
-                  <Trash2 className="h-4 w-4" />
-                  Delete
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    asChild
+                  >
+                    <Link href={`/teacher/notes?chapterId=${editing._id}`}>
+                      <FileText className="h-4 w-4" />
+                      Notes
+                    </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    asChild
+                  >
+                    <Link href={`/teacher/videos?chapterId=${editing._id}`}>
+                      <PlayCircle className="h-4 w-4" />
+                      Videos
+                    </Link>
+                  </Button>
+                </>
               ) : null}
               <Button
                 type="button"

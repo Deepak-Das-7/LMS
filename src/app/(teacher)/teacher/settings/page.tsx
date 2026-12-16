@@ -41,6 +41,7 @@ export default async function TeacherSettingsPage() {
       slug: activeOrg.slug,
       customDomain: activeOrg.customDomain,
       logo: activeOrg.logo,
+      favicon: activeOrg.favicon,
       primaryColor: activeOrg.primaryColor,
       secondaryColor: activeOrg.secondaryColor,
       contactEmail: activeOrg.contactEmail,
@@ -71,6 +72,7 @@ export default async function TeacherSettingsPage() {
         slug: o.slug,
         customDomain: o.customDomain,
         logo: o.logo,
+        favicon: o.favicon,
         primaryColor: o.primaryColor,
         secondaryColor: o.secondaryColor,
         contactEmail: o.contactEmail,
@@ -109,6 +111,7 @@ export default async function TeacherSettingsPage() {
           name: dbUser.name,
           email: dbUser.email,
           phone: dbUser.phone,
+          avatar: dbUser.avatar,
           role: dbUser.role,
           status: dbUser.status,
         }}
@@ -119,6 +122,7 @@ export default async function TeacherSettingsPage() {
           organization={orgData}
           allOrganizations={allOrganizations}
           userRole={sessionUser.role}
+          currentUserId={sessionUser.id}
         />
       ) : null}
 

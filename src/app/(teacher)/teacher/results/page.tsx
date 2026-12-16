@@ -6,7 +6,23 @@ export const metadata = {
   title: "Test Results & Analytics",
 };
 
-export default async function TeacherResultsPage() {
+export default async function TeacherResultsPage(props: {
+  searchParams: Promise<{
+    testId?: string;
+    search?: string;
+    passed?: string;
+    status?: string;
+  }>;
+}) {
   await requirePageRole(STAFF_ROLES);
-  return <TeacherResultsViewer />;
+  const sp = await props.searchParams;
+
+  return (
+    <TeacherResultsViewer
+      initialTestId={sp.testId || ""}
+      initialSearch={sp.search || ""}
+      initialPassed={sp.passed || ""}
+      initialStatus={sp.status || ""}
+    />
+  );
 }

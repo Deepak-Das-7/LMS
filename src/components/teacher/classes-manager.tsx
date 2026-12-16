@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
+  BookOpen,
   ChevronRight,
   Edit,
   GraduationCap,
@@ -9,6 +11,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -371,8 +374,22 @@ export function ClassesManager() {
                         </p>
                       ) : null}
                     </TableCell>
-                    <TableCell>{item.subjectCount}</TableCell>
-                    <TableCell>{item.studentCount}</TableCell>
+                    <TableCell>
+                      <Link
+                        href={`/teacher/subjects?classId=${item._id}`}
+                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                      >
+                        {item.subjectCount}
+                      </Link>
+                    </TableCell>
+                    <TableCell>
+                      <Link
+                        href={`/teacher/students?classId=${item._id}`}
+                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                      >
+                        {item.studentCount}
+                      </Link>
+                    </TableCell>
                     <TableCell>
                       <button
                         type="button"
@@ -391,6 +408,26 @@ export function ClassesManager() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          asChild
+                          title="Manage subjects in class"
+                        >
+                          <Link href={`/teacher/subjects?classId=${item._id}`}>
+                            <BookOpen className="h-4 w-4" />
+                          </Link>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          asChild
+                          title="View class students"
+                        >
+                          <Link href={`/teacher/students?classId=${item._id}`}>
+                            <Users className="h-4 w-4" />
+                          </Link>
+                        </Button>
                         <Button
                           variant="ghost"
                           size="icon"
@@ -481,20 +518,33 @@ export function ClassesManager() {
                 </select>
               </div>
             </div>
-            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+            <DialogFooter className="max-md:flex-wrap max-md:justify-end max-md:gap-2">
               {editing ? (
-                <Button
-                  type="button"
-                  variant="destructive"
-                  className="md:hidden mr-auto"
-                  onClick={() => {
-                    setDialogOpen(false);
-                    setDeleteTarget(editing);
-                  }}
-                >
-                  <Trash2 className="h-4 w-4" />
-                  Delete
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    asChild
+                  >
+                    <Link href={`/teacher/subjects?classId=${editing._id}`}>
+                      <BookOpen className="h-4 w-4" />
+                      Subjects
+                    </Link>
+                  </Button>
+                </>
               ) : null}
               <Button
                 type="button"

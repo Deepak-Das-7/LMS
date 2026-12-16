@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronRight, Download, Eye, Library, Lock, Search } from "lucide-react";
+import { ChevronRight, Download, ExternalLink, Eye, Library, Lock, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,7 @@ import type { PaginationMeta } from "@/types";
 interface RefDoc {
   _id: string;
   name: string;
+  classId?: RefDoc | string;
 }
 
 interface StudentBook {
@@ -30,6 +31,7 @@ interface StudentBook {
   publisher?: string;
   language: string;
   description: string;
+  fileSize?: number;
   coverImage?: string;
   allowDownload: boolean;
   isRestricted: boolean;
@@ -51,6 +53,7 @@ export function StudentBooksBrowser() {
   const [search, setSearch] = useState("");
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
+  const [languageFilter, setLanguageFilter] = useState("");
   const [page, setPage] = useState(1);
 
   const [activeBook, setActiveBook] = useState<StudentBook | null>(null);
@@ -77,6 +80,7 @@ export function StudentBooksBrowser() {
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (languageFilter) params.set("language", languageFilter);
 
       const res = await fetch(`/api/books?${params.toString()}`);
       const payload = await res.json();
@@ -87,7 +91,7 @@ export function StudentBooksBrowser() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, subjectFilter]);
+  }, [page, search, classFilter, subjectFilter, languageFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -95,6 +99,13 @@ export function StudentBooksBrowser() {
     }, 0);
     return () => clearTimeout(timer);
   }, [fetchBooks]);
+
+  const visibleSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
 
   return (
     <div className="space-y-3 md:space-y-6">
@@ -109,7 +120,7 @@ export function StudentBooksBrowser() {
       </div>
 
       <Card>
-        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-3">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
           <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
@@ -126,6 +137,7 @@ export function StudentBooksBrowser() {
             value={classFilter}
             onChange={(e) => {
               setClassFilter(e.target.value);
+              setSubjectFilter("");
               setPage(1);
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
@@ -146,11 +158,24 @@ export function StudentBooksBrowser() {
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
-            {subjects.map((s) => (
+            {visibleSubjects.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.name}
               </option>
             ))}
+          </select>
+          <select
+            value={languageFilter}
+            onChange={(e) => {
+              setLanguageFilter(e.target.value);
+              setPage(1);
+            }}
+            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+          >
+            <option value="">All Languages</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Sanskrit">Sanskrit</option>
           </select>
         </CardContent>
       </Card>
@@ -246,6 +271,10 @@ export function StudentBooksBrowser() {
                     <CardTitle className="pt-2 text-lg">{book.title}</CardTitle>
                     <p className="text-xs text-muted-foreground">
                       By {book.author} · {book.language}
+                      {book.publisher ? ` · ${book.publisher}` : ""}
+                      {book.fileSize
+                        ? ` · ${(book.fileSize / (1024 * 1024)).toFixed(1)} MB`
+                        : ""}
                     </p>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -301,16 +330,26 @@ export function StudentBooksBrowser() {
           </DialogHeader>
           {activeBook ? (
             <div className="space-y-2.5">
-              {activeBook.allowDownload && !activeBook.isRestricted ? (
-                <div className="flex justify-end">
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button size="sm" variant="outline" asChild>
+                  <a
+                    href={`/api/books/${activeBook._id}/file`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Open in New Tab
+                  </a>
+                </Button>
+                {activeBook.allowDownload && !activeBook.isRestricted ? (
                   <Button size="sm" variant="outline" asChild>
                     <a href={`/api/books/${activeBook._id}/file?download=1`}>
                       <Download className="h-4 w-4" />
                       Download PDF
                     </a>
                   </Button>
-                </div>
-              ) : null}
+                ) : null}
+              </div>
               <iframe
                 src={`/api/books/${activeBook._id}/file#toolbar=${
                   activeBook.allowDownload && !activeBook.isRestricted ? 1 : 0

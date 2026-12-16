@@ -13,7 +13,7 @@ import {
   uploadPdfToFilebase,
 } from "@/lib/storage/filebase";
 
-export type UploadCategory = "notes" | "books" | "thumbnails" | "questions";
+export type UploadCategory = "notes" | "books" | "thumbnails" | "questions" | "avatars";
 export type StoredFileMeta = UploadedCloudFile;
 
 export const ALLOWED_PDF_MIME = "application/pdf";

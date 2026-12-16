@@ -6,7 +6,25 @@ export const metadata = {
   title: "Video Lecture Management",
 };
 
-export default async function TeacherVideosPage() {
+export default async function TeacherVideosPage(props: {
+  searchParams: Promise<{
+    classId?: string;
+    subjectId?: string;
+    chapterId?: string;
+    published?: string;
+    search?: string;
+  }>;
+}) {
   await requirePageRole(STAFF_ROLES);
-  return <VideosManager />;
+  const sp = await props.searchParams;
+
+  return (
+    <VideosManager
+      initialClassId={sp.classId || ""}
+      initialSubjectId={sp.subjectId || ""}
+      initialChapterId={sp.chapterId || ""}
+      initialPublished={sp.published || ""}
+      initialSearch={sp.search || ""}
+    />
+  );
 }

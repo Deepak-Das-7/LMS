@@ -29,7 +29,7 @@ export interface UploadedCloudFile {
 export async function uploadImageToCloudinary(
   buffer: Buffer,
   options: {
-    category: "thumbnails" | "questions";
+    category: "thumbnails" | "questions" | "avatars";
     originalName: string;
     mimeType: string;
     organizationSlug?: string;

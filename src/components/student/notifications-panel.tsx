@@ -68,16 +68,25 @@ export function NotificationsPanel({
           ) : null}
         </div>
         {unreadCount > 0 ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={marking}
-            onClick={() => void markAllRead()}
-          >
-            <CheckCheck className="h-4 w-4" />
-            Mark all read
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={marking}
+              onClick={() => void markAllRead()}
+            >
+              <CheckCheck className="h-4 w-4" />
+              <span className="hidden sm:inline">Mark all read</span>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/student/notifications">View all</Link>
+            </Button>
+          </div>
+        ) : (
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/student/notifications">View all</Link>
           </Button>
-        ) : null}
+        )}
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (

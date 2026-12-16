@@ -16,13 +16,17 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
+import { PaginationControls } from "@/components/common/pagination-controls";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 import { cn } from "@/lib/utils/cn";
+import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
   _id: string;
   name?: string;
   title?: string;
+  classId?: RefDoc | string;
+  subjectId?: RefDoc | string;
 }
 
 interface StudentVideo {
@@ -49,6 +53,12 @@ export function StudentVideosBrowser() {
   const [chapters, setChapters] = useState<RefDoc[]>([]);
 
   const [videos, setVideos] = useState<StudentVideo[]>([]);
+  const [meta, setMeta] = useState<PaginationMeta>({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
   const [selectedVideo, setSelectedVideo] = useState<StudentVideo | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -56,6 +66,7 @@ export function StudentVideosBrowser() {
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     Promise.all([
@@ -74,7 +85,10 @@ export function StudentVideosBrowser() {
   const fetchVideos = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({ limit: "50" });
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: "12",
+      });
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
@@ -85,6 +99,7 @@ export function StudentVideosBrowser() {
       if (res.ok && payload.success) {
         const list = payload.data as StudentVideo[];
         setVideos(list);
+        if (payload.meta) setMeta(payload.meta);
         if (list.length > 0) {
           const matched =
             (initialVideoId && list.find((v) => v._id === initialVideoId)) ||
@@ -97,7 +112,7 @@ export function StudentVideosBrowser() {
     } finally {
       setLoading(false);
     }
-  }, [search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -129,11 +144,37 @@ export function StudentVideosBrowser() {
     ? videos.findIndex((v) => v._id === selectedVideo._id)
     : -1;
 
+  const visibleSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const visibleChapters = chapterFilter
+    ? chapters
+    : subjectFilter
+      ? chapters.filter((ch) => {
+          const sid =
+            typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+          return sid === subjectFilter;
+        })
+      : classFilter
+        ? chapters.filter((ch) => {
+            const cid =
+              typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+            return cid === classFilter;
+          })
+        : chapters;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Video Lectures</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <PlayCircle className="h-5 w-5 md:hidden text-primary shrink-0" />
+          Video Lectures
+        </h1>
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Watch chapter-wise video playlists and track your completed lectures.
         </p>
       </div>
@@ -145,7 +186,10 @@ export function StudentVideosBrowser() {
             <Input
               placeholder="Search lectures..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
               className="pl-9"
             />
           </div>
@@ -155,6 +199,7 @@ export function StudentVideosBrowser() {
               setClassFilter(e.target.value);
               setSubjectFilter("");
               setChapterFilter("");
+              setPage(1);
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
@@ -170,11 +215,12 @@ export function StudentVideosBrowser() {
             onChange={(e) => {
               setSubjectFilter(e.target.value);
               setChapterFilter("");
+              setPage(1);
             }}
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
-            {subjects.map((s) => (
+            {visibleSubjects.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.name}
               </option>
@@ -182,11 +228,14 @@ export function StudentVideosBrowser() {
           </select>
           <select
             value={chapterFilter}
-            onChange={(e) => setChapterFilter(e.target.value)}
+            onChange={(e) => {
+              setChapterFilter(e.target.value);
+              setPage(1);
+            }}
             className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Chapters</option>
-            {chapters.map((ch) => (
+            {visibleChapters.map((ch) => (
               <option key={ch._id} value={ch._id}>
                 {ch.title}
               </option>
@@ -234,6 +283,9 @@ export function StudentVideosBrowser() {
                           <Badge variant="secondary">
                             {selectedVideo.chapterId.title}
                           </Badge>
+                        ) : null}
+                        {selectedVideo.duration ? (
+                          <Badge variant="outline">{selectedVideo.duration}</Badge>
                         ) : null}
                       </div>
                       <h2 className="text-base md:text-xl font-bold pt-0.5 md:pt-1">
@@ -322,7 +374,10 @@ export function StudentVideosBrowser() {
                     {/* Mobile Compact Video Thumbnail */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={`https://img.youtube.com/vi/${v.youtubeVideoId}/mqdefault.jpg`}
+                      src={
+                        v.thumbnail ||
+                        `https://img.youtube.com/vi/${v.youtubeVideoId}/mqdefault.jpg`
+                      }
                       alt=""
                       className="md:hidden h-12 w-20 shrink-0 rounded object-cover border border-border"
                     />
@@ -348,6 +403,10 @@ export function StudentVideosBrowser() {
           </Card>
         </div>
       )}
+
+      {!loading && meta.totalPages > 1 ? (
+        <PaginationControls meta={meta} onPageChange={setPage} />
+      ) : null}
     </div>
   );
 }

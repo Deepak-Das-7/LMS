@@ -1,0 +1,344 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  FileText,
+  Layers,
+  Library,
+  PlayCircle,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/common/empty-state";
+import {
+  StudentProgressChart,
+  type StudentScorePoint,
+} from "@/components/dashboard/student-progress-chart";
+
+export interface ChapterProgressRow {
+  _id: string;
+  title: string;
+  doneItems: number;
+  totalItems: number;
+  pct: number;
+}
+
+export interface SubjectProgressRow {
+  _id: string;
+  name: string;
+  classId: string;
+  className: string;
+  doneNotes: number;
+  totalNotes: number;
+  doneVideos: number;
+  totalVideos: number;
+  bookCount: number;
+  pct: number;
+  chapters: ChapterProgressRow[];
+}
+
+export interface ClassFilterOption {
+  _id: string;
+  name: string;
+}
+
+export function StudentProgressDashboard({
+  classes,
+  subjectRows,
+  totalCompletedNotes,
+  totalNotes,
+  totalCompletedVideos,
+  totalVideos,
+  totalBooks,
+  avgScore,
+  passedCount,
+  totalAttempts,
+  chartPoints,
+}: {
+  classes: ClassFilterOption[];
+  subjectRows: SubjectProgressRow[];
+  totalCompletedNotes: number;
+  totalNotes: number;
+  totalCompletedVideos: number;
+  totalVideos: number;
+  totalBooks: number;
+  avgScore: number;
+  passedCount: number;
+  totalAttempts: number;
+  chartPoints: StudentScorePoint[];
+}) {
+  const [classFilter, setClassFilter] = useState("");
+  const [expandedSubjectId, setExpandedSubjectId] = useState<string | null>(null);
+
+  const visibleSubjects = useMemo(() => {
+    if (!classFilter) return subjectRows;
+    return subjectRows.filter((s) => s.classId === classFilter);
+  }, [subjectRows, classFilter]);
+
+  const sortedByNeedsFocus = useMemo(() => {
+    const incomplete = visibleSubjects.filter(
+      (s) => s.totalNotes + s.totalVideos > 0 && s.pct < 100
+    );
+    return [...incomplete].sort((a, b) => a.pct - b.pct);
+  }, [visibleSubjects]);
+
+  const recommendedSubject = sortedByNeedsFocus[0];
+
+  return (
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 md:hidden text-primary shrink-0" />
+            Learning Progress &amp; Insights
+          </h1>
+          <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
+            Track class, subject, and chapter completion across notes, lectures, books, and exams.
+          </p>
+        </div>
+
+        {classes.length > 1 ? (
+          <select
+            aria-label="Filter progress by class"
+            value={classFilter}
+            onChange={(e) => setClassFilter(e.target.value)}
+            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm shrink-0"
+          >
+            <option value="">All Enrolled Classes</option>
+            {classes.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        ) : null}
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-4">
+        <Card>
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Notes Read
+              </p>
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
+                {totalCompletedNotes} / {totalNotes}
+              </p>
+            </div>
+            <FileText className="h-5 w-5 md:h-6 md:w-6 text-primary shrink-0" />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Videos Watched
+              </p>
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
+                {totalCompletedVideos} / {totalVideos}
+              </p>
+            </div>
+            <PlayCircle className="h-5 w-5 md:h-6 md:w-6 text-violet-500 shrink-0" />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Books Ready
+              </p>
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
+                {totalBooks}
+              </p>
+            </div>
+            <Library className="h-5 w-5 md:h-6 md:w-6 text-amber-500 shrink-0" />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
+                Avg. Score
+              </p>
+              <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
+                {avgScore.toFixed(1)}%{" "}
+                <span className="text-[11px] md:text-xs font-normal text-muted-foreground">
+                  ({passedCount}/{totalAttempts})
+                </span>
+              </p>
+            </div>
+            <Award className="h-5 w-5 md:h-6 md:w-6 text-emerald-500 shrink-0" />
+          </CardContent>
+        </Card>
+      </div>
+
+      {recommendedSubject ? (
+        <Card className="border-primary/25 bg-primary/5">
+          <CardContent className="p-3 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <p className="text-xs md:text-sm font-semibold truncate">
+                  Next Focus: {recommendedSubject.name} ({recommendedSubject.pct}% completed)
+                </p>
+                <p className="text-[11px] md:text-xs text-muted-foreground">
+                  {recommendedSubject.className} ·{" "}
+                  {recommendedSubject.totalNotes - recommendedSubject.doneNotes} notes &amp;{" "}
+                  {recommendedSubject.totalVideos - recommendedSubject.doneVideos} videos remaining
+                </p>
+              </div>
+            </div>
+            <Button size="sm" asChild className="shrink-0 self-start md:self-auto">
+              <Link href={`/student/subjects/${recommendedSubject._id}`}>
+                Resume Subject
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      ) : null}
+
+      <StudentProgressChart data={chartPoints} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-primary" />
+            Subject &amp; Chapter Breakdown
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {visibleSubjects.length === 0 ? (
+            <EmptyState
+              icon={CheckCircle2}
+              title="No subjects tracked yet"
+              description="Enroll in a class to track subject completion progress."
+            />
+          ) : (
+            <div className="space-y-2 md:space-y-4">
+              {visibleSubjects.map((row) => {
+                const isExpanded = expandedSubjectId === row._id;
+                return (
+                  <div key={row._id} className="space-y-1.5">
+                    {/* Mobile Clickable Media Progress Card */}
+                    <Link
+                      href={`/student/subjects/${row._id}`}
+                      aria-label={`Study ${row.name} (${row.pct}% completed)`}
+                      className="md:hidden group flex items-center gap-3 rounded-xl bg-muted/40 border border-border/60 p-2.5 transition-colors hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <BookOpen className="h-4 w-4" />
+                        <span className="text-[10px] font-bold mt-0.5">{row.pct}%</span>
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="truncate text-xs font-semibold text-foreground">
+                            {row.name}
+                          </p>
+                          <span className="shrink-0 rounded-full border border-border px-1.5 py-0 text-[10px] text-muted-foreground">
+                            {row.className}
+                          </span>
+                        </div>
+                        <Progress value={row.pct} className="h-1.5" />
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          Notes {row.doneNotes}/{row.totalNotes} · Videos {row.doneVideos}/
+                          {row.totalVideos} · {row.chapters.length} ch
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    {/* Desktop Card with Expandable Chapters */}
+                    <div className="hidden md:block rounded-2xl bg-muted/40 p-4 space-y-2.5 transition-colors hover:bg-muted/60">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold">{row.name}</span>
+                          <Badge variant="outline">{row.className}</Badge>
+                          <Badge variant="secondary">{row.chapters.length} chapters</Badge>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs text-muted-foreground">
+                            Notes {row.doneNotes}/{row.totalNotes} · Videos{" "}
+                            {row.doneVideos}/{row.totalVideos}
+                            {row.bookCount > 0 ? ` · ${row.bookCount} books` : ""}
+                          </span>
+                          <Badge variant={row.pct === 100 ? "success" : "secondary"}>
+                            {row.pct}%
+                          </Badge>
+                        </div>
+                      </div>
+                      <Progress value={row.pct} />
+                      <div className="flex items-center justify-between gap-2">
+                        {row.chapters.length > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedSubjectId(isExpanded ? null : row._id)
+                            }
+                            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                          >
+                            <Layers className="h-3.5 w-3.5 text-primary" />
+                            {isExpanded ? "Hide chapter progress" : "Show chapter progress"}
+                            {isExpanded ? (
+                              <ChevronUp className="h-3.5 w-3.5" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        ) : (
+                          <span />
+                        )}
+                        <Button variant="ghost" size="sm" asChild>
+                          <Link href={`/student/subjects/${row._id}`}>
+                            Continue Studying
+                          </Link>
+                        </Button>
+                      </div>
+
+                      {isExpanded && row.chapters.length > 0 ? (
+                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 pt-2 border-t border-border/60">
+                          {row.chapters.map((ch) => (
+                            <Link
+                              key={ch._id}
+                              href={`/student/chapters/${ch._id}`}
+                              className="rounded-xl border border-border bg-card p-2.5 space-y-1.5 hover:border-primary/40 transition"
+                            >
+                              <div className="flex items-center justify-between gap-2 text-xs">
+                                <span className="font-medium truncate">{ch.title}</span>
+                                <span className="font-semibold text-primary shrink-0">
+                                  {ch.pct}%
+                                </span>
+                              </div>
+                              <Progress value={ch.pct} className="h-1.5" />
+                              <p className="text-[11px] text-muted-foreground">
+                                {ch.doneItems}/{ch.totalItems} items completed
+                              </p>
+                            </Link>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

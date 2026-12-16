@@ -10,6 +10,7 @@ import {
   Loader2,
   Lock,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -72,7 +73,28 @@ interface BookItem {
   isPublished: boolean;
 }
 
-export function BooksManager() {
+interface BooksManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialLanguage?: string;
+  initialPublished?: string;
+  initialSearch?: string;
+}
+
+function formatBytes(bytes?: number): string {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function BooksManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialLanguage = "",
+  initialPublished = "",
+  initialSearch = "",
+}: BooksManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [items, setItems] = useState<BookItem[]>([]);
@@ -83,8 +105,11 @@ export function BooksManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [languageFilter, setLanguageFilter] = useState(initialLanguage);
+  const [publishedFilter, setPublishedFilter] = useState(initialPublished);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -128,6 +153,9 @@ export function BooksManager() {
       });
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
+      if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (languageFilter) params.set("language", languageFilter);
+      if (publishedFilter) params.set("isPublished", publishedFilter);
 
       const res = await fetch(`/api/books?${params.toString()}`);
       const payload = await res.json();
@@ -138,7 +166,7 @@ export function BooksManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter]);
+  }, [page, search, classFilter, subjectFilter, languageFilter, publishedFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -283,6 +311,39 @@ export function BooksManager() {
     return cid === classId;
   });
 
+  const filterSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const languageOptions = Array.from(
+    new Set([
+      "English",
+      "Hindi",
+      "Sanskrit",
+      ...items.map((i) => i.language).filter(Boolean),
+    ])
+  );
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+      classFilter ||
+      subjectFilter ||
+      languageFilter ||
+      publishedFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setLanguageFilter("");
+    setPublishedFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div className="flex items-start justify-between gap-2 md:items-center">
@@ -320,21 +381,82 @@ export function BooksManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:flex md:flex-wrap md:items-center">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by subject"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {filterSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={languageFilter}
+              onChange={(e) => {
+                setLanguageFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by language"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Languages</option>
+              {languageOptions.map((lang) => (
+                <option key={lang} value={lang}>
+                  {lang}
+                </option>
+              ))}
+            </select>
+            <select
+              value={publishedFilter}
+              onChange={(e) => {
+                setPublishedFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by publish status"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="true">Published</option>
+              <option value="false">Draft</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
@@ -441,10 +563,29 @@ export function BooksManager() {
                   return (
                     <TableRow key={item._id}>
                       <TableCell>
-                        <p className="font-medium">{item.title}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {item.author} · {item.language}
-                        </p>
+                        <div className="flex items-center gap-3">
+                          {item.coverImage ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={item.coverImage}
+                              alt={item.title}
+                              className="h-11 w-8 rounded object-cover border border-border shrink-0"
+                            />
+                          ) : null}
+                          <div className="min-w-0">
+                            <p className="font-medium truncate max-w-xs">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {item.author}
+                              {item.publisher ? ` · ${item.publisher}` : ""} ·{" "}
+                              {item.language}
+                              {item.fileSize
+                                ? ` · ${formatBytes(item.fileSize)}`
+                                : ""}
+                            </p>
+                          </div>
+                        </div>
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">

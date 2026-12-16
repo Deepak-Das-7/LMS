@@ -16,11 +16,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+import { Avatar } from "@/components/ui/avatar";
+import {
+  FileUploadField,
+  type UploadedFileValue,
+} from "@/components/common/file-upload-field";
+
 interface ProfileSettingsPanelProps {
   initialUser: {
     name: string;
     email: string;
     phone?: string;
+    avatar?: string;
     role: string;
     status: string;
     enrollmentNumber?: string;
@@ -33,6 +40,16 @@ export function ProfileSettingsPanel({
   const { update } = useSession();
   const [name, setName] = useState(initialUser.name);
   const [phone, setPhone] = useState(initialUser.phone || "");
+  const [avatarFile, setAvatarFile] = useState<UploadedFileValue | null>(
+    initialUser.avatar
+      ? {
+          fileKey: initialUser.avatar,
+          fileName: "profile-photo",
+          fileSize: 0,
+          mimeType: "image/png",
+        }
+      : null
+  );
   const [savingProfile, setSavingProfile] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState("");
@@ -50,6 +67,7 @@ export function ProfileSettingsPanel({
         body: JSON.stringify({
           name: name.trim(),
           phone: phone.trim(),
+          avatar: avatarFile?.fileKey || "",
         }),
       });
       const payload = await res.json();
@@ -57,7 +75,10 @@ export function ProfileSettingsPanel({
         toast.error(payload.message || "Could not update profile");
         return;
       }
-      await update({ name: name.trim() });
+      await update({
+        name: name.trim(),
+        image: avatarFile?.fileKey || null,
+      });
       toast.success("Profile updated successfully");
     } finally {
       setSavingProfile(false);
@@ -116,6 +137,24 @@ export function ProfileSettingsPanel({
         </CardHeader>
         <CardContent>
           <form onSubmit={handleProfileSave} className="space-y-2.5 md:space-y-4">
+            <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/25 p-2.5 md:p-3">
+              <Avatar
+                src={avatarFile?.fileKey || initialUser.avatar}
+                name={name}
+                className="h-12 w-12 md:h-14 md:w-14 shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <FileUploadField
+                  label="Profile Avatar (optional)"
+                  category="avatars"
+                  accept="image/jpeg,image/png,image/webp"
+                  value={avatarFile}
+                  onUploaded={setAvatarFile}
+                  helperText="Upload a profile photo"
+                />
+              </div>
+            </div>
+
             <div className="space-y-1 md:space-y-2">
               <Label htmlFor="prof-email" className="text-xs md:text-sm">Email</Label>
               <Input id="prof-email" value={initialUser.email} disabled />

@@ -10,6 +10,7 @@ import {
   Globe,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -74,7 +75,30 @@ interface NoteItem {
   allowDownload: boolean;
 }
 
-export function NotesManager() {
+interface NotesManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialChapterId?: string;
+  initialType?: string;
+  initialPublished?: string;
+  initialSearch?: string;
+}
+
+function formatBytes(bytes?: number): string {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function NotesManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialChapterId = "",
+  initialType = "",
+  initialPublished = "",
+  initialSearch = "",
+}: NotesManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [chapters, setChapters] = useState<RefDoc[]>([]);
@@ -87,9 +111,12 @@ export function NotesManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
-  const [subjectFilter, setSubjectFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+  const [typeFilter, setTypeFilter] = useState(initialType);
+  const [publishedFilter, setPublishedFilter] = useState(initialPublished);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -135,6 +162,9 @@ export function NotesManager() {
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (chapterFilter) params.set("chapterId", chapterFilter);
+      if (typeFilter) params.set("type", typeFilter);
+      if (publishedFilter) params.set("isPublished", publishedFilter);
 
       const res = await fetch(`/api/notes?${params.toString()}`);
       const payload = await res.json();
@@ -145,7 +175,7 @@ export function NotesManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, subjectFilter]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, typeFilter, publishedFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -286,6 +316,38 @@ export function NotesManager() {
       })
     : subjects;
 
+  const filteredChapters = subjectFilter
+    ? chapters.filter((ch) => {
+        const sid =
+          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+        return sid === subjectFilter;
+      })
+    : classFilter
+      ? chapters.filter((ch) => {
+          const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+          return cid === classFilter;
+        })
+      : chapters;
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+      classFilter ||
+      subjectFilter ||
+      chapterFilter ||
+      typeFilter ||
+      publishedFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setChapterFilter("");
+    setTypeFilter("");
+    setPublishedFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div className="flex items-start justify-between gap-2 md:items-center">
@@ -323,14 +385,16 @@ export function NotesManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 md:contents">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:flex md:flex-wrap md:items-center">
             <select
               value={classFilter}
               onChange={(e) => {
                 setClassFilter(e.target.value);
                 setSubjectFilter("");
+                setChapterFilter("");
                 setPage(1);
               }}
+              aria-label="Filter by class"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Classes</option>
@@ -344,8 +408,10 @@ export function NotesManager() {
               value={subjectFilter}
               onChange={(e) => {
                 setSubjectFilter(e.target.value);
+                setChapterFilter("");
                 setPage(1);
               }}
+              aria-label="Filter by subject"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Subjects</option>
@@ -355,6 +421,60 @@ export function NotesManager() {
                 </option>
               ))}
             </select>
+            <select
+              value={chapterFilter}
+              onChange={(e) => {
+                setChapterFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by chapter"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm md:max-w-[180px]"
+            >
+              <option value="">All Chapters</option>
+              {filteredChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={typeFilter}
+              onChange={(e) => {
+                setTypeFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by note format"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Formats</option>
+              <option value={NOTE_TYPES.PDF}>PDF</option>
+              <option value={NOTE_TYPES.HTML}>HTML</option>
+            </select>
+            <select
+              value={publishedFilter}
+              onChange={(e) => {
+                setPublishedFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by publish status"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="true">Published</option>
+              <option value="false">Draft</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
           </div>
         </CardContent>
       </Card>
@@ -423,6 +543,11 @@ export function NotesManager() {
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-1 flex-wrap">
                       <Badge variant="outline">{item.type}</Badge>
+                      {item.type === "PDF" && item.fileSize ? (
+                        <Badge variant="secondary" className="text-[10px]">
+                          {formatBytes(item.fileSize)}
+                        </Badge>
+                      ) : null}
                       <Badge
                         variant={item.isPublished ? "success" : "warning"}
                       >
@@ -479,7 +604,14 @@ export function NotesManager() {
                         ) : null}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{item.type}</Badge>
+                        <div className="flex items-center gap-1.5">
+                          <Badge variant="outline">{item.type}</Badge>
+                          {item.type === "PDF" && item.fileSize ? (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatBytes(item.fileSize)}
+                            </span>
+                          ) : null}
+                        </div>
                       </TableCell>
                       <TableCell>
                         <div className="text-xs text-muted-foreground">

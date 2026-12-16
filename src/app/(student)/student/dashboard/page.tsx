@@ -76,8 +76,8 @@ export default async function StudentDashboardPage() {
     subjectCount,
     recentNotes,
     recentVideos,
-    totalNotesCount,
-    totalVideosCount,
+    allPublishedNotes,
+    allPublishedVideos,
     booksCount,
     upcomingTests,
     recentResults,
@@ -106,16 +106,20 @@ export default async function StudentDashboardPage() {
       .limit(4)
       .populate("subjectId", "name")
       .lean(),
-    Note.countDocuments({
+    Note.find({
       organizationId: user.organizationId,
       classId: { $in: classIds },
       isPublished: true,
-    }),
-    Video.countDocuments({
+    })
+      .select("_id title")
+      .lean(),
+    Video.find({
       organizationId: user.organizationId,
       classId: { $in: classIds },
       isPublished: true,
-    }),
+    })
+      .select("_id title")
+      .lean(),
     Book.countDocuments({
       organizationId: user.organizationId,
       classId: { $in: classIds },
@@ -138,23 +142,61 @@ export default async function StudentDashboardPage() {
     })
       .sort({ submittedAt: -1 })
       .limit(4)
-      .populate("testId", "title totalMarks")
+      .populate("testId", "title totalMarks showResultsImmediately")
       .lean(),
     Notification.find({
       organizationId: user.organizationId,
-      $or: [{ recipientId: user.id }, { classId: { $in: classIds } }],
+      $or: [
+        { recipientId: user.id },
+        { classId: { $in: classIds } },
+        { recipientId: null, classId: null },
+      ],
     })
       .sort({ createdAt: -1 })
       .limit(5)
       .lean(),
   ]);
 
+  const publishedNoteIds = new Set(allPublishedNotes.map((n) => n._id.toString()));
+  const publishedVideoIds = new Set(allPublishedVideos.map((v) => v._id.toString()));
+  const totalNotesCount = publishedNoteIds.size;
+  const totalVideosCount = publishedVideoIds.size;
+  const completedPublishedNotesCount = [...completedNoteIds].filter((id) =>
+    publishedNoteIds.has(id)
+  ).length;
+  const completedPublishedVideosCount = [...completedVideoIds].filter((id) =>
+    publishedVideoIds.has(id)
+  ).length;
   const totalStudyItems = totalNotesCount + totalVideosCount;
-  const completedCount = completedVideoIds.size + completedNoteIds.size;
+  const completedCount =
+    completedPublishedNotesCount + completedPublishedVideosCount;
   const progressPercent =
     totalStudyItems > 0
       ? Math.min(100, Math.round((completedCount / totalStudyItems) * 100))
       : 0;
+
+  const nextNote = allPublishedNotes.find(
+    (n) => !completedNoteIds.has(n._id.toString())
+  );
+  const nextVideo = allPublishedVideos.find(
+    (v) => !completedVideoIds.has(v._id.toString())
+  );
+  const nextStep = nextNote
+    ? {
+        label: `Read Note: ${nextNote.title}`,
+        href: `/student/notes/${nextNote._id.toString()}`,
+      }
+    : nextVideo
+      ? {
+          label: `Watch Video: ${nextVideo.title}`,
+          href: `/student/videos?videoId=${nextVideo._id.toString()}`,
+        }
+      : upcomingTests[0]
+        ? {
+            label: `Attempt Test: ${upcomingTests[0].title}`,
+            href: `/student/tests/${upcomingTests[0]._id.toString()}`,
+          }
+        : null;
 
   return (
     <div className="space-y-3 md:space-y-6">
@@ -204,26 +246,67 @@ export default async function StudentDashboardPage() {
           value={enrollments.length}
           icon={GraduationCap}
           tone="primary"
+          href="/student/classes"
         />
         <StatCard
           title="Subjects"
           value={subjectCount}
           icon={BookOpen}
           tone="violet"
+          href="/student/subjects"
         />
         <StatCard
           title="Books Available"
           value={booksCount}
           icon={Library}
           tone="emerald"
+          href="/student/books"
         />
         <StatCard
           title="Upcoming Tests"
           value={upcomingTests.length}
           icon={ClipboardCheck}
           tone="amber"
+          href="/student/tests"
         />
       </div>
+
+      {enrollments.length === 0 ? (
+        <Card className="border-primary/30 bg-primary/5">
+          <CardContent className="p-3 md:p-5 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold">
+                You haven&apos;t joined an active class yet
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Browse available classes in your organization and join or request enrollment to unlock study materials.
+              </p>
+            </div>
+            <Button size="sm" asChild className="shrink-0 self-start md:self-auto">
+              <Link href="/student/classes">Explore Available Classes</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      ) : nextStep ? (
+        <Card className="border-primary/25 bg-primary/5">
+          <CardContent className="p-2.5 md:p-4 flex items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                Recommended Next Step
+              </p>
+              <p className="truncate text-xs md:text-sm font-medium mt-0.5">
+                {nextStep.label}
+              </p>
+            </div>
+            <Button size="sm" asChild className="shrink-0">
+              <Link href={nextStep.href}>
+                Continue
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* Learning Progress & Score Trend */}
       <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
@@ -248,7 +331,7 @@ export default async function StudentDashboardPage() {
                 <div>
                   <p className="text-[11px] md:text-xs text-muted-foreground">Notes Read</p>
                   <p className="text-base md:text-lg font-bold mt-0.5">
-                    {completedNoteIds.size}/{totalNotesCount}
+                    {completedPublishedNotesCount}/{totalNotesCount}
                   </p>
                 </div>
                 <FileText className="h-4 w-4 text-primary md:hidden" />
@@ -257,7 +340,7 @@ export default async function StudentDashboardPage() {
                 <div>
                   <p className="text-[11px] md:text-xs text-muted-foreground">Videos Watched</p>
                   <p className="text-base md:text-lg font-bold mt-0.5">
-                    {completedVideoIds.size}/{totalVideosCount}
+                    {completedPublishedVideosCount}/{totalVideosCount}
                   </p>
                 </div>
                 <PlayCircle className="h-4 w-4 text-violet-500 md:hidden" />
@@ -268,6 +351,12 @@ export default async function StudentDashboardPage() {
 
         <StudentProgressChart
           data={[...recentResults]
+            .filter((r) => {
+              const t = r.testId as unknown as {
+                showResultsImmediately?: boolean;
+              } | null;
+              return t?.showResultsImmediately !== false;
+            })
             .reverse()
             .map((r): StudentScorePoint => {
               const t = r.testId as unknown as { title?: string } | null;
@@ -305,6 +394,7 @@ export default async function StudentDashboardPage() {
                 {recentNotes.map((note) => {
                   const sub = note.subjectId as unknown as { name?: string } | null;
                   const noteHref = `/student/notes/${note._id.toString()}`;
+                  const isDone = completedNoteIds.has(note._id.toString());
                   return (
                     <div key={note._id.toString()}>
                       <Link
@@ -317,14 +407,21 @@ export default async function StudentDashboardPage() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-medium text-foreground">{note.title}</p>
                           <p className="truncate text-[11px] text-muted-foreground">
-                            {sub?.name || "Subject"} · {note.type}
+                            {sub?.name || "Subject"} · {note.type}{isDone ? " · Done" : ""}
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
                       <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium">{note.title}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="truncate text-sm font-medium">{note.title}</p>
+                            {isDone ? (
+                              <Badge variant="success" className="text-[10px]">
+                                Done
+                              </Badge>
+                            ) : null}
+                          </div>
                           <p className="text-xs text-muted-foreground">
                             {sub?.name || "Subject"} · {note.type}
                           </p>
@@ -366,6 +463,7 @@ export default async function StudentDashboardPage() {
                 {recentVideos.map((vid) => {
                   const sub = vid.subjectId as unknown as { name?: string } | null;
                   const vidHref = `/student/videos?videoId=${vid._id.toString()}`;
+                  const isDone = completedVideoIds.has(vid._id.toString());
                   return (
                     <div key={vid._id.toString()}>
                       <Link
@@ -379,15 +477,25 @@ export default async function StudentDashboardPage() {
                           <p className="truncate text-xs font-medium text-foreground">{vid.title}</p>
                           <p className="truncate text-[11px] text-muted-foreground">
                             {sub?.name || "Subject"}
+                            {vid.duration ? ` · ${vid.duration}` : ""}
+                            {isDone ? " · Watched" : ""}
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
                       <div className="hidden md:flex items-center justify-between py-2.5 gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium">{vid.title}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="truncate text-sm font-medium">{vid.title}</p>
+                            {isDone ? (
+                              <Badge variant="success" className="text-[10px]">
+                                Watched
+                              </Badge>
+                            ) : null}
+                          </div>
                           <p className="text-xs text-muted-foreground">
                             {sub?.name || "Subject"}
+                            {vid.duration ? ` · ${vid.duration}` : ""}
                           </p>
                         </div>
                         <Button variant="outline" size="sm" asChild>
@@ -487,7 +595,11 @@ export default async function StudentDashboardPage() {
             ) : (
               <div className="divide-y divide-border">
                 {recentResults.map((res) => {
-                  const test = res.testId as unknown as { title?: string } | null;
+                  const test = res.testId as unknown as {
+                    title?: string;
+                    showResultsImmediately?: boolean;
+                  } | null;
+                  const canShowResult = test?.showResultsImmediately !== false;
                   const resultHref = `/student/results/${res._id.toString()}`;
                   return (
                     <div key={res._id.toString()}>
@@ -500,11 +612,25 @@ export default async function StudentDashboardPage() {
                             {test?.title || "Test"}
                           </p>
                           <p className="text-[11px] text-muted-foreground">
-                            {res.obtainedMarks}/{res.totalMarks} ({res.percentage.toFixed(1)}%)
+                            {canShowResult
+                              ? `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
+                              : "Submitted · Result pending release"}
                           </p>
                         </div>
-                        <Badge variant={res.isPassed ? "success" : "destructive"}>
-                          {res.isPassed ? "Passed" : "Failed"}
+                        <Badge
+                          variant={
+                            !canShowResult
+                              ? "secondary"
+                              : res.isPassed
+                                ? "success"
+                                : "destructive"
+                          }
+                        >
+                          {!canShowResult
+                            ? "Submitted"
+                            : res.isPassed
+                              ? "Passed"
+                              : "Failed"}
                         </Badge>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
@@ -514,13 +640,31 @@ export default async function StudentDashboardPage() {
                             {test?.title || "Test"}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {res.obtainedMarks}/{res.totalMarks} (
-                            {res.percentage.toFixed(1)}%)
+                            {canShowResult
+                              ? `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
+                              : "Submitted · Result pending release"}
                           </p>
                         </div>
-                        <Badge variant={res.isPassed ? "success" : "destructive"}>
-                          {res.isPassed ? "Passed" : "Failed"}
-                        </Badge>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <Badge
+                            variant={
+                              !canShowResult
+                                ? "secondary"
+                                : res.isPassed
+                                  ? "success"
+                                  : "destructive"
+                            }
+                          >
+                            {!canShowResult
+                              ? "Submitted"
+                              : res.isPassed
+                                ? "Passed"
+                                : "Failed"}
+                          </Badge>
+                          <Button variant="outline" size="sm" asChild>
+                            <Link href={resultHref}>View</Link>
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   );

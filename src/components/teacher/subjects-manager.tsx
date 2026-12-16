@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   BookOpen,
   ChevronRight,
   Edit,
+  Layers,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -60,7 +63,15 @@ interface SubjectItem {
   chapterCount: number;
 }
 
-export function SubjectsManager() {
+interface SubjectsManagerProps {
+  initialClassId?: string;
+  initialSearch?: string;
+}
+
+export function SubjectsManager({
+  initialClassId = "",
+  initialSearch = "",
+}: SubjectsManagerProps) {
   const [classes, setClasses] = useState<ClassRef[]>([]);
   const [items, setItems] = useState<SubjectItem[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({
@@ -70,8 +81,8 @@ export function SubjectsManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -276,21 +287,40 @@ export function SubjectsManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="flex-1 md:flex-none h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            {search.trim() || classFilter ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSearch("");
+                  setClassFilter("");
+                  setPage(1);
+                }}
+                className="h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
@@ -407,7 +437,14 @@ export function SubjectsManager() {
                       <TableCell>
                         <Badge variant="outline">{className}</Badge>
                       </TableCell>
-                      <TableCell>{item.chapterCount}</TableCell>
+                      <TableCell>
+                        <Link
+                          href={`/teacher/chapters?subjectId=${item._id}`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          {item.chapterCount}
+                        </Link>
+                      </TableCell>
                       <TableCell>
                         <button
                           type="button"
@@ -425,6 +462,16 @@ export function SubjectsManager() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            asChild
+                            title="Manage chapters"
+                          >
+                            <Link href={`/teacher/chapters?subjectId=${item._id}`}>
+                              <Layers className="h-4 w-4" />
+                            </Link>
+                          </Button>
                           <Button
                             variant="ghost"
                             size="icon"
@@ -535,20 +582,33 @@ export function SubjectsManager() {
                 </select>
               </div>
             </div>
-            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+            <DialogFooter className="max-md:flex-wrap max-md:justify-end max-md:gap-2">
               {editing ? (
-                <Button
-                  type="button"
-                  variant="destructive"
-                  className="md:hidden mr-auto"
-                  onClick={() => {
-                    setDialogOpen(false);
-                    setDeleteTarget(editing);
-                  }}
-                >
-                  <Trash2 className="h-4 w-4" />
-                  Delete
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    asChild
+                  >
+                    <Link href={`/teacher/chapters?subjectId=${editing._id}`}>
+                      <Layers className="h-4 w-4" />
+                      Chapters
+                    </Link>
+                  </Button>
+                </>
               ) : null}
               <Button
                 type="button"

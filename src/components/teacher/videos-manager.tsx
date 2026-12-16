@@ -7,6 +7,7 @@ import {
   Loader2,
   PlayCircle,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -67,8 +68,23 @@ interface VideoItem {
   isPublished: boolean;
 }
 
-export function VideosManager() {
+interface VideosManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialChapterId?: string;
+  initialPublished?: string;
+  initialSearch?: string;
+}
+
+export function VideosManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialChapterId = "",
+  initialPublished = "",
+  initialSearch = "",
+}: VideosManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
+  const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [chapters, setChapters] = useState<RefDoc[]>([]);
   const [items, setItems] = useState<VideoItem[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({
@@ -78,8 +94,11 @@ export function VideosManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+  const [publishedFilter, setPublishedFilter] = useState(initialPublished);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -100,10 +119,12 @@ export function VideosManager() {
   useEffect(() => {
     Promise.all([
       fetch("/api/classes?limit=100").then((r) => r.json()),
+      fetch("/api/subjects?limit=200").then((r) => r.json()),
       fetch("/api/chapters?limit=1500").then((r) => r.json()),
     ])
-      .then(([c, ch]) => {
+      .then(([c, s, ch]) => {
         if (c.success) setClasses(c.data);
+        if (s.success) setSubjects(s.data);
         if (ch.success) setChapters(ch.data);
       })
       .catch(() => {});
@@ -118,6 +139,9 @@ export function VideosManager() {
       });
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
+      if (subjectFilter) params.set("subjectId", subjectFilter);
+      if (chapterFilter) params.set("chapterId", chapterFilter);
+      if (publishedFilter) params.set("isPublished", publishedFilter);
 
       const res = await fetch(`/api/videos?${params.toString()}`);
       const payload = await res.json();
@@ -128,7 +152,7 @@ export function VideosManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, publishedFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -244,6 +268,43 @@ export function VideosManager() {
 
   const detectedVideoId = extractYouTubeVideoId(youtubeUrl);
 
+  const filteredSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const filteredChapters = subjectFilter
+    ? chapters.filter((ch) => {
+        const sid =
+          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+        return sid === subjectFilter;
+      })
+    : classFilter
+      ? chapters.filter((ch) => {
+          const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+          return cid === classFilter;
+        })
+      : chapters;
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+      classFilter ||
+      subjectFilter ||
+      chapterFilter ||
+      publishedFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setChapterFilter("");
+    setPublishedFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div className="flex items-start justify-between gap-2 md:items-center">
@@ -281,21 +342,84 @@ export function VideosManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:flex md:flex-wrap md:items-center">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setChapterFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setChapterFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by subject"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {filteredSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={chapterFilter}
+              onChange={(e) => {
+                setChapterFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by chapter"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm md:max-w-[180px]"
+            >
+              <option value="">All Chapters</option>
+              {filteredChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={publishedFilter}
+              onChange={(e) => {
+                setPublishedFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by publish status"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="true">Published</option>
+              <option value="false">Draft</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 

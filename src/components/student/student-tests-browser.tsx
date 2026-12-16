@@ -25,6 +25,10 @@ export interface StudentTestItem {
   durationMinutes: number;
   questionCount: number;
   totalMarks: number;
+  passingMarks?: number;
+  enableNegativeMarking?: boolean;
+  chapterNames?: string[];
+  startDate?: string;
   endDate: string;
   maxAttempts: number;
   completedAttempts: number;
@@ -264,18 +268,38 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                         <div className="flex items-center gap-2">
                           <Clock className="h-3.5 w-3.5" />
                           <span>
-                            {test.durationMinutes} mins · {test.questionCount} questions ·{" "}
+                            {test.durationMinutes} mins · {test.questionCount} Qs ·{" "}
                             {test.totalMarks} marks
+                            {test.passingMarks !== undefined ? ` (Pass: ${test.passingMarks})` : ""}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <Calendar className="h-3.5 w-3.5" />
-                          <span>Ends {format(new Date(test.endDate), "MMM d, yyyy HH:mm")}</span>
+                          <span>
+                            {test.availability === "UPCOMING" && test.startDate
+                              ? `Starts ${format(new Date(test.startDate), "MMM d, yyyy HH:mm")}`
+                              : `Ends ${format(new Date(test.endDate), "MMM d, yyyy HH:mm")}`}
+                          </span>
                         </div>
-                        <p>
-                          Attempts: {test.completedAttempts}/{test.maxAttempts}
-                          {test.inProgress ? " (1 in progress)" : ""}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span>
+                            Attempts: {test.completedAttempts}/{test.maxAttempts}
+                            {test.inProgress ? " (1 in progress)" : ""}
+                          </span>
+                          {test.enableNegativeMarking ? (
+                            <Badge variant="warning" className="text-[10px]">
+                              Negative Marking
+                            </Badge>
+                          ) : null}
+                        </div>
+                        {test.chapterNames && test.chapterNames.length > 0 ? (
+                          <p className="truncate text-[11px] text-primary/90">
+                            Chapters: {test.chapterNames.slice(0, 3).join(", ")}
+                            {test.chapterNames.length > 3
+                              ? ` +${test.chapterNames.length - 3}`
+                              : ""}
+                          </p>
+                        ) : null}
                       </div>
                       <Button className="w-full" asChild>
                         <Link href={href}>

@@ -1,18 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
   Building2,
   ExternalLink,
+  Globe,
   Loader2,
   Palette,
   Plus,
   Save,
   ShieldAlert,
+  UserCheck,
+  UserPlus,
+  UserX,
   Users,
 } from "lucide-react";
+import { format } from "date-fns";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,6 +50,7 @@ export interface OrganizationPanelData {
   slug: string;
   customDomain?: string;
   logo?: string;
+  favicon?: string;
   primaryColor: string;
   secondaryColor: string;
   contactEmail?: string;
@@ -65,14 +71,26 @@ export interface OrganizationPanelData {
   };
 }
 
+interface StaffMemberRow {
+  _id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  role: "ADMIN" | "TEACHER";
+  status: "ACTIVE" | "INACTIVE";
+  createdAt: string;
+}
+
 export function OrganizationSettingsPanel({
   organization,
   allOrganizations = [],
   userRole,
+  currentUserId,
 }: {
   organization: OrganizationPanelData;
   allOrganizations?: OrganizationPanelData[];
   userRole: string;
+  currentUserId?: string;
 }) {
   const router = useRouter();
   const { update } = useSession();
@@ -82,6 +100,9 @@ export function OrganizationSettingsPanel({
 
   const [name, setName] = useState(organization.name);
   const [slug, setSlug] = useState(organization.slug);
+  const [customDomain, setCustomDomain] = useState(
+    organization.customDomain || ""
+  );
   const [contactEmail, setContactEmail] = useState(organization.contactEmail || "");
   const [phone, setPhone] = useState(organization.phone || "");
   const [address, setAddress] = useState(organization.address || "");
@@ -101,13 +122,41 @@ export function OrganizationSettingsPanel({
         }
       : null
   );
+  const [faviconFile, setFaviconFile] = useState<UploadedFileValue | null>(
+    organization.favicon
+      ? {
+          fileKey: organization.favicon,
+          fileName: "org-favicon",
+          fileSize: 0,
+          mimeType: "image/png",
+        }
+      : null
+  );
   const [allowSelfRegistration, setAllowSelfRegistration] = useState(
     organization.settings.allowSelfRegistration
   );
   const [defaultEnrollmentStatus, setDefaultEnrollmentStatus] = useState<
     "ACTIVE" | "SUSPENDED"
   >(organization.settings.defaultEnrollmentStatus);
+  const [maxStudents, setMaxStudents] = useState(
+    String(organization.settings.maxStudents ?? 500)
+  );
+  const [maxTeachers, setMaxTeachers] = useState(
+    String(organization.settings.maxTeachers ?? 25)
+  );
   const [saving, setSaving] = useState(false);
+
+  // Staff roster state (Org Admin & Super Admin)
+  const [staff, setStaff] = useState<StaffMemberRow[]>([]);
+  const [loadingStaff, setLoadingStaff] = useState(false);
+  const [staffDialogOpen, setStaffDialogOpen] = useState(false);
+  const [staffName, setStaffName] = useState("");
+  const [staffEmail, setStaffEmail] = useState("");
+  const [staffPhone, setStaffPhone] = useState("");
+  const [staffPassword, setStaffPassword] = useState("");
+  const [staffRole, setStaffRole] = useState<"TEACHER" | "ADMIN">("TEACHER");
+  const [addingStaff, setAddingStaff] = useState(false);
+  const [updatingStaffId, setUpdatingStaffId] = useState<string | null>(null);
 
   // Super Admin Create Organization modal
   const [createOpen, setCreateOpen] = useState(false);
@@ -119,26 +168,57 @@ export function OrganizationSettingsPanel({
   const [newPlan, setNewPlan] = useState<"FREE" | "PRO" | "ENTERPRISE">("FREE");
   const [creating, setCreating] = useState(false);
 
+  const fetchStaff = useCallback(async () => {
+    if (!canEditOrg) return;
+    setLoadingStaff(true);
+    try {
+      const res = await fetch("/api/staff");
+      const payload = await res.json();
+      if (res.ok && payload.success) {
+        setStaff(payload.data || []);
+      }
+    } finally {
+      setLoadingStaff(false);
+    }
+  }, [canEditOrg]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchStaff();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [fetchStaff]);
+
   async function handleSaveOrg(e: React.FormEvent) {
     e.preventDefault();
     if (!canEditOrg) return;
     setSaving(true);
     try {
+      const parsedMaxStudents = Number(maxStudents) || organization.settings.maxStudents;
+      const parsedMaxTeachers = Number(maxTeachers) || organization.settings.maxTeachers;
       const res = await fetch(`/api/organizations/${organization._id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
           slug: slug.trim().toLowerCase(),
+          customDomain: customDomain.trim().toLowerCase(),
           contactEmail: contactEmail.trim(),
           phone: phone.trim(),
           address: address.trim(),
           primaryColor,
           secondaryColor,
           logo: logoFile?.fileKey || "",
+          favicon: faviconFile?.fileKey || "",
           settings: {
             allowSelfRegistration,
             defaultEnrollmentStatus,
+            ...(isSuperAdmin
+              ? {
+                  maxStudents: parsedMaxStudents,
+                  maxTeachers: parsedMaxTeachers,
+                }
+              : {}),
           },
         }),
       });
@@ -158,6 +238,64 @@ export function OrganizationSettingsPanel({
       router.refresh();
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleAddStaff(e: React.FormEvent) {
+    e.preventDefault();
+    setAddingStaff(true);
+    try {
+      const res = await fetch("/api/staff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: staffName.trim(),
+          email: staffEmail.trim(),
+          phone: staffPhone.trim(),
+          password: staffPassword,
+          role: staffRole,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not add staff member");
+        return;
+      }
+      toast.success(`${staffRole === "ADMIN" ? "Admin" : "Teacher"} added`);
+      setStaffDialogOpen(false);
+      setStaffName("");
+      setStaffEmail("");
+      setStaffPhone("");
+      setStaffPassword("");
+      setStaffRole("TEACHER");
+      void fetchStaff();
+      router.refresh();
+    } finally {
+      setAddingStaff(false);
+    }
+  }
+
+  async function handleUpdateStaff(
+    member: StaffMemberRow,
+    patch: { status?: "ACTIVE" | "INACTIVE"; role?: "TEACHER" | "ADMIN" }
+  ) {
+    setUpdatingStaffId(member._id);
+    try {
+      const res = await fetch(`/api/staff/${member._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not update staff account");
+        return;
+      }
+      toast.success("Staff account updated");
+      void fetchStaff();
+      router.refresh();
+    } finally {
+      setUpdatingStaffId(null);
     }
   }
 
@@ -248,36 +386,67 @@ export function OrganizationSettingsPanel({
 
         <CardContent className="space-y-3 md:space-y-6">
           <div className="grid grid-cols-3 gap-2 md:gap-4 text-xs md:text-sm">
-            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4 space-y-1.5">
               <p className="text-[10px] md:text-xs text-muted-foreground flex items-center gap-1 truncate">
                 <Users className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary shrink-0" />
                 Students
               </p>
-              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">
+              <p className="text-sm md:text-lg font-bold">
                 {organization.usage.studentCount}
                 <span className="text-[10px] md:text-xs font-normal text-muted-foreground">
                   /{organization.settings.maxStudents}
                 </span>
               </p>
+              <div className="h-1.5 w-full rounded-full bg-background overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-primary transition-all"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round(
+                        (organization.usage.studentCount /
+                          Math.max(1, organization.settings.maxStudents)) *
+                          100
+                      )
+                    )}%`,
+                  }}
+                />
+              </div>
             </div>
-            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4 space-y-1.5">
               <p className="text-[10px] md:text-xs text-muted-foreground truncate">Staff</p>
-              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">
+              <p className="text-sm md:text-lg font-bold">
                 {organization.usage.teacherCount}
                 <span className="text-[10px] md:text-xs font-normal text-muted-foreground">
                   /{organization.settings.maxTeachers}
                 </span>
               </p>
+              <div className="h-1.5 w-full rounded-full bg-background overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-emerald-500 transition-all"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round(
+                        (organization.usage.teacherCount /
+                          Math.max(1, organization.settings.maxTeachers)) *
+                          100
+                      )
+                    )}%`,
+                  }}
+                />
+              </div>
             </div>
-            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4">
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-4 space-y-1.5">
               <p className="text-[10px] md:text-xs text-muted-foreground truncate">Classes</p>
-              <p className="text-sm md:text-lg font-bold mt-0.5 md:mt-1">{organization.usage.classCount}</p>
+              <p className="text-sm md:text-lg font-bold">{organization.usage.classCount}</p>
+              <p className="text-[10px] md:text-xs text-muted-foreground">Active cohorts</p>
             </div>
           </div>
 
           {canEditOrg ? (
             <form onSubmit={handleSaveOrg} className="space-y-3 md:space-y-5">
-              <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+              <div className="grid gap-2.5 md:gap-4 md:grid-cols-3">
                 <div className="space-y-1 md:space-y-2">
                   <Label htmlFor="org-edit-name" className="text-xs md:text-sm">Organization Name</Label>
                   <Input
@@ -294,6 +463,18 @@ export function OrganizationSettingsPanel({
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
                     required
+                  />
+                </div>
+                <div className="space-y-1 md:space-y-2">
+                  <Label htmlFor="org-edit-domain" className="text-xs md:text-sm flex items-center gap-1">
+                    <Globe className="h-3.5 w-3.5 text-primary" />
+                    Custom Domain (optional)
+                  </Label>
+                  <Input
+                    id="org-edit-domain"
+                    value={customDomain}
+                    onChange={(e) => setCustomDomain(e.target.value)}
+                    placeholder="learn.institute.org"
                   />
                 </div>
               </div>
@@ -366,13 +547,53 @@ export function OrganizationSettingsPanel({
                 </div>
               </div>
 
-              <FileUploadField
-                label="Organization Logo (optional)"
-                category="thumbnails"
-                accept="image/jpeg,image/png,image/webp"
-                value={logoFile}
-                onUploaded={setLogoFile}
-              />
+              <div className="grid gap-3 md:gap-4 md:grid-cols-2">
+                <FileUploadField
+                  label="Organization Logo (optional)"
+                  category="thumbnails"
+                  accept="image/jpeg,image/png,image/webp"
+                  value={logoFile}
+                  onUploaded={setLogoFile}
+                />
+                <FileUploadField
+                  label="Favicon / Icon (optional)"
+                  category="thumbnails"
+                  accept="image/jpeg,image/png,image/webp"
+                  value={faviconFile}
+                  onUploaded={setFaviconFile}
+                />
+              </div>
+
+              {isSuperAdmin ? (
+                <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+                  <div className="space-y-1">
+                    <Label htmlFor="org-max-stu" className="text-xs md:text-sm">
+                      Max Students Quota
+                    </Label>
+                    <Input
+                      id="org-max-stu"
+                      type="number"
+                      min={1}
+                      max={100000}
+                      value={maxStudents}
+                      onChange={(e) => setMaxStudents(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="org-max-staff" className="text-xs md:text-sm">
+                      Max Staff Quota
+                    </Label>
+                    <Input
+                      id="org-max-staff"
+                      type="number"
+                      min={1}
+                      max={10000}
+                      value={maxTeachers}
+                      onChange={(e) => setMaxTeachers(e.target.value)}
+                    />
+                  </div>
+                </div>
+              ) : null}
 
               <div className="grid gap-3 md:gap-4 md:grid-cols-2 rounded-xl md:rounded-2xl border border-border p-3 md:p-4">
                 <div className="flex items-center justify-between gap-3">
@@ -422,6 +643,128 @@ export function OrganizationSettingsPanel({
           )}
         </CardContent>
       </Card>
+
+      {canEditOrg ? (
+        <Card>
+          <CardHeader className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-4 w-4 text-primary" />
+                Staff &amp; Teachers Roster
+              </CardTitle>
+              <CardDescription className="line-clamp-1 md:line-clamp-none">
+                Manage instructors and administrators for @{organization.slug} ({staff.length}/
+                {organization.settings.maxTeachers} seats used).
+              </CardDescription>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              className="max-md:w-full"
+              disabled={staff.length >= organization.settings.maxTeachers}
+              onClick={() => setStaffDialogOpen(true)}
+            >
+              <UserPlus className="h-4 w-4 mr-1.5" />
+              Add Staff Member
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {loadingStaff ? (
+              <p className="text-xs md:text-sm text-muted-foreground py-3">
+                Loading staff roster...
+              </p>
+            ) : staff.length === 0 ? (
+              <p className="text-xs md:text-sm text-muted-foreground py-3">
+                No teachers or admins found in this workspace yet.
+              </p>
+            ) : (
+              <div className="space-y-2 md:space-y-2.5">
+                {staff.map((member) => {
+                  const isSelf = Boolean(currentUserId && member._id === currentUserId);
+                  return (
+                    <div
+                      key={member._id}
+                      className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between rounded-xl border border-border p-2.5 md:p-3.5"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="font-semibold text-sm truncate">
+                            {member.name}
+                          </p>
+                          <Badge variant={member.role === "ADMIN" ? "default" : "outline"}>
+                            {member.role}
+                          </Badge>
+                          <Badge
+                            variant={
+                              member.status === "ACTIVE" ? "success" : "secondary"
+                            }
+                          >
+                            {member.status}
+                          </Badge>
+                          {isSelf ? (
+                            <Badge variant="secondary">You</Badge>
+                          ) : null}
+                        </div>
+                        <p className="text-xs text-muted-foreground truncate mt-0.5">
+                          {member.email}
+                          {member.phone ? ` · ${member.phone}` : ""} · Added{" "}
+                          {format(new Date(member.createdAt), "MMM d, yyyy")}
+                        </p>
+                      </div>
+
+                      {!isSelf ? (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <select
+                            value={member.role}
+                            disabled={updatingStaffId === member._id}
+                            onChange={(e) =>
+                              void handleUpdateStaff(member, {
+                                role: e.target.value as "TEACHER" | "ADMIN",
+                              })
+                            }
+                            aria-label={`Role for ${member.name}`}
+                            className="h-8 rounded-lg border border-input bg-background px-2 text-xs font-medium"
+                          >
+                            <option value="TEACHER">Teacher</option>
+                            <option value="ADMIN">Admin</option>
+                          </select>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="h-8 px-2.5 text-xs"
+                            disabled={updatingStaffId === member._id}
+                            onClick={() =>
+                              void handleUpdateStaff(member, {
+                                status:
+                                  member.status === "ACTIVE"
+                                    ? "INACTIVE"
+                                    : "ACTIVE",
+                              })
+                            }
+                          >
+                            {member.status === "ACTIVE" ? (
+                              <>
+                                <UserX className="h-3.5 w-3.5 mr-1 text-amber-600" />
+                                Deactivate
+                              </>
+                            ) : (
+                              <>
+                                <UserCheck className="h-3.5 w-3.5 mr-1 text-emerald-600" />
+                                Activate
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
 
       {isSuperAdmin ? (
         <Card>
@@ -491,6 +834,90 @@ export function OrganizationSettingsPanel({
           </CardContent>
         </Card>
       ) : null}
+
+      <Dialog open={staffDialogOpen} onOpenChange={setStaffDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Staff Member</DialogTitle>
+            <DialogDescription>
+              Create a new Teacher or Organization Admin account inside @{organization.slug}.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleAddStaff} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1">
+              <Label htmlFor="staff-name">Full Name</Label>
+              <Input
+                id="staff-name"
+                value={staffName}
+                onChange={(e) => setStaffName(e.target.value)}
+                placeholder="e.g. Prof. Ananya Sharma"
+                required
+                minLength={2}
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div className="space-y-1">
+                <Label htmlFor="staff-email">Email</Label>
+                <Input
+                  id="staff-email"
+                  type="email"
+                  value={staffEmail}
+                  onChange={(e) => setStaffEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="staff-phone">Phone (optional)</Label>
+                <Input
+                  id="staff-phone"
+                  value={staffPhone}
+                  onChange={(e) => setStaffPhone(e.target.value)}
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div className="space-y-1">
+                <Label htmlFor="staff-role">Role</Label>
+                <select
+                  id="staff-role"
+                  value={staffRole}
+                  onChange={(e) =>
+                    setStaffRole(e.target.value as "TEACHER" | "ADMIN")
+                  }
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                >
+                  <option value="TEACHER">Teacher</option>
+                  <option value="ADMIN">Org Admin</option>
+                </select>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="staff-pass">Initial Password</Label>
+                <Input
+                  id="staff-pass"
+                  type="password"
+                  minLength={6}
+                  value={staffPassword}
+                  onChange={(e) => setStaffPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+            <DialogFooter className="max-md:flex-row max-md:justify-end max-md:gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setStaffDialogOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={addingStaff}>
+                {addingStaff ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                Add Staff
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>

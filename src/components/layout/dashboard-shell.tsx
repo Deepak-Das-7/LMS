@@ -5,10 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import {
+  ArrowRight,
   BarChart3,
   Bell,
   BookOpen,
   Building2,
+  ChevronRight,
   ClipboardCheck,
   FileText,
   GraduationCap,
@@ -19,6 +21,7 @@ import {
   LogOut,
   Menu,
   PlayCircle,
+  Search,
   Settings,
   TrendingUp,
   User,
@@ -28,6 +31,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,6 +55,7 @@ import type { SessionUser } from "@/types";
 
 const iconMap: Record<string, LucideIcon> = {
   LayoutDashboard,
+  Bell,
   Users,
   GraduationCap,
   BookOpen,
@@ -58,6 +70,47 @@ const iconMap: Record<string, LucideIcon> = {
   TrendingUp,
   User,
 };
+
+function resolveRouteMeta(
+  pathname: string,
+  navItems: NavItem[],
+  portalLabel: string
+): { title: string; parentLabel?: string; parentHref?: string } {
+  const navMatch = navItems.find(
+    (item) =>
+      pathname === item.href ||
+      (item.href !== "/teacher/dashboard" &&
+        item.href !== "/student/dashboard" &&
+        pathname.startsWith(`${item.href}/`))
+  );
+
+  if (/^\/student\/classes\/[^/]+$/.test(pathname)) {
+    return { title: "Class Subjects", parentLabel: "My Classes", parentHref: "/student/classes" };
+  }
+  if (/^\/student\/subjects\/[^/]+$/.test(pathname)) {
+    return { title: "Subject Chapters", parentLabel: "My Subjects", parentHref: "/student/subjects" };
+  }
+  if (/^\/student\/chapters\/[^/]+$/.test(pathname)) {
+    return { title: "Chapter Study Hub", parentLabel: "My Subjects", parentHref: "/student/subjects" };
+  }
+  if (/^\/student\/notes\/[^/]+$/.test(pathname)) {
+    return { title: "Study Note Reader", parentLabel: "Notes", parentHref: "/student/notes" };
+  }
+  if (/^\/student\/tests\/[^/]+\/attempt$/.test(pathname)) {
+    return { title: "Live Assessment", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (/^\/student\/tests\/[^/]+$/.test(pathname)) {
+    return { title: "Test Overview", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (/^\/student\/results\/[^/]+$/.test(pathname)) {
+    return { title: "Scorecard & Review", parentLabel: "My Results", parentHref: "/student/results" };
+  }
+  if (/^\/teacher\/students\/[^/]+$/.test(pathname)) {
+    return { title: "Student Profile & Progress", parentLabel: "Students", parentHref: "/teacher/students" };
+  }
+
+  return { title: navMatch?.title || portalLabel };
+}
 
 interface DashboardShellProps {
   user: SessionUser;
@@ -138,12 +191,25 @@ export function DashboardShell({
   const router = useRouter();
   const { update } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState("");
   const [orgOptions, setOrgOptions] = useState<
     Array<{ _id: string; name: string; slug: string }>
   >([]);
   const [switchingOrg, setSwitchingOrg] = useState(false);
 
   const isSuperAdmin = user.role === "SUPER_ADMIN";
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setQuickOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     if (!isSuperAdmin) return;
@@ -186,15 +252,16 @@ export function DashboardShell({
 
   const orgDisplayName = user.organizationName || siteConfig.shortName;
   const brandColor = user.organizationPrimaryColor || "#2563eb";
+  const routeMeta = resolveRouteMeta(pathname, navItems, portalLabel);
 
-  const activeTitle =
-    navItems.find(
-      (item) =>
-        pathname === item.href ||
-        (item.href !== "/teacher/dashboard" &&
-          item.href !== "/student/dashboard" &&
-          pathname.startsWith(`${item.href}/`))
-    )?.title || portalLabel;
+  const quickFilteredItems = navItems.filter((item) => {
+    const q = quickQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      (item.group || "").toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -365,24 +432,55 @@ export function DashboardShell({
               </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-2 md:gap-2.5 min-w-0">
+            <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
               <Badge variant="outline" className="hidden sm:inline-flex shrink-0">
                 {user.organizationName || portalLabel}
               </Badge>
               <span className="hidden md:inline text-muted-foreground">/</span>
+              {routeMeta.parentHref && routeMeta.parentLabel ? (
+                <>
+                  <Link
+                    href={routeMeta.parentHref}
+                    className="hidden sm:inline-flex items-center gap-1 text-xs md:text-sm text-muted-foreground hover:text-foreground truncate max-w-[140px]"
+                  >
+                    {routeMeta.parentLabel}
+                  </Link>
+                  <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                </>
+              ) : null}
               <span className="truncate text-[13px] md:text-sm font-semibold">
-                {activeTitle}
+                {routeMeta.title}
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setQuickQuery("");
+                setQuickOpen(true);
+              }}
+              aria-label="Quick navigation search"
+              className="max-md:h-9 max-md:w-9 max-md:p-0 max-md:border-0 max-md:bg-transparent md:h-9 md:gap-2 md:px-3 md:text-xs md:text-muted-foreground"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden md:inline">Quick jump...</span>
+              <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono">
+                ⌘K
+              </kbd>
+            </Button>
+
             {notificationsHref ? (
               <Button variant="ghost" size="icon" asChild className="relative">
                 <Link href={notificationsHref} aria-label="Notifications">
                   <Bell className="h-4 w-4" />
                   {unreadNotifications > 0 ? (
-                    <span className="absolute right-1.5 top-1.5 flex h-2 w-2 rounded-full bg-destructive" />
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
+                      {unreadNotifications > 9 ? "9+" : unreadNotifications}
+                    </span>
                   ) : null}
                 </Link>
               </Button>
@@ -439,6 +537,70 @@ export function DashboardShell({
           {children}
         </main>
       </div>
+
+      <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Search className="h-4 w-4 text-primary" />
+              Quick Navigation
+            </DialogTitle>
+            <DialogDescription>
+              Jump cleanly to any module in {orgDisplayName}.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2.5">
+            <Input
+              autoFocus
+              placeholder="Type a section name (e.g. Tests, Notes, Progress, Students)..."
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && quickFilteredItems.length > 0) {
+                  e.preventDefault();
+                  const first = quickFilteredItems[0];
+                  setQuickOpen(false);
+                  router.push(first.href);
+                }
+              }}
+            />
+            <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
+              {quickFilteredItems.length === 0 ? (
+                <p className="py-6 text-center text-xs text-muted-foreground">
+                  No matching portal pages found.
+                </p>
+              ) : (
+                quickFilteredItems.map((item) => {
+                  const Icon = iconMap[item.icon] || LayoutDashboard;
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setQuickOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-sm transition hover:border-primary/40 hover:bg-accent/40",
+                        active
+                          ? "border-primary/40 bg-accent/50 font-medium"
+                          : "border-transparent"
+                      )}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <Icon className="h-4 w-4 text-primary shrink-0" />
+                        <span className="truncate">{item.title}</span>
+                      </span>
+                      <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground shrink-0">
+                        {item.group}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </Link>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -16,6 +16,7 @@ export interface NavItem {
 
 export const teacherNavItems: NavItem[] = [
   { title: "Overview", href: "/teacher/dashboard", icon: "LayoutDashboard", group: "General" },
+  { title: "Announcements", href: "/teacher/notifications", icon: "Bell", group: "General" },
   { title: "Students", href: "/teacher/students", icon: "Users", group: "Academics" },
   { title: "Classes", href: "/teacher/classes", icon: "GraduationCap", group: "Academics" },
   { title: "Subjects", href: "/teacher/subjects", icon: "BookOpen", group: "Academics" },
@@ -31,6 +32,7 @@ export const teacherNavItems: NavItem[] = [
 
 export const studentNavItems: NavItem[] = [
   { title: "Overview", href: "/student/dashboard", icon: "LayoutDashboard", group: "General" },
+  { title: "Notifications", href: "/student/notifications", icon: "Bell", group: "General" },
   { title: "My Classes", href: "/student/classes", icon: "GraduationCap", group: "Academics" },
   { title: "My Subjects", href: "/student/subjects", icon: "BookOpen", group: "Academics" },
   { title: "Notes", href: "/student/notes", icon: "FileText", group: "Study Materials" },

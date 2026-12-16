@@ -1,17 +1,30 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ChevronRight, FileText, Layers, PlayCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
+  Clock,
+  FileText,
+  Layers,
+  PlayCircle,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { connectDB } from "@/lib/db/connect";
 import { Chapter } from "@/models/Chapter";
 import { Note } from "@/models/Note";
 import { Video } from "@/models/Video";
+import { Test } from "@/models/Test";
 import { Enrollment } from "@/models/Enrollment";
-import { ENROLLMENT_STATUS, ROLES } from "@/constants/roles";
+import { ENROLLMENT_STATUS, ROLES, TEST_STATUS } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
 import { isValidObjectId } from "@/lib/utils/sanitize";
+import { getTestAvailability } from "@/services/test-engine";
 
 export const metadata = {
   title: "Chapter Study Hub",
@@ -60,7 +73,7 @@ export default async function StudentChapterDetailPage(props: {
     (enrollment.completedVideos || []).map((id) => id.toString())
   );
 
-  const [notes, videos] = await Promise.all([
+  const [notes, videos, chapterTests, siblingChapters] = await Promise.all([
     Note.find({
       organizationId: user.organizationId,
       chapterId,
@@ -75,30 +88,84 @@ export default async function StudentChapterDetailPage(props: {
     })
       .sort({ sequence: 1 })
       .lean(),
+    Test.find({
+      organizationId: user.organizationId,
+      classId: cls._id.toString(),
+      status: TEST_STATUS.PUBLISHED,
+      chapterIds: chapterId,
+    })
+      .sort({ startDate: 1 })
+      .lean(),
+    Chapter.find({
+      organizationId: user.organizationId,
+      subjectId: sub._id.toString(),
+      isPublished: true,
+    })
+      .sort({ order: 1, createdAt: 1 })
+      .select("_id title")
+      .lean(),
   ]);
+
+  const totalItems = notes.length + videos.length;
+  const doneItems =
+    notes.filter((n) => completedNotes.has(n._id.toString())).length +
+    videos.filter((v) => completedVideos.has(v._id.toString())).length;
+  const chapterPct =
+    totalItems > 0 ? Math.min(100, Math.round((doneItems / totalItems) * 100)) : 0;
+
+  const chIndex = siblingChapters.findIndex(
+    (c) => c._id.toString() === chapterId
+  );
+  const prevChapter = chIndex > 0 ? siblingChapters[chIndex - 1] : null;
+  const nextChapter =
+    chIndex >= 0 && chIndex < siblingChapters.length - 1
+      ? siblingChapters[chIndex + 1]
+      : null;
 
   return (
     <div className="space-y-3 md:space-y-6">
-      <div className="space-y-1 md:space-y-2">
-        <Button variant="ghost" size="sm" asChild className="-ml-2">
-          <Link href={`/student/subjects/${sub._id.toString()}`}>
-            <ArrowLeft className="h-4 w-4" />
-            Back to {sub.name}
+      <div className="space-y-1.5 md:space-y-2">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+          <Link href={`/student/classes/${cls._id.toString()}`} className="hover:text-foreground">
+            {cls.name}
           </Link>
-        </Button>
-        <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
-          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Layers className="h-4 w-4 md:hidden text-primary shrink-0" />
-            {chapter.title}
-          </h1>
-          <Badge variant="outline">{cls.name}</Badge>
-          <Badge variant="secondary">{sub.name}</Badge>
+          <span>/</span>
+          <Link href={`/student/subjects/${sub._id.toString()}`} className="hover:text-foreground">
+            {sub.name}
+          </Link>
+          <span>/</span>
+          <span className="text-foreground font-medium truncate">{chapter.title}</span>
         </div>
-        {chapter.description ? (
-          <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground">
-            {chapter.description}
-          </p>
-        ) : null}
+
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
+              <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+                <Layers className="h-4 w-4 md:hidden text-primary shrink-0" />
+                {chapter.title}
+              </h1>
+              <Badge variant="outline">{cls.name}</Badge>
+              <Badge variant="secondary">{sub.name}</Badge>
+            </div>
+            {chapter.description ? (
+              <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground">
+                {chapter.description}
+              </p>
+            ) : null}
+          </div>
+
+          {totalItems > 0 ? (
+            <div className="w-full md:w-56 rounded-xl border border-border bg-card p-2.5 space-y-1 shrink-0">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-muted-foreground">
+                  Chapter Progress ({doneItems}/{totalItems})
+                </span>
+                <span className="font-semibold text-primary">{chapterPct}%</span>
+              </div>
+              <Progress value={chapterPct} className="h-1.5" />
+            </div>
+          ) : null}
+        </div>
       </div>
 
       <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
@@ -121,7 +188,6 @@ export default async function StudentChapterDetailPage(props: {
                   const noteHref = `/student/notes/${n._id.toString()}`;
                   return (
                     <div key={n._id.toString()}>
-                      {/* Mobile Horizontal Clickable Card */}
                       <Link
                         href={noteHref}
                         aria-label={`Read note ${n.title}`}
@@ -144,7 +210,6 @@ export default async function StudentChapterDetailPage(props: {
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
 
-                      {/* Desktop Card Row (Unchanged) */}
                       <div className="hidden md:flex items-center justify-between gap-3 rounded-lg border border-border p-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -188,7 +253,6 @@ export default async function StudentChapterDetailPage(props: {
                   const vidHref = `/student/videos?chapterId=${chapterId}&videoId=${v._id.toString()}`;
                   return (
                     <div key={v._id.toString()}>
-                      {/* Mobile Horizontal Clickable Card */}
                       <Link
                         href={vidHref}
                         aria-label={`Watch lecture ${idx + 1}: ${v.title}`}
@@ -211,7 +275,6 @@ export default async function StudentChapterDetailPage(props: {
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
 
-                      {/* Desktop Card Row (Unchanged) */}
                       <div className="hidden md:flex items-center justify-between gap-3 rounded-lg border border-border p-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -237,6 +300,75 @@ export default async function StudentChapterDetailPage(props: {
           </CardContent>
         </Card>
       </div>
+
+      {chapterTests.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ClipboardCheck className="h-4 w-4 text-primary" />
+              Chapter Practice Tests ({chapterTests.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2.5 md:grid-cols-2">
+            {chapterTests.map((t) => {
+              const availability = getTestAvailability(t);
+              const tHref = `/student/tests/${t._id.toString()}`;
+              return (
+                <Link
+                  key={t._id.toString()}
+                  href={tHref}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 hover:border-primary/40 transition group"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-1.5">
+                      <Badge
+                        variant={
+                          availability === "LIVE"
+                            ? "success"
+                            : availability === "UPCOMING"
+                              ? "warning"
+                              : "secondary"
+                        }
+                      >
+                        {availability}
+                      </Badge>
+                      <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {t.durationMinutes}m · {t.totalMarks} marks
+                      </span>
+                    </div>
+                    <p className="truncate text-sm font-semibold">{t.title}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0" />
+                </Link>
+              );
+            })}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {prevChapter || nextChapter ? (
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+          {prevChapter ? (
+            <Button variant="outline" size="sm" asChild className="max-w-[48%]">
+              <Link href={`/student/chapters/${prevChapter._id.toString()}`}>
+                <ArrowLeft className="h-4 w-4 shrink-0" />
+                <span className="truncate">{prevChapter.title}</span>
+              </Link>
+            </Button>
+          ) : (
+            <div />
+          )}
+          {nextChapter ? (
+            <Button variant="outline" size="sm" asChild className="max-w-[48%]">
+              <Link href={`/student/chapters/${nextChapter._id.toString()}`}>
+                <span className="truncate">{nextChapter.title}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

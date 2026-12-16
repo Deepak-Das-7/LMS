@@ -35,6 +35,7 @@ interface StudentNote {
   description: string;
   type: "PDF" | "HTML";
   htmlContent?: string;
+  fileSize?: number;
   thumbnail?: string;
   allowDownload: boolean;
   isCompleted?: boolean;
@@ -64,6 +65,7 @@ export function StudentNotesBrowser() {
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [chapterFilter, setChapterFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -97,6 +99,7 @@ export function StudentNotesBrowser() {
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
       if (chapterFilter) params.set("chapterId", chapterFilter);
+      if (typeFilter) params.set("type", typeFilter);
 
       const res = await fetch(`/api/notes?${params.toString()}`);
       const payload = await res.json();
@@ -107,7 +110,7 @@ export function StudentNotesBrowser() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, subjectFilter, chapterFilter]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, typeFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -132,6 +135,26 @@ export function StudentNotesBrowser() {
     }
   }
 
+  const visibleSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const visibleChapters = subjectFilter
+    ? chapters.filter((ch) => {
+        const sid =
+          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+        return sid === subjectFilter;
+      })
+    : classFilter
+      ? chapters.filter((ch) => {
+          const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+          return cid === classFilter;
+        })
+      : chapters;
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div>
@@ -145,7 +168,7 @@ export function StudentNotesBrowser() {
       </div>
 
       <Card>
-        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5">
           <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
@@ -185,7 +208,7 @@ export function StudentNotesBrowser() {
             className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
-            {subjects.map((s) => (
+            {visibleSubjects.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.name}
               </option>
@@ -197,14 +220,26 @@ export function StudentNotesBrowser() {
               setChapterFilter(e.target.value);
               setPage(1);
             }}
-            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Chapters</option>
-            {chapters.map((ch) => (
+            {visibleChapters.map((ch) => (
               <option key={ch._id} value={ch._id}>
                 {ch.title}
               </option>
             ))}
+          </select>
+          <select
+            value={typeFilter}
+            onChange={(e) => {
+              setTypeFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+          >
+            <option value="">All Formats</option>
+            <option value="PDF">PDF Only</option>
+            <option value="HTML">HTML Notes</option>
           </select>
         </CardContent>
       </Card>
@@ -289,7 +324,12 @@ export function StudentNotesBrowser() {
                   ) : null}
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline">{note.type}</Badge>
+                      <Badge variant="outline">
+                        {note.type}
+                        {note.type === "PDF" && note.fileSize
+                          ? ` · ${Math.max(1, Math.round(note.fileSize / 1024))} KB`
+                          : ""}
+                      </Badge>
                       {note.isCompleted ? (
                         <Badge variant="success" className="gap-1">
                           <CheckCircle2 className="h-3 w-3" />

@@ -23,6 +23,7 @@ import { connectDB } from "@/lib/db/connect";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
+import { Chapter } from "@/models/Chapter";
 import { Note } from "@/models/Note";
 import { Video } from "@/models/Video";
 import { Test } from "@/models/Test";
@@ -76,46 +77,75 @@ export default async function HomePage() {
     description: string;
     thumbnail?: string;
     subjectCount: number;
+    chapterCount: number;
   }> = [];
   let stats = { classes: 0, subjects: 0, resources: 0, tests: 0 };
   let activeOrgName: string | null = null;
+  let activeOrgSlug: string | null = null;
+  let allowSelfRegistration = true;
 
   try {
     await connectDB();
     const org = await resolvePublicOrganization();
     activeOrgName = org?.name || null;
+    activeOrgSlug = org?.slug || null;
+    allowSelfRegistration = org?.settings?.allowSelfRegistration ?? true;
 
     if (org) {
       const orgObjectId = new mongoose.Types.ObjectId(org.id);
-      const [classes, subjectCounts, totalSubjects, totalNotes, totalVideos, totalTests] =
-        await Promise.all([
-          ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
-            .sort({ order: 1, createdAt: -1 })
-            .limit(6)
-            .lean(),
-          Subject.aggregate<{ _id: string; count: number }>([
-            {
-              $match: {
-                organizationId: orgObjectId,
-                status: ENTITY_STATUS.ACTIVE,
-              },
+      const [
+        classes,
+        totalClasses,
+        subjectCounts,
+        chapterCounts,
+        totalSubjects,
+        totalNotes,
+        totalVideos,
+        totalTests,
+      ] = await Promise.all([
+        ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
+          .sort({ order: 1, createdAt: -1 })
+          .limit(6)
+          .lean(),
+        ClassModel.countDocuments({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        }),
+        Subject.aggregate<{ _id: string; count: number }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              status: ENTITY_STATUS.ACTIVE,
             },
-            { $group: { _id: "$classId", count: { $sum: 1 } } },
-          ]),
-          Subject.countDocuments({
-            organizationId: org.id,
-            status: ENTITY_STATUS.ACTIVE,
-          }),
-          Note.countDocuments({ organizationId: org.id, isPublished: true }),
-          Video.countDocuments({ organizationId: org.id, isPublished: true }),
-          Test.countDocuments({
-            organizationId: org.id,
-            status: TEST_STATUS.PUBLISHED,
-          }),
-        ]);
+          },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Chapter.aggregate<{ _id: string; count: number }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              isPublished: true,
+            },
+          },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Subject.countDocuments({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        }),
+        Note.countDocuments({ organizationId: org.id, isPublished: true }),
+        Video.countDocuments({ organizationId: org.id, isPublished: true }),
+        Test.countDocuments({
+          organizationId: org.id,
+          status: TEST_STATUS.PUBLISHED,
+        }),
+      ]);
 
       const countMap = new Map(
         subjectCounts.map((s) => [s._id.toString(), s.count])
+      );
+      const chapterMap = new Map(
+        chapterCounts.map((c) => [c._id.toString(), c.count])
       );
 
       activeClasses = classes.map((c) => ({
@@ -124,9 +154,10 @@ export default async function HomePage() {
         description: c.description,
         thumbnail: (c as { thumbnail?: string }).thumbnail,
         subjectCount: countMap.get(c._id.toString()) ?? 0,
+        chapterCount: chapterMap.get(c._id.toString()) ?? 0,
       }));
       stats = {
-        classes: classes.length,
+        classes: totalClasses,
         subjects: totalSubjects,
         resources: totalNotes + totalVideos,
         tests: totalTests,
@@ -369,11 +400,21 @@ export default async function HomePage() {
             </Card>
           ) : (
             <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {activeClasses.map((cls) => (
+              {activeClasses.map((cls) => {
+                const classTargetHref = allowSelfRegistration
+                  ? `/register?${new URLSearchParams({
+                      ...(activeOrgSlug ? { org: activeOrgSlug } : {}),
+                      classId: cls._id,
+                    }).toString()}`
+                  : activeOrgSlug
+                    ? `/login?org=${encodeURIComponent(activeOrgSlug)}`
+                    : "/login";
+
+                return (
                 <div key={cls._id}>
                   {/* Mobile Clickable Media-Object Card */}
                   <Link
-                    href={`/register?classId=${cls._id}`}
+                    href={classTargetHref}
                     aria-label={`Enroll in ${cls.name} (${cls.subjectCount} ${cls.subjectCount === 1 ? "subject" : "subjects"})`}
                     className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -390,12 +431,15 @@ export default async function HomePage() {
                       </div>
                     )}
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[11px] font-medium text-secondary-foreground">
                           <BookOpen className="h-3 w-3 text-primary" />
                           {cls.subjectCount} {cls.subjectCount === 1 ? "Subject" : "Subjects"}
                         </span>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[11px] font-medium text-secondary-foreground">
+                          <Layers className="h-3 w-3 text-primary" />
+                          {cls.chapterCount} ch
+                        </span>
                       </div>
                       <p className="truncate text-sm font-semibold text-foreground flex items-center gap-1.5">
                         <GraduationCap className="h-3.5 w-3.5 shrink-0 text-primary" />
@@ -409,32 +453,53 @@ export default async function HomePage() {
                     <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   </Link>
 
-                  {/* Desktop Card (Unchanged) */}
-                  <Card className="hidden md:flex flex-col justify-between transition-all hover:shadow-md hover:border-primary/30 h-full">
-                    <CardHeader>
-                      <div className="flex items-center justify-between gap-2">
-                        <Badge variant="secondary">
-                          {cls.subjectCount}{" "}
-                          {cls.subjectCount === 1 ? "Subject" : "Subjects"}
-                        </Badge>
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                      </div>
-                      <CardTitle className="pt-2 text-lg">{cls.name}</CardTitle>
-                    </CardHeader>
+                  {/* Desktop Card */}
+                  <Card className="hidden md:flex flex-col justify-between overflow-hidden transition-all hover:shadow-md hover:border-primary/30 h-full">
+                    <div>
+                      {cls.thumbnail ? (
+                        <div className="h-36 w-full overflow-hidden border-b border-border bg-muted">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={cls.thumbnail}
+                            alt={cls.name}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : null}
+                      <CardHeader>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <Badge variant="secondary">
+                              {cls.subjectCount}{" "}
+                              {cls.subjectCount === 1 ? "Subject" : "Subjects"}
+                            </Badge>
+                            <Badge variant="outline">
+                              {cls.chapterCount}{" "}
+                              {cls.chapterCount === 1 ? "Chapter" : "Chapters"}
+                            </Badge>
+                          </div>
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        </div>
+                        <CardTitle className="pt-2 text-lg">{cls.name}</CardTitle>
+                      </CardHeader>
+                    </div>
                     <CardContent className="space-y-4">
                       <p className="line-clamp-3 text-sm text-muted-foreground">
                         {cls.description ||
                           "Structured curriculum with chapter-wise notes, lectures, and test series."}
                       </p>
                       <Button variant="outline" className="w-full" asChild>
-                        <Link href={`/register?classId=${cls._id}`}>
-                          Enroll in {cls.name}
+                        <Link href={classTargetHref}>
+                          {allowSelfRegistration
+                            ? `Enroll in ${cls.name}`
+                            : `Sign In (${cls.name})`}
                         </Link>
                       </Button>
                     </CardContent>
                   </Card>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

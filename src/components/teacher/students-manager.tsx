@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  Check,
   ChevronRight,
   Eye,
   GraduationCap,
   Hash,
   Mail,
   Plus,
+  RotateCcw,
   Search,
   UserCheck,
   UserX,
@@ -41,7 +43,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
-import { USER_STATUS } from "@/constants/roles";
+import { ENROLLMENT_STATUS, USER_STATUS } from "@/constants/roles";
 import type { PaginationMeta } from "@/types";
 
 interface ClassOption {
@@ -65,7 +67,19 @@ interface StudentRow {
   }>;
 }
 
-export function StudentsManager() {
+interface StudentsManagerProps {
+  initialEnrollmentFilter?: string;
+  initialClassId?: string;
+  initialStatusFilter?: string;
+  initialSearch?: string;
+}
+
+export function StudentsManager({
+  initialEnrollmentFilter = "",
+  initialClassId = "",
+  initialStatusFilter = "",
+  initialSearch = "",
+}: StudentsManagerProps) {
   const [classes, setClasses] = useState<ClassOption[]>([]);
   const [items, setItems] = useState<StudentRow[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({
@@ -75,9 +89,12 @@ export function StudentsManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [classFilter, setClassFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [statusFilter, setStatusFilter] = useState(initialStatusFilter);
+  const [enrollmentFilter, setEnrollmentFilter] = useState(
+    initialEnrollmentFilter
+  );
   const [page, setPage] = useState(1);
 
   const [enrollTarget, setEnrollTarget] = useState<StudentRow | null>(null);
@@ -107,6 +124,7 @@ export function StudentsManager() {
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (statusFilter) params.set("status", statusFilter);
+      if (enrollmentFilter) params.set("enrollmentStatus", enrollmentFilter);
 
       const res = await fetch(`/api/students?${params.toString()}`);
       const payload = await res.json();
@@ -117,7 +135,7 @@ export function StudentsManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, classFilter, statusFilter]);
+  }, [page, search, classFilter, statusFilter, enrollmentFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -185,6 +203,36 @@ export function StudentsManager() {
     }
   }
 
+  async function updateEnrollmentStatus(
+    enrollmentId: string,
+    status: "ACTIVE" | "SUSPENDED" | "COMPLETED"
+  ) {
+    const res = await fetch(`/api/enrollments/${enrollmentId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success(`Enrollment marked ${status.toLowerCase()}`);
+      void fetchStudents();
+    } else {
+      toast.error(payload.message || "Could not update enrollment");
+    }
+  }
+
+  const hasActiveFilters = Boolean(
+    search.trim() || classFilter || statusFilter || enrollmentFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setStatusFilter("");
+    setEnrollmentFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div>
@@ -211,13 +259,14 @@ export function StudentsManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 md:contents">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:contents">
             <select
               value={classFilter}
               onChange={(e) => {
                 setClassFilter(e.target.value);
                 setPage(1);
               }}
+              aria-label="Filter by class"
               className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
               <option value="">All Classes</option>
@@ -228,17 +277,45 @@ export function StudentsManager() {
               ))}
             </select>
             <select
+              value={enrollmentFilter}
+              onChange={(e) => {
+                setEnrollmentFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by enrollment status"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Enrollments</option>
+              <option value="UNENROLLED">Unenrolled</option>
+              <option value={ENROLLMENT_STATUS.ACTIVE}>Active Enrollment</option>
+              <option value={ENROLLMENT_STATUS.SUSPENDED}>Pending / Paused</option>
+              <option value={ENROLLMENT_STATUS.COMPLETED}>Completed</option>
+            </select>
+            <select
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+              aria-label="Filter by account status"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
             >
-              <option value="">All Statuses</option>
-              <option value="ACTIVE">Active</option>
-              <option value="INACTIVE">Inactive</option>
+              <option value="">All Account Statuses</option>
+              <option value="ACTIVE">Active Account</option>
+              <option value="INACTIVE">Inactive Account</option>
             </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-3 md:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
           </div>
         </CardContent>
       </Card>
@@ -328,23 +405,57 @@ export function StudentsManager() {
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {stu.enrollments.map((enr) => (
-                          <Badge
-                            key={enr.enrollmentId}
-                            variant="secondary"
-                            className="gap-1 pr-1"
-                          >
-                            {enr.className}
-                            <button
-                              type="button"
-                              onClick={() => void removeEnrollment(enr.enrollmentId)}
-                              className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
-                              title="Remove enrollment"
+                        {stu.enrollments.map((enr) => {
+                          const isPending =
+                            enr.status === ENROLLMENT_STATUS.SUSPENDED;
+                          const isCompleted =
+                            enr.status === ENROLLMENT_STATUS.COMPLETED;
+                          return (
+                            <Badge
+                              key={enr.enrollmentId}
+                              variant={
+                                isPending
+                                  ? "warning"
+                                  : isCompleted
+                                    ? "success"
+                                    : "secondary"
+                              }
+                              className="gap-1 pr-1"
                             >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </Badge>
-                        ))}
+                              <span>
+                                {enr.className}
+                                {isPending
+                                  ? " (Pending)"
+                                  : isCompleted
+                                    ? " (Done)"
+                                    : ""}
+                              </span>
+                              {isPending ? (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void updateEnrollmentStatus(
+                                      enr.enrollmentId,
+                                      ENROLLMENT_STATUS.ACTIVE
+                                    )
+                                  }
+                                  className="rounded-full p-0.5 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                                  title="Approve enrollment"
+                                >
+                                  <Check className="h-3 w-3" />
+                                </button>
+                              ) : null}
+                              <button
+                                type="button"
+                                onClick={() => void removeEnrollment(enr.enrollmentId)}
+                                className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
+                                title="Remove enrollment"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            </Badge>
+                          );
+                        })}
                         <Button
                           variant="outline"
                           size="sm"
@@ -449,23 +560,57 @@ export function StudentsManager() {
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
-                    {mobileStudent.enrollments.map((enr) => (
-                      <Badge
-                        key={enr.enrollmentId}
-                        variant="secondary"
-                        className="gap-1 pr-1"
-                      >
-                        {enr.className}
-                        <button
-                          type="button"
-                          onClick={() => void removeEnrollment(enr.enrollmentId)}
-                          className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
-                          title="Remove enrollment"
+                    {mobileStudent.enrollments.map((enr) => {
+                      const isPending =
+                        enr.status === ENROLLMENT_STATUS.SUSPENDED;
+                      const isCompleted =
+                        enr.status === ENROLLMENT_STATUS.COMPLETED;
+                      return (
+                        <Badge
+                          key={enr.enrollmentId}
+                          variant={
+                            isPending
+                              ? "warning"
+                              : isCompleted
+                                ? "success"
+                                : "secondary"
+                          }
+                          className="gap-1 pr-1"
                         >
-                          <X className="h-3 w-3" />
-                        </button>
-                      </Badge>
-                    ))}
+                          <span>
+                            {enr.className}
+                            {isPending
+                              ? " (Pending)"
+                              : isCompleted
+                                ? " (Done)"
+                                : ""}
+                          </span>
+                          {isPending ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void updateEnrollmentStatus(
+                                  enr.enrollmentId,
+                                  ENROLLMENT_STATUS.ACTIVE
+                                )
+                              }
+                              className="rounded-full p-0.5 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                              title="Approve enrollment"
+                            >
+                              <Check className="h-3 w-3" />
+                            </button>
+                          ) : null}
+                          <button
+                            type="button"
+                            onClick={() => void removeEnrollment(enr.enrollmentId)}
+                            className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive cursor-pointer"
+                            title="Remove enrollment"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </Badge>
+                      );
+                    })}
                   </div>
                 )}
               </div>

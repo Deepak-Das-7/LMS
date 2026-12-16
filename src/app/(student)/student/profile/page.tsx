@@ -47,6 +47,7 @@ export default async function StudentProfilePage() {
           name: dbUser.name,
           email: dbUser.email,
           phone: dbUser.phone,
+          avatar: dbUser.avatar,
           role: dbUser.role,
           status: dbUser.status,
           enrollmentNumber: dbUser.enrollmentNumber,

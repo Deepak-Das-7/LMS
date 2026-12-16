@@ -10,6 +10,7 @@ import {
   Eye,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
 } from "lucide-react";
@@ -94,7 +95,19 @@ function toLocalDateTimeInput(date: Date): string {
   )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-export function TestsManager() {
+interface TestsManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialStatus?: string;
+  initialSearch?: string;
+}
+
+export function TestsManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialStatus = "",
+  initialSearch = "",
+}: TestsManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [chapters, setChapters] = useState<RefDoc[]>([]);
@@ -108,8 +121,10 @@ export function TestsManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -143,6 +158,7 @@ export function TestsManager() {
     questions: Array<{
       _id: string;
       questionText: string;
+      questionImage?: string;
       options: Array<{ id: string; text: string }>;
       correctAnswers: string[];
       marks: number;
@@ -194,6 +210,8 @@ export function TestsManager() {
         limit: "12",
       });
       if (search.trim()) params.set("search", search.trim());
+      if (classFilter) params.set("classId", classFilter);
+      if (subjectFilter) params.set("subjectId", subjectFilter);
       if (statusFilter) params.set("status", statusFilter);
 
       const res = await fetch(`/api/tests?${params.toString()}`);
@@ -205,7 +223,7 @@ export function TestsManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, statusFilter]);
+  }, [page, search, classFilter, subjectFilter, statusFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -417,6 +435,25 @@ export function TestsManager() {
     return cid === classId;
   });
 
+  const filterSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const hasActiveFilters = Boolean(
+    search.trim() || classFilter || subjectFilter || statusFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setStatusFilter("");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
       <div className="flex items-start justify-between gap-2 md:items-center">
@@ -454,19 +491,67 @@ export function TestsManager() {
               className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Statuses</option>
-            <option value="DRAFT">Draft</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="ARCHIVED">Archived</option>
-          </select>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:flex md:flex-wrap md:items-center">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by subject"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {filterSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by status"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="DRAFT">Draft</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-3 md:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
@@ -987,6 +1072,16 @@ export function TestsManager() {
                   <Badge variant="outline">{q.marks} marks</Badge>
                 </div>
                 <p className="text-xs md:text-sm font-medium">{q.questionText}</p>
+                {q.questionImage ? (
+                  <div className="overflow-hidden rounded-lg border border-border bg-muted/30 max-w-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={q.questionImage}
+                      alt={`Question ${idx + 1} visual`}
+                      className="max-h-48 w-full object-contain"
+                    />
+                  </div>
+                ) : null}
                 <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2">
                   {q.options.map((opt) => {
                     const isAns = q.correctAnswers?.includes(opt.id);

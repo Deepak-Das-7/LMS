@@ -1,18 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { type ColumnDef } from "@tanstack/react-table";
 import {
   Award,
   BarChart3,
   CheckCircle2,
   ChevronRight,
+  Clock,
+  ExternalLink,
   Eye,
+  RotateCcw,
+  Search,
   Users,
 } from "lucide-react";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
@@ -26,6 +32,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
 import { DataTable } from "@/components/tables/data-table";
 import { StatCard } from "@/components/common/stat-card";
+import { ATTEMPT_STATUS } from "@/constants/roles";
 import type { PaginationMeta } from "@/types";
 
 interface TestOption {
@@ -58,25 +65,63 @@ interface AttemptRow {
 interface ReviewItem {
   questionId: string;
   questionText: string;
+  questionImage?: string;
   options: Array<{ id: string; text: string }>;
   selectedOptions: string[];
   correctAnswers: string[];
   isCorrect: boolean;
   isUnanswered: boolean;
   marks: number;
+  negativeMarks?: number;
   explanation?: string;
 }
 
-export function TeacherResultsViewer() {
+interface AttemptSummary {
+  totalAttempts: number;
+  avgPercentage: number;
+  passedCount: number;
+  passRate: number;
+}
+
+interface TeacherResultsViewerProps {
+  initialTestId?: string;
+  initialSearch?: string;
+  initialPassed?: string;
+  initialStatus?: string;
+}
+
+function formatDuration(seconds: number): string {
+  if (!seconds || seconds <= 0) return "0m";
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  if (mins === 0) return `${secs}s`;
+  return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+}
+
+export function TeacherResultsViewer({
+  initialTestId = "",
+  initialSearch = "",
+  initialPassed = "",
+  initialStatus = "",
+}: TeacherResultsViewerProps) {
   const [tests, setTests] = useState<TestOption[]>([]);
   const [items, setItems] = useState<AttemptRow[]>([]);
+  const [summary, setSummary] = useState<AttemptSummary>({
+    totalAttempts: 0,
+    avgPercentage: 0,
+    passedCount: 0,
+    passRate: 0,
+  });
   const [meta, setMeta] = useState<PaginationMeta>({
     page: 1,
     limit: 15,
     total: 0,
     totalPages: 1,
   });
-  const [testFilter, setTestFilter] = useState("");
+  const [testFilter, setTestFilter] = useState(initialTestId);
+  const [search, setSearch] = useState(initialSearch);
+  const [passedFilter, setPassedFilter] = useState(initialPassed);
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
 
@@ -99,19 +144,30 @@ export function TeacherResultsViewer() {
       const params = new URLSearchParams({
         page: String(page),
         limit: "15",
+        withSummary: "1",
       });
       if (testFilter) params.set("testId", testFilter);
+      if (search.trim()) params.set("search", search.trim());
+      if (passedFilter) params.set("passed", passedFilter);
+      if (statusFilter) params.set("status", statusFilter);
 
       const res = await fetch(`/api/attempts?${params.toString()}`);
       const payload = await res.json();
       if (res.ok && payload.success) {
-        setItems(payload.data);
+        if (Array.isArray(payload.data)) {
+          setItems(payload.data);
+        } else {
+          setItems(payload.data?.items || []);
+          if (payload.data?.summary) {
+            setSummary(payload.data.summary);
+          }
+        }
         if (payload.meta) setMeta(payload.meta);
       }
     } finally {
       setLoading(false);
     }
-  }, [page, testFilter]);
+  }, [page, testFilter, search, passedFilter, statusFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -122,6 +178,7 @@ export function TeacherResultsViewer() {
 
   const openReview = useCallback(async (row: AttemptRow) => {
     setDetailAttempt(row);
+    setReview([]);
     setLoadingDetail(true);
     try {
       const res = await fetch(`/api/attempts/${row._id}`);
@@ -134,22 +191,45 @@ export function TeacherResultsViewer() {
     }
   }, []);
 
+  const hasActiveFilters = Boolean(
+    testFilter || search.trim() || passedFilter || statusFilter
+  );
+
+  function resetFilters() {
+    setTestFilter("");
+    setSearch("");
+    setPassedFilter("");
+    setStatusFilter("");
+    setPage(1);
+  }
+
   const columns = useMemo<ColumnDef<AttemptRow>[]>(
     () => [
       {
         accessorFn: (row) => row.studentId?.name || "Student",
         id: "student",
         header: "Student",
-        cell: ({ row }) => (
-          <div>
-            <p className="font-medium">
-              {row.original.studentId?.name || "Student"}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {row.original.studentId?.email}
-            </p>
-          </div>
-        ),
+        cell: ({ row }) => {
+          const stu = row.original.studentId;
+          return (
+            <div>
+              {stu?._id ? (
+                <Link
+                  href={`/teacher/students/${stu._id}`}
+                  className="font-medium hover:text-primary hover:underline"
+                >
+                  {stu.name || "Student"}
+                </Link>
+              ) : (
+                <p className="font-medium">Student</p>
+              )}
+              <p className="text-xs text-muted-foreground">
+                {stu?.email}
+                {stu?.enrollmentNumber ? ` · #${stu.enrollmentNumber}` : ""}
+              </p>
+            </div>
+          );
+        },
       },
       {
         accessorFn: (row) => row.testId?.title || "Test",
@@ -160,9 +240,15 @@ export function TeacherResultsViewer() {
             <p className="font-medium">
               {row.original.testId?.title || "Test"}
             </p>
-            <p className="text-xs text-muted-foreground">
-              Attempt #{row.original.attemptNumber}
-            </p>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span>Attempt #{row.original.attemptNumber}</span>
+              <span>· {formatDuration(row.original.timeTakenSeconds)}</span>
+              {row.original.status === ATTEMPT_STATUS.AUTO_SUBMITTED ? (
+                <Badge variant="outline" className="text-[10px] py-0 px-1.5">
+                  Auto
+                </Badge>
+              ) : null}
+            </div>
           </div>
         ),
       },
@@ -226,15 +312,6 @@ export function TeacherResultsViewer() {
     [openReview]
   );
 
-  const avgPct =
-    items.length > 0
-      ? items.reduce((s, r) => s + r.percentage, 0) / items.length
-      : 0;
-  const passRate =
-    items.length > 0
-      ? (items.filter((r) => r.isPassed).length / items.length) * 100
-      : 0;
-
   return (
     <div className="space-y-3 md:space-y-6">
       <div>
@@ -243,27 +320,30 @@ export function TeacherResultsViewer() {
           <span>Test Results &amp; Submissions</span>
         </h1>
         <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
-          Monitor student scores, sort submissions, and inspect individual answer sheets.
+          Monitor aggregated test performance, filter attempts, and inspect full answer sheets.
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
         <StatCard
           title="Total Submissions"
-          value={meta.total}
+          value={summary.totalAttempts || meta.total}
+          subtitle="Across matching filters"
           icon={Users}
           tone="primary"
         />
         <StatCard
-          title="Average Score (Page)"
-          value={`${avgPct.toFixed(1)}%`}
+          title="Average Score"
+          value={`${summary.avgPercentage.toFixed(1)}%`}
+          subtitle="Filtered cohort mean"
           icon={Award}
           tone="violet"
         />
         <div className="col-span-2 md:col-span-1">
           <StatCard
-            title="Pass Rate (Page)"
-            value={`${passRate.toFixed(0)}%`}
+            title="Pass Rate"
+            value={`${summary.passRate}%`}
+            subtitle={`${summary.passedCount} passed overall`}
             icon={CheckCircle2}
             tone="emerald"
           />
@@ -271,22 +351,75 @@ export function TeacherResultsViewer() {
       </div>
 
       <Card>
-        <CardContent className="p-2.5 md:p-4 flex flex-col md:flex-row gap-2 md:gap-3 md:items-center">
-          <select
-            value={testFilter}
-            onChange={(e) => {
-              setTestFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm w-full md:w-auto md:min-w-[240px]"
-          >
-            <option value="">All Tests</option>
-            {tests.map((t) => (
-              <option key={t._id} value={t._id}>
-                {t.title}
-              </option>
-            ))}
-          </select>
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search student name, email, or enrollment #..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              className="pl-9 max-md:h-9"
+            />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:contents">
+            <select
+              value={testFilter}
+              onChange={(e) => {
+                setTestFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by test"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm md:max-w-[220px]"
+            >
+              <option value="">All Tests</option>
+              {tests.map((t) => (
+                <option key={t._id} value={t._id}>
+                  {t.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={passedFilter}
+              onChange={(e) => {
+                setPassedFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by pass or fail"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Outcomes</option>
+              <option value="true">Passed Only</option>
+              <option value="false">Failed Only</option>
+            </select>
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by submission mode"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Modes</option>
+              <option value={ATTEMPT_STATUS.SUBMITTED}>Submitted</option>
+              <option value={ATTEMPT_STATUS.AUTO_SUBMITTED}>Auto-Submitted</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-3 md:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
@@ -298,8 +431,8 @@ export function TeacherResultsViewer() {
       ) : items.length === 0 ? (
         <EmptyState
           icon={BarChart3}
-          title="No test submissions yet"
-          description="Submitted student attempts will appear here with scores and detailed answer breakdowns."
+          title="No test submissions found"
+          description="Try clearing filters or wait until students complete an assessment."
         />
       ) : (
         <>
@@ -332,6 +465,9 @@ export function TeacherResultsViewer() {
                     <Badge variant={row.isPassed ? "success" : "destructive"}>
                       {row.isPassed ? "Passed" : "Failed"}
                     </Badge>
+                    {row.status === ATTEMPT_STATUS.AUTO_SUBMITTED ? (
+                      <Badge variant="secondary">Auto</Badge>
+                    ) : null}
                   </div>
                   <p className="text-sm font-semibold leading-tight truncate">
                     {row.studentId?.name || "Student"}
@@ -341,7 +477,7 @@ export function TeacherResultsViewer() {
                   </p>
                   <p className="text-[11px] text-muted-foreground truncate">
                     {row.obtainedMarks}/{row.totalMarks} · {row.correctCount}✓{" "}
-                    {row.incorrectCount}✗ ·{" "}
+                    {row.incorrectCount}✗ · {formatDuration(row.timeTakenSeconds)} ·{" "}
                     {row.submittedAt
                       ? format(new Date(row.submittedAt), "MMM d")
                       : "—"}
@@ -366,27 +502,70 @@ export function TeacherResultsViewer() {
       >
         <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>
-              {detailAttempt?.studentId?.name} — {detailAttempt?.testId?.title}
+            <DialogTitle className="flex flex-wrap items-center gap-2">
+              <span>
+                {detailAttempt?.studentId?.name} — {detailAttempt?.testId?.title}
+              </span>
+              {detailAttempt ? (
+                <Badge
+                  variant={detailAttempt.isPassed ? "success" : "destructive"}
+                >
+                  {detailAttempt.isPassed ? "Passed" : "Failed"}
+                </Badge>
+              ) : null}
+              {detailAttempt?.status === ATTEMPT_STATUS.AUTO_SUBMITTED ? (
+                <Badge variant="outline">Auto-Submitted</Badge>
+              ) : null}
             </DialogTitle>
-            <DialogDescription>
-              Score: {detailAttempt?.obtainedMarks}/{detailAttempt?.totalMarks} (
-              {detailAttempt?.percentage.toFixed(1)}%)
+            <DialogDescription className="flex flex-wrap items-center justify-between gap-2">
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>
+                  Score: {detailAttempt?.obtainedMarks}/{detailAttempt?.totalMarks} (
+                  {detailAttempt?.percentage.toFixed(1)}%)
+                </span>
+                {detailAttempt ? (
+                  <>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" />
+                      {formatDuration(detailAttempt.timeTakenSeconds)}
+                    </span>
+                    <span>
+                      {detailAttempt.correctCount}✓ · {detailAttempt.incorrectCount}✗ ·{" "}
+                      {detailAttempt.unansweredCount} skipped
+                    </span>
+                  </>
+                ) : null}
+              </span>
+              {detailAttempt?.studentId?._id ? (
+                <Link
+                  href={`/teacher/students/${detailAttempt.studentId._id}`}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                >
+                  Student Profile
+                  <ExternalLink className="h-3 w-3" />
+                </Link>
+              ) : null}
             </DialogDescription>
           </DialogHeader>
           {loadingDetail ? (
             <Skeleton className="h-48 md:h-60 w-full" />
           ) : (
-            <div className="max-h-[60vh] md:max-h-[65vh] overflow-y-auto space-y-2.5 md:space-y-3">
+            <div className="max-h-[60vh] md:max-h-[65vh] overflow-y-auto space-y-2.5 md:space-y-3 pr-1">
               {review.map((r, idx) => (
                 <div
                   key={r.questionId}
-                  className="rounded-lg border border-border p-2.5 md:p-4 space-y-1.5 md:space-y-2"
+                  className="rounded-lg border border-border p-2.5 md:p-4 space-y-2"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-muted-foreground">
-                      Q{idx + 1}
-                    </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <span className="font-semibold">Q{idx + 1}</span>
+                      <span>+{r.marks} marks</span>
+                      {r.negativeMarks ? (
+                        <span className="text-destructive">
+                          -{r.negativeMarks} wrong
+                        </span>
+                      ) : null}
+                    </div>
                     <Badge
                       variant={
                         r.isUnanswered
@@ -403,7 +582,19 @@ export function TeacherResultsViewer() {
                           : "Incorrect"}
                     </Badge>
                   </div>
-                  <p className="text-xs md:text-sm font-medium">{r.questionText}</p>
+                  <p className="text-xs md:text-sm font-medium whitespace-pre-wrap">
+                    {r.questionText}
+                  </p>
+                  {r.questionImage ? (
+                    <div className="overflow-hidden rounded-lg border border-border bg-muted/30 max-w-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={r.questionImage}
+                        alt={`Question ${idx + 1} visual`}
+                        className="max-h-48 w-full object-contain"
+                      />
+                    </div>
+                  ) : null}
                   <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2">
                     {r.options.map((opt) => {
                       const isSelected = r.selectedOptions.includes(opt.id);
@@ -428,6 +619,14 @@ export function TeacherResultsViewer() {
                       );
                     })}
                   </div>
+                  {r.explanation ? (
+                    <div className="rounded-md bg-muted/50 px-2.5 py-2 text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground">
+                        Explanation:{" "}
+                      </span>
+                      {r.explanation}
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>

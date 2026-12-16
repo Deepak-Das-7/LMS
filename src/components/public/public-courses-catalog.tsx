@@ -1,0 +1,329 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  ClipboardCheck,
+  FileText,
+  GraduationCap,
+  Layers,
+  Library,
+  PlayCircle,
+  Search,
+  UserPlus,
+  LogIn,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/common/empty-state";
+
+export interface PublicClassItem {
+  _id: string;
+  name: string;
+  description: string;
+  thumbnail?: string;
+  subjects: Array<{ _id: string; name: string; chapterCount: number }>;
+  chapterCount: number;
+  noteCount: number;
+  videoCount: number;
+  bookCount: number;
+  testCount: number;
+}
+
+export function PublicCoursesCatalog({
+  classesData,
+  orgSlug,
+  allowSelfRegistration = true,
+  isSignedIn = false,
+}: {
+  classesData: PublicClassItem[];
+  orgSlug?: string;
+  allowSelfRegistration?: boolean;
+  isSignedIn?: boolean;
+}) {
+  const [search, setSearch] = useState("");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return classesData;
+    return classesData.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q) ||
+        c.subjects.some((s) => s.name.toLowerCase().includes(q))
+    );
+  }, [classesData, search]);
+
+  function getTargetHref(classId: string) {
+    if (isSignedIn) return "/student/classes";
+    if (!allowSelfRegistration) {
+      return orgSlug ? `/login?org=${encodeURIComponent(orgSlug)}` : "/login";
+    }
+    const params = new URLSearchParams();
+    if (orgSlug) params.set("org", orgSlug);
+    params.set("classId", classId);
+    return `/register?${params.toString()}`;
+  }
+
+  if (classesData.length === 0) {
+    return (
+      <EmptyState
+        icon={GraduationCap}
+        title="No active classes published yet"
+        description="Once a teacher creates and activates classes, they will appear here."
+        action={
+          <Button asChild>
+            <Link href={orgSlug ? `/login?org=${encodeURIComponent(orgSlug)}` : "/login"}>
+              Teacher Login
+            </Link>
+          </Button>
+        }
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-3 md:space-y-6">
+      <Card>
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search classes, grades, or subjects (e.g. Science, Class 10)..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9 max-md:h-9"
+            />
+          </div>
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground shrink-0">
+            <span>
+              Showing <strong className="text-foreground">{filtered.length}</strong> of{" "}
+              {classesData.length} classes
+            </span>
+            {!allowSelfRegistration ? (
+              <Badge variant="outline">Teacher-Managed Enrollment</Badge>
+            ) : null}
+          </div>
+        </CardContent>
+      </Card>
+
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={Search}
+          title="No matching classes"
+          description={`Nothing matched "${search}". Try clearing your search filter.`}
+          action={
+            <Button variant="outline" size="sm" onClick={() => setSearch("")}>
+              Clear Search
+            </Button>
+          }
+        />
+      ) : (
+        <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((cls) => {
+            const href = getTargetHref(cls._id);
+            const isExpanded = expandedId === cls._id;
+            const totalMaterials = cls.noteCount + cls.videoCount + cls.bookCount;
+
+            return (
+              <div key={cls._id}>
+                {/* Mobile Clickable Horizontal Media-Object Card */}
+                <Link
+                  href={href}
+                  aria-label={`${cls.name} (${cls.subjects.length} subjects, ${cls.chapterCount} chapters)`}
+                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {cls.thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cls.thumbnail}
+                      alt={cls.name}
+                      className="h-20 w-20 shrink-0 rounded-lg object-cover border border-border"
+                    />
+                  ) : (
+                    <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15">
+                      <GraduationCap className="h-6 w-6" />
+                      <span className="text-[10px] font-bold mt-0.5">
+                        {cls.subjects.length} Sub
+                      </span>
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-1 flex-wrap">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
+                        <Layers className="h-2.5 w-2.5 text-primary" />
+                        {cls.chapterCount} ch
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
+                        <FileText className="h-2.5 w-2.5 text-primary" />
+                        {totalMaterials} items
+                      </span>
+                      {cls.testCount > 0 ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                          {cls.testCount} tests
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {cls.name}
+                    </p>
+                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                      {cls.description ||
+                        "Includes chapter-wise study notes, lectures, and test series."}
+                    </p>
+                    {cls.subjects.length > 0 ? (
+                      <p className="truncate text-[11px] text-primary/90">
+                        {cls.subjects.slice(0, 4).map((s) => s.name).join(" · ")}
+                        {cls.subjects.length > 4 ? ` +${cls.subjects.length - 4}` : ""}
+                      </p>
+                    ) : null}
+                  </div>
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                {/* Desktop Informative Card */}
+                <Card className="hidden md:flex flex-col justify-between h-full overflow-hidden transition-all hover:shadow-md hover:border-primary/30">
+                  <div>
+                    {cls.thumbnail ? (
+                      <div className="h-36 w-full overflow-hidden border-b border-border bg-muted">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={cls.thumbnail}
+                          alt={cls.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ) : null}
+                    <CardHeader>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                          <GraduationCap className="h-5 w-5" />
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <Badge variant="secondary">
+                            {cls.subjects.length}{" "}
+                            {cls.subjects.length === 1 ? "Subject" : "Subjects"}
+                          </Badge>
+                          <Badge variant="outline">
+                            {cls.chapterCount}{" "}
+                            {cls.chapterCount === 1 ? "Chapter" : "Chapters"}
+                          </Badge>
+                        </div>
+                      </div>
+                      <CardTitle className="pt-3 text-xl">{cls.name}</CardTitle>
+                    </CardHeader>
+                  </div>
+
+                  <CardContent className="space-y-4">
+                    <p className="text-sm text-muted-foreground line-clamp-2">
+                      {cls.description ||
+                        "Includes chapter-wise study notes, curated video lectures, reference books, and practice test series."}
+                    </p>
+
+                    <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-muted/40 p-2 text-center text-[11px]">
+                      <div>
+                        <p className="font-bold text-foreground flex items-center justify-center gap-1">
+                          <FileText className="h-3 w-3 text-primary" />
+                          {cls.noteCount}
+                        </p>
+                        <p className="text-muted-foreground">Notes</p>
+                      </div>
+                      <div>
+                        <p className="font-bold text-foreground flex items-center justify-center gap-1">
+                          <PlayCircle className="h-3 w-3 text-violet-500" />
+                          {cls.videoCount}
+                        </p>
+                        <p className="text-muted-foreground">Videos</p>
+                      </div>
+                      <div>
+                        <p className="font-bold text-foreground flex items-center justify-center gap-1">
+                          <Library className="h-3 w-3 text-emerald-500" />
+                          {cls.bookCount}
+                        </p>
+                        <p className="text-muted-foreground">Books</p>
+                      </div>
+                      <div>
+                        <p className="font-bold text-foreground flex items-center justify-center gap-1">
+                          <ClipboardCheck className="h-3 w-3 text-amber-500" />
+                          {cls.testCount}
+                        </p>
+                        <p className="text-muted-foreground">Tests</p>
+                      </div>
+                    </div>
+
+                    {cls.subjects.length > 0 ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                            <BookOpen className="h-3.5 w-3.5" />
+                            Syllabus Subjects
+                          </p>
+                          {cls.subjects.length > 5 ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedId(isExpanded ? null : cls._id)
+                              }
+                              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline cursor-pointer"
+                            >
+                              {isExpanded ? "Show less" : `+${cls.subjects.length - 5} more`}
+                              {isExpanded ? (
+                                <ChevronUp className="h-3 w-3" />
+                              ) : (
+                                <ChevronDown className="h-3 w-3" />
+                              )}
+                            </button>
+                          ) : null}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(isExpanded ? cls.subjects : cls.subjects.slice(0, 5)).map(
+                            (sub) => (
+                              <Badge key={sub._id} variant="outline" className="gap-1">
+                                <span>{sub.name}</span>
+                                <span className="text-[10px] text-muted-foreground">
+                                  ({sub.chapterCount})
+                                </span>
+                              </Badge>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <Button className="w-full" variant={allowSelfRegistration ? "default" : "outline"} asChild>
+                      <Link href={href}>
+                        {isSignedIn ? (
+                          "Open in Student Portal"
+                        ) : allowSelfRegistration ? (
+                          <>
+                            <UserPlus className="h-4 w-4" />
+                            Register &amp; Enroll
+                          </>
+                        ) : (
+                          <>
+                            <LogIn className="h-4 w-4" />
+                            Sign In (Teacher Managed)
+                          </>
+                        )}
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
