@@ -19,6 +19,7 @@ import {
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { triggerNavigationLoader } from "@/components/common/navigation-progress";
 import { siteConfig } from "@/config/site";
 import { ORG_SLUG_COOKIE, ROLES, STAFF_ROLES } from "@/constants/roles";
 import { cn } from "@/lib/utils/cn";
@@ -93,6 +94,7 @@ export function PublicNavbar() {
       });
       if (res.ok) {
         if (pathname.startsWith("/org/")) {
+          triggerNavigationLoader();
           router.push(`/org/${encodeURIComponent(slug)}`);
         }
         router.refresh();
