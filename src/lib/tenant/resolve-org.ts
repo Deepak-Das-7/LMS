@@ -10,6 +10,14 @@ import {
   type OrgStatus,
 } from "@/constants/roles";
 
+export interface OrganizationTestimonialSummary {
+  name: string;
+  subtitle: string;
+  achievement?: string;
+  quote: string;
+  rating: number;
+}
+
 export interface OrganizationSummary {
   id: string;
   name: string;
@@ -30,10 +38,23 @@ export interface OrganizationSummary {
     maxStudents: number;
     maxTeachers: number;
   };
+  testimonials: OrganizationTestimonialSummary[];
 }
 
 export function toOrgSummary(org: IOrganization | Record<string, unknown>): OrganizationSummary {
   const doc = org as IOrganization;
+  const testimonials: OrganizationTestimonialSummary[] = Array.isArray(doc.testimonials)
+    ? doc.testimonials
+        .filter((t) => t && typeof t.name === "string" && typeof t.quote === "string")
+        .map((t) => ({
+          name: t.name,
+          subtitle: t.subtitle || "",
+          achievement: t.achievement || undefined,
+          quote: t.quote,
+          rating: typeof t.rating === "number" ? Math.min(5, Math.max(1, t.rating)) : 5,
+        }))
+    : [];
+
   return {
     id: doc._id.toString(),
     name: doc.name,
@@ -54,6 +75,7 @@ export function toOrgSummary(org: IOrganization | Record<string, unknown>): Orga
       maxStudents: doc.settings?.maxStudents ?? 500,
       maxTeachers: doc.settings?.maxTeachers ?? 25,
     },
+    testimonials,
   };
 }
 

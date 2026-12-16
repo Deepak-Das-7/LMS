@@ -58,6 +58,13 @@ export default async function TeacherSettingsPage() {
         maxStudents: activeOrg.settings?.maxStudents ?? 500,
         maxTeachers: activeOrg.settings?.maxTeachers ?? 25,
       },
+      testimonials: (activeOrg.testimonials ?? []).map((t) => ({
+        name: t.name,
+        subtitle: t.subtitle,
+        achievement: t.achievement || "",
+        quote: t.quote,
+        rating: t.rating ?? 5,
+      })),
       usage,
     };
   }
@@ -89,6 +96,13 @@ export default async function TeacherSettingsPage() {
           maxStudents: o.settings?.maxStudents ?? 500,
           maxTeachers: o.settings?.maxTeachers ?? 25,
         },
+        testimonials: (o.testimonials ?? []).map((t) => ({
+          name: t.name,
+          subtitle: t.subtitle,
+          achievement: t.achievement || "",
+          quote: t.quote,
+          rating: t.rating ?? 5,
+        })),
         usage: await getOrganizationUsage(o._id.toString()),
       }))
     );

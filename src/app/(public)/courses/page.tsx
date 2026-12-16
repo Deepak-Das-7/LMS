@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import mongoose from "mongoose";
 import Link from "next/link";
 import { Building2, GraduationCap, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  PublicCoursesCatalog,
-  type PublicClassItem,
-} from "@/components/public/public-courses-catalog";
+import { PublicBreadcrumbs } from "@/components/public/public-breadcrumbs";
+import { PublicCoursesCatalog } from "@/components/public/public-courses-catalog";
+import { SocialShareBar } from "@/components/public/social-share-bar";
+import { FaqSection, getPublicFaqs } from "@/components/public/faq-section";
+import { getSiteBaseUrl } from "@/config/site";
 import { getActiveSessionUser } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db/connect";
+import { fetchPublicOrgCatalog } from "@/lib/public/catalog";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
-import { ClassModel } from "@/models/Class";
-import { Subject } from "@/models/Subject";
-import { Chapter } from "@/models/Chapter";
-import { Note } from "@/models/Note";
-import { Video } from "@/models/Video";
-import { Book } from "@/models/Book";
-import { Test } from "@/models/Test";
-import { ENTITY_STATUS, TEST_STATUS } from "@/constants/roles";
+import type { PublicClassItem } from "@/types/public-catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +30,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function CoursesPage() {
+export default async function CoursesPage(props: {
+  searchParams?: Promise<{ course?: string; org?: string }>;
+}) {
+  const searchParams = (await props.searchParams) ?? {};
+  const initialPreviewCourseId =
+    typeof searchParams.course === "string" ? searchParams.course : undefined;
+
   let classesData: PublicClassItem[] = [];
   let orgName = "";
   let orgSlug = "";
@@ -45,141 +45,73 @@ export default async function CoursesPage() {
 
   try {
     await connectDB();
-    const org = await resolvePublicOrganization();
+    const org = await resolvePublicOrganization({
+      orgSlug: typeof searchParams.org === "string" ? searchParams.org : undefined,
+    });
     if (org) {
       orgName = org.name;
       orgSlug = org.slug;
       allowSelfRegistration = org.settings.allowSelfRegistration;
-      const orgObjectId = new mongoose.Types.ObjectId(org.id);
-
-      const [
-        classes,
-        subjects,
-        chapterBySubAgg,
-        noteByClassAgg,
-        videoByClassAgg,
-        bookByClassAgg,
-        testByClassAgg,
-      ] = await Promise.all([
-        ClassModel.find({
-          organizationId: org.id,
-          status: ENTITY_STATUS.ACTIVE,
-        })
-          .sort({ order: 1, createdAt: -1 })
-          .lean(),
-        Subject.find({
-          organizationId: org.id,
-          status: ENTITY_STATUS.ACTIVE,
-        })
-          .sort({ order: 1, name: 1 })
-          .lean(),
-        Chapter.aggregate<{ _id: string; count: number }>([
-          { $match: { organizationId: orgObjectId, isPublished: true } },
-          { $group: { _id: "$subjectId", count: { $sum: 1 } } },
-        ]),
-        Note.aggregate<{ _id: string; count: number }>([
-          { $match: { organizationId: orgObjectId, isPublished: true } },
-          { $group: { _id: "$classId", count: { $sum: 1 } } },
-        ]),
-        Video.aggregate<{ _id: string; count: number }>([
-          { $match: { organizationId: orgObjectId, isPublished: true } },
-          { $group: { _id: "$classId", count: { $sum: 1 } } },
-        ]),
-        Book.aggregate<{ _id: string; count: number }>([
-          { $match: { organizationId: orgObjectId, isPublished: true } },
-          { $group: { _id: "$classId", count: { $sum: 1 } } },
-        ]),
-        Test.aggregate<{ _id: string; count: number }>([
-          {
-            $match: {
-              organizationId: orgObjectId,
-              status: TEST_STATUS.PUBLISHED,
-            },
-          },
-          { $group: { _id: "$classId", count: { $sum: 1 } } },
-        ]),
-      ]);
-
-      const subChapterMap = new Map(
-        chapterBySubAgg.map((r) => [r._id.toString(), r.count])
-      );
-      const noteMap = new Map(
-        noteByClassAgg.map((r) => [r._id.toString(), r.count])
-      );
-      const videoMap = new Map(
-        videoByClassAgg.map((r) => [r._id.toString(), r.count])
-      );
-      const bookMap = new Map(
-        bookByClassAgg.map((r) => [r._id.toString(), r.count])
-      );
-      const testMap = new Map(
-        testByClassAgg.map((r) => [r._id.toString(), r.count])
-      );
-
-      const byClass = new Map<
-        string,
-        Array<{ _id: string; name: string; chapterCount: number }>
-      >();
-      for (const s of subjects) {
-        const cid = s.classId.toString();
-        const sid = s._id.toString();
-        const arr = byClass.get(cid) ?? [];
-        arr.push({
-          _id: sid,
-          name: s.name,
-          chapterCount: subChapterMap.get(sid) ?? 0,
-        });
-        byClass.set(cid, arr);
-      }
-
-      classesData = classes.map((c) => {
-        const cid = c._id.toString();
-        const clsSubjects = byClass.get(cid) ?? [];
-        return {
-          _id: cid,
-          name: c.name,
-          description: c.description,
-          thumbnail: (c as { thumbnail?: string }).thumbnail,
-          subjects: clsSubjects,
-          chapterCount: clsSubjects.reduce((acc, s) => acc + s.chapterCount, 0),
-          noteCount: noteMap.get(cid) ?? 0,
-          videoCount: videoMap.get(cid) ?? 0,
-          bookCount: bookMap.get(cid) ?? 0,
-          testCount: testMap.get(cid) ?? 0,
-        };
-      });
+      const catalog = await fetchPublicOrgCatalog(org.id);
+      classesData = catalog.classesData;
     }
   } catch {
     classesData = [];
   }
 
+  const baseUrl = getSiteBaseUrl();
+  const catalogShareUrl = `${baseUrl}/courses${
+    orgSlug ? `?org=${encodeURIComponent(orgSlug)}` : ""
+  }`;
+  const catalogShareTitle = orgName
+    ? `${orgName} — Courses & Curriculum Catalog | EduPulse LMS`
+    : "Courses & Curriculum Catalog | EduPulse LMS";
+
   return (
     <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 py-5 md:px-6 md:py-12 lg:px-8 space-y-4 md:space-y-8">
-      <div className="flex items-start justify-between gap-2 md:items-end">
-        <div className="min-w-0 space-y-1">
-          {orgName ? (
-            <Badge variant="outline" className="gap-1">
-              <Building2 className="h-3 w-3 text-primary" />
-              {orgName}
-            </Badge>
-          ) : null}
-          <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
-            <span className="truncate">Courses &amp; Curriculum Catalog</span>
-          </h1>
-          <p className="text-xs md:text-base line-clamp-1 md:line-clamp-none text-muted-foreground">
-            Explore all active academic classes, syllabus subjects, chapters, and study resources.
-          </p>
+      <div className="space-y-2 md:space-y-3">
+        <PublicBreadcrumbs
+          items={[{ label: "Home", href: "/" }, { label: "Courses" }]}
+          currentPath="/courses"
+          baseUrl={baseUrl}
+        />
+
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0 space-y-1">
+            {orgName ? (
+              <Badge variant="outline" className="gap-1">
+                <Building2 className="h-3 w-3 text-primary" />
+                {orgName}
+              </Badge>
+            ) : null}
+            <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
+              <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
+              <span className="truncate">Courses &amp; Curriculum Catalog</span>
+            </h1>
+            <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
+              Explore all active academic classes, syllabus subjects, chapters, and free sample chapter previews before enrolling.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <SocialShareBar
+              url={catalogShareUrl}
+              title={catalogShareTitle}
+              variant="full"
+              label="Share Catalog"
+              showCopy
+            />
+            {allowSelfRegistration && !sessionUser ? (
+              <Button asChild className="shrink-0">
+                <Link href={orgSlug ? `/register?org=${encodeURIComponent(orgSlug)}` : "/register"}>
+                  <UserPlus className="h-4 w-4 md:hidden" />
+                  <span className="md:hidden">Register</span>
+                  <span className="hidden md:inline">Register as Student</span>
+                </Link>
+              </Button>
+            ) : null}
+          </div>
         </div>
-        {allowSelfRegistration && !sessionUser ? (
-          <Button asChild className="shrink-0">
-            <Link href={orgSlug ? `/register?org=${encodeURIComponent(orgSlug)}` : "/register"}>
-              <UserPlus className="h-4 w-4 md:hidden" />
-              <span className="md:hidden">Register</span>
-              <span className="hidden md:inline">Register as Student</span>
-            </Link>
-          </Button>
-        ) : null}
       </div>
 
       <PublicCoursesCatalog
@@ -187,6 +119,15 @@ export default async function CoursesPage() {
         orgSlug={orgSlug}
         allowSelfRegistration={allowSelfRegistration}
         isSignedIn={Boolean(sessionUser)}
+        baseUrl={baseUrl}
+        sharePathPrefix="/courses"
+        initialPreviewCourseId={initialPreviewCourseId}
+      />
+
+      <FaqSection
+        items={getPublicFaqs(orgName || null)}
+        contained={false}
+        className="border-t border-border pt-6 md:pt-12 mt-4"
       />
     </div>
   );

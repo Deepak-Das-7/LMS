@@ -21,7 +21,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { connectDB } from "@/lib/db/connect";
-import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
+import {
+  resolvePublicOrganization,
+  type OrganizationTestimonialSummary,
+} from "@/lib/tenant/resolve-org";
+import { FaqSection, getPublicFaqs } from "@/components/public/faq-section";
+import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
@@ -96,6 +101,7 @@ export default async function HomePage() {
   let activeOrgName: string | null = null;
   let activeOrgSlug: string | null = null;
   let allowSelfRegistration = true;
+  let activeOrgTestimonials: OrganizationTestimonialSummary[] = [];
 
   try {
     await connectDB();
@@ -103,6 +109,7 @@ export default async function HomePage() {
     activeOrgName = org?.name || null;
     activeOrgSlug = org?.slug || null;
     allowSelfRegistration = org?.settings?.allowSelfRegistration ?? true;
+    activeOrgTestimonials = org?.testimonials ?? [];
 
     if (org) {
       const orgObjectId = new mongoose.Types.ObjectId(org.id);
@@ -517,6 +524,18 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
+      {/* Student Toppers & Testimonials */}
+      <TestimonialsSection
+        orgName={activeOrgName}
+        testimonials={activeOrgTestimonials}
+      />
+
+      {/* FAQ + FAQPage JSON-LD */}
+      <FaqSection
+        items={getPublicFaqs(activeOrgName)}
+        className="border-t border-border"
+      />
     </div>
   );
 }

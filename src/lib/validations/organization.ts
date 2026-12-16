@@ -17,6 +17,31 @@ const hexColorSchema = z
   .trim()
   .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "Enter a valid hex color (e.g. #2563eb)");
 
+export const orgTestimonialSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Student or parent name must be at least 2 characters")
+    .max(100, "Name cannot exceed 100 characters"),
+  subtitle: z
+    .string()
+    .trim()
+    .min(2, "Class, batch, or exam label is required")
+    .max(140, "Subtitle cannot exceed 140 characters"),
+  achievement: z
+    .string()
+    .trim()
+    .max(100, "Achievement badge cannot exceed 100 characters")
+    .optional()
+    .or(z.literal("")),
+  quote: z
+    .string()
+    .trim()
+    .min(10, "Quote must be at least 10 characters")
+    .max(600, "Quote cannot exceed 600 characters"),
+  rating: z.coerce.number().int().min(1).max(5).optional(),
+});
+
 export const orgSettingsSchema = z.object({
   allowSelfRegistration: z.boolean().optional(),
   defaultEnrollmentStatus: z
@@ -95,6 +120,7 @@ export const updateOrgSchema = z.object({
   plan: z.enum(Object.values(ORG_PLANS) as [string, ...string[]]).optional(),
   status: z.enum(Object.values(ORG_STATUSES) as [string, ...string[]]).optional(),
   settings: orgSettingsSchema.optional(),
+  testimonials: z.array(orgTestimonialSchema).max(12).optional(),
 });
 
 export const switchOrgSchema = z.object({

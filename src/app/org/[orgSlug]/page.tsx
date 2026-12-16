@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import mongoose from "mongoose";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -19,22 +18,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PublicNavbar } from "@/components/layout/public-navbar";
 import { PublicFooter } from "@/components/layout/public-footer";
-import {
-  PublicCoursesCatalog,
-  type PublicClassItem,
-} from "@/components/public/public-courses-catalog";
+import { PublicBreadcrumbs } from "@/components/public/public-breadcrumbs";
+import { PublicCoursesCatalog } from "@/components/public/public-courses-catalog";
+import { SocialShareBar } from "@/components/public/social-share-bar";
+import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { getActiveSessionUser } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db/connect";
+import { fetchPublicOrgCatalog } from "@/lib/public/catalog";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
-import { ClassModel } from "@/models/Class";
-import { Subject } from "@/models/Subject";
-import { Chapter } from "@/models/Chapter";
-import { Note } from "@/models/Note";
-import { Video } from "@/models/Video";
-import { Book } from "@/models/Book";
-import { Test } from "@/models/Test";
-import { ENTITY_STATUS, TEST_STATUS } from "@/constants/roles";
-import { siteConfig } from "@/config/site";
+import { getSiteBaseUrl, siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -81,7 +73,7 @@ export async function generateMetadata(props: {
     };
   } catch {
     return {
-      title: `Organization Portal`,
+      title: "Organization Portal",
       alternates: { canonical: fallbackCanonical },
     };
   }
@@ -89,8 +81,15 @@ export async function generateMetadata(props: {
 
 export default async function OrganizationPortalPage(props: {
   params: Promise<{ orgSlug: string }>;
+  searchParams?: Promise<{ course?: string }>;
 }) {
-  const { orgSlug } = await props.params;
+  const [{ orgSlug }, searchParams] = await Promise.all([
+    props.params,
+    props.searchParams ?? Promise.resolve<{ course?: string }>({}),
+  ]);
+  const initialPreviewCourseId =
+    typeof searchParams.course === "string" ? searchParams.course : undefined;
+
   await connectDB();
 
   const [org, sessionUser] = await Promise.all([
@@ -105,92 +104,7 @@ export default async function OrganizationPortalPage(props: {
     notFound();
   }
 
-  const orgObjectId = new mongoose.Types.ObjectId(org.id);
-
-  const [
-    classes,
-    subjects,
-    chapterBySubAgg,
-    noteByClassAgg,
-    videoByClassAgg,
-    bookByClassAgg,
-    testByClassAgg,
-  ] = await Promise.all([
-    ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
-      .sort({ order: 1, name: 1 })
-      .lean(),
-    Subject.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
-      .sort({ order: 1, name: 1 })
-      .lean(),
-    Chapter.aggregate<{ _id: string; count: number }>([
-      { $match: { organizationId: orgObjectId, isPublished: true } },
-      { $group: { _id: "$subjectId", count: { $sum: 1 } } },
-    ]),
-    Note.aggregate<{ _id: string; count: number }>([
-      { $match: { organizationId: orgObjectId, isPublished: true } },
-      { $group: { _id: "$classId", count: { $sum: 1 } } },
-    ]),
-    Video.aggregate<{ _id: string; count: number }>([
-      { $match: { organizationId: orgObjectId, isPublished: true } },
-      { $group: { _id: "$classId", count: { $sum: 1 } } },
-    ]),
-    Book.aggregate<{ _id: string; count: number }>([
-      { $match: { organizationId: orgObjectId, isPublished: true } },
-      { $group: { _id: "$classId", count: { $sum: 1 } } },
-    ]),
-    Test.aggregate<{ _id: string; count: number }>([
-      {
-        $match: {
-          organizationId: orgObjectId,
-          status: TEST_STATUS.PUBLISHED,
-        },
-      },
-      { $group: { _id: "$classId", count: { $sum: 1 } } },
-    ]),
-  ]);
-
-  const subChapterMap = new Map(
-    chapterBySubAgg.map((r) => [r._id.toString(), r.count])
-  );
-  const noteMap = new Map(noteByClassAgg.map((r) => [r._id.toString(), r.count]));
-  const videoMap = new Map(
-    videoByClassAgg.map((r) => [r._id.toString(), r.count])
-  );
-  const bookMap = new Map(bookByClassAgg.map((r) => [r._id.toString(), r.count]));
-  const testMap = new Map(testByClassAgg.map((r) => [r._id.toString(), r.count]));
-
-  const byClass = new Map<
-    string,
-    Array<{ _id: string; name: string; chapterCount: number }>
-  >();
-  for (const s of subjects) {
-    const cid = s.classId.toString();
-    const sid = s._id.toString();
-    const arr = byClass.get(cid) ?? [];
-    arr.push({
-      _id: sid,
-      name: s.name,
-      chapterCount: subChapterMap.get(sid) ?? 0,
-    });
-    byClass.set(cid, arr);
-  }
-
-  const classesData: PublicClassItem[] = classes.map((c) => {
-    const cid = c._id.toString();
-    const clsSubjects = byClass.get(cid) ?? [];
-    return {
-      _id: cid,
-      name: c.name,
-      description: c.description,
-      thumbnail: (c as { thumbnail?: string }).thumbnail,
-      subjects: clsSubjects,
-      chapterCount: clsSubjects.reduce((acc, s) => acc + s.chapterCount, 0),
-      noteCount: noteMap.get(cid) ?? 0,
-      videoCount: videoMap.get(cid) ?? 0,
-      bookCount: bookMap.get(cid) ?? 0,
-      testCount: testMap.get(cid) ?? 0,
-    };
-  });
+  const { classesData, subjectCount } = await fetchPublicOrgCatalog(org.id);
 
   const totalChapters = classesData.reduce((acc, c) => acc + c.chapterCount, 0);
   const totalMaterials = classesData.reduce(
@@ -199,10 +113,24 @@ export default async function OrganizationPortalPage(props: {
   );
   const totalTests = classesData.reduce((acc, c) => acc + c.testCount, 0);
 
+  const baseUrl = getSiteBaseUrl();
+  const orgCanonicalPath = `/org/${encodeURIComponent(org.slug)}`;
+  const orgShareUrl = `${baseUrl}${orgCanonicalPath}`;
+
   return (
     <div className="flex min-h-screen flex-col">
       <PublicNavbar />
       <main className="flex-1 mx-auto w-full max-w-6xl px-3 py-4 md:px-6 md:py-12 lg:px-8 space-y-5 md:space-y-10">
+        <PublicBreadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Organizations" },
+            { label: org.name, href: orgCanonicalPath },
+          ]}
+          currentPath={orgCanonicalPath}
+          baseUrl={baseUrl}
+        />
+
         <section className="overflow-hidden rounded-xl md:rounded-2xl border border-border bg-card shadow-sm">
           <div
             className="h-2 w-full"
@@ -284,10 +212,23 @@ export default async function OrganizationPortalPage(props: {
               </div>
             </div>
 
+            <div className="flex flex-wrap items-center justify-between gap-2 border-y border-border/60 py-2.5">
+              <p className="text-xs text-muted-foreground">
+                Invite peers, parents, or batchmates directly to {org.name}:
+              </p>
+              <SocialShareBar
+                url={orgShareUrl}
+                title={`${org.name} Learning Portal — Classes & Online Tests`}
+                variant="full"
+                label="Share Portal"
+                showCopy
+              />
+            </div>
+
             <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3 pt-1">
               {[
                 { label: "Active Classes", value: classesData.length, icon: GraduationCap },
-                { label: "Subjects", value: subjects.length, icon: BookOpen },
+                { label: "Subjects", value: subjectCount, icon: BookOpen },
                 { label: "Chapters & Items", value: `${totalChapters} / ${totalMaterials}`, icon: Layers },
                 { label: "Published Tests", value: totalTests, icon: ClipboardCheck },
               ].map((stat) => {
@@ -330,8 +271,18 @@ export default async function OrganizationPortalPage(props: {
             orgSlug={org.slug}
             allowSelfRegistration={org.settings.allowSelfRegistration}
             isSignedIn={Boolean(sessionUser)}
+            baseUrl={baseUrl}
+            sharePathPrefix={orgCanonicalPath}
+            initialPreviewCourseId={initialPreviewCourseId}
           />
         </section>
+
+        <TestimonialsSection
+          orgName={org.name}
+          testimonials={org.testimonials}
+          contained={false}
+          className="rounded-xl md:rounded-2xl border border-border px-3.5 py-5 md:px-8 md:py-10"
+        />
       </main>
       <PublicFooter />
     </div>

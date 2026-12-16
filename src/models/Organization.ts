@@ -8,6 +8,14 @@ import {
   type OrgStatus,
 } from "@/constants/roles";
 
+export interface IOrganizationTestimonial {
+  name: string;
+  subtitle: string;
+  achievement?: string;
+  quote: string;
+  rating?: number;
+}
+
 export interface IOrganizationSettings {
   allowSelfRegistration: boolean;
   defaultEnrollmentStatus: EnrollmentStatus;
@@ -30,6 +38,7 @@ export interface IOrganization extends Document {
   plan: OrgPlan;
   status: OrgStatus;
   settings: IOrganizationSettings;
+  testimonials?: IOrganizationTestimonial[];
   ownerId?: mongoose.Types.ObjectId;
   createdBy?: mongoose.Types.ObjectId;
   createdAt: Date;
@@ -67,6 +76,41 @@ const OrganizationSettingsSchema = new Schema<IOrganizationSettings>(
       default: 25,
       min: 1,
       required: true,
+    },
+  },
+  { _id: false }
+);
+
+const OrganizationTestimonialSchema = new Schema<IOrganizationTestimonial>(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 100,
+    },
+    subtitle: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 140,
+    },
+    achievement: {
+      type: String,
+      trim: true,
+      maxlength: 100,
+    },
+    quote: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 600,
+    },
+    rating: {
+      type: Number,
+      min: 1,
+      max: 5,
+      default: 5,
     },
   },
   { _id: false }
@@ -148,6 +192,10 @@ const OrganizationSchema = new Schema<IOrganization>(
       type: OrganizationSettingsSchema,
       default: () => ({ ...ORG_DEFAULT_SETTINGS }),
       required: true,
+    },
+    testimonials: {
+      type: [OrganizationTestimonialSchema],
+      default: undefined,
     },
     ownerId: {
       type: Schema.Types.ObjectId,

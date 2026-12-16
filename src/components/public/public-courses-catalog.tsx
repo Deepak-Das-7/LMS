@@ -8,6 +8,7 @@ import {
   ChevronRight,
   ChevronUp,
   ClipboardCheck,
+  Eye,
   FileText,
   GraduationCap,
   Layers,
@@ -22,33 +23,56 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/common/empty-state";
+import { CoursePreviewDrawer } from "@/components/public/course-preview-drawer";
+import { SocialShareBar } from "@/components/public/social-share-bar";
+import { cn } from "@/lib/utils/cn";
+import type { PublicClassItem } from "@/types/public-catalog";
 
-export interface PublicClassItem {
-  _id: string;
-  name: string;
-  description: string;
-  thumbnail?: string;
-  subjects: Array<{ _id: string; name: string; chapterCount: number }>;
-  chapterCount: number;
-  noteCount: number;
-  videoCount: number;
-  bookCount: number;
-  testCount: number;
-}
+export type { PublicClassItem };
 
 export function PublicCoursesCatalog({
   classesData,
   orgSlug,
   allowSelfRegistration = true,
   isSignedIn = false,
+  baseUrl = "http://localhost:3000",
+  sharePathPrefix = "/courses",
+  initialPreviewCourseId,
 }: {
   classesData: PublicClassItem[];
   orgSlug?: string;
   allowSelfRegistration?: boolean;
   isSignedIn?: boolean;
+  baseUrl?: string;
+  sharePathPrefix?: string;
+  initialPreviewCourseId?: string;
 }) {
   const [search, setSearch] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [previewCourseId, setPreviewCourseId] = useState<string | null>(() =>
+    initialPreviewCourseId && classesData.some((c) => c._id === initialPreviewCourseId)
+      ? initialPreviewCourseId
+      : null
+  );
+
+  const previewCourse = useMemo(
+    () => classesData.find((c) => c._id === previewCourseId) ?? null,
+    [classesData, previewCourseId]
+  );
+
+  function buildCourseShareUrl(classId: string) {
+    const cleanBase = baseUrl.replace(/\/+$/, "");
+    const cleanPrefix = sharePathPrefix.startsWith("/")
+      ? sharePathPrefix
+      : `/${sharePathPrefix}`;
+    const params = new URLSearchParams();
+    if (orgSlug && cleanPrefix === "/courses") {
+      params.set("org", orgSlug);
+    }
+    params.set("course", classId);
+    const qs = params.toString();
+    return `${cleanBase}${cleanPrefix}${qs ? `?${qs}` : ""}#course-${classId}`;
+  }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -131,68 +155,100 @@ export function PublicCoursesCatalog({
             const href = getTargetHref(cls._id);
             const isExpanded = expandedId === cls._id;
             const totalMaterials = cls.noteCount + cls.videoCount + cls.bookCount;
+            const shareUrl = buildCourseShareUrl(cls._id);
+            const isHighlighted = initialPreviewCourseId === cls._id;
 
             return (
-              <div key={cls._id}>
-                {/* Mobile Clickable Horizontal Media-Object Card */}
-                <Link
-                  href={href}
-                  aria-label={`${cls.name} (${cls.subjects.length} subjects, ${cls.chapterCount} chapters)`}
-                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {cls.thumbnail ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={cls.thumbnail}
-                      alt={cls.name}
-                      className="h-20 w-20 shrink-0 rounded-lg object-cover border border-border"
-                    />
-                  ) : (
-                    <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15">
-                      <GraduationCap className="h-6 w-6" />
-                      <span className="text-[10px] font-bold mt-0.5">
-                        {cls.subjects.length} Sub
-                      </span>
-                    </div>
+              <div key={cls._id} id={`course-${cls._id}`}>
+                {/* Mobile Clickable Horizontal Media-Object Card + Sibling Preview/Share Strip */}
+                <div
+                  className={cn(
+                    "md:hidden rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all",
+                    isHighlighted && "border-primary ring-2 ring-primary/20"
                   )}
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center gap-1 flex-wrap">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
-                        <Layers className="h-2.5 w-2.5 text-primary" />
-                        {cls.chapterCount} ch
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
-                        <FileText className="h-2.5 w-2.5 text-primary" />
-                        {totalMaterials} items
-                      </span>
-                      {cls.testCount > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300">
-                          {cls.testCount} tests
+                >
+                  <Link
+                    href={href}
+                    aria-label={`${cls.name} (${cls.subjects.length} subjects, ${cls.chapterCount} chapters)`}
+                    className="group flex items-center gap-3 rounded-lg active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {cls.thumbnail ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={cls.thumbnail}
+                        alt={cls.name}
+                        className="h-20 w-20 shrink-0 rounded-lg object-cover border border-border"
+                      />
+                    ) : (
+                      <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15">
+                        <GraduationCap className="h-6 w-6" />
+                        <span className="text-[10px] font-bold mt-0.5">
+                          {cls.subjects.length} Sub
                         </span>
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-1 flex-wrap">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
+                          <Layers className="h-2.5 w-2.5 text-primary" />
+                          {cls.chapterCount} ch
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
+                          <FileText className="h-2.5 w-2.5 text-primary" />
+                          {totalMaterials} items
+                        </span>
+                        {cls.testCount > 0 ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                            {cls.testCount} tests
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {cls.name}
+                      </p>
+                      <p className="line-clamp-1 text-xs text-muted-foreground">
+                        {cls.description ||
+                          "Includes chapter-wise study notes, lectures, and test series."}
+                      </p>
+                      {cls.subjects.length > 0 ? (
+                        <p className="truncate text-[11px] text-primary/90">
+                          {cls.subjects.slice(0, 4).map((s) => s.name).join(" · ")}
+                          {cls.subjects.length > 4 ? ` +${cls.subjects.length - 4}` : ""}
+                        </p>
                       ) : null}
                     </div>
-                    <p className="truncate text-sm font-semibold text-foreground">
-                      {cls.name}
-                    </p>
-                    <p className="line-clamp-1 text-xs text-muted-foreground">
-                      {cls.description ||
-                        "Includes chapter-wise study notes, lectures, and test series."}
-                    </p>
-                    {cls.subjects.length > 0 ? (
-                      <p className="truncate text-[11px] text-primary/90">
-                        {cls.subjects.slice(0, 4).map((s) => s.name).join(" · ")}
-                        {cls.subjects.length > 4 ? ` +${cls.subjects.length - 4}` : ""}
-                      </p>
-                    ) : null}
+                    <ChevronRight
+                      className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                      aria-hidden="true"
+                    />
+                  </Link>
+
+                  <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between gap-1.5">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setPreviewCourseId(cls._id)}
+                      className="min-h-[44px] flex-1 gap-1.5 text-xs"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <span>Preview Sample</span>
+                    </Button>
+                    <SocialShareBar
+                      url={shareUrl}
+                      title={`${cls.name} — Course & Syllabus`}
+                      variant="compact"
+                    />
                   </div>
-                  <ChevronRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary"
-                    aria-hidden="true"
-                  />
-                </Link>
+                </div>
 
                 {/* Desktop Informative Card */}
-                <Card className="hidden md:flex flex-col justify-between h-full overflow-hidden transition-all hover:shadow-md hover:border-primary/30">
+                <Card
+                  className={cn(
+                    "hidden md:flex flex-col justify-between h-full overflow-hidden transition-all hover:shadow-md hover:border-primary/30",
+                    isHighlighted && "border-primary ring-2 ring-primary/20"
+                  )}
+                >
                   <div>
                     {cls.thumbnail ? (
                       <div className="h-36 w-full overflow-hidden border-b border-border bg-muted">
@@ -300,23 +356,42 @@ export function PublicCoursesCatalog({
                       </div>
                     ) : null}
 
-                    <Button className="w-full" variant={allowSelfRegistration ? "default" : "outline"} asChild>
-                      <Link href={href}>
-                        {isSignedIn ? (
-                          "Open in Student Portal"
-                        ) : allowSelfRegistration ? (
-                          <>
-                            <UserPlus className="h-4 w-4" />
-                            Register &amp; Enroll
-                          </>
-                        ) : (
-                          <>
-                            <LogIn className="h-4 w-4" />
-                            Sign In (Teacher Managed)
-                          </>
-                        )}
-                      </Link>
-                    </Button>
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="flex-1"
+                          onClick={() => setPreviewCourseId(cls._id)}
+                        >
+                          <Eye className="h-4 w-4 text-primary" />
+                          Preview Sample
+                        </Button>
+                        <SocialShareBar
+                          url={shareUrl}
+                          title={`${cls.name} — Course & Syllabus`}
+                          variant="compact"
+                        />
+                      </div>
+
+                      <Button className="w-full" variant={allowSelfRegistration ? "default" : "outline"} asChild>
+                        <Link href={href}>
+                          {isSignedIn ? (
+                            "Open in Student Portal"
+                          ) : allowSelfRegistration ? (
+                            <>
+                              <UserPlus className="h-4 w-4" />
+                              Register &amp; Enroll
+                            </>
+                          ) : (
+                            <>
+                              <LogIn className="h-4 w-4" />
+                              Sign In (Teacher Managed)
+                            </>
+                          )}
+                        </Link>
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -324,6 +399,18 @@ export function PublicCoursesCatalog({
           })}
         </div>
       )}
+
+      <CoursePreviewDrawer
+        course={previewCourse}
+        open={Boolean(previewCourse)}
+        onOpenChange={(open) => {
+          if (!open) setPreviewCourseId(null);
+        }}
+        enrollHref={previewCourse ? getTargetHref(previewCourse._id) : "/register"}
+        shareUrl={previewCourse ? buildCourseShareUrl(previewCourse._id) : baseUrl}
+        allowSelfRegistration={allowSelfRegistration}
+        isSignedIn={isSignedIn}
+      />
     </div>
   );
 }

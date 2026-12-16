@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
+  Award,
   Building2,
   ExternalLink,
   Globe,
@@ -12,6 +13,7 @@ import {
   Plus,
   Save,
   ShieldAlert,
+  Trash2,
   UserCheck,
   UserPlus,
   UserX,
@@ -24,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Card,
   CardContent,
@@ -64,6 +67,13 @@ export interface OrganizationPanelData {
     maxStudents: number;
     maxTeachers: number;
   };
+  testimonials?: Array<{
+    name: string;
+    subtitle: string;
+    achievement?: string;
+    quote: string;
+    rating?: number;
+  }>;
   usage: {
     studentCount: number;
     teacherCount: number;
@@ -144,6 +154,23 @@ export function OrganizationSettingsPanel({
   const [maxTeachers, setMaxTeachers] = useState(
     String(organization.settings.maxTeachers ?? 25)
   );
+  const [testimonials, setTestimonials] = useState<
+    Array<{
+      name: string;
+      subtitle: string;
+      achievement: string;
+      quote: string;
+      rating: number;
+    }>
+  >(() =>
+    (organization.testimonials ?? []).map((t) => ({
+      name: t.name,
+      subtitle: t.subtitle,
+      achievement: t.achievement || "",
+      quote: t.quote,
+      rating: t.rating ?? 5,
+    }))
+  );
   const [saving, setSaving] = useState(false);
 
   // Staff roster state (Org Admin & Super Admin)
@@ -220,6 +247,15 @@ export function OrganizationSettingsPanel({
                 }
               : {}),
           },
+          testimonials: testimonials
+            .map((t) => ({
+              name: t.name.trim(),
+              subtitle: t.subtitle.trim(),
+              achievement: t.achievement.trim(),
+              quote: t.quote.trim(),
+              rating: t.rating,
+            }))
+            .filter((t) => t.name && t.subtitle && t.quote),
         }),
       });
       const payload = await res.json();
@@ -625,6 +661,150 @@ export function OrganizationSettingsPanel({
                     <option value="SUSPENDED">SUSPENDED (Requires approval)</option>
                   </select>
                 </div>
+              </div>
+
+              <div className="space-y-3 rounded-xl md:rounded-2xl border border-border p-3 md:p-4">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-xs md:text-sm font-medium flex items-center gap-1.5">
+                      <Award className="h-4 w-4 text-amber-500 shrink-0" />
+                      Student Toppers &amp; Testimonials ({testimonials.length}/12)
+                    </p>
+                    <p className="text-[11px] md:text-xs text-muted-foreground">
+                      Highlight verified toppers or student reviews on your public portal (/org/{organization.slug}). Leave empty to display default showcase highlights.
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={testimonials.length >= 12}
+                    onClick={() =>
+                      setTestimonials((prev) => [
+                        ...prev,
+                        {
+                          name: "",
+                          subtitle: "",
+                          achievement: "",
+                          quote: "",
+                          rating: 5,
+                        },
+                      ])
+                    }
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Topper / Review
+                  </Button>
+                </div>
+
+                {testimonials.length > 0 ? (
+                  <div className="space-y-3">
+                    {testimonials.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-border bg-muted/20 p-3 space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-muted-foreground">
+                            Entry #{idx + 1}
+                          </span>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                              setTestimonials((prev) =>
+                                prev.filter((_, i) => i !== idx)
+                              )
+                            }
+                            className="h-8 px-2 text-destructive hover:text-destructive"
+                          >
+                            <Trash2 className="h-3.5 w-3.5 mr-1" />
+                            Remove
+                          </Button>
+                        </div>
+
+                        <div className="grid gap-2 md:grid-cols-4">
+                          <Input
+                            placeholder="Student Name (e.g. Aarav Mehta)"
+                            value={item.name}
+                            onChange={(e) =>
+                              setTestimonials((prev) =>
+                                prev.map((row, i) =>
+                                  i === idx ? { ...row, name: e.target.value } : row
+                                )
+                              )
+                            }
+                            required
+                            minLength={2}
+                          />
+                          <Input
+                            placeholder="Class / Exam (e.g. Class 10 CBSE)"
+                            value={item.subtitle}
+                            onChange={(e) =>
+                              setTestimonials((prev) =>
+                                prev.map((row, i) =>
+                                  i === idx
+                                    ? { ...row, subtitle: e.target.value }
+                                    : row
+                                )
+                              )
+                            }
+                            required
+                            minLength={2}
+                          />
+                          <Input
+                            placeholder="Score Badge (e.g. 98.4% Aggregate)"
+                            value={item.achievement}
+                            onChange={(e) =>
+                              setTestimonials((prev) =>
+                                prev.map((row, i) =>
+                                  i === idx
+                                    ? { ...row, achievement: e.target.value }
+                                    : row
+                                )
+                              )
+                            }
+                          />
+                          <select
+                            aria-label={`Star rating for entry ${idx + 1}`}
+                            value={item.rating}
+                            onChange={(e) =>
+                              setTestimonials((prev) =>
+                                prev.map((row, i) =>
+                                  i === idx
+                                    ? { ...row, rating: Number(e.target.value) }
+                                    : row
+                                )
+                              )
+                            }
+                            className="flex h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm"
+                          >
+                            <option value={5}>5 Stars</option>
+                            <option value={4}>4 Stars</option>
+                            <option value={3}>3 Stars</option>
+                          </select>
+                        </div>
+
+                        <Textarea
+                          placeholder="Student or parent feedback quote (min 10 characters)..."
+                          rows={2}
+                          value={item.quote}
+                          onChange={(e) =>
+                            setTestimonials((prev) =>
+                              prev.map((row, i) =>
+                                i === idx ? { ...row, quote: e.target.value } : row
+                              )
+                            )
+                          }
+                          required
+                          minLength={10}
+                          maxLength={600}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
 
               <Button type="submit" disabled={saving} className="max-md:w-full">

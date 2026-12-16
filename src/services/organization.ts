@@ -193,6 +193,16 @@ export async function updateOrganizationById(
     };
   }
 
+  if (parsed.testimonials !== undefined) {
+    existing.testimonials = parsed.testimonials.map((t) => ({
+      name: t.name,
+      subtitle: t.subtitle,
+      ...(t.achievement?.trim() ? { achievement: t.achievement.trim() } : {}),
+      quote: t.quote,
+      rating: t.rating ?? 5,
+    }));
+  }
+
   await existing.save();
   return existing.toObject();
 }
