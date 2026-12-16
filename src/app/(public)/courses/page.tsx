@@ -116,8 +116,8 @@ export default async function CoursesPage(props: {
     orgName: orgName || null,
     orgSlug: orgSlug || null,
     logo: orgLogo,
-    contactEmail: orgEmail,
-    phone: orgPhone,
+    contactEmail: orgEmail || siteConfig.contactEmail,
+    phone: orgPhone || siteConfig.contactPhone,
     address: orgAddress,
   });
   const courseListJsonLd = buildCourseItemListJsonLd({

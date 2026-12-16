@@ -125,7 +125,15 @@ export default async function AccessibilityStatementPage() {
             <div className="rounded-xl border border-border bg-muted/30 p-3 md:p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                <span>Report an accessibility issue: {supportEmail}</span>
+                <span>
+                  Report an accessibility issue:{" "}
+                  <a
+                    href={`mailto:${supportEmail}`}
+                    className="text-primary hover:underline break-all"
+                  >
+                    {supportEmail}
+                  </a>
+                </span>
               </div>
               <Link
                 href={org?.slug ? `/contact?org=${encodeURIComponent(org.slug)}` : "/contact"}
@@ -137,7 +145,11 @@ export default async function AccessibilityStatementPage() {
           </CardContent>
         </Card>
       </main>
-      <PublicFooter />
+      <PublicFooter
+        orgSlug={org?.slug}
+        contactEmail={supportEmail}
+        contactPhone={org?.phone || siteConfig.contactPhone}
+      />
     </div>
   );
 }

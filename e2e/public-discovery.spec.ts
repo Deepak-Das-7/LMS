@@ -88,6 +88,13 @@ test.describe("Public discovery, SEO & health diagnostics", () => {
         await expect(
           page.getByRole("heading", { name: /Accessibility Statement/i })
         ).toBeVisible();
+      } else if (route === "/contact") {
+        await expect(
+          page.locator('a[href="mailto:das.rn.apps@gmail.com"]:visible').first()
+        ).toBeVisible();
+        await expect(
+          page.locator('a[href="tel:+919128753899"]:visible').first()
+        ).toBeVisible();
       }
 
       expect(pageErrors).toEqual([]);

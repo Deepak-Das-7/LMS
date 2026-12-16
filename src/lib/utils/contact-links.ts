@@ -23,7 +23,10 @@ export function formatWhatsAppInquiryHref(
   phone?: string | null,
   message?: string
 ): string {
-  const digits = sanitizeDialNumber(phone).replace(/^\+/, "");
+  let digits = sanitizeDialNumber(phone).replace(/^\+/, "");
+  if (digits.length === 10 && /^[6-9]/.test(digits)) {
+    digits = `91${digits}`;
+  }
   const text = encodeURIComponent(
     message?.trim() || "Hello! I have an admission / course inquiry."
   );

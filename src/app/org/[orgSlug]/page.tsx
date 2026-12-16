@@ -344,8 +344,17 @@ export default async function OrganizationPortalPage(props: {
           className="rounded-xl md:rounded-2xl border border-border px-3.5 py-5 md:px-8 md:py-10"
         />
       </main>
-      <PublicFooter orgSlug={org.slug} />
-      <PublicHelpWidget orgName={org.name} orgSlug={org.slug} phone={org.phone} />
+      <PublicFooter
+        orgSlug={org.slug}
+        contactEmail={org.contactEmail}
+        contactPhone={org.phone}
+      />
+      <PublicHelpWidget
+        orgName={org.name}
+        orgSlug={org.slug}
+        phone={org.phone}
+        email={org.contactEmail}
+      />
     </div>
   );
 }

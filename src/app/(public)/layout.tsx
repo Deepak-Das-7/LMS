@@ -12,6 +12,7 @@ export default async function PublicLayout({
   let orgName: string | null = null;
   let orgSlug: string | undefined;
   let orgPhone: string | undefined;
+  let orgEmail: string | undefined;
 
   try {
     await connectDB();
@@ -20,6 +21,7 @@ export default async function PublicLayout({
       orgName = org.name;
       orgSlug = org.slug;
       orgPhone = org.phone;
+      orgEmail = org.contactEmail;
     }
   } catch {
     orgName = null;
@@ -29,8 +31,17 @@ export default async function PublicLayout({
     <div className="flex min-h-screen flex-col">
       <PublicNavbar />
       <main className="flex-1">{children}</main>
-      <PublicFooter orgSlug={orgSlug} />
-      <PublicHelpWidget orgName={orgName} orgSlug={orgSlug} phone={orgPhone} />
+      <PublicFooter
+        orgSlug={orgSlug}
+        contactEmail={orgEmail}
+        contactPhone={orgPhone}
+      />
+      <PublicHelpWidget
+        orgName={orgName}
+        orgSlug={orgSlug}
+        phone={orgPhone}
+        email={orgEmail}
+      />
     </div>
   );
 }

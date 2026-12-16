@@ -132,7 +132,13 @@ export default async function TermsOfServicePage() {
               <p>
                 Questions regarding institutional terms, content permissions, or workspace billing
                 plans can be directed to{" "}
-                <span className="font-medium text-foreground">{supportEmail}</span> or submitted via{" "}
+                <a
+                  href={`mailto:${supportEmail}`}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {supportEmail}
+                </a>{" "}
+                or submitted via{" "}
                 <Link
                   href={org?.slug ? `/contact?org=${encodeURIComponent(org.slug)}` : "/contact"}
                   className="font-medium text-primary hover:underline"
@@ -155,7 +161,11 @@ export default async function TermsOfServicePage() {
           </Card>
         </div>
       </main>
-      <PublicFooter />
+      <PublicFooter
+        orgSlug={org?.slug}
+        contactEmail={supportEmail}
+        contactPhone={org?.phone || siteConfig.contactPhone}
+      />
     </div>
   );
 }

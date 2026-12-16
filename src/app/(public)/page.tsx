@@ -33,7 +33,7 @@ import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
 import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
 import { LocalizedText } from "@/components/common/localized-text";
-import { getSiteBaseUrl } from "@/config/site";
+import { getSiteBaseUrl, siteConfig } from "@/config/site";
 import {
   buildCourseItemListJsonLd,
   buildEducationalOrganizationJsonLd,
@@ -222,8 +222,8 @@ export default async function HomePage() {
     orgName: activeOrgName,
     orgSlug: activeOrgSlug,
     logo: activeOrgLogo,
-    contactEmail: activeOrgEmail,
-    phone: activeOrgPhone,
+    contactEmail: activeOrgEmail || siteConfig.contactEmail,
+    phone: activeOrgPhone || siteConfig.contactPhone,
     address: activeOrgAddress,
     trustMetrics: activeOrgTrustMetrics,
   });

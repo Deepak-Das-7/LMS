@@ -135,7 +135,13 @@ export default async function PrivacyPolicyPage() {
               <p>
                 To request profile corrections, account deactivation, or organization data
                 assistance, contact your workspace administrator at{" "}
-                <span className="font-medium text-foreground">{supportEmail}</span> or use the{" "}
+                <a
+                  href={`mailto:${supportEmail}`}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {supportEmail}
+                </a>{" "}
+                or use the{" "}
                 <Link
                   href={org?.slug ? `/contact?org=${encodeURIComponent(org.slug)}` : "/contact"}
                   className="font-medium text-primary hover:underline"
@@ -158,7 +164,11 @@ export default async function PrivacyPolicyPage() {
           </Card>
         </div>
       </main>
-      <PublicFooter />
+      <PublicFooter
+        orgSlug={org?.slug}
+        contactEmail={supportEmail}
+        contactPhone={org?.phone || siteConfig.contactPhone}
+      />
     </div>
   );
 }

@@ -29,8 +29,8 @@ export const siteConfig = {
   shortName: "EduPulse",
   description:
     "A modern Learning Management System for structured courses, digital notes, video lectures, e-books, and online test series.",
-  contactEmail: "support@edupulse-lms.local",
-  contactPhone: "+1 (555) 234-5678",
+  contactEmail: "das.rn.apps@gmail.com",
+  contactPhone: "+91 9128753899",
 };
 
 export interface NavItem {

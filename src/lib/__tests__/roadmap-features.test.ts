@@ -200,6 +200,12 @@ test("Cookie consent serialization, SaaS plan limits, i18n, and contact links", 
       "https://wa.me/919811122233?text="
     )
   );
+  assert.equal(formatTelHref("9128753899"), "tel:9128753899");
+  assert.ok(
+    formatWhatsAppInquiryHref("9128753899", "Hi")?.startsWith(
+      "https://wa.me/919128753899?text="
+    )
+  );
 });
 
 test("Chapter revision confidence validator & enrollment map handle mixed entries safely", () => {
