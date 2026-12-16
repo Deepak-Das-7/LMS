@@ -153,7 +153,7 @@ export default async function StudentSubjectDetailPage(props: {
           description="Chapters will appear here once published by your teacher."
         />
       ) : (
-        <div className="space-y-2 md:space-y-3">
+        <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
           {chapters.map((ch, idx) => {
             const chId = ch._id.toString();
             const chNotes = notes.filter((n) => n.chapterId.toString() === chId);
@@ -203,46 +203,50 @@ export default async function StudentSubjectDetailPage(props: {
                 </Link>
 
                 {/* Desktop Card */}
-                <Card className="hidden md:block hover:shadow-sm transition-shadow">
-                  <CardContent className="p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-1.5 flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
+                <Card className="hidden md:flex md:flex-col md:justify-between hover:shadow-md transition-all h-full">
+                  <CardContent className="p-5 flex flex-col justify-between gap-4 h-full">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
                         <Badge variant="secondary">Chapter {idx + 1}</Badge>
-                        <h2 className="text-base font-semibold truncate">{ch.title}</h2>
                         {totalCount > 0 && pct === 100 ? (
                           <Badge variant="success" className="gap-1">
                             <CheckCircle2 className="h-3 w-3" />
-                            Completed
+                            Done
                           </Badge>
-                        ) : null}
+                        ) : (
+                          <span className="text-xs font-semibold text-primary">
+                            {pct}%
+                          </span>
+                        )}
                       </div>
+                      <h2 className="text-base font-semibold leading-snug line-clamp-2">
+                        {ch.title}
+                      </h2>
                       {ch.description ? (
-                        <p className="text-sm text-muted-foreground line-clamp-2">
+                        <p className="text-xs text-muted-foreground line-clamp-2">
                           {ch.description}
                         </p>
                       ) : null}
-                      <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <FileText className="h-3.5 w-3.5" />
-                          {chNotes.length} {chNotes.length === 1 ? "Note" : "Notes"}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <PlayCircle className="h-3.5 w-3.5" />
-                          {chVideos.length} {chVideos.length === 1 ? "Video" : "Videos"}
-                        </span>
-                        {totalCount > 0 ? (
-                          <span className="font-medium text-primary">
-                            {doneCount}/{totalCount} completed ({pct}%)
-                          </span>
-                        ) : null}
-                      </div>
                     </div>
-                    <Button asChild className="shrink-0">
-                      <Link href={href}>
-                        Study Chapter
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </Button>
+                    <div className="space-y-3 pt-1">
+                      <Progress value={pct} className="h-1.5" />
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <FileText className="h-3.5 w-3.5 text-primary" />
+                          {chNotes.length} notes
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <PlayCircle className="h-3.5 w-3.5 text-violet-500" />
+                          {chVideos.length} videos
+                        </span>
+                      </div>
+                      <Button asChild className="w-full" size="sm">
+                        <Link href={href}>
+                          Study Chapter
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               </div>

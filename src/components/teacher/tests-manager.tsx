@@ -45,6 +45,10 @@ import { EmptyState } from "@/components/common/empty-state";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { PaginationControls } from "@/components/common/pagination-controls";
 import { TEST_STATUS } from "@/constants/roles";
+import {
+  DesktopViewToggle,
+  type DesktopViewMode,
+} from "@/components/teacher/desktop-view-toggle";
 import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
@@ -167,6 +171,7 @@ export function TestsManager({
 
   const [deleteTarget, setDeleteTarget] = useState<TestItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [viewMode, setViewMode] = useState<DesktopViewMode>("grid");
 
   useEffect(() => {
     Promise.all([
@@ -466,15 +471,18 @@ export function TestsManager({
             Assemble tests from your question bank, configure timing &amp; negative marking, and publish.
           </p>
         </div>
-        <Button
-          onClick={openCreate}
-          disabled={subjects.length === 0}
-          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
-        >
-          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          <span className="md:hidden">Create</span>
-          <span className="hidden md:inline">Create Test</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <DesktopViewToggle value={viewMode} onChange={setViewMode} />
+          <Button
+            onClick={openCreate}
+            disabled={subjects.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Create</span>
+            <span className="hidden md:inline">Create Test</span>
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -642,6 +650,97 @@ export function TestsManager({
             })}
           </div>
 
+          {viewMode === "grid" ? (
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
+              {items.map((t) => {
+                const cName =
+                  typeof t.classId === "object" ? t.classId?.name : "";
+                const sName =
+                  typeof t.subjectId === "object" ? t.subjectId?.name : "";
+                return (
+                  <Card
+                    key={t._id}
+                    className="overflow-hidden flex flex-col justify-between h-full hover:shadow-md transition-all"
+                  >
+                    <CardContent className="p-4 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap gap-1">
+                          {cName ? <Badge variant="outline">{cName}</Badge> : null}
+                          {sName ? <Badge variant="secondary">{sName}</Badge> : null}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void quickPublish(t)}
+                          className="cursor-pointer shrink-0"
+                          title="Toggle status"
+                        >
+                          <Badge
+                            variant={
+                              t.status === "PUBLISHED"
+                                ? "success"
+                                : t.status === "ARCHIVED"
+                                  ? "secondary"
+                                  : "warning"
+                            }
+                          >
+                            {t.status}
+                          </Badge>
+                        </button>
+                      </div>
+                      <h3 className="text-sm font-semibold line-clamp-2 leading-snug">
+                        {t.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 text-primary" />
+                          {t.durationMinutes}m
+                        </span>
+                        <span>{t.questionCount} Qs</span>
+                        <span>{t.totalMarks} marks</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground flex items-center gap-1">
+                        <Calendar className="h-3 w-3 shrink-0" />
+                        {format(new Date(t.startDate), "MMM d")} –{" "}
+                        {format(new Date(t.endDate), "MMM d, yyyy")}
+                      </p>
+                    </CardContent>
+                    <div className="border-t border-border px-3 py-2 flex items-center gap-1.5 bg-muted/20">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1 h-8 text-xs"
+                        onClick={() => void openPreview(t)}
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Preview
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => openEdit(t)}
+                        title="Edit"
+                      >
+                        <Edit className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
+                        onClick={() => setDeleteTarget(t)}
+                        title="Delete"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          ) : (
           <Card className="hidden md:block">
             <Table>
               <TableHeader>
@@ -734,6 +833,7 @@ export function TestsManager({
               </TableBody>
             </Table>
           </Card>
+          )}
         </>
       )}
 

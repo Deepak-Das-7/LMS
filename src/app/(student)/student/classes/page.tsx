@@ -164,7 +164,7 @@ export default async function StudentClassesPage() {
           }
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {activeClasses.map((cls) => {
             const cid = cls._id.toString();
             const subCount = subCountMap.get(cid) ?? 0;
@@ -315,7 +315,7 @@ export default async function StudentClassesPage() {
                 : "Join additional classes in your organization instantly."}
             </p>
           </div>
-          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {discoverableClasses.map((cls) => {
               const cid = cls._id.toString();
               const subCount = subCountMap.get(cid) ?? 0;

@@ -309,7 +309,7 @@ export default async function StudentChapterDetailPage(props: {
               Chapter Practice Tests ({chapterTests.length})
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-2.5 md:grid-cols-2">
+          <CardContent className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {chapterTests.map((t) => {
               const availability = getTestAvailability(t);
               const tHref = `/student/tests/${t._id.toString()}`;

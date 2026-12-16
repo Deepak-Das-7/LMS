@@ -16,6 +16,7 @@ import {
   PlayCircle,
   Plus,
   Sparkles,
+  Trophy,
   UserCheck,
   UserX,
   Users,
@@ -90,6 +91,7 @@ export default async function TeacherDashboardPage() {
     recentStudents,
     recentAttempts,
     testAggregations,
+    topPerformers,
   ] = await Promise.all([
     User.countDocuments({ organizationId: orgId, role: ROLES.STUDENT }),
     User.countDocuments({
@@ -195,6 +197,49 @@ export default async function TeacherDashboardPage() {
       { $unwind: { path: "$testDoc", preserveNullAndEmptyArrays: true } },
       { $limit: 8 },
     ])
+      : Promise.resolve([]),
+    orgObjectId
+      ? TestAttempt.aggregate<{
+          _id: string;
+          avgPercentage: number;
+          attempts: number;
+          passedCount: number;
+          studentDoc?: {
+            name?: string;
+            email?: string;
+            enrollmentNumber?: string;
+          };
+        }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              status: {
+                $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED],
+              },
+            },
+          },
+          {
+            $group: {
+              _id: "$studentId",
+              avgPercentage: { $avg: "$percentage" },
+              attempts: { $sum: 1 },
+              passedCount: {
+                $sum: { $cond: [{ $eq: ["$isPassed", true] }, 1, 0] },
+              },
+            },
+          },
+          { $sort: { avgPercentage: -1, attempts: -1 } },
+          { $limit: 5 },
+          {
+            $lookup: {
+              from: "users",
+              localField: "_id",
+              foreignField: "_id",
+              as: "studentDoc",
+            },
+          },
+          { $unwind: { path: "$studentDoc", preserveNullAndEmptyArrays: true } },
+        ])
       : Promise.resolve([]),
   ]);
 
@@ -473,7 +518,7 @@ export default async function TeacherDashboardPage() {
 
       <TeacherAnalyticsChart data={chartData} />
 
-      <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 md:gap-6 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
@@ -671,6 +716,80 @@ export default async function TeacherDashboardPage() {
                       </Link>
                     );
                   })}
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between gap-2">
+            <CardTitle className="flex items-center gap-1.5">
+              <Trophy className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+              <span className="truncate">Top Student Performers</span>
+            </CardTitle>
+            <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
+              <Link href="/teacher/results">Leaderboard</Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {topPerformers.length === 0 ? (
+              <p className="text-xs md:text-sm text-muted-foreground py-3 md:py-4">
+                Completed test attempts will rank top students here.
+              </p>
+            ) : (
+              <>
+                <div className="md:hidden space-y-1.5">
+                  {topPerformers.map((tp, rankIdx) => (
+                    <Link
+                      key={String(tp._id)}
+                      href={`/teacher/students/${String(tp._id)}`}
+                      className="flex items-center gap-2.5 rounded-lg border border-border p-2 transition hover:border-primary/40 active:scale-[0.99]"
+                    >
+                      <div className="h-11 w-11 rounded-lg bg-amber-500/12 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">
+                        #{rankIdx + 1}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-semibold">
+                          {tp.studentDoc?.name || "Student"}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          Avg {tp.avgPercentage.toFixed(1)}% · {tp.passedCount}/{tp.attempts} passed
+                        </p>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="hidden md:block divide-y divide-border">
+                  {topPerformers.map((tp, rankIdx) => (
+                    <Link
+                      key={String(tp._id)}
+                      href={`/teacher/students/${String(tp._id)}`}
+                      className="flex items-center justify-between py-3 gap-3 rounded-lg px-2 -mx-2 transition hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs">
+                          #{rankIdx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">
+                            {tp.studentDoc?.name || "Student"}
+                          </p>
+                          <p className="truncate text-xs text-muted-foreground">
+                            {tp.attempts} test{tp.attempts === 1 ? "" : "s"} · {tp.passedCount} passed
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Badge variant="success">
+                          {tp.avgPercentage.toFixed(1)}%
+                        </Badge>
+                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </>
             )}

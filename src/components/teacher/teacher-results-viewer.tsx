@@ -9,12 +9,14 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Download,
   ExternalLink,
   Eye,
   RotateCcw,
   Search,
   Users,
 } from "lucide-react";
+import { toast } from "sonner";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +35,7 @@ import { PaginationControls } from "@/components/common/pagination-controls";
 import { DataTable } from "@/components/tables/data-table";
 import { StatCard } from "@/components/common/stat-card";
 import { ATTEMPT_STATUS } from "@/constants/roles";
+import { downloadCsv } from "@/lib/utils/csv";
 import type { PaginationMeta } from "@/types";
 
 interface TestOption {
@@ -312,16 +315,71 @@ export function TeacherResultsViewer({
     [openReview]
   );
 
+  function handleExportCsv() {
+    downloadCsv(
+      "test-results-export",
+      [
+        "Student Name",
+        "Student Email",
+        "Enrollment #",
+        "Test Title",
+        "Attempt #",
+        "Obtained Marks",
+        "Total Marks",
+        "Percentage",
+        "Outcome",
+        "Submission Mode",
+        "Time Taken",
+        "Correct",
+        "Incorrect",
+        "Unanswered",
+        "Submitted At",
+      ],
+      items.map((r) => [
+        r.studentId?.name || "Student",
+        r.studentId?.email || "",
+        r.studentId?.enrollmentNumber || "",
+        r.testId?.title || "Test",
+        r.attemptNumber,
+        r.obtainedMarks,
+        r.totalMarks,
+        r.percentage.toFixed(1),
+        r.isPassed ? "Passed" : "Failed",
+        r.status,
+        formatDuration(r.timeTakenSeconds),
+        r.correctCount,
+        r.incorrectCount,
+        r.unansweredCount,
+        r.submittedAt ? format(new Date(r.submittedAt), "yyyy-MM-dd HH:mm") : "",
+      ])
+    );
+    toast.success(`Exported ${items.length} result row(s)`);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
-      <div>
-        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
-          <BarChart3 className="h-4 w-4 text-primary shrink-0 md:hidden" />
-          <span>Test Results &amp; Submissions</span>
-        </h1>
-        <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
-          Monitor aggregated test performance, filter attempts, and inspect full answer sheets.
-        </p>
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div>
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <BarChart3 className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Test Results &amp; Submissions</span>
+          </h1>
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
+            Monitor aggregated test performance, filter attempts, and inspect full answer sheets.
+          </p>
+        </div>
+        {items.length > 0 ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleExportCsv}
+            className="hidden md:inline-flex shrink-0"
+          >
+            <Download className="h-4 w-4" />
+            Export CSV
+          </Button>
+        ) : null}
       </div>
 
       <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">

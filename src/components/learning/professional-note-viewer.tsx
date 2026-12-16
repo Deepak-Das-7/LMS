@@ -20,6 +20,7 @@ import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import { cn } from "@/lib/utils/cn";
 
 export interface NoteDetailData {
@@ -89,6 +90,7 @@ export function ProfessionalNoteViewer({
   const [toggling, setToggling] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
+  const { savedIds, toggleBookmark } = useStudentBookmarks("NOTE");
 
   const { processedHtml, headings } = useMemo(() => {
     if (note.type !== "HTML" || !note.htmlContent) {
@@ -218,6 +220,14 @@ export function ProfessionalNoteViewer({
               {zenMode ? "Exit Focus" : "Focus View"}
             </span>
           </Button>
+
+          <BookmarkButton
+            itemType="NOTE"
+            itemId={note._id}
+            bookmarked={savedIds.has(note._id)}
+            onToggle={toggleBookmark}
+            showLabel
+          />
 
           <Button
             size="sm"

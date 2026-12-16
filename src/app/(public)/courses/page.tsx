@@ -143,7 +143,7 @@ export default async function CoursesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-3 py-5 md:px-6 md:py-12 lg:px-8 space-y-4 md:space-y-8">
+    <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 py-5 md:px-6 md:py-12 lg:px-8 space-y-4 md:space-y-8">
       <div className="flex items-start justify-between gap-2 md:items-end">
         <div className="min-w-0 space-y-1">
           {orgName ? (

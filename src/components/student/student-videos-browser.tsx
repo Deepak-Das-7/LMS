@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
+import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 import { cn } from "@/lib/utils/cn";
 import type { PaginationMeta } from "@/types";
@@ -67,6 +68,7 @@ export function StudentVideosBrowser() {
   const [subjectFilter, setSubjectFilter] = useState("");
   const [chapterFilter, setChapterFilter] = useState(initialChapterId);
   const [page, setPage] = useState(1);
+  const { savedIds, toggleBookmark } = useStudentBookmarks("VIDEO");
 
   useEffect(() => {
     Promise.all([
@@ -293,18 +295,27 @@ export function StudentVideosBrowser() {
                       </h2>
                     </div>
 
-                    <Button
-                      variant={
-                        selectedVideo.isCompleted ? "secondary" : "default"
-                      }
-                      size="sm"
-                      onClick={() => void toggleCompleted(selectedVideo)}
-                    >
-                      <CheckCircle2 className="h-4 w-4" />
-                      {selectedVideo.isCompleted
-                        ? "Completed"
-                        : "Mark Done"}
-                    </Button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <BookmarkButton
+                        itemType="VIDEO"
+                        itemId={selectedVideo._id}
+                        bookmarked={savedIds.has(selectedVideo._id)}
+                        onToggle={toggleBookmark}
+                        showLabel
+                      />
+                      <Button
+                        variant={
+                          selectedVideo.isCompleted ? "secondary" : "default"
+                        }
+                        size="sm"
+                        onClick={() => void toggleCompleted(selectedVideo)}
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        {selectedVideo.isCompleted
+                          ? "Completed"
+                          : "Mark Done"}
+                      </Button>
+                    </div>
                   </div>
 
                   {selectedVideo.description ? (
@@ -403,6 +414,106 @@ export function StudentVideosBrowser() {
           </Card>
         </div>
       )}
+
+      {!loading && videos.length > 0 ? (
+        <section className="hidden md:block space-y-3 pt-2 border-t border-border">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold flex items-center gap-2">
+              <PlayCircle className="h-4 w-4 text-primary" />
+              All Lectures on This Page ({videos.length})
+            </h2>
+            <span className="text-xs text-muted-foreground">
+              Click any card to play above
+            </span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {videos.map((v) => {
+              const active = selectedVideo?._id === v._id;
+              const subName =
+                typeof v.subjectId === "object" ? v.subjectId?.name : "";
+              const chTitle =
+                typeof v.chapterId === "object" ? v.chapterId?.title : "";
+              return (
+                <Card
+                  key={v._id}
+                  className={cn(
+                    "overflow-hidden flex flex-col justify-between transition-all hover:shadow-md h-full",
+                    active && "ring-2 ring-primary/50 border-primary/50"
+                  )}
+                >
+                  <div>
+                    <div className="relative h-36 w-full bg-black overflow-hidden border-b border-border">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          v.thumbnail ||
+                          `https://img.youtube.com/vi/${v.youtubeVideoId}/hqdefault.jpg`
+                        }
+                        alt={v.title}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                        #{v.sequence}
+                      </span>
+                      {v.duration ? (
+                        <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                          {v.duration}
+                        </span>
+                      ) : null}
+                    </div>
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between gap-1.5">
+                        {subName ? (
+                          <Badge variant="outline" className="max-w-[140px] truncate">
+                            {subName}
+                          </Badge>
+                        ) : (
+                          <span />
+                        )}
+                        {v.isCompleted ? (
+                          <Badge variant="success" className="gap-1 shrink-0">
+                            <CheckCircle2 className="h-3 w-3" />
+                            Done
+                          </Badge>
+                        ) : null}
+                      </div>
+                      <CardTitle className="pt-1 text-sm line-clamp-2">
+                        {v.title}
+                      </CardTitle>
+                      {chTitle ? (
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {chTitle}
+                        </p>
+                      ) : null}
+                    </CardHeader>
+                  </div>
+                  <CardContent className="pt-0 flex items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={active ? "secondary" : "default"}
+                      className="flex-1"
+                      onClick={() => {
+                        setSelectedVideo(v);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      <PlayCircle className="h-4 w-4" />
+                      {active ? "Playing" : "Watch"}
+                    </Button>
+                    <BookmarkButton
+                      itemType="VIDEO"
+                      itemId={v._id}
+                      bookmarked={savedIds.has(v._id)}
+                      onToggle={toggleBookmark}
+                    />
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       {!loading && meta.totalPages > 1 ? (
         <PaginationControls meta={meta} onPageChange={setPage} />

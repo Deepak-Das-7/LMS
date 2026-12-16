@@ -46,6 +46,10 @@ import {
   FileUploadField,
   type UploadedFileValue,
 } from "@/components/common/file-upload-field";
+import {
+  DesktopViewToggle,
+  type DesktopViewMode,
+} from "@/components/teacher/desktop-view-toggle";
 import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
@@ -131,6 +135,7 @@ export function BooksManager({
   const [previewBook, setPreviewBook] = useState<BookItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<BookItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [viewMode, setViewMode] = useState<DesktopViewMode>("grid");
 
   useEffect(() => {
     Promise.all([
@@ -356,15 +361,18 @@ export function BooksManager({
             Upload reference books and textbooks with read-only or downloadable permissions.
           </p>
         </div>
-        <Button
-          onClick={openCreate}
-          disabled={classes.length === 0}
-          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
-        >
-          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          <span className="md:hidden">Add</span>
-          <span className="hidden md:inline">Add Book</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <DesktopViewToggle value={viewMode} onChange={setViewMode} />
+          <Button
+            onClick={openCreate}
+            disabled={classes.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Add</span>
+            <span className="hidden md:inline">Add Book</span>
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -541,6 +549,107 @@ export function BooksManager({
             })}
           </div>
 
+          {viewMode === "grid" ? (
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
+              {items.map((item) => {
+                const cName =
+                  typeof item.classId === "object" ? item.classId.name : "";
+                const sName =
+                  item.subjectId && typeof item.subjectId === "object"
+                    ? item.subjectId.name
+                    : "";
+                const readOnly = item.isRestricted || !item.allowDownload;
+                return (
+                  <Card
+                    key={item._id}
+                    className="overflow-hidden flex flex-col justify-between h-full hover:shadow-md transition-all"
+                  >
+                    <div>
+                      {item.coverImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.coverImage}
+                          alt={item.title}
+                          className="h-36 w-full object-cover border-b border-border"
+                        />
+                      ) : (
+                        <div className="h-20 w-full bg-gradient-to-r from-emerald-500/12 via-accent/30 to-card border-b border-border flex items-center justify-between px-4">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600">
+                            <Library className="h-5 w-5" />
+                          </span>
+                          <Badge variant={readOnly ? "warning" : "outline"}>
+                            {readOnly ? "Read Only" : "Download"}
+                          </Badge>
+                        </div>
+                      )}
+                      <CardContent className="p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap gap-1">
+                            {cName ? <Badge variant="outline">{cName}</Badge> : null}
+                            {sName ? <Badge variant="secondary">{sName}</Badge> : null}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void togglePublish(item)}
+                            className="cursor-pointer shrink-0"
+                            title="Toggle publish status"
+                          >
+                            <Badge variant={item.isPublished ? "success" : "warning"}>
+                              {item.isPublished ? "Published" : "Draft"}
+                            </Badge>
+                          </button>
+                        </div>
+                        <h3 className="text-sm font-semibold line-clamp-2 leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground truncate">
+                          {item.author} · {item.language}
+                          {item.fileSize ? ` · ${formatBytes(item.fileSize)}` : ""}
+                        </p>
+                      </CardContent>
+                    </div>
+                    <div className="border-t border-border px-3 py-2 flex items-center gap-1.5 bg-muted/20">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1 h-8 text-xs"
+                        onClick={() => setPreviewBook(item)}
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Read
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" asChild title="Download">
+                        <a href={`/api/books/${item._id}/file?download=1`}>
+                          <Download className="h-3.5 w-3.5" />
+                        </a>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => openEdit(item)}
+                        title="Edit"
+                      >
+                        <Edit className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
+                        onClick={() => setDeleteTarget(item)}
+                        title="Delete"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          ) : (
           <Card className="hidden md:block">
             <Table>
               <TableHeader>
@@ -654,6 +763,7 @@ export function BooksManager({
               </TableBody>
             </Table>
           </Card>
+          )}
         </>
       )}
 

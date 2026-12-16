@@ -38,6 +38,8 @@ export const studentNavItems: NavItem[] = [
   { title: "Notes", href: "/student/notes", icon: "FileText", group: "Study Materials" },
   { title: "Video Lectures", href: "/student/videos", icon: "PlayCircle", group: "Study Materials" },
   { title: "Books", href: "/student/books", icon: "Library", group: "Study Materials" },
+  { title: "Saved Bookmarks", href: "/student/bookmarks", icon: "Bookmark", group: "Study Materials" },
+  { title: "Practice Lab", href: "/student/practice", icon: "Sparkles", group: "Assessments" },
   { title: "Test Series", href: "/student/tests", icon: "ClipboardCheck", group: "Assessments" },
   { title: "My Results", href: "/student/results", icon: "BarChart3", group: "Assessments" },
   { title: "Learning Progress", href: "/student/progress", icon: "TrendingUp", group: "Assessments" },

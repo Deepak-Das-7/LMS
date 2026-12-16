@@ -126,7 +126,7 @@ export function PublicCoursesCatalog({
           }
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((cls) => {
             const href = getTargetHref(cls._id);
             const isExpanded = expandedId === cls._id;

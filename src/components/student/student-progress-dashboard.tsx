@@ -10,11 +10,13 @@ import {
   ChevronRight,
   ChevronUp,
   FileText,
+  Flame,
   Layers,
   Library,
   PlayCircle,
   Sparkles,
   TrendingUp,
+  Trophy,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -211,6 +213,82 @@ export function StudentProgressDashboard({
 
       <StudentProgressChart data={chartPoints} />
 
+      <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-4">
+        {[
+          {
+            title: "First Step",
+            desc: "Complete your 1st study note or video",
+            unlocked: totalCompletedNotes + totalCompletedVideos >= 1,
+            progressLabel: `${Math.min(1, totalCompletedNotes + totalCompletedVideos)}/1 done`,
+            icon: Sparkles,
+            tone: "text-primary bg-primary/10",
+          },
+          {
+            title: "Note Scholar",
+            desc: "Finish 5 published study notes",
+            unlocked: totalCompletedNotes >= 5,
+            progressLabel: `${Math.min(5, totalCompletedNotes)}/5 notes`,
+            icon: FileText,
+            tone: "text-emerald-600 bg-emerald-500/12",
+          },
+          {
+            title: "Video Explorer",
+            desc: "Watch 5 complete video lectures",
+            unlocked: totalCompletedVideos >= 5,
+            progressLabel: `${Math.min(5, totalCompletedVideos)}/5 videos`,
+            icon: Flame,
+            tone: "text-amber-600 bg-amber-500/12",
+          },
+          {
+            title: "Honor Roll",
+            desc: "Pass a test with 75%+ average",
+            unlocked: passedCount >= 1 && avgScore >= 75,
+            progressLabel:
+              totalAttempts > 0
+                ? `${avgScore.toFixed(0)}% avg`
+                : "No tests yet",
+            icon: Trophy,
+            tone: "text-violet-600 bg-violet-500/12",
+          },
+        ].map((badgeItem) => {
+          const BadgeIcon = badgeItem.icon;
+          return (
+            <Card
+              key={badgeItem.title}
+              className={
+                badgeItem.unlocked
+                  ? "border-primary/30 bg-card"
+                  : "opacity-75 bg-muted/20"
+              }
+            >
+              <CardContent className="p-3 md:p-4 flex items-start gap-2.5 md:gap-3">
+                <div
+                  className={`flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl ${badgeItem.tone}`}
+                >
+                  <BadgeIcon className="h-4 w-4 md:h-5 md:w-5" />
+                </div>
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <p className="text-xs md:text-sm font-semibold truncate">
+                      {badgeItem.title}
+                    </p>
+                    <Badge
+                      variant={badgeItem.unlocked ? "success" : "outline"}
+                      className="text-[10px] shrink-0"
+                    >
+                      {badgeItem.unlocked ? "Earned" : badgeItem.progressLabel}
+                    </Badge>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground line-clamp-2">
+                    {badgeItem.desc}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -226,11 +304,18 @@ export function StudentProgressDashboard({
               description="Enroll in a class to track subject completion progress."
             />
           ) : (
-            <div className="space-y-2 md:space-y-4">
+            <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4">
               {visibleSubjects.map((row) => {
                 const isExpanded = expandedSubjectId === row._id;
                 return (
-                  <div key={row._id} className="space-y-1.5">
+                  <div
+                    key={row._id}
+                    className={
+                      isExpanded
+                        ? "space-y-1.5 md:col-span-2 lg:col-span-3"
+                        : "space-y-1.5"
+                    }
+                  >
                     {/* Mobile Clickable Media Progress Card */}
                     <Link
                       href={`/student/subjects/${row._id}`}
@@ -263,7 +348,7 @@ export function StudentProgressDashboard({
                     </Link>
 
                     {/* Desktop Card with Expandable Chapters */}
-                    <div className="hidden md:block rounded-2xl bg-muted/40 p-4 space-y-2.5 transition-colors hover:bg-muted/60">
+                    <div className="hidden md:flex md:flex-col md:justify-between h-full rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-2.5 transition-colors hover:bg-muted/50">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span className="font-semibold">{row.name}</span>
@@ -310,7 +395,7 @@ export function StudentProgressDashboard({
                       </div>
 
                       {isExpanded && row.chapters.length > 0 ? (
-                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 pt-2 border-t border-border/60">
+                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pt-2 border-t border-border/60">
                           {row.chapters.map((ch) => (
                             <Link
                               key={ch._id}

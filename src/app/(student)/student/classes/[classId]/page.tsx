@@ -143,7 +143,7 @@ export default async function StudentClassDetailPage(props: {
           description="Your teacher has not activated any subjects in this class yet."
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {subjects.map((sub) => {
             const sid = sub._id.toString();
             const chCount = chMap.get(sid) ?? 0;

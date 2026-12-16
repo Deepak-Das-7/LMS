@@ -9,6 +9,7 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Bookmark,
   Building2,
   ChevronRight,
   ClipboardCheck,
@@ -23,6 +24,7 @@ import {
   PlayCircle,
   Search,
   Settings,
+  Sparkles,
   TrendingUp,
   User,
   Users,
@@ -49,6 +51,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { LaptopStudyTools } from "@/components/layout/laptop-study-tools";
 import { siteConfig, type NavItem } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 import type { SessionUser } from "@/types";
@@ -56,6 +59,8 @@ import type { SessionUser } from "@/types";
 const iconMap: Record<string, LucideIcon> = {
   LayoutDashboard,
   Bell,
+  Bookmark,
+  Sparkles,
   Users,
   GraduationCap,
   BookOpen,
@@ -107,6 +112,12 @@ function resolveRouteMeta(
   }
   if (/^\/teacher\/students\/[^/]+$/.test(pathname)) {
     return { title: "Student Profile & Progress", parentLabel: "Students", parentHref: "/teacher/students" };
+  }
+  if (pathname === "/student/bookmarks") {
+    return { title: "Saved Bookmarks", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/practice") {
+    return { title: "Practice Quiz Lab", parentLabel: "Overview", parentHref: "/student/dashboard" };
   }
 
   return { title: navMatch?.title || portalLabel };
@@ -266,7 +277,7 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-background">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80">
+      <aside className="hidden lg:flex lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80 shrink-0">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             {user.organizationLogo ? (
@@ -455,6 +466,8 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <LaptopStudyTools role={user.role} />
+
             <Button
               type="button"
               variant="outline"
@@ -533,7 +546,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 p-2.5 md:p-6 lg:p-8 mx-auto w-full max-w-7xl">
+        <main className="flex-1 min-w-0 p-2.5 md:p-6 xl:p-7 mx-auto w-full max-w-[1480px]">
           {children}
         </main>
       </div>

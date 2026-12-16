@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Bookmark,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
@@ -63,6 +64,18 @@ const features = [
       "Attempt MCQs, True/False, and multi-select exams with autosave, review marking, and server scoring.",
   },
   {
+    icon: Sparkles,
+    title: "Practice Quiz Playground",
+    description:
+      "Generate instant topic-wise practice drills by subject, chapter, and difficulty with explanations.",
+  },
+  {
+    icon: Bookmark,
+    title: "Focus Clock & Bookmarks",
+    description:
+      "Study with a built-in Pomodoro timer and save key notes, books, and lectures for quick revision.",
+  },
+  {
     icon: ShieldCheck,
     title: "Role-Based Access Control",
     description:
@@ -105,7 +118,7 @@ export default async function HomePage() {
       ] = await Promise.all([
         ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
           .sort({ order: 1, createdAt: -1 })
-          .limit(6)
+          .limit(8)
           .lean(),
         ClassModel.countDocuments({
           organizationId: org.id,
@@ -316,7 +329,7 @@ export default async function HomePage() {
 
       {/* Features */}
       <section className="py-6 md:py-16">
-        <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
           <div className="mb-4 md:mb-10 max-w-2xl">
             <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
               <Sparkles className="h-4 w-4 md:hidden text-primary shrink-0" />
@@ -327,7 +340,7 @@ export default async function HomePage() {
               devices.
             </p>
           </div>
-          <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {features.map((feat) => {
               const Icon = feat.icon;
               return (
@@ -370,7 +383,7 @@ export default async function HomePage() {
 
       {/* Featured Classes */}
       <section className="border-t border-border bg-card/40 py-6 md:py-16">
-        <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
           <div className="mb-4 md:mb-8 flex flex-row items-end justify-between gap-2">
             <div className="min-w-0">
               <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
@@ -399,7 +412,7 @@ export default async function HomePage() {
               </CardContent>
             </Card>
           ) : (
-            <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {activeClasses.map((cls) => {
                 const classTargetHref = allowSelfRegistration
                   ? `/register?${new URLSearchParams({

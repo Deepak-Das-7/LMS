@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Check,
   ChevronRight,
+  Download,
   Eye,
   GraduationCap,
   Hash,
@@ -44,6 +45,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
 import { ENROLLMENT_STATUS, USER_STATUS } from "@/constants/roles";
+import { downloadCsv } from "@/lib/utils/csv";
 import type { PaginationMeta } from "@/types";
 
 interface ClassOption {
@@ -233,16 +235,47 @@ export function StudentsManager({
     setPage(1);
   }
 
+  function handleExportCsv() {
+    downloadCsv(
+      "students-roster",
+      ["Name", "Email", "Enrollment #", "Phone", "Status", "Enrolled Classes", "Joined"],
+      items.map((stu) => [
+        stu.name,
+        stu.email,
+        stu.enrollmentNumber || "",
+        stu.phone || "",
+        stu.status,
+        stu.enrollments.map((e) => `${e.className} (${e.status})`).join("; "),
+        format(new Date(stu.createdAt), "yyyy-MM-dd"),
+      ])
+    );
+    toast.success(`Exported ${items.length} student row(s)`);
+  }
+
   return (
     <div className="space-y-3 md:space-y-6">
-      <div>
-        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
-          <Users className="h-4 w-4 text-primary shrink-0 md:hidden" />
-          <span>Student Management</span>
-        </h1>
-        <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
-          Manage registered students, class enrollments, account status, and performance.
-        </p>
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div>
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <Users className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Student Management</span>
+          </h1>
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
+            Manage registered students, class enrollments, account status, and performance.
+          </p>
+        </div>
+        {items.length > 0 ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleExportCsv}
+            className="hidden md:inline-flex shrink-0"
+          >
+            <Download className="h-4 w-4" />
+            Export CSV
+          </Button>
+        ) : null}
       </div>
 
       <Card>

@@ -16,6 +16,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
 import { PaginationControls } from "@/components/common/pagination-controls";
+import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
@@ -57,6 +58,7 @@ export function StudentBooksBrowser() {
   const [page, setPage] = useState(1);
 
   const [activeBook, setActiveBook] = useState<StudentBook | null>(null);
+  const { savedIds, toggleBookmark } = useStudentBookmarks("BOOK");
 
   useEffect(() => {
     Promise.all([
@@ -181,7 +183,9 @@ export function StudentBooksBrowser() {
       </Card>
 
       {loading ? (
-        <div className="grid gap-2.5 md:gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Skeleton className="h-24 md:h-52 w-full" />
+          <Skeleton className="h-24 md:h-52 w-full" />
           <Skeleton className="h-24 md:h-52 w-full" />
           <Skeleton className="h-24 md:h-52 w-full" />
         </div>
@@ -192,7 +196,7 @@ export function StudentBooksBrowser() {
           description="Books published for your enrolled classes will appear here."
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((book) => {
             const cName =
               typeof book.classId === "object" ? book.classId.name : "";
@@ -302,10 +306,16 @@ export function StudentBooksBrowser() {
                         <Button size="sm" variant="outline" asChild>
                           <a href={`/api/books/${book._id}/file?download=1`}>
                             <Download className="h-4 w-4" />
-                            Download
+                            <span className="hidden 2xl:inline">Download</span>
                           </a>
                         </Button>
                       ) : null}
+                      <BookmarkButton
+                        itemType="BOOK"
+                        itemId={book._id}
+                        bookmarked={savedIds.has(book._id)}
+                        onToggle={toggleBookmark}
+                      />
                     </div>
                   </CardContent>
                 </Card>

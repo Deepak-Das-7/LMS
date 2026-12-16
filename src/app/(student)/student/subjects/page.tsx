@@ -149,7 +149,7 @@ export default async function StudentSubjectsPage(props: {
           }
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {subjects.map((sub) => {
             const sid = sub._id.toString();
             const cls = sub.classId as unknown as { name?: string } | null;

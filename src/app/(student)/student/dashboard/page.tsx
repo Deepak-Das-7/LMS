@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   Award,
+  Bookmark as BookmarkIcon,
   BookOpen,
   ChevronRight,
   ClipboardCheck,
@@ -8,6 +9,7 @@ import {
   GraduationCap,
   Library,
   PlayCircle,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -29,6 +31,8 @@ import { Subject } from "@/models/Subject";
 import { Note } from "@/models/Note";
 import { Video } from "@/models/Video";
 import { Book } from "@/models/Book";
+import { Bookmark } from "@/models/Bookmark";
+import { Question } from "@/models/Question";
 import { Test } from "@/models/Test";
 import { TestAttempt } from "@/models/TestAttempt";
 import { Notification } from "@/models/Notification";
@@ -79,6 +83,8 @@ export default async function StudentDashboardPage() {
     allPublishedNotes,
     allPublishedVideos,
     booksCount,
+    bookmarksCount,
+    practiceQuestionsCount,
     upcomingTests,
     recentResults,
     notifications,
@@ -124,6 +130,14 @@ export default async function StudentDashboardPage() {
       organizationId: user.organizationId,
       classId: { $in: classIds },
       isPublished: true,
+    }),
+    Bookmark.countDocuments({
+      organizationId: user.organizationId,
+      studentId: user.id,
+    }),
+    Question.countDocuments({
+      organizationId: user.organizationId,
+      classId: { $in: classIds },
     }),
     Test.find({
       organizationId: user.organizationId,
@@ -230,6 +244,12 @@ export default async function StudentDashboardPage() {
               <span className="hidden md:inline">Learning Progress</span>
             </Link>
           </Button>
+          <Button variant="outline" size="sm" asChild className="hidden md:inline-flex md:h-10 md:px-4 md:text-sm">
+            <Link href="/student/practice">
+              <Sparkles className="h-4 w-4 text-primary" />
+              Practice Lab
+            </Link>
+          </Button>
           <Button size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/tests">
               <ClipboardCheck className="h-3.5 w-3.5 md:hidden" />
@@ -307,6 +327,97 @@ export default async function StudentDashboardPage() {
           </CardContent>
         </Card>
       ) : null}
+
+      {/* Quick Study Hub (4 Cards in a Row on Laptop) */}
+      <div className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
+        <Link
+          href="/student/practice"
+          className="group rounded-xl border border-border bg-card p-2.5 md:p-4 transition hover:border-primary/40 hover:shadow-sm"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
+                Practice Lab
+              </p>
+              <p className="text-base md:text-xl font-bold mt-0.5">
+                {practiceQuestionsCount} Qs
+              </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                Instant topic drills &amp; streak XP
+              </p>
+            </div>
+            <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-primary/12 text-primary flex items-center justify-center shrink-0">
+              <Sparkles className="h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/student/bookmarks"
+          className="group rounded-xl border border-border bg-card p-2.5 md:p-4 transition hover:border-primary/40 hover:shadow-sm"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
+                Saved Bookmarks
+              </p>
+              <p className="text-base md:text-xl font-bold mt-0.5">
+                {bookmarksCount}
+              </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                {bookmarksCount > 0 ? "Pinned revision materials" : "Save notes, videos & books"}
+              </p>
+            </div>
+            <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <BookmarkIcon className="h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/student/progress"
+          className="group rounded-xl border border-border bg-card p-2.5 md:p-4 transition hover:border-primary/40 hover:shadow-sm"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
+                Course Mastery
+              </p>
+              <p className="text-base md:text-xl font-bold mt-0.5">
+                {progressPercent}%
+              </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                {completedCount}/{totalStudyItems} lessons finished
+              </p>
+            </div>
+            <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <TrendingUp className="h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/student/results"
+          className="group rounded-xl border border-border bg-card p-2.5 md:p-4 transition hover:border-primary/40 hover:shadow-sm"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
+                Test History
+              </p>
+              <p className="text-base md:text-xl font-bold mt-0.5">
+                {recentResults.length}
+              </p>
+              <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                Review scores &amp; solutions
+              </p>
+            </div>
+            <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+              <Award className="h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+      </div>
 
       {/* Learning Progress & Score Trend */}
       <div className="grid gap-3 md:gap-6 lg:grid-cols-2">

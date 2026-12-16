@@ -45,6 +45,10 @@ import {
   type UploadedFileValue,
 } from "@/components/common/file-upload-field";
 import { ENTITY_STATUS } from "@/constants/roles";
+import {
+  DesktopViewToggle,
+  type DesktopViewMode,
+} from "@/components/teacher/desktop-view-toggle";
 import type { PaginationMeta } from "@/types";
 
 interface ClassRef {
@@ -99,6 +103,7 @@ export function SubjectsManager({
 
   const [deleteTarget, setDeleteTarget] = useState<SubjectItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [viewMode, setViewMode] = useState<DesktopViewMode>("grid");
 
   useEffect(() => {
     fetch("/api/classes?limit=100")
@@ -262,15 +267,18 @@ export function SubjectsManager({
             Assign subjects to classes and manage active curriculum tracks.
           </p>
         </div>
-        <Button
-          onClick={openCreate}
-          disabled={classes.length === 0}
-          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
-        >
-          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          <span className="md:hidden">Add</span>
-          <span className="hidden md:inline">Add Subject</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <DesktopViewToggle value={viewMode} onChange={setViewMode} />
+          <Button
+            onClick={openCreate}
+            disabled={classes.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Add</span>
+            <span className="hidden md:inline">Add Subject</span>
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -407,6 +415,87 @@ export function SubjectsManager({
             })}
           </div>
 
+          {viewMode === "grid" ? (
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
+              {items.map((item) => {
+                const className =
+                  typeof item.classId === "object" && item.classId
+                    ? item.classId.name
+                    : "Class";
+                return (
+                  <Card
+                    key={item._id}
+                    className="overflow-hidden flex flex-col justify-between h-full hover:shadow-md transition-all"
+                  >
+                    <div>
+                      {item.thumbnail ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.thumbnail}
+                          alt={item.name}
+                          className="h-32 w-full object-cover border-b border-border"
+                        />
+                      ) : (
+                        <div className="h-20 w-full bg-gradient-to-r from-violet-500/12 via-accent/30 to-card border-b border-border flex items-center justify-between px-4">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                            <BookOpen className="h-5 w-5" />
+                          </span>
+                          <Badge variant="outline">{className}</Badge>
+                        </div>
+                      )}
+                      <CardContent className="p-4 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="outline" className="truncate max-w-[140px]">
+                            {className}
+                          </Badge>
+                          <button
+                            type="button"
+                            onClick={() => void toggleStatus(item)}
+                            className="cursor-pointer"
+                            title="Click to toggle status"
+                          >
+                            <Badge
+                              variant={
+                                item.status === "ACTIVE" ? "success" : "secondary"
+                              }
+                            >
+                              {item.status}
+                            </Badge>
+                          </button>
+                        </div>
+                        <h3 className="text-base font-semibold truncate">{item.name}</h3>
+                        <p className="text-xs text-muted-foreground line-clamp-2 min-h-[2rem]">
+                          {item.description || "Manage chapters, notes, and lectures for this subject."}
+                        </p>
+                        <Link
+                          href={`/teacher/chapters?subjectId=${item._id}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline pt-1"
+                        >
+                          <Layers className="h-3.5 w-3.5" />
+                          {item.chapterCount} Chapters →
+                        </Link>
+                      </CardContent>
+                    </div>
+                    <div className="border-t border-border px-4 py-2.5 flex items-center justify-between gap-2 bg-muted/20">
+                      <Button variant="outline" size="sm" onClick={() => openEdit(item)} className="flex-1">
+                        <Edit className="h-3.5 w-3.5" />
+                        Edit
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
+                        onClick={() => setDeleteTarget(item)}
+                        aria-label="Delete subject"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          ) : (
           <Card className="hidden md:block">
             <Table>
               <TableHeader>
@@ -497,6 +586,7 @@ export function SubjectsManager({
               </TableBody>
             </Table>
           </Card>
+          )}
         </>
       )}
 
