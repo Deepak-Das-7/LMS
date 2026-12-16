@@ -2,7 +2,7 @@
 
 **Website:** Edu LMS Deepak Das (`EduPulse LMS`)  
 **Last Updated:** 2026-12-16  
-**Version:** 2.0 (`package.json` `v0.1.0`)
+**Version:** 2.1 (`package.json` `v0.1.0`)
 
 ---
 
@@ -28,7 +28,7 @@ This audit reflects the actual implemented state of the repository based on dire
 | Blog / articles / news | Tenant-scoped Blog & Exam News publishing module (`BlogPost` model, `/api/blog`, Teacher `/teacher/blog` studio, public `/blog` & `/blog/[slug]` with `Article` JSON-LD & category filters), alongside cohort Announcements & Syllabus Updates (`/updates`, `/api/updates/rss`) | **Live** |
 | Image galleries / video embeds | Cloudinary-backed thumbnails/avatars/diagrams; chapter-wise YouTube lecture embed player with playlist progression tracking; searchable public course catalog with interactive Demo Preview drawer (`Sample HTML Note + YouTube Video`) | **Live** |
 | Downloadable resources | Filebase S3-compatible PDF streaming (`/api/notes/[id]/file`, `/api/books/[id]/file`) with `Read Only` vs downloadable toggles, interactive HTML study notes, UTF-8 CSV exports, and framed landscape PDF achievement/completion certificates (`/api/certificates`) | **Live** |
-| Multilingual support | Light bilingual public navigation toggle (`EN` / `हिं` via `LocaleProvider`) + AI Content Studio / `/api/ai/notes/[id]/transform` translation & simplification into Hindi and regional Indian languages (full portal-wide `next-intl` dictionary localization across all teacher/student tables remains optional future depth) | **Partial** |
+| Multilingual support | Bilingual (`EN` / `हिं`) UI switching via `LocaleProvider` (`src/lib/i18n/translations.ts`, `<LocalizedText />`, `<LocalizedStatus />`) covering public navigation/hero, `DashboardShell` (18 Teacher & 17 Student sidebar items, breadcrumbs, `⌘K` global search, topbar `LocaleToggle`), `/teacher/dashboard` (`TeacherAnalyticsChart`), `/student/dashboard` (`StudentProgressChart`, `NotificationsPanel`, `StudentProgressDashboard`), `PaginationControls`, and `ProfileSettingsPanel` / settings headings with automatic English fallback + AI Content Studio / `/api/ai/notes/[id]/transform` Hindi & regional translation (secondary CRUD management tables/forms & specialized studios remain English-first) | **Partial** |
 
 ### 1.3 SEO & Discoverability
 
@@ -93,7 +93,7 @@ This audit reflects the actual implemented state of the repository based on dire
 
 ### 2.2 Remaining Future Expansion Opportunities
 1. **Live SaaS Checkout Integration**: Connect Stripe or Razorpay webhooks to upgrade organization `plan` (`FREE | PRO | ENTERPRISE`) automatically.
-2. **Full UI i18n Coverage (`next-intl`)**: Expand bilingual `EN / हिं` dictionary coverage from public navbar/hero controls into all Teacher and Student portal tables/forms.
+2. **Remaining Secondary Screen i18n Coverage**: Expand bilingual `EN / हिं` dictionary coverage from navigation, primary dashboards, analytics charts, progress insights, notifications, and profile headers into remaining management CRUD tables/modals (`Students`, `Classes`, `Subjects`, `Chapters`, `Notes`, `Videos`, `Books`, `Questions`, `Tests`, `Analytics 2.0`, `Live Quiz`, `AI Content Studio`, `Practice Lab`, `AI Tutor`, `Flashcards`, and `Study Planner`).
 3. **E2E Browser Automation (Playwright)**: Add end-to-end Playwright specs complementing `test:ai` and `test:unit`.
 4. **External Redis Distributed Rate-Limiter**: Optional Upstash Redis adapter alongside MongoDB AI budgets if scaling horizontally across multiple Node instances.
 

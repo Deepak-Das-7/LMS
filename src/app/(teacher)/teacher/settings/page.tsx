@@ -1,4 +1,5 @@
 import { Settings, ShieldCheck } from "lucide-react";
+import { LocalizedText } from "@/components/common/localized-text";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
 import {
   OrganizationSettingsPanel,
@@ -134,10 +135,10 @@ export default async function TeacherSettingsPage() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <Settings className="h-4 w-4 md:h-5 md:w-5 text-primary md:hidden" />
-          Profile &amp; Organization Settings
+          <LocalizedText id="teacherSettingsHeading" />
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-          Update your account credentials, organization branding/onboarding settings, and storage configuration.
+          <LocalizedText id="teacherSettingsSubheading" />
         </p>
       </div>
 

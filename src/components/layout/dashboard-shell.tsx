@@ -59,6 +59,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { LocaleToggle, useUiLocale } from "@/components/common/locale-provider";
 import { triggerNavigationLoader } from "@/components/common/navigation-progress";
 import { LaptopStudyTools } from "@/components/layout/laptop-study-tools";
 import { siteConfig, type NavItem } from "@/config/site";
@@ -181,6 +182,7 @@ function SidebarNav({
   pathname: string;
   onNavigate?: () => void;
 }) {
+  const { tGroup, tNav } = useUiLocale();
   const groups: Array<{ name: string; items: NavItem[] }> = [];
   for (const item of navItems) {
     const groupName = item.group || "Menu";
@@ -197,7 +199,7 @@ function SidebarNav({
       {groups.map((group) => (
         <div key={group.name} className="space-y-1 max-md:space-y-0.5">
           <p className="px-3 max-md:px-2 text-[11px] max-md:text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
-            {group.name}
+            {tGroup(group.name)}
           </p>
           {group.items.map((item) => {
             const Icon = iconMap[item.icon] || LayoutDashboard;
@@ -220,7 +222,7 @@ function SidebarNav({
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
-                <span className="truncate">{item.title}</span>
+                <span className="truncate">{tNav(item.title)}</span>
               </Link>
             );
           })}
@@ -241,6 +243,7 @@ export function DashboardShell({
   const pathname = usePathname();
   const router = useRouter();
   const { update } = useSession();
+  const { tp, tNav, tGroup } = useUiLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
@@ -359,14 +362,19 @@ export function DashboardShell({
 
   const orgDisplayName = user.organizationName || siteConfig.shortName;
   const brandColor = user.organizationPrimaryColor || "#2563eb";
+  const localizedPortalLabel = tNav(portalLabel);
   const routeMeta = resolveRouteMeta(pathname, navItems, portalLabel);
 
   const quickFilteredItems = navItems.filter((item) => {
     const q = quickQuery.trim().toLowerCase();
     if (!q) return true;
+    const translatedTitle = tNav(item.title).toLowerCase();
+    const translatedGroup = tGroup(item.group || "").toLowerCase();
     return (
       item.title.toLowerCase().includes(q) ||
-      (item.group || "").toLowerCase().includes(q)
+      translatedTitle.includes(q) ||
+      (item.group || "").toLowerCase().includes(q) ||
+      translatedGroup.includes(q)
     );
   });
 
@@ -380,10 +388,10 @@ export function DashboardShell({
   }> = [
     ...quickFilteredItems.slice(0, 6).map((item) => ({
       key: `nav-${item.href}`,
-      title: item.title,
-      subtitle: item.group || "Portal Module",
+      title: tNav(item.title),
+      subtitle: item.group ? tGroup(item.group) : tp("portalModule"),
       href: item.href,
-      badge: "Page",
+      badge: tp("badgePage"),
       iconName: item.icon,
     })),
     ...(quickQuery.trim().length >= 2
@@ -430,7 +438,7 @@ export function DashboardShell({
                 {orgDisplayName}
               </p>
               <p className="truncate text-[11px] text-muted-foreground">
-                {portalLabel}
+                {localizedPortalLabel}
                 {user.organizationPlan ? ` · ${user.organizationPlan}` : ""}
               </p>
             </div>
@@ -441,7 +449,7 @@ export function DashboardShell({
           <div className="border-b border-border px-3 py-2.5">
             <label className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               <Building2 className="h-3 w-3 text-primary" />
-              Active Workspace
+              {tp("activeWorkspace")}
             </label>
             <select
               value={user.organizationSlug}
@@ -477,7 +485,7 @@ export function DashboardShell({
             onClick={() => signOut({ callbackUrl: "/login" })}
           >
             <LogOut className="h-4 w-4" />
-            Sign out
+            {tp("signOut")}
           </Button>
         </div>
       </aside>
@@ -492,7 +500,7 @@ export function DashboardShell({
                   variant="ghost"
                   size="icon"
                   className="lg:hidden shrink-0 h-10 w-10"
-                  aria-label="Open navigation"
+                  aria-label={tp("openNavMenu")}
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
@@ -517,7 +525,7 @@ export function DashboardShell({
                   <div className="min-w-0">
                     <SheetTitle className="truncate">{orgDisplayName}</SheetTitle>
                     <p className="truncate text-[11px] text-muted-foreground">
-                      {portalLabel}
+                      {localizedPortalLabel}
                     </p>
                   </div>
                 </div>
@@ -525,7 +533,7 @@ export function DashboardShell({
                   <div className="border-b border-border px-3 py-2.5">
                     <label className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                       <Building2 className="h-3 w-3 text-primary" />
-                      Active Workspace
+                      {tp("activeWorkspace")}
                     </label>
                     <select
                       value={user.organizationSlug}
@@ -565,7 +573,7 @@ export function DashboardShell({
                     }}
                   >
                     <LogOut className="h-4 w-4" />
-                    Sign out
+                    {tp("signOut")}
                   </Button>
                 </div>
               </SheetContent>
@@ -573,7 +581,7 @@ export function DashboardShell({
 
             <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
               <Badge variant="outline" className="hidden sm:inline-flex shrink-0">
-                {user.organizationName || portalLabel}
+                {user.organizationName || localizedPortalLabel}
               </Badge>
               <span className="hidden md:inline text-muted-foreground">/</span>
               {routeMeta.parentHref && routeMeta.parentLabel ? (
@@ -582,13 +590,13 @@ export function DashboardShell({
                     href={routeMeta.parentHref}
                     className="hidden sm:inline-flex items-center gap-1 text-xs md:text-sm text-muted-foreground hover:text-foreground truncate max-w-[140px]"
                   >
-                    {routeMeta.parentLabel}
+                    {tNav(routeMeta.parentLabel)}
                   </Link>
                   <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 </>
               ) : null}
               <span className="truncate text-[13px] md:text-sm font-semibold">
-                {routeMeta.title}
+                {tNav(routeMeta.title)}
               </span>
             </div>
           </div>
@@ -604,11 +612,11 @@ export function DashboardShell({
                 setQuickQuery("");
                 setQuickOpen(true);
               }}
-              aria-label="Quick navigation search"
+              aria-label={tp("globalSearchTitle")}
               className="max-md:h-9 max-md:w-9 max-md:p-0 max-md:border-0 max-md:bg-transparent md:h-9 md:gap-2 md:px-3 md:text-xs md:text-muted-foreground"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden md:inline">Quick jump...</span>
+              <span className="hidden md:inline">{tp("quickJumpPlaceholder")}</span>
               <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono">
                 ⌘K
               </kbd>
@@ -616,7 +624,7 @@ export function DashboardShell({
 
             {notificationsHref ? (
               <Button variant="ghost" size="icon" asChild className="relative">
-                <Link href={notificationsHref} aria-label="Notifications">
+                <Link href={notificationsHref} aria-label={tp("notificationsAria")}>
                   <Bell className="h-4 w-4" />
                   {unreadNotifications > 0 ? (
                     <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
@@ -626,6 +634,8 @@ export function DashboardShell({
                 </Link>
               </Button>
             ) : null}
+
+            <LocaleToggle className="inline-flex h-9 items-center justify-center gap-1 rounded-xl border border-border bg-card px-2 md:px-2.5 text-[11px] md:text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer shrink-0" />
 
             <ThemeToggle />
 
@@ -652,13 +662,13 @@ export function DashboardShell({
                 <DropdownMenuItem asChild>
                   <Link href={profileHref}>
                     <User className="h-4 w-4" />
-                    Profile &amp; Settings
+                    {tp("navProfileSettings")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/">
                     <GraduationCap className="h-4 w-4" />
-                    Public Website
+                    {tp("publicWebsite")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -667,7 +677,7 @@ export function DashboardShell({
                   onClick={() => signOut({ callbackUrl: "/login" })}
                 >
                   <LogOut className="h-4 w-4" />
-                  Sign out
+                  {tp("signOut")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -695,23 +705,23 @@ export function DashboardShell({
             <DialogTitle className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2">
                 <Search className="h-4 w-4 text-primary" />
-                Global Search &amp; Jump
+                {tp("globalSearchTitle")}
               </span>
               {searching && (
                 <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  Searching...
+                  {tp("searchingLabel")}
                 </span>
               )}
             </DialogTitle>
             <DialogDescription>
-              Search chapters, notes, videos, books, tests, or modules across {orgDisplayName}. Use ↑↓ and Enter.
+              {tp("globalSearchDesc", { org: orgDisplayName })}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2.5">
             <Input
               autoFocus
-              placeholder="Search anything (e.g. Polynomials, Quadratic, Light, Class 10)..."
+              placeholder={tp("globalSearchInput")}
               value={quickQuery}
               onChange={(e) => {
                 const next = e.target.value;
@@ -754,21 +764,31 @@ export function DashboardShell({
 
             <div className="flex flex-wrap items-center gap-1.5">
               <div className="flex items-center gap-1 overflow-x-auto flex-1">
-                {["ALL", "CHAPTER", "NOTE", "VIDEO", "BOOK", "TEST"].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setSearchType(t)}
-                    className={cn(
-                      "rounded-full border px-2.5 py-0.5 text-[11px] font-medium shrink-0 cursor-pointer",
-                      searchType === t
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {t === "ALL" ? "All" : `${t[0]}${t.slice(1).toLowerCase()}s`}
-                  </button>
-                ))}
+                {["ALL", "CHAPTER", "NOTE", "VIDEO", "BOOK", "TEST"].map((t) => {
+                  const chipLabels: Record<string, string> = {
+                    ALL: tp("filterTypeAll"),
+                    CHAPTER: tp("filterTypeChapter"),
+                    NOTE: tp("filterTypeNote"),
+                    VIDEO: tp("filterTypeVideo"),
+                    BOOK: tp("filterTypeBook"),
+                    TEST: tp("filterTypeTest"),
+                  };
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setSearchType(t)}
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 text-[11px] font-medium shrink-0 cursor-pointer",
+                        searchType === t
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      {chipLabels[t] ?? t}
+                    </button>
+                  );
+                })}
               </div>
               <select
                 aria-label="Filter search by board"
@@ -776,7 +796,7 @@ export function DashboardShell({
                 onChange={(e) => setSearchBoard(e.target.value)}
                 className="h-7 rounded-lg border border-input bg-background px-2 text-[11px]"
               >
-                <option value="">Any Board</option>
+                <option value="">{tp("filterAnyBoard")}</option>
                 <option value="NCERT">NCERT</option>
                 <option value="CBSE">CBSE</option>
                 <option value="JCERT">JCERT</option>
@@ -789,10 +809,10 @@ export function DashboardShell({
                   onChange={(e) => setSearchDifficulty(e.target.value)}
                   className="h-7 rounded-lg border border-input bg-background px-2 text-[11px]"
                 >
-                  <option value="">Any Difficulty</option>
-                  <option value="EASY">Easy</option>
-                  <option value="MEDIUM">Medium</option>
-                  <option value="HARD">Hard</option>
+                  <option value="">{tp("filterAnyDifficulty")}</option>
+                  <option value="EASY">{tp("difficultyEasy")}</option>
+                  <option value="MEDIUM">{tp("difficultyMedium")}</option>
+                  <option value="HARD">{tp("difficultyHard")}</option>
                 </select>
               ) : null}
             </div>
@@ -800,10 +820,10 @@ export function DashboardShell({
               {combinedPaletteItems.length === 0 ? (
                 <p className="py-6 text-center text-xs text-muted-foreground">
                   {quickQuery.trim().length < 2
-                    ? "No matching portal pages. Type at least 2 characters to search curriculum content."
+                    ? tp("searchMinChars")
                     : searching
-                      ? "Searching curriculum index..."
-                      : "No matching chapters, notes, videos, or tests found."}
+                      ? tp("searchIndexLoading")
+                      : tp("searchNoResults")}
                 </p>
               ) : (
                 combinedPaletteItems.map((item, idx) => {

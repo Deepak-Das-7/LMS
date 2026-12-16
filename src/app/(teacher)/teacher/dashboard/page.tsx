@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { StatCard } from "@/components/common/stat-card";
+import { LocalizedStatus, LocalizedText } from "@/components/common/localized-text";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -280,42 +281,42 @@ export default async function TeacherDashboardPage() {
         <div className="space-y-0.5 md:space-y-1">
           <Badge variant="secondary" className="gap-1">
             <Sparkles className="h-3 w-3 md:hidden" />
-            Teacher Control Center
+            <LocalizedText id="teacherControlCenter" />
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1">
-            Welcome back, {user.name}
+            <LocalizedText id="welcomeBackName" vars={{ name: user.name }} />
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 md:line-clamp-none">
-            Manage your classes, curriculum content, students, announcements, and online tests.
+            <LocalizedText id="teacherHeroDesc" />
           </p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 md:flex md:flex-wrap md:gap-2 shrink-0">
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/classes">
               <GraduationCap className="h-3.5 w-3.5 md:mr-1.5" />
-              <span className="md:hidden">Classes</span>
-              <span className="hidden md:inline">Manage Classes</span>
+              <span className="md:hidden"><LocalizedText id="navClasses" /></span>
+              <span className="hidden md:inline"><LocalizedText id="teacherManageClasses" /></span>
             </Link>
           </Button>
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/notes">
               <FileText className="h-3.5 w-3.5 md:mr-1.5" />
-              <span className="md:hidden">Notes</span>
-              <span className="hidden md:inline">Upload Notes</span>
+              <span className="md:hidden"><LocalizedText id="navNotes" /></span>
+              <span className="hidden md:inline"><LocalizedText id="teacherUploadNotes" /></span>
             </Link>
           </Button>
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/notifications">
               <Megaphone className="h-3.5 w-3.5 md:mr-1.5" />
-              <span className="md:hidden">Announce</span>
-              <span className="hidden md:inline">Post Announcement</span>
+              <span className="md:hidden"><LocalizedText id="teacherAnnounceShort" /></span>
+              <span className="hidden md:inline"><LocalizedText id="teacherPostAnnouncement" /></span>
             </Link>
           </Button>
           <Button className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/tests">
               <Plus className="h-3.5 w-3.5 md:mr-1.5" />
-              <span className="md:hidden">New Test</span>
-              <span className="hidden md:inline">Create Test</span>
+              <span className="md:hidden"><LocalizedText id="teacherNewTestShort" /></span>
+              <span className="hidden md:inline"><LocalizedText id="teacherCreateTest" /></span>
             </Link>
           </Button>
         </div>
@@ -329,13 +330,19 @@ export default async function TeacherDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Unenrolled Students
+                <LocalizedText id="teacherUnenrolledStudents" />
               </p>
               <p className="text-lg md:text-2xl font-bold tracking-tight mt-0.5">
                 {unenrolledStudentsCount}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {unenrolledStudentsCount > 0 ? "Need class assignment" : "All students assigned"}
+                <LocalizedText
+                  id={
+                    unenrolledStudentsCount > 0
+                      ? "teacherNeedClassAssignment"
+                      : "teacherAllStudentsAssigned"
+                  }
+                />
               </p>
             </div>
             <div
@@ -361,15 +368,19 @@ export default async function TeacherDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Paused / Pending
+                <LocalizedText id="teacherPausedPending" />
               </p>
               <p className="text-lg md:text-2xl font-bold tracking-tight mt-0.5">
                 {pendingEnrollmentsCount}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {pendingEnrollmentsCount > 0
-                  ? "Awaiting approval / resume"
-                  : "No pending enrollments"}
+                <LocalizedText
+                  id={
+                    pendingEnrollmentsCount > 0
+                      ? "teacherAwaitingApproval"
+                      : "teacherNoPendingEnrollments"
+                  }
+                />
               </p>
             </div>
             <div
@@ -391,13 +402,20 @@ export default async function TeacherDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Draft / Unpublished
+                <LocalizedText id="teacherDraftUnpublished" />
               </p>
               <p className="text-lg md:text-2xl font-bold tracking-tight mt-0.5">
                 {draftContentCount}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {draftTestsCount} tests · {draftNotesCount} notes · {draftChaptersCount} ch
+                <LocalizedText
+                  id="teacherDraftSummary"
+                  vars={{
+                    tests: draftTestsCount,
+                    notes: draftNotesCount,
+                    chapters: draftChaptersCount,
+                  }}
+                />
               </p>
             </div>
             <div
@@ -419,15 +437,19 @@ export default async function TeacherDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Inbox & Alerts
+                <LocalizedText id="teacherInboxAlerts" />
               </p>
               <p className="text-lg md:text-2xl font-bold tracking-tight mt-0.5">
                 {unreadNotificationsCount}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {unreadNotificationsCount > 0
-                  ? "Unread requests & inquiries"
-                  : "Post notices to students"}
+                <LocalizedText
+                  id={
+                    unreadNotificationsCount > 0
+                      ? "teacherUnreadRequests"
+                      : "teacherPostNotices"
+                  }
+                />
               </p>
             </div>
             <div
@@ -449,65 +471,100 @@ export default async function TeacherDashboardPage() {
 
       <div className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
         <StatCard
-          title="Students"
+          title={<LocalizedText id="navStudents" />}
           value={totalStudents}
-          subtitle={`${activeStudentsCount} active · ${activeEnrollmentsCount} enrollments`}
+          subtitle={
+            <LocalizedText
+              id="teacherStudentsSub"
+              vars={{ active: activeStudentsCount, enrollments: activeEnrollmentsCount }}
+            />
+          }
           icon={Users}
           tone="primary"
           href="/teacher/students"
         />
         <StatCard
-          title="Classes"
+          title={<LocalizedText id="navClasses" />}
           value={totalClasses}
-          subtitle={`${activeClassesCount} active classes`}
+          subtitle={
+            <LocalizedText
+              id="teacherClassesSub"
+              vars={{ active: activeClassesCount }}
+            />
+          }
           icon={GraduationCap}
           tone="emerald"
           href="/teacher/classes"
         />
         <StatCard
-          title="Subjects"
+          title={<LocalizedText id="navSubjects" />}
           value={totalSubjects}
-          subtitle="Curriculum courses"
+          subtitle={<LocalizedText id="teacherCurriculumCourses" />}
           icon={BookOpen}
           tone="violet"
           href="/teacher/subjects"
         />
         <StatCard
-          title="Chapters"
+          title={<LocalizedText id="navChapters" />}
           value={totalChapters}
-          subtitle={`${publishedChaptersCount} published · ${draftChaptersCount} draft`}
+          subtitle={
+            <LocalizedText
+              id="teacherPublishedDraftSub"
+              vars={{ published: publishedChaptersCount, draft: draftChaptersCount }}
+            />
+          }
           icon={Layers}
           tone="amber"
           href="/teacher/chapters"
         />
         <StatCard
-          title="Notes"
+          title={<LocalizedText id="navNotes" />}
           value={totalNotes}
-          subtitle={`${publishedNotesCount} published · ${draftNotesCount} draft`}
+          subtitle={
+            <LocalizedText
+              id="teacherPublishedDraftSub"
+              vars={{ published: publishedNotesCount, draft: draftNotesCount }}
+            />
+          }
           icon={FileText}
           tone="primary"
           href="/teacher/notes"
         />
         <StatCard
-          title="Video Lectures"
+          title={<LocalizedText id="navVideoLectures" />}
           value={totalVideos}
-          subtitle={`${publishedVideosCount} published · ${draftVideosCount} draft`}
+          subtitle={
+            <LocalizedText
+              id="teacherPublishedDraftSub"
+              vars={{ published: publishedVideosCount, draft: draftVideosCount }}
+            />
+          }
           icon={PlayCircle}
           tone="violet"
           href="/teacher/videos"
         />
         <StatCard
-          title="Books"
+          title={<LocalizedText id="navBooks" />}
           value={totalBooks}
-          subtitle={`${publishedBooksCount} published library items`}
+          subtitle={
+            <LocalizedText
+              id="teacherBooksLibrarySub"
+              vars={{ published: publishedBooksCount }}
+            />
+          }
           icon={Library}
           tone="emerald"
           href="/teacher/books"
         />
         <StatCard
-          title="Test Series"
+          title={<LocalizedText id="navTestSeries" />}
           value={totalTests}
-          subtitle={`${liveTestsCount} live · ${totalQuestions} bank questions`}
+          subtitle={
+            <LocalizedText
+              id="teacherTestsSub"
+              vars={{ live: liveTestsCount, questions: totalQuestions }}
+            />
+          }
           icon={ClipboardCheck}
           tone="amber"
           href="/teacher/tests"
@@ -521,16 +578,16 @@ export default async function TeacherDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
               <Users className="h-3.5 w-3.5 text-primary shrink-0 md:hidden" />
-              <span className="truncate">Recent Student Registrations</span>
+              <span className="truncate"><LocalizedText id="teacherRecentRegistrations" /></span>
             </CardTitle>
             <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
-              <Link href="/teacher/students">View all</Link>
+              <Link href="/teacher/students"><LocalizedText id="commonViewAll" /></Link>
             </Button>
           </CardHeader>
           <CardContent>
             {recentStudents.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-3 md:py-4">
-                No students registered yet.
+                <LocalizedText id="teacherNoStudents" />
               </p>
             ) : (
               <>
@@ -554,7 +611,7 @@ export default async function TeacherDashboardPage() {
                             }
                             className="shrink-0"
                           >
-                            {stu.status}
+                            <LocalizedStatus status={stu.status} />
                           </Badge>
                         </div>
                         <p className="truncate text-[11px] text-muted-foreground">
@@ -592,7 +649,7 @@ export default async function TeacherDashboardPage() {
                             stu.status === "ACTIVE" ? "success" : "secondary"
                           }
                         >
-                          {stu.status}
+                          <LocalizedStatus status={stu.status} />
                         </Badge>
                         <span className="text-xs text-muted-foreground">
                           {format(new Date(stu.createdAt), "MMM d")}
@@ -611,16 +668,16 @@ export default async function TeacherDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
               <ClipboardCheck className="h-3.5 w-3.5 text-primary shrink-0 md:hidden" />
-              <span className="truncate">Recent Test Submissions</span>
+              <span className="truncate"><LocalizedText id="teacherRecentSubmissions" /></span>
             </CardTitle>
             <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
-              <Link href="/teacher/results">View all</Link>
+              <Link href="/teacher/results"><LocalizedText id="commonViewAll" /></Link>
             </Button>
           </CardHeader>
           <CardContent>
             {recentAttempts.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-3 md:py-4">
-                No test submissions recorded yet.
+                <LocalizedText id="teacherNoSubmissions" />
               </p>
             ) : (
               <>
@@ -662,11 +719,20 @@ export default async function TeacherDashboardPage() {
                               variant={att.isPassed ? "success" : "destructive"}
                               className="shrink-0"
                             >
-                              {att.isPassed ? "Passed" : "Needs Review"}
+                              <LocalizedStatus
+                                status={att.isPassed ? "Passed" : "Needs Review"}
+                              />
                             </Badge>
                           </div>
                           <p className="text-[11px] text-muted-foreground truncate">
-                            Score: {att.obtainedMarks}/{att.totalMarks} ({att.percentage.toFixed(1)}%)
+                            <LocalizedText
+                              id="teacherScoreSummary"
+                              vars={{
+                                obtained: att.obtainedMarks,
+                                total: att.totalMarks,
+                                pct: att.percentage.toFixed(1),
+                              }}
+                            />
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -699,15 +765,26 @@ export default async function TeacherDashboardPage() {
                             {student?.name || "Student"} — {test?.title || "Test"}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Score: {att.obtainedMarks}/{att.totalMarks} ({att.percentage.toFixed(1)}%)
-                            {att.status === ATTEMPT_STATUS.AUTO_SUBMITTED
-                              ? " · Auto-submitted"
-                              : ""}
+                            <LocalizedText
+                              id="teacherScoreSummary"
+                              vars={{
+                                obtained: att.obtainedMarks,
+                                total: att.totalMarks,
+                                pct: att.percentage.toFixed(1),
+                              }}
+                            />
+                            {att.status === ATTEMPT_STATUS.AUTO_SUBMITTED ? (
+                              <LocalizedText id="teacherAutoSubmittedSuffix" />
+                            ) : (
+                              ""
+                            )}
                           </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <Badge variant={att.isPassed ? "success" : "destructive"}>
-                            {att.isPassed ? "Passed" : "Needs Review"}
+                            <LocalizedStatus
+                              status={att.isPassed ? "Passed" : "Needs Review"}
+                            />
                           </Badge>
                           <ChevronRight className="h-4 w-4 text-muted-foreground" />
                         </div>
@@ -724,16 +801,16 @@ export default async function TeacherDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
               <Trophy className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-              <span className="truncate">Top Student Performers</span>
+              <span className="truncate"><LocalizedText id="teacherTopPerformers" /></span>
             </CardTitle>
             <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
-              <Link href="/teacher/results">Leaderboard</Link>
+              <Link href="/teacher/results"><LocalizedText id="teacherLeaderboard" /></Link>
             </Button>
           </CardHeader>
           <CardContent>
             {topPerformers.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-3 md:py-4">
-                Completed test attempts will rank top students here.
+                <LocalizedText id="teacherNoTopPerformers" />
               </p>
             ) : (
               <>
@@ -752,7 +829,14 @@ export default async function TeacherDashboardPage() {
                           {tp.studentDoc?.name || "Student"}
                         </p>
                         <p className="text-[11px] text-muted-foreground truncate">
-                          Avg {tp.avgPercentage.toFixed(1)}% · {tp.passedCount}/{tp.attempts} passed
+                          <LocalizedText
+                            id="teacherAvgPassedSub"
+                            vars={{
+                              avg: tp.avgPercentage.toFixed(1),
+                              passed: tp.passedCount,
+                              total: tp.attempts,
+                            }}
+                          />
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -776,7 +860,13 @@ export default async function TeacherDashboardPage() {
                             {tp.studentDoc?.name || "Student"}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            {tp.attempts} test{tp.attempts === 1 ? "" : "s"} · {tp.passedCount} passed
+                            <LocalizedText
+                              id="teacherTestsPassedSub"
+                              vars={{
+                                attempts: tp.attempts,
+                                passed: tp.passedCount,
+                              }}
+                            />
                           </p>
                         </div>
                       </div>

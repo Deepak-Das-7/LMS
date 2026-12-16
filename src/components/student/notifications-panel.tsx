@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useUiLocale } from "@/components/common/locale-provider";
 
 export interface NotificationItem {
   _id: string;
@@ -24,6 +25,7 @@ export function NotificationsPanel({
 }: {
   initialItems: NotificationItem[];
 }) {
+  const { tp } = useUiLocale();
   const [items, setItems] = useState<NotificationItem[]>(initialItems);
   const [marking, setMarking] = useState(false);
 
@@ -50,7 +52,7 @@ export function NotificationsPanel({
       });
       if (res.ok) {
         setItems((prev) => prev.map((n) => ({ ...n, isRead: true })));
-        toast.success("All notifications marked as read");
+        toast.success(tp("notifToastAllRead"));
       }
     } finally {
       setMarking(false);
@@ -62,9 +64,11 @@ export function NotificationsPanel({
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Bell className="h-4 w-4 text-primary" />
-          <CardTitle>Notifications</CardTitle>
+          <CardTitle>{tp("navNotifications")}</CardTitle>
           {unreadCount > 0 ? (
-            <Badge variant="default">{unreadCount} new</Badge>
+            <Badge variant="default">
+              {tp("notifNewCount", { count: unreadCount })}
+            </Badge>
           ) : null}
         </div>
         {unreadCount > 0 ? (
@@ -76,22 +80,22 @@ export function NotificationsPanel({
               onClick={() => void markAllRead()}
             >
               <CheckCheck className="h-4 w-4" />
-              <span className="hidden sm:inline">Mark all read</span>
+              <span className="hidden sm:inline">{tp("notifMarkAllRead")}</span>
             </Button>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/student/notifications">View all</Link>
+              <Link href="/student/notifications">{tp("commonViewAll")}</Link>
             </Button>
           </div>
         ) : (
           <Button variant="ghost" size="sm" asChild>
-            <Link href="/student/notifications">View all</Link>
+            <Link href="/student/notifications">{tp("commonViewAll")}</Link>
           </Button>
         )}
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
           <p className="text-sm text-muted-foreground py-3">
-            No notifications yet.
+            {tp("notifEmpty")}
           </p>
         ) : (
           <div className="divide-y divide-border">
@@ -133,7 +137,7 @@ export function NotificationsPanel({
                     </div>
                     {!n.isRead ? (
                       <Button variant="ghost" size="sm" onClick={() => void markOneRead(n._id)}>
-                        Read
+                        {tp("statusRead")}
                       </Button>
                     ) : null}
                   </div>
@@ -164,7 +168,7 @@ export function NotificationsPanel({
                         asChild
                         onClick={() => !n.isRead && void markOneRead(n._id)}
                       >
-                        <Link href={n.link}>Open</Link>
+                        <Link href={n.link}>{tp("commonOpen")}</Link>
                       </Button>
                     ) : !n.isRead ? (
                       <Button
@@ -172,7 +176,7 @@ export function NotificationsPanel({
                         size="sm"
                         onClick={() => void markOneRead(n._id)}
                       >
-                        Mark read
+                        {tp("notifMarkRead")}
                       </Button>
                     ) : null}
                   </div>
