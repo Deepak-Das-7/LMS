@@ -43,14 +43,15 @@ import {
 interface CircuitState {
   consecutiveFailures: number;
   openUntilMs: number;
+  lastError?: string;
 }
 
 const activeCounts = new Map<string, number>();
 const waitQueues = new Map<string, Array<() => void>>();
 const circuitMap = new Map<string, CircuitState>();
 
-const CIRCUIT_FAILURE_THRESHOLD = 3;
-const CIRCUIT_OPEN_MS = 120_000;
+const CIRCUIT_FAILURE_THRESHOLD = 4;
+const CIRCUIT_OPEN_MS = 45_000;
 
 function getCircuit(provider: string): CircuitState {
   const existing = circuitMap.get(provider);
@@ -75,14 +76,30 @@ function recordProviderSuccess(provider: string) {
   const state = getCircuit(provider);
   state.consecutiveFailures = 0;
   state.openUntilMs = 0;
+  state.lastError = undefined;
 }
 
-function recordProviderFailure(provider: string, billingBlocked = false) {
+function recordProviderFailure(
+  provider: string,
+  billingBlocked = false,
+  errorMessage?: string
+) {
   const state = getCircuit(provider);
   state.consecutiveFailures += billingBlocked ? CIRCUIT_FAILURE_THRESHOLD : 1;
+  if (errorMessage) {
+    state.lastError = errorMessage.slice(0, 220);
+  }
   if (state.consecutiveFailures >= CIRCUIT_FAILURE_THRESHOLD) {
     state.openUntilMs = Date.now() + CIRCUIT_OPEN_MS;
   }
+}
+
+export function resetProviderCircuits(provider?: LlmProviderName) {
+  if (provider) {
+    circuitMap.delete(provider);
+    return;
+  }
+  circuitMap.clear();
 }
 
 async function withConcurrencySlot<T>(
@@ -242,6 +259,7 @@ export async function getOrgQuotaSnapshot(
       circuitState: open ? "OPEN" : "CLOSED",
       consecutiveFailures: state.consecutiveFailures,
       ...(open ? { openUntil: new Date(state.openUntilMs).toISOString() } : {}),
+      ...(state.lastError ? { lastError: state.lastError } : {}),
     };
   });
 
@@ -330,7 +348,12 @@ export const aiRouter = {
         continue;
       }
       if (isCircuitOpen(provider)) {
-        errors.push(`${provider}: circuit open`);
+        const last = getCircuit(provider).lastError;
+        errors.push(
+          last
+            ? `${provider}: circuit open (${last.slice(0, 120)})`
+            : `${provider}: circuit open`
+        );
         continue;
       }
 
@@ -394,7 +417,7 @@ export const aiRouter = {
           errors.push(`${provider}: ${pe.message}`);
 
           if (pe.billingOrQuotaBlocked || !pe.retryable || attempt === maxAttempts - 1) {
-            recordProviderFailure(provider, pe.billingOrQuotaBlocked);
+            recordProviderFailure(provider, pe.billingOrQuotaBlocked, pe.message);
             await incrementOrgQuotaUsage({
               organizationId: ctx.organizationId,
               provider,

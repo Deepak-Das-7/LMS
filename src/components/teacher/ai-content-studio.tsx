@@ -214,6 +214,7 @@ export function AiContentStudio({
   const [subjectList, setSubjectList] = useState<StudioSubjectOption[]>(subjects);
   const [chapterList, setChapterList] = useState<StudioChapterOption[]>(chapters);
   const [showQuickSetup, setShowQuickSetup] = useState(classes.length === 0);
+  const [resettingCooldowns, setResettingCooldowns] = useState(false);
   const [bootstrapping, setBootstrapping] = useState(false);
   const [showAddClass, setShowAddClass] = useState(false);
   const [newClassName, setNewClassName] = useState("");
@@ -360,6 +361,22 @@ export function AiContentStudio({
     }, 3000);
     return () => clearInterval(interval);
   }, [hasRunningJobs]);
+
+  async function handleResetCooldowns() {
+    setResettingCooldowns(true);
+    try {
+      const res = await fetch("/api/ai/providers/reset", { method: "POST" });
+      const payload = await res.json();
+      if (res.ok && payload.success && payload.data) {
+        setQuota(payload.data);
+        toast.success(payload.message || "AI provider cooldowns cleared!");
+      } else {
+        toast.error(payload.message || "Could not reset provider cooldowns");
+      }
+    } finally {
+      setResettingCooldowns(false);
+    }
+  }
 
   async function refreshJobsAndQuota() {
     try {
@@ -958,6 +975,10 @@ export function AiContentStudio({
           {quota.providers.map((p) => (
             <Badge
               key={p.provider}
+              title={
+                p.lastError ||
+                (p.openUntil ? `Circuit open until ${p.openUntil}` : undefined)
+              }
               variant={
                 !p.configured
                   ? "outline"
@@ -974,6 +995,22 @@ export function AiContentStudio({
                   : "Ready"}
             </Badge>
           ))}
+          {quota.providers.some((p) => p.circuitState === "OPEN") && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="h-6 px-2 text-[11px]"
+              disabled={resettingCooldowns}
+              onClick={() => void handleResetCooldowns()}
+            >
+              {resettingCooldowns ? (
+                <Loader2 className="h-3 w-3 animate-spin" />
+              ) : (
+                "Reset Cooldowns"
+              )}
+            </Button>
+          )}
           <Badge variant="outline">YouTube: Keyless oEmbed + API v3</Badge>
           <Badge variant="outline">Web Research: Wikipedia + DDG + OpenLibrary</Badge>
           <div className="ml-auto flex items-center gap-2 min-w-[140px]">

@@ -4,6 +4,7 @@ import { ensureModelsRegistered } from "@/models";
 import { AIContentJob } from "@/models/AIContentJob";
 import { requireRole } from "@/lib/auth/rbac";
 import { STAFF_ROLES } from "@/constants/roles";
+import { resetProviderCircuits } from "@/lib/ai/router";
 import { runAiContentJob } from "@/services/ai-content-studio";
 import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
@@ -33,6 +34,9 @@ export async function POST(_request: Request, context: RouteContext) {
     job.progress = 0;
     job.error = undefined;
     await job.save();
+
+    // Clear any transient cooldowns on manual retry so teachers can immediately re-run after key/model recovery
+    resetProviderCircuits();
 
     const jobIdStr = job._id.toString();
     after(async () => {

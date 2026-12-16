@@ -59,6 +59,15 @@ export const env = {
   get OPENROUTER_API_KEY(): string {
     return process.env.OPENROUTER_API_KEY?.trim() || "";
   },
+  get GEMINI_MODEL(): string {
+    return process.env.GEMINI_MODEL?.trim() || "";
+  },
+  get GROQ_MODEL(): string {
+    return process.env.GROQ_MODEL?.trim() || "";
+  },
+  get OPENROUTER_MODEL(): string {
+    return process.env.OPENROUTER_MODEL?.trim() || "";
+  },
   get YOUTUBE_API_KEY(): string {
     return process.env.YOUTUBE_API_KEY?.trim() || "";
   },

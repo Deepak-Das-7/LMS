@@ -56,6 +56,7 @@ export interface AiProviderHealth {
   circuitState: "CLOSED" | "OPEN";
   consecutiveFailures: number;
   openUntil?: string;
+  lastError?: string;
 }
 
 export interface AiQuotaSnapshot {
