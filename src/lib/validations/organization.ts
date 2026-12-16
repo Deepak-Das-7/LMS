@@ -17,6 +17,21 @@ const hexColorSchema = z
   .trim()
   .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "Enter a valid hex color (e.g. #2563eb)");
 
+export const orgTrustMetricsSchema = z.object({
+  ratingValue: z.coerce.number().min(1).max(5).optional(),
+  reviewCount: z.coerce.number().int().min(0).max(10_000_000).optional(),
+  ratingSource: z.string().trim().max(80).optional().or(z.literal("")),
+  reviewUrl: z
+    .string()
+    .trim()
+    .url("Enter a valid https review URL")
+    .max(500)
+    .optional()
+    .or(z.literal("")),
+  accreditationText: z.string().trim().max(140).optional().or(z.literal("")),
+  verifiedBadgeLabel: z.string().trim().max(80).optional().or(z.literal("")),
+});
+
 export const orgTestimonialSchema = z.object({
   name: z
     .string()
@@ -121,6 +136,7 @@ export const updateOrgSchema = z.object({
   status: z.enum(Object.values(ORG_STATUSES) as [string, ...string[]]).optional(),
   settings: orgSettingsSchema.optional(),
   testimonials: z.array(orgTestimonialSchema).max(12).optional(),
+  trustMetrics: orgTrustMetricsSchema.optional(),
 });
 
 export const switchOrgSchema = z.object({

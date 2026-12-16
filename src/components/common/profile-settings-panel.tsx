@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import { KeyRound, Loader2, Save, User } from "lucide-react";
+import { CheckCircle2, KeyRound, Loader2, MailCheck, Save, User } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,6 +31,7 @@ interface ProfileSettingsPanelProps {
     role: string;
     status: string;
     enrollmentNumber?: string;
+    emailVerified?: boolean;
   };
 }
 
@@ -56,6 +57,22 @@ export function ProfileSettingsPanel({
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
+  const [sendingVerify, setSendingVerify] = useState(false);
+
+  async function handleSendVerification() {
+    setSendingVerify(true);
+    try {
+      const res = await fetch("/api/auth/verify-email", { method: "POST" });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not send verification email");
+        return;
+      }
+      toast.success(payload.message || "Verification request processed");
+    } finally {
+      setSendingVerify(false);
+    }
+  }
 
   async function handleProfileSave(e: React.FormEvent) {
     e.preventDefault();
@@ -156,7 +173,31 @@ export function ProfileSettingsPanel({
             </div>
 
             <div className="space-y-1 md:space-y-2">
-              <Label htmlFor="prof-email" className="text-xs md:text-sm">Email</Label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label htmlFor="prof-email" className="text-xs md:text-sm">Email</Label>
+                {initialUser.emailVerified ? (
+                  <Badge variant="success" className="gap-1 text-[10px]">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Verified
+                  </Badge>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={sendingVerify}
+                    onClick={() => void handleSendVerification()}
+                    className="h-7 px-2.5 text-[11px]"
+                  >
+                    {sendingVerify ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <MailCheck className="h-3 w-3 text-primary" />
+                    )}
+                    Verify Email
+                  </Button>
+                )}
+              </div>
               <Input id="prof-email" value={initialUser.email} disabled />
             </div>
 

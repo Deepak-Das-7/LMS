@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { unstable_cache } from "next/cache";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
@@ -71,7 +72,7 @@ export interface PublicOrgCatalogResult {
  * (strictly scoped to organizationId + isPublished: true, without exposing
  * full PDFs, file keys, or unpublished resources).
  */
-export async function fetchPublicOrgCatalog(
+async function queryPublicOrgCatalogUncached(
   organizationId: string
 ): Promise<PublicOrgCatalogResult> {
   const orgObjectId = new mongoose.Types.ObjectId(organizationId);
@@ -369,4 +370,26 @@ export async function fetchPublicOrgCatalog(
     classesData,
     subjectCount: subjects.length,
   };
+}
+
+/**
+ * Loads public class catalog metrics + safe sample preview per class with strict
+ * per-organization cache isolation (60s TTL) and graceful script fallback.
+ */
+export async function fetchPublicOrgCatalog(
+  organizationId: string
+): Promise<PublicOrgCatalogResult> {
+  try {
+    const cached = unstable_cache(
+      async (orgId: string) => queryPublicOrgCatalogUncached(orgId),
+      ["public-org-catalog", organizationId],
+      {
+        revalidate: 60,
+        tags: ["public-catalog", `org-catalog:${organizationId}`],
+      }
+    );
+    return await cached(organizationId);
+  } catch {
+    return queryPublicOrgCatalogUncached(organizationId);
+  }
 }

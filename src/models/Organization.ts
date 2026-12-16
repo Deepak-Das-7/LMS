@@ -16,6 +16,15 @@ export interface IOrganizationTestimonial {
   rating?: number;
 }
 
+export interface IOrganizationTrustMetrics {
+  ratingValue?: number;
+  reviewCount?: number;
+  ratingSource?: string;
+  reviewUrl?: string;
+  accreditationText?: string;
+  verifiedBadgeLabel?: string;
+}
+
 export interface IOrganizationSettings {
   allowSelfRegistration: boolean;
   defaultEnrollmentStatus: EnrollmentStatus;
@@ -39,6 +48,7 @@ export interface IOrganization extends Document {
   status: OrgStatus;
   settings: IOrganizationSettings;
   testimonials?: IOrganizationTestimonial[];
+  trustMetrics?: IOrganizationTrustMetrics;
   ownerId?: mongoose.Types.ObjectId;
   createdBy?: mongoose.Types.ObjectId;
   createdAt: Date;
@@ -111,6 +121,41 @@ const OrganizationTestimonialSchema = new Schema<IOrganizationTestimonial>(
       min: 1,
       max: 5,
       default: 5,
+    },
+  },
+  { _id: false }
+);
+
+const OrganizationTrustMetricsSchema = new Schema<IOrganizationTrustMetrics>(
+  {
+    ratingValue: {
+      type: Number,
+      min: 1,
+      max: 5,
+    },
+    reviewCount: {
+      type: Number,
+      min: 0,
+    },
+    ratingSource: {
+      type: String,
+      trim: true,
+      maxlength: 80,
+    },
+    reviewUrl: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
+    accreditationText: {
+      type: String,
+      trim: true,
+      maxlength: 140,
+    },
+    verifiedBadgeLabel: {
+      type: String,
+      trim: true,
+      maxlength: 80,
     },
   },
   { _id: false }
@@ -195,6 +240,10 @@ const OrganizationSchema = new Schema<IOrganization>(
     },
     testimonials: {
       type: [OrganizationTestimonialSchema],
+      default: undefined,
+    },
+    trustMetrics: {
+      type: OrganizationTrustMetricsSchema,
       default: undefined,
     },
     ownerId: {

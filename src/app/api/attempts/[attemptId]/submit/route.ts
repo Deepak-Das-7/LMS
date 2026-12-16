@@ -7,6 +7,7 @@ import { fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
 import { isValidObjectId } from "@/lib/utils/sanitize";
 import { finalizeAndScoreAttempt } from "@/services/test-engine";
+import { dispatchOrganizationWebhook } from "@/lib/webhooks/dispatcher";
 
 type RouteContext = { params: Promise<{ attemptId: string }> };
 
@@ -51,6 +52,17 @@ export async function POST(request: Request, context: RouteContext) {
       finalStatus,
       parsedAnswers
     );
+
+    void dispatchOrganizationWebhook(user.organizationId, "test.submitted", {
+      attemptId: scored._id.toString(),
+      testId: scored.testId.toString(),
+      studentId: scored.studentId.toString(),
+      obtainedMarks: scored.obtainedMarks,
+      totalMarks: scored.totalMarks,
+      percentage: scored.percentage,
+      isPassed: scored.isPassed,
+      status: scored.status,
+    }).catch(() => {});
 
     return ok(scored, "Test submitted and evaluated successfully");
   } catch (error) {

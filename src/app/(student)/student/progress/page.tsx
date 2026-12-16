@@ -189,9 +189,23 @@ export default async function StudentProgressPage() {
     };
   });
 
+  const classTotals = new Map<string, { done: number; total: number }>();
+  for (const row of subjectRows) {
+    if (!row.classId) continue;
+    const entry = classTotals.get(row.classId) ?? { done: 0, total: 0 };
+    entry.done += row.doneNotes + row.doneVideos;
+    entry.total += row.totalNotes + row.totalVideos;
+    classTotals.set(row.classId, entry);
+  }
+  const completedClasses = classOptions.filter((c) => {
+    const stat = classTotals.get(c._id);
+    return Boolean(stat && stat.total > 0 && stat.done >= stat.total);
+  });
+
   return (
     <StudentProgressDashboard
       classes={classOptions}
+      completedClasses={completedClasses}
       subjectRows={subjectRows}
       totalCompletedNotes={donePublishedNoteCount}
       totalNotes={notes.length}

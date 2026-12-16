@@ -15,6 +15,7 @@ import {
 import { created, fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { buildPaginationMeta, parsePagination } from "@/lib/utils/pagination";
 import { escapeRegex, isValidObjectId, sanitizeRichHtml } from "@/lib/utils/sanitize";
+import { dispatchOrganizationWebhook } from "@/lib/webhooks/dispatcher";
 
 export async function GET(request: Request) {
   try {
@@ -165,6 +166,15 @@ export async function POST(request: Request) {
         link: `/student/notes/${doc._id.toString()}`,
         createdBy: user.id,
       });
+
+      void dispatchOrganizationWebhook(user.organizationId, "note.published", {
+        noteId: doc._id.toString(),
+        title: doc.title,
+        type: doc.type,
+        classId: chapter.classId.toString(),
+        subjectId: chapter.subjectId.toString(),
+        chapterId: chapter._id.toString(),
+      }).catch(() => {});
     }
 
     return created(doc, "Note created successfully");

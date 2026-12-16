@@ -13,6 +13,7 @@ import {
 } from "@/constants/roles";
 import { ApiHttpError } from "@/lib/utils/api-response";
 import { slugify } from "@/lib/utils/slug";
+import { getPlanCapabilities } from "@/lib/tenant/plan-limits";
 import type { CreateOrgInput, UpdateOrgInput } from "@/lib/validations/organization";
 
 export async function generateUniqueOrgSlug(
@@ -64,6 +65,9 @@ export async function createOrganizationWithAdmin(
     }
   }
 
+  const orgPlan = (input.plan as OrgPlan) || ORG_PLANS.FREE;
+  const planCaps = getPlanCapabilities(orgPlan);
+
   const org = await Organization.create({
     name: input.name.trim(),
     slug: desiredSlug,
@@ -77,9 +81,13 @@ export async function createOrganizationWithAdmin(
     contactEmail: input.contactEmail?.trim() || input.adminEmail,
     ...(input.phone?.trim() ? { phone: input.phone.trim() } : {}),
     ...(input.address?.trim() ? { address: input.address.trim() } : {}),
-    plan: (input.plan as OrgPlan) || ORG_PLANS.FREE,
+    plan: orgPlan,
     status: ORG_STATUSES.ACTIVE,
-    settings: { ...ORG_DEFAULT_SETTINGS },
+    settings: {
+      ...ORG_DEFAULT_SETTINGS,
+      maxStudents: planCaps.maxStudents,
+      maxTeachers: planCaps.maxTeachers,
+    },
     ...(createdByUserId ? { createdBy: createdByUserId } : {}),
   });
 
@@ -201,6 +209,19 @@ export async function updateOrganizationById(
       quote: t.quote,
       rating: t.rating ?? 5,
     }));
+  }
+
+  if (parsed.trustMetrics !== undefined) {
+    existing.trustMetrics = {
+      ratingValue: parsed.trustMetrics.ratingValue,
+      reviewCount: parsed.trustMetrics.reviewCount,
+      ratingSource: parsed.trustMetrics.ratingSource?.trim() || undefined,
+      reviewUrl: parsed.trustMetrics.reviewUrl?.trim() || undefined,
+      accreditationText:
+        parsed.trustMetrics.accreditationText?.trim() || undefined,
+      verifiedBadgeLabel:
+        parsed.trustMetrics.verifiedBadgeLabel?.trim() || undefined,
+    };
   }
 
   await existing.save();

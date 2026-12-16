@@ -75,7 +75,34 @@ export const changePasswordSchema = z
     path: ["confirmNewPassword"],
   });
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address").toLowerCase(),
+  organizationSlug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(64)
+    .optional()
+    .or(z.literal("")),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().trim().min(16, "Reset token is invalid or missing"),
+    newPassword: z
+      .string()
+      .min(6, "New password must be at least 6 characters")
+      .max(72, "New password cannot exceed 72 characters"),
+    confirmNewPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: "Passwords do not match",
+    path: ["confirmNewPassword"],
+  });
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

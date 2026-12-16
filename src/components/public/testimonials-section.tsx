@@ -1,7 +1,10 @@
-import { Award, Quote, Star, Trophy } from "lucide-react";
+import { Award, ExternalLink, Quote, Star, Trophy } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import type { OrganizationTestimonialSummary } from "@/lib/tenant/resolve-org";
+import type {
+  OrganizationTestimonialSummary,
+  OrganizationTrustMetricsSummary,
+} from "@/lib/tenant/resolve-org";
 import { cn } from "@/lib/utils/cn";
 
 const FALLBACK_TESTIMONIALS: OrganizationTestimonialSummary[] = [
@@ -41,6 +44,7 @@ function getInitials(name: string): string {
 interface TestimonialsSectionProps {
   orgName?: string | null;
   testimonials?: OrganizationTestimonialSummary[];
+  trustMetrics?: OrganizationTrustMetricsSummary;
   contained?: boolean;
   className?: string;
 }
@@ -48,11 +52,16 @@ interface TestimonialsSectionProps {
 export function TestimonialsSection({
   orgName,
   testimonials,
+  trustMetrics,
   contained = true,
   className,
 }: TestimonialsSectionProps) {
   const hasOrgCustom = Boolean(testimonials && testimonials.length > 0);
   const items = hasOrgCustom ? testimonials! : FALLBACK_TESTIMONIALS;
+  const hasRating =
+    Boolean(trustMetrics?.ratingValue) &&
+    typeof trustMetrics?.reviewCount === "number" &&
+    trustMetrics.reviewCount > 0;
 
   return (
     <section
@@ -79,7 +88,45 @@ export function TestimonialsSection({
                 : "See how structured notes, video playlists, and test analytics support daily study habits across cohorts."}
             </p>
           </div>
-          {!hasOrgCustom ? (
+          {hasRating && trustMetrics ? (
+            <div className="flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 px-3.5 py-2.5 self-start md:self-auto">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-base md:text-lg font-extrabold text-foreground">
+                    {Number(trustMetrics.ratingValue).toFixed(1)}
+                  </span>
+                  <div className="flex items-center gap-0.5" aria-label={`${trustMetrics.ratingValue} out of 5 rating`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={cn(
+                          "h-3.5 w-3.5",
+                          i < Math.round(trustMetrics.ratingValue || 5)
+                            ? "fill-amber-400 text-amber-400"
+                            : "text-muted-foreground/30"
+                        )}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  {trustMetrics.reviewCount} reviews
+                  {trustMetrics.ratingSource ? ` · ${trustMetrics.ratingSource}` : ""}
+                </p>
+              </div>
+              {trustMetrics.reviewUrl ? (
+                <a
+                  href={trustMetrics.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline shrink-0"
+                >
+                  Verify
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              ) : null}
+            </div>
+          ) : !hasOrgCustom ? (
             <Badge variant="secondary" className="self-start md:self-auto text-[11px]">
               Showcase Highlights · Configurable in Settings
             </Badge>

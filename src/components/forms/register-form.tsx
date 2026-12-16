@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
 import {
   Card,
   CardContent,
@@ -551,6 +552,7 @@ export function RegisterForm({
                   </Link>
                   .
                 </p>
+                <TrustBadgesStrip compact className="justify-center pt-1" />
               </CardFooter>
             </form>
           </TabsContent>

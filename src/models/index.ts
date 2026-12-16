@@ -20,6 +20,11 @@ import { AIContentJob } from "./AIContentJob";
 import { AIQuotaUsage } from "./AIQuotaUsage";
 import { AICache } from "./AICache";
 import { AIAuditLog } from "./AIAuditLog";
+import { BlogPost } from "./BlogPost";
+import { NewsletterSubscriber } from "./NewsletterSubscriber";
+import { GuardianLink } from "./GuardianLink";
+import { WebhookEndpoint } from "./WebhookEndpoint";
+import { OrgApiKey } from "./OrgApiKey";
 
 export {
   Organization,
@@ -76,6 +81,29 @@ export {
 } from "./AIQuotaUsage";
 export { AICache, type IAiCache } from "./AICache";
 export { AIAuditLog, type IAiAuditLog } from "./AIAuditLog";
+export {
+  BlogPost,
+  type IBlogPost,
+  BLOG_POST_STATUSES,
+  type BlogPostStatus,
+} from "./BlogPost";
+export {
+  NewsletterSubscriber,
+  type INewsletterSubscriber,
+} from "./NewsletterSubscriber";
+export { GuardianLink, type IGuardianLink } from "./GuardianLink";
+export {
+  WebhookEndpoint,
+  type IWebhookEndpoint,
+  WEBHOOK_EVENTS,
+  type WebhookEventName,
+} from "./WebhookEndpoint";
+export {
+  OrgApiKey,
+  type IOrgApiKey,
+  API_KEY_SCOPES,
+  type ApiKeyScope,
+} from "./OrgApiKey";
 
 /** Ensures all Mongoose schemas are registered in the current server bundle before .populate() runs. */
 export function ensureModelsRegistered() {
@@ -102,5 +130,10 @@ export function ensureModelsRegistered() {
     AIQuotaUsage,
     AICache,
     AIAuditLog,
+    BlogPost,
+    NewsletterSubscriber,
+    GuardianLink,
+    WebhookEndpoint,
+    OrgApiKey,
   };
 }

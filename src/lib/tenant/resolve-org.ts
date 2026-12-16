@@ -18,6 +18,15 @@ export interface OrganizationTestimonialSummary {
   rating: number;
 }
 
+export interface OrganizationTrustMetricsSummary {
+  ratingValue?: number;
+  reviewCount?: number;
+  ratingSource?: string;
+  reviewUrl?: string;
+  accreditationText?: string;
+  verifiedBadgeLabel?: string;
+}
+
 export interface OrganizationSummary {
   id: string;
   name: string;
@@ -39,6 +48,7 @@ export interface OrganizationSummary {
     maxTeachers: number;
   };
   testimonials: OrganizationTestimonialSummary[];
+  trustMetrics?: OrganizationTrustMetricsSummary;
 }
 
 export function toOrgSummary(org: IOrganization | Record<string, unknown>): OrganizationSummary {
@@ -76,6 +86,16 @@ export function toOrgSummary(org: IOrganization | Record<string, unknown>): Orga
       maxTeachers: doc.settings?.maxTeachers ?? 25,
     },
     testimonials,
+    trustMetrics: doc.trustMetrics
+      ? {
+          ratingValue: doc.trustMetrics.ratingValue,
+          reviewCount: doc.trustMetrics.reviewCount,
+          ratingSource: doc.trustMetrics.ratingSource,
+          reviewUrl: doc.trustMetrics.reviewUrl,
+          accreditationText: doc.trustMetrics.accreditationText,
+          verifiedBadgeLabel: doc.trustMetrics.verifiedBadgeLabel,
+        }
+      : undefined,
   };
 }
 

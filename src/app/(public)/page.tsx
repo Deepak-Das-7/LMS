@@ -24,9 +24,22 @@ import { connectDB } from "@/lib/db/connect";
 import {
   resolvePublicOrganization,
   type OrganizationTestimonialSummary,
+  type OrganizationTrustMetricsSummary,
 } from "@/lib/tenant/resolve-org";
+import { JsonLd } from "@/components/public/json-ld";
 import { FaqSection, getPublicFaqs } from "@/components/public/faq-section";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
+import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
+import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
+import { getSiteBaseUrl } from "@/config/site";
+import {
+  buildCourseItemListJsonLd,
+  buildEducationalOrganizationJsonLd,
+} from "@/lib/public/json-ld-builders";
+import {
+  fetchPublicSyllabusUpdates,
+  type PublicSyllabusUpdateItem,
+} from "@/lib/public/updates";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
@@ -100,16 +113,27 @@ export default async function HomePage() {
   let stats = { classes: 0, subjects: 0, resources: 0, tests: 0 };
   let activeOrgName: string | null = null;
   let activeOrgSlug: string | null = null;
+  let activeOrgLogo: string | undefined;
+  let activeOrgEmail: string | undefined;
+  let activeOrgPhone: string | undefined;
+  let activeOrgAddress: string | undefined;
   let allowSelfRegistration = true;
   let activeOrgTestimonials: OrganizationTestimonialSummary[] = [];
+  let activeOrgTrustMetrics: OrganizationTrustMetricsSummary | undefined;
+  let recentUpdates: PublicSyllabusUpdateItem[] = [];
 
   try {
     await connectDB();
     const org = await resolvePublicOrganization();
     activeOrgName = org?.name || null;
     activeOrgSlug = org?.slug || null;
+    activeOrgLogo = org?.logo;
+    activeOrgEmail = org?.contactEmail;
+    activeOrgPhone = org?.phone;
+    activeOrgAddress = org?.address;
     allowSelfRegistration = org?.settings?.allowSelfRegistration ?? true;
     activeOrgTestimonials = org?.testimonials ?? [];
+    activeOrgTrustMetrics = org?.trustMetrics;
 
     if (org) {
       const orgObjectId = new mongoose.Types.ObjectId(org.id);
@@ -122,6 +146,7 @@ export default async function HomePage() {
         totalNotes,
         totalVideos,
         totalTests,
+        updates,
       ] = await Promise.all([
         ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
           .sort({ order: 1, createdAt: -1 })
@@ -159,7 +184,9 @@ export default async function HomePage() {
           organizationId: org.id,
           status: TEST_STATUS.PUBLISHED,
         }),
+        fetchPublicSyllabusUpdates(org.id, 6),
       ]);
+      recentUpdates = updates;
 
       const countMap = new Map(
         subjectCounts.map((s) => [s._id.toString(), s.count])
@@ -187,8 +214,29 @@ export default async function HomePage() {
     activeClasses = [];
   }
 
+  const baseUrl = getSiteBaseUrl();
+  const orgJsonLd = buildEducationalOrganizationJsonLd({
+    baseUrl,
+    orgName: activeOrgName,
+    orgSlug: activeOrgSlug,
+    logo: activeOrgLogo,
+    contactEmail: activeOrgEmail,
+    phone: activeOrgPhone,
+    address: activeOrgAddress,
+    trustMetrics: activeOrgTrustMetrics,
+  });
+  const courseListJsonLd = buildCourseItemListJsonLd({
+    baseUrl,
+    orgName: activeOrgName,
+    orgSlug: activeOrgSlug,
+    courses: activeClasses,
+  });
+
   return (
     <div>
+      <JsonLd data={orgJsonLd} />
+      {activeClasses.length > 0 ? <JsonLd data={courseListJsonLd} /> : null}
+
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/8 via-accent/30 to-background py-6 md:py-24">
         <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
@@ -237,6 +285,12 @@ export default async function HomePage() {
                 </Link>
               </Button>
             </div>
+            <TrustBadgesStrip
+              orgName={activeOrgName}
+              trustMetrics={activeOrgTrustMetrics}
+              compact
+              className="justify-center pt-1"
+            />
           </div>
 
           {/* Live Platform Metrics */}
@@ -529,7 +583,21 @@ export default async function HomePage() {
       <TestimonialsSection
         orgName={activeOrgName}
         testimonials={activeOrgTestimonials}
+        trustMetrics={activeOrgTrustMetrics}
       />
+
+      {recentUpdates.length > 0 ? (
+        <section className="border-t border-border py-6 md:py-14">
+          <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
+            <SyllabusUpdatesSection
+              updates={recentUpdates}
+              orgName={activeOrgName}
+              orgSlug={activeOrgSlug}
+              compact
+            />
+          </div>
+        </section>
+      ) : null}
 
       {/* FAQ + FAQPage JSON-LD */}
       <FaqSection

@@ -9,7 +9,13 @@ import { Test } from "@/models/Test";
 import { Question } from "@/models/Question";
 import { User } from "@/models/User";
 import { getEnrolledClassIds, requireOrgContext } from "@/lib/auth/rbac";
-import { ENTITY_STATUS, ROLES, STAFF_ROLES, TEST_STATUS } from "@/constants/roles";
+import {
+  DIFFICULTY_LEVELS,
+  ENTITY_STATUS,
+  ROLES,
+  STAFF_ROLES,
+  TEST_STATUS,
+} from "@/constants/roles";
 import { handleApiError, ok } from "@/lib/utils/api-response";
 import { escapeRegex } from "@/lib/utils/sanitize";
 
@@ -45,6 +51,9 @@ export async function GET(request: Request) {
     const user = await requireOrgContext();
     const { searchParams } = new URL(request.url);
     const q = searchParams.get("q")?.trim() || "";
+    const typeFilter = (searchParams.get("type")?.trim() || "ALL").toUpperCase();
+    const difficultyFilter = (searchParams.get("difficulty")?.trim() || "").toUpperCase();
+    const boardFilter = searchParams.get("board")?.trim() || "";
     const limit = Math.min(25, Math.max(5, Number(searchParams.get("limit") || 18)));
 
     if (q.length < 2) {
@@ -55,7 +64,17 @@ export async function GET(request: Request) {
 
     const isStaff = STAFF_ROLES.includes(user.role);
     const rx = new RegExp(escapeRegex(q), "i");
+    const boardRx = boardFilter ? new RegExp(escapeRegex(boardFilter), "i") : null;
     const qLower = q.toLowerCase();
+    const boardLower = boardFilter.toLowerCase();
+    const validDifficulty =
+      difficultyFilter === DIFFICULTY_LEVELS.EASY ||
+      difficultyFilter === DIFFICULTY_LEVELS.MEDIUM ||
+      difficultyFilter === DIFFICULTY_LEVELS.HARD
+        ? difficultyFilter
+        : null;
+
+    const wants = (t: string) => typeFilter === "ALL" || typeFilter === t;
 
     const enrolledIds = !isStaff
       ? await getEnrolledClassIds(user.id, user.organizationId)
@@ -70,84 +89,99 @@ export async function GET(request: Request) {
 
     const [classes, subjects, chapters, notes, videos, books, tests, questions, students] =
       await Promise.all([
-        ClassModel.find({
-          organizationId: user.organizationId,
-          ...classScope,
-          ...(!isStaff ? { status: ENTITY_STATUS.ACTIVE } : {}),
-          $or: [{ name: rx }, { description: rx }],
-        })
-          .select("_id name description")
-          .limit(5)
-          .lean(),
-        Subject.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { status: ENTITY_STATUS.ACTIVE } : {}),
-          $or: [{ name: rx }, { description: rx }],
-        })
-          .populate("classId", "name")
-          .select("_id name classId")
-          .limit(6)
-          .lean(),
-        Chapter.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { isPublished: true } : {}),
-          $or: [{ title: rx }, { description: rx }],
-        })
-          .populate("subjectId", "name")
-          .select("_id title subjectId")
-          .limit(6)
-          .lean(),
-        Note.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { isPublished: true } : {}),
-          $or: [{ title: rx }, { description: rx }],
-        })
-          .populate("subjectId", "name")
-          .select("_id title type subjectId")
-          .limit(6)
-          .lean(),
-        Video.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { isPublished: true } : {}),
-          $or: [{ title: rx }, { description: rx }],
-        })
-          .populate("subjectId", "name")
-          .select("_id title duration chapterId subjectId")
-          .limit(5)
-          .lean(),
-        Book.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { isPublished: true } : {}),
-          $or: [{ title: rx }, { author: rx }, { description: rx }],
-        })
-          .select("_id title author language")
-          .limit(5)
-          .lean(),
-        Test.find({
-          organizationId: user.organizationId,
-          ...classChildScope,
-          ...(!isStaff ? { status: TEST_STATUS.PUBLISHED } : {}),
-          $or: [{ title: rx }, { description: rx }],
-        })
-          .populate("subjectId", "name")
-          .select("_id title durationMinutes subjectId")
-          .limit(5)
-          .lean(),
-        isStaff
+        wants("CLASS")
+          ? ClassModel.find({
+              organizationId: user.organizationId,
+              ...classScope,
+              ...(!isStaff ? { status: ENTITY_STATUS.ACTIVE } : {}),
+              $or: [{ name: rx }, { description: rx }],
+            })
+              .select("_id name description")
+              .limit(5)
+              .lean()
+          : Promise.resolve([]),
+        wants("SUBJECT")
+          ? Subject.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { status: ENTITY_STATUS.ACTIVE } : {}),
+              $or: [{ name: rx }, { description: rx }],
+            })
+              .populate("classId", "name")
+              .select("_id name classId")
+              .limit(6)
+              .lean()
+          : Promise.resolve([]),
+        wants("CHAPTER")
+          ? Chapter.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { isPublished: true } : {}),
+              $or: [{ title: rx }, { description: rx }],
+            })
+              .populate("subjectId", "name")
+              .select("_id title subjectId")
+              .limit(6)
+              .lean()
+          : Promise.resolve([]),
+        wants("NOTE")
+          ? Note.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { isPublished: true } : {}),
+              $or: [{ title: rx }, { description: rx }],
+            })
+              .populate("subjectId", "name")
+              .select("_id title description type subjectId")
+              .limit(6)
+              .lean()
+          : Promise.resolve([]),
+        wants("VIDEO")
+          ? Video.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { isPublished: true } : {}),
+              $or: [{ title: rx }, { description: rx }],
+            })
+              .populate("subjectId", "name")
+              .select("_id title duration chapterId subjectId")
+              .limit(5)
+              .lean()
+          : Promise.resolve([]),
+        wants("BOOK")
+          ? Book.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { isPublished: true } : {}),
+              $or: [{ title: rx }, { author: rx }, { description: rx }],
+            })
+              .select("_id title author language description")
+              .limit(5)
+              .lean()
+          : Promise.resolve([]),
+        wants("TEST")
+          ? Test.find({
+              organizationId: user.organizationId,
+              ...classChildScope,
+              ...(!isStaff ? { status: TEST_STATUS.PUBLISHED } : {}),
+              $or: [{ title: rx }, { description: rx }],
+            })
+              .populate("subjectId", "name")
+              .select("_id title durationMinutes subjectId description")
+              .limit(5)
+              .lean()
+          : Promise.resolve([]),
+        isStaff && wants("QUESTION")
           ? Question.find({
               organizationId: user.organizationId,
               questionText: rx,
+              ...(validDifficulty ? { difficulty: validDifficulty } : {}),
             })
               .select("_id questionText difficulty type")
-              .limit(4)
+              .limit(6)
               .lean()
           : Promise.resolve([]),
-        isStaff
+        isStaff && wants("STUDENT")
           ? User.find({
               organizationId: user.organizationId,
               role: ROLES.STUDENT,
@@ -305,10 +339,20 @@ export async function GET(request: Request) {
       });
     }
 
-    results.sort((a, b) => b.score - a.score);
+    const boosted = results.map((item) => {
+      let score = item.score;
+      if (boardRx && boardLower) {
+        if (boardRx.test(item.title) || boardRx.test(item.subtitle)) {
+          score += 20;
+        }
+      }
+      return { ...item, score };
+    });
+
+    boosted.sort((a, b) => b.score - a.score);
 
     return ok(
-      { items: results.slice(0, limit) },
+      { items: boosted.slice(0, limit) },
       "Search completed successfully"
     );
   } catch (error) {

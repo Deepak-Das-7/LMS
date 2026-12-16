@@ -199,12 +199,22 @@ export default async function StudentResultsPage() {
                           : "—"}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" asChild>
-                          <Link href={`/student/results/${a._id.toString()}`}>
-                            <Eye className="h-4 w-4" />
-                            Review
-                          </Link>
-                        </Button>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          {visible && a.isPassed ? (
+                            <Button variant="outline" size="sm" asChild>
+                              <a href={`/api/certificates?attemptId=${a._id.toString()}`}>
+                                <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                                Certificate
+                              </a>
+                            </Button>
+                          ) : null}
+                          <Button variant="ghost" size="sm" asChild>
+                            <Link href={`/student/results/${a._id.toString()}`}>
+                              <Eye className="h-4 w-4" />
+                              Review
+                            </Link>
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   );

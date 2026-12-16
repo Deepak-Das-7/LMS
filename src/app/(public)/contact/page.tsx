@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import {
+  Building2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  MessageSquare,
+  Phone,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/config/site";
 import { connectDB } from "@/lib/db/connect";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
+import {
+  formatSmsHref,
+  formatTelHref,
+  formatWhatsAppInquiryHref,
+} from "@/lib/utils/contact-links";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +48,15 @@ export default async function ContactPage() {
   const email = org?.contactEmail || siteConfig.contactEmail;
   const phone = org?.phone || siteConfig.contactPhone;
   const locationOrHours = org?.address || "Monday – Saturday, 9:00 AM – 6:00 PM";
+  const dialHref = formatTelHref(phone);
+  const smsHref = formatSmsHref(
+    phone,
+    `Hi ${org?.name || siteConfig.shortName}, I need information about classes and enrollment.`
+  );
+  const waHref = formatWhatsAppInquiryHref(
+    phone,
+    `Hello ${org?.name || siteConfig.shortName} team, I have an inquiry regarding courses and enrollment.`
+  );
 
   return (
     <div className="mx-auto max-w-5xl px-3 py-5 md:px-6 md:py-14 lg:px-8 space-y-4 md:space-y-10">
@@ -118,6 +140,34 @@ export default async function ContactPage() {
             </CardContent>
           </div>
         </Card>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-3 md:p-4">
+        <span className="text-xs md:text-sm font-medium text-foreground mr-1">
+          Instant Direct Support:
+        </span>
+        {dialHref ? (
+          <Button variant="outline" size="sm" asChild className="min-h-[44px] md:min-h-9">
+            <a href={dialHref}>
+              <Phone className="h-4 w-4 text-primary" />
+              Call Now
+            </a>
+          </Button>
+        ) : null}
+        <Button variant="outline" size="sm" asChild className="min-h-[44px] md:min-h-9 border-emerald-500/30 hover:bg-emerald-500/10">
+          <a href={waHref} target="_blank" rel="noopener noreferrer">
+            <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            WhatsApp Chat
+          </a>
+        </Button>
+        {smsHref ? (
+          <Button variant="outline" size="sm" asChild className="min-h-[44px] md:min-h-9">
+            <a href={smsHref}>
+              <MessageSquare className="h-4 w-4 text-primary" />
+              Send SMS
+            </a>
+          </Button>
+        ) : null}
       </div>
 
       <ContactForm orgSlug={org?.slug} orgName={org?.name} />

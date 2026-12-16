@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Award,
@@ -23,10 +24,19 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/common/empty-state";
-import {
-  StudentProgressChart,
-  type StudentScorePoint,
-} from "@/components/dashboard/student-progress-chart";
+import { Skeleton } from "@/components/ui/skeleton";
+import { type StudentScorePoint } from "@/components/dashboard/student-progress-chart";
+
+const LazyStudentProgressChart = dynamic(
+  () =>
+    import("@/components/dashboard/student-progress-chart").then(
+      (mod) => mod.StudentProgressChart
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-64 w-full rounded-2xl" />,
+  }
+);
 
 export interface ChapterProgressRow {
   _id: string;
@@ -57,6 +67,7 @@ export interface ClassFilterOption {
 
 export function StudentProgressDashboard({
   classes,
+  completedClasses = [],
   subjectRows,
   totalCompletedNotes,
   totalNotes,
@@ -69,6 +80,7 @@ export function StudentProgressDashboard({
   chartPoints,
 }: {
   classes: ClassFilterOption[];
+  completedClasses?: ClassFilterOption[];
   subjectRows: SubjectProgressRow[];
   totalCompletedNotes: number;
   totalNotes: number;
@@ -211,7 +223,37 @@ export function StudentProgressDashboard({
         </Card>
       ) : null}
 
-      <StudentProgressChart data={chartPoints} />
+      <LazyStudentProgressChart data={chartPoints} />
+
+      {completedClasses.length > 0 ? (
+        <Card className="border-emerald-500/30 bg-emerald-500/5">
+          <CardContent className="p-3 md:p-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <Award className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs md:text-sm font-semibold text-foreground">
+                  Course Completion Certificates Unlocked
+                </p>
+                <p className="text-[11px] md:text-xs text-muted-foreground">
+                  Download your verified PDF certificate for 100% completed classes.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              {completedClasses.map((cls) => (
+                <Button key={cls._id} size="sm" variant="outline" asChild>
+                  <a href={`/api/certificates?classId=${cls._id}`}>
+                    <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    {cls.name} PDF
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-4">
         {[

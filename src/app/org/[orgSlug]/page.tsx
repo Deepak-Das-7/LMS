@@ -18,13 +18,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PublicNavbar } from "@/components/layout/public-navbar";
 import { PublicFooter } from "@/components/layout/public-footer";
+import { JsonLd } from "@/components/public/json-ld";
 import { PublicBreadcrumbs } from "@/components/public/public-breadcrumbs";
 import { PublicCoursesCatalog } from "@/components/public/public-courses-catalog";
+import { PublicHelpWidget } from "@/components/public/public-help-widget";
 import { SocialShareBar } from "@/components/public/social-share-bar";
+import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
+import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
 import { getActiveSessionUser } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db/connect";
 import { fetchPublicOrgCatalog } from "@/lib/public/catalog";
+import {
+  buildCourseItemListJsonLd,
+  buildEducationalOrganizationJsonLd,
+} from "@/lib/public/json-ld-builders";
+import { fetchPublicSyllabusUpdates } from "@/lib/public/updates";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { getSiteBaseUrl, siteConfig } from "@/config/site";
 
@@ -104,7 +113,10 @@ export default async function OrganizationPortalPage(props: {
     notFound();
   }
 
-  const { classesData, subjectCount } = await fetchPublicOrgCatalog(org.id);
+  const [{ classesData, subjectCount }, recentUpdates] = await Promise.all([
+    fetchPublicOrgCatalog(org.id),
+    fetchPublicSyllabusUpdates(org.id, 6),
+  ]);
 
   const totalChapters = classesData.reduce((acc, c) => acc + c.chapterCount, 0);
   const totalMaterials = classesData.reduce(
@@ -117,10 +129,31 @@ export default async function OrganizationPortalPage(props: {
   const orgCanonicalPath = `/org/${encodeURIComponent(org.slug)}`;
   const orgShareUrl = `${baseUrl}${orgCanonicalPath}`;
 
+  const orgJsonLd = buildEducationalOrganizationJsonLd({
+    baseUrl,
+    orgName: org.name,
+    orgSlug: org.slug,
+    logo: org.logo,
+    contactEmail: org.contactEmail,
+    phone: org.phone,
+    address: org.address,
+    trustMetrics: org.trustMetrics,
+  });
+  const courseListJsonLd = buildCourseItemListJsonLd({
+    baseUrl,
+    orgName: org.name,
+    orgSlug: org.slug,
+    catalogPath: orgCanonicalPath,
+    courses: classesData,
+  });
+
   return (
     <div className="flex min-h-screen flex-col">
       <PublicNavbar />
       <main className="flex-1 mx-auto w-full max-w-6xl px-3 py-4 md:px-6 md:py-12 lg:px-8 space-y-5 md:space-y-10">
+        <JsonLd data={orgJsonLd} />
+        {classesData.length > 0 ? <JsonLd data={courseListJsonLd} /> : null}
+
         <PublicBreadcrumbs
           items={[
             { label: "Home", href: "/" },
@@ -212,6 +245,12 @@ export default async function OrganizationPortalPage(props: {
               </div>
             </div>
 
+            <TrustBadgesStrip
+              orgName={org.name}
+              trustMetrics={org.trustMetrics}
+              compact
+            />
+
             <div className="flex flex-wrap items-center justify-between gap-2 border-y border-border/60 py-2.5">
               <p className="text-xs text-muted-foreground">
                 Invite peers, parents, or batchmates directly to {org.name}:
@@ -277,14 +316,26 @@ export default async function OrganizationPortalPage(props: {
           />
         </section>
 
+        {recentUpdates.length > 0 ? (
+          <SyllabusUpdatesSection
+            updates={recentUpdates}
+            orgName={org.name}
+            orgSlug={org.slug}
+            compact
+            className="rounded-xl md:rounded-2xl border border-border bg-card p-3.5 md:p-8"
+          />
+        ) : null}
+
         <TestimonialsSection
           orgName={org.name}
           testimonials={org.testimonials}
+          trustMetrics={org.trustMetrics}
           contained={false}
           className="rounded-xl md:rounded-2xl border border-border px-3.5 py-5 md:px-8 md:py-10"
         />
       </main>
-      <PublicFooter />
+      <PublicFooter orgSlug={org.slug} />
+      <PublicHelpWidget orgName={org.name} orgSlug={org.slug} phone={org.phone} />
     </div>
   );
 }

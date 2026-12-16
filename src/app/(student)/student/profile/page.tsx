@@ -1,5 +1,6 @@
 import { GraduationCap, User as UserIcon } from "lucide-react";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
+import { GuardianAccessCard } from "@/components/student/guardian-access-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { connectDB } from "@/lib/db/connect";
@@ -51,8 +52,11 @@ export default async function StudentProfilePage() {
           role: dbUser.role,
           status: dbUser.status,
           enrollmentNumber: dbUser.enrollmentNumber,
+          emailVerified: Boolean(dbUser.emailVerified),
         }}
       />
+
+      <GuardianAccessCard />
 
       <Card>
         <CardHeader>

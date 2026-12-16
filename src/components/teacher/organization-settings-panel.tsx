@@ -74,6 +74,14 @@ export interface OrganizationPanelData {
     quote: string;
     rating?: number;
   }>;
+  trustMetrics?: {
+    ratingValue?: number;
+    reviewCount?: number;
+    ratingSource?: string;
+    reviewUrl?: string;
+    accreditationText?: string;
+    verifiedBadgeLabel?: string;
+  };
   usage: {
     studentCount: number;
     teacherCount: number;
@@ -171,6 +179,28 @@ export function OrganizationSettingsPanel({
       rating: t.rating ?? 5,
     }))
   );
+  const [ratingValue, setRatingValue] = useState(
+    organization.trustMetrics?.ratingValue
+      ? String(organization.trustMetrics.ratingValue)
+      : ""
+  );
+  const [reviewCount, setReviewCount] = useState(
+    typeof organization.trustMetrics?.reviewCount === "number"
+      ? String(organization.trustMetrics.reviewCount)
+      : ""
+  );
+  const [ratingSource, setRatingSource] = useState(
+    organization.trustMetrics?.ratingSource || ""
+  );
+  const [reviewUrl, setReviewUrl] = useState(
+    organization.trustMetrics?.reviewUrl || ""
+  );
+  const [verifiedBadgeLabel, setVerifiedBadgeLabel] = useState(
+    organization.trustMetrics?.verifiedBadgeLabel || ""
+  );
+  const [accreditationText, setAccreditationText] = useState(
+    organization.trustMetrics?.accreditationText || ""
+  );
   const [saving, setSaving] = useState(false);
 
   // Staff roster state (Org Admin & Super Admin)
@@ -256,6 +286,14 @@ export function OrganizationSettingsPanel({
               rating: t.rating,
             }))
             .filter((t) => t.name && t.subtitle && t.quote),
+          trustMetrics: {
+            ...(ratingValue ? { ratingValue: Number(ratingValue) } : {}),
+            ...(reviewCount ? { reviewCount: Number(reviewCount) } : {}),
+            ratingSource: ratingSource.trim(),
+            reviewUrl: reviewUrl.trim(),
+            verifiedBadgeLabel: verifiedBadgeLabel.trim(),
+            accreditationText: accreditationText.trim(),
+          },
         }),
       });
       const payload = await res.json();
@@ -805,6 +843,58 @@ export function OrganizationSettingsPanel({
                     ))}
                   </div>
                 ) : null}
+              </div>
+
+              <div className="space-y-3 rounded-xl md:rounded-2xl border border-border p-3 md:p-4">
+                <div>
+                  <p className="text-xs md:text-sm font-medium">
+                    Verified Institute Trust &amp; External Review Embed (optional)
+                  </p>
+                  <p className="text-[11px] md:text-xs text-muted-foreground">
+                    Display real Google Reviews / Justdial / verified institute rating &amp; accreditation badges on your public portal. Leave blank if unused.
+                  </p>
+                </div>
+                <div className="grid gap-2.5 md:grid-cols-3">
+                  <Input
+                    type="number"
+                    step="0.1"
+                    min="1"
+                    max="5"
+                    placeholder="Rating (e.g. 4.8)"
+                    value={ratingValue}
+                    onChange={(e) => setRatingValue(e.target.value)}
+                  />
+                  <Input
+                    type="number"
+                    min="0"
+                    placeholder="Verified Review Count (e.g. 140)"
+                    value={reviewCount}
+                    onChange={(e) => setReviewCount(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Source (e.g. Google Reviews)"
+                    value={ratingSource}
+                    onChange={(e) => setRatingSource(e.target.value)}
+                  />
+                </div>
+                <div className="grid gap-2.5 md:grid-cols-3">
+                  <Input
+                    type="url"
+                    placeholder="Verification Link (https://...)"
+                    value={reviewUrl}
+                    onChange={(e) => setReviewUrl(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Verified Badge (e.g. ISO 9001 Certified)"
+                    value={verifiedBadgeLabel}
+                    onChange={(e) => setVerifiedBadgeLabel(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Board / Trust Label (e.g. CBSE Affiliated #1234)"
+                    value={accreditationText}
+                    onChange={(e) => setAccreditationText(e.target.value)}
+                  />
+                </div>
               </div>
 
               <Button type="submit" disabled={saving} className="max-md:w-full">

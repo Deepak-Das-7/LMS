@@ -4,6 +4,7 @@ import {
   OrganizationSettingsPanel,
   type OrganizationPanelData,
 } from "@/components/teacher/organization-settings-panel";
+import { OrgIntegrationsPanel } from "@/components/teacher/org-integrations-panel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { connectDB } from "@/lib/db/connect";
 import { User } from "@/models/User";
@@ -65,6 +66,16 @@ export default async function TeacherSettingsPage() {
         quote: t.quote,
         rating: t.rating ?? 5,
       })),
+      trustMetrics: activeOrg.trustMetrics
+        ? {
+            ratingValue: activeOrg.trustMetrics.ratingValue,
+            reviewCount: activeOrg.trustMetrics.reviewCount,
+            ratingSource: activeOrg.trustMetrics.ratingSource,
+            reviewUrl: activeOrg.trustMetrics.reviewUrl,
+            accreditationText: activeOrg.trustMetrics.accreditationText,
+            verifiedBadgeLabel: activeOrg.trustMetrics.verifiedBadgeLabel,
+          }
+        : undefined,
       usage,
     };
   }
@@ -103,6 +114,16 @@ export default async function TeacherSettingsPage() {
           quote: t.quote,
           rating: t.rating ?? 5,
         })),
+        trustMetrics: o.trustMetrics
+          ? {
+              ratingValue: o.trustMetrics.ratingValue,
+              reviewCount: o.trustMetrics.reviewCount,
+              ratingSource: o.trustMetrics.ratingSource,
+              reviewUrl: o.trustMetrics.reviewUrl,
+              accreditationText: o.trustMetrics.accreditationText,
+              verifiedBadgeLabel: o.trustMetrics.verifiedBadgeLabel,
+            }
+          : undefined,
         usage: await getOrganizationUsage(o._id.toString()),
       }))
     );
@@ -128,16 +149,27 @@ export default async function TeacherSettingsPage() {
           avatar: dbUser.avatar,
           role: dbUser.role,
           status: dbUser.status,
+          emailVerified: Boolean(dbUser.emailVerified),
         }}
       />
 
       {orgData ? (
-        <OrganizationSettingsPanel
-          organization={orgData}
-          allOrganizations={allOrganizations}
-          userRole={sessionUser.role}
-          currentUserId={sessionUser.id}
-        />
+        <>
+          <OrganizationSettingsPanel
+            organization={orgData}
+            allOrganizations={allOrganizations}
+            userRole={sessionUser.role}
+            currentUserId={sessionUser.id}
+          />
+          <OrgIntegrationsPanel
+            plan={orgData.plan}
+            orgSlug={orgData.slug}
+            canManage={
+              sessionUser.role === ROLES.ADMIN ||
+              sessionUser.role === ROLES.SUPER_ADMIN
+            }
+          />
+        </>
       ) : null}
 
       <Card>

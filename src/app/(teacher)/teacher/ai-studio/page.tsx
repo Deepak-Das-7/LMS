@@ -1,9 +1,9 @@
 import {
-  AiContentStudio,
   type StudioChapterOption,
   type StudioClassOption,
   type StudioSubjectOption,
 } from "@/components/teacher/ai-content-studio";
+import { AiContentStudioLoader } from "@/components/teacher/ai-content-studio-loader";
 import { connectDB } from "@/lib/db/connect";
 import { ensureModelsRegistered } from "@/models";
 import { ClassModel } from "@/models/Class";
@@ -103,7 +103,7 @@ export default async function TeacherAiStudioPage({
           : "BATCH_SYLLABUS";
 
   return (
-    <AiContentStudio
+    <AiContentStudioLoader
       classes={classes}
       subjects={subjects}
       chapters={chapters}

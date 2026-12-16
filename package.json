@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:ai": "tsx src/lib/ai/__tests__/gateway.test.ts",
+    "test:unit": "tsx src/lib/__tests__/roadmap-features.test.ts",
+    "test": "npm run test:ai && npm run test:unit",
     "seed": "tsx --env-file=.env.local src/scripts/seed.ts",
     "seed_class1": "tsx --env-file=.env.local src/scripts/seed_class1.ts",
     "seed_class2": "tsx --env-file=.env.local src/scripts/seed_class2.ts",

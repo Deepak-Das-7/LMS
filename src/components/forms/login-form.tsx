@@ -183,10 +183,18 @@ export function LoginForm({
             </div>
 
             <div className="space-y-1 md:space-y-2">
-              <Label htmlFor="password" className="flex items-center gap-1.5 text-xs md:text-sm">
-                <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
-                Password
-              </Label>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="password" className="flex items-center gap-1.5 text-xs md:text-sm">
+                  <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
+                  Password
+                </Label>
+                <Link
+                  href="/forgot-password"
+                  className="text-[11px] md:text-xs font-medium text-primary hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <Input
                 id="password"
                 type="password"

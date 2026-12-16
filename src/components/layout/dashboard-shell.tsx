@@ -26,6 +26,7 @@ import {
   Loader2,
   LogOut,
   Menu,
+  Newspaper,
   PlayCircle,
   Radio,
   Search,
@@ -85,6 +86,7 @@ const iconMap: Record<string, LucideIcon> = {
   Radio,
   BarChart3,
   Settings,
+  Newspaper,
   TrendingUp,
   User,
   Wand2,
@@ -242,6 +244,9 @@ export function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
+  const [searchType, setSearchType] = useState("ALL");
+  const [searchBoard, setSearchBoard] = useState("");
+  const [searchDifficulty, setSearchDifficulty] = useState("");
   const [searchResults, setSearchResults] = useState<
     Array<{
       id: string;
@@ -284,8 +289,15 @@ export function DashboardShell({
     const timer = setTimeout(async () => {
       setSearching(true);
       try {
+        const params = new URLSearchParams({
+          q: trimmed,
+          limit: "15",
+          type: searchType,
+        });
+        if (searchBoard) params.set("board", searchBoard);
+        if (searchDifficulty) params.set("difficulty", searchDifficulty);
         const res = await fetch(
-          `/api/search?q=${encodeURIComponent(trimmed)}&limit=15`,
+          `/api/search?${params.toString()}`,
           { signal: controller.signal }
         );
         const payload = await res.json();
@@ -304,7 +316,7 @@ export function DashboardShell({
       controller.abort();
       clearTimeout(timer);
     };
-  }, [quickOpen, quickQuery]);
+  }, [quickOpen, quickQuery, searchType, searchBoard, searchDifficulty]);
 
   useEffect(() => {
     if (!isSuperAdmin) return;
@@ -739,6 +751,51 @@ export function DashboardShell({
                 }
               }}
             />
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex items-center gap-1 overflow-x-auto flex-1">
+                {["ALL", "CHAPTER", "NOTE", "VIDEO", "BOOK", "TEST"].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setSearchType(t)}
+                    className={cn(
+                      "rounded-full border px-2.5 py-0.5 text-[11px] font-medium shrink-0 cursor-pointer",
+                      searchType === t
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {t === "ALL" ? "All" : `${t[0]}${t.slice(1).toLowerCase()}s`}
+                  </button>
+                ))}
+              </div>
+              <select
+                aria-label="Filter search by board"
+                value={searchBoard}
+                onChange={(e) => setSearchBoard(e.target.value)}
+                className="h-7 rounded-lg border border-input bg-background px-2 text-[11px]"
+              >
+                <option value="">Any Board</option>
+                <option value="NCERT">NCERT</option>
+                <option value="CBSE">CBSE</option>
+                <option value="JCERT">JCERT</option>
+                <option value="ICSE">ICSE</option>
+              </select>
+              {user.role !== "STUDENT" ? (
+                <select
+                  aria-label="Filter question difficulty"
+                  value={searchDifficulty}
+                  onChange={(e) => setSearchDifficulty(e.target.value)}
+                  className="h-7 rounded-lg border border-input bg-background px-2 text-[11px]"
+                >
+                  <option value="">Any Difficulty</option>
+                  <option value="EASY">Easy</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HARD">Hard</option>
+                </select>
+              ) : null}
+            </div>
             <div className="max-h-80 overflow-y-auto space-y-1 pr-1">
               {combinedPaletteItems.length === 0 ? (
                 <p className="py-6 text-center text-xs text-muted-foreground">

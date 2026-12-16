@@ -49,10 +49,8 @@ import {
 } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
 import { format } from "date-fns";
-import {
-  TeacherAnalyticsChart,
-  type TeacherTestStat,
-} from "@/components/dashboard/teacher-analytics-chart";
+import { type TeacherTestStat } from "@/components/dashboard/teacher-analytics-chart";
+import { TeacherAnalyticsChartLoader } from "@/components/dashboard/teacher-analytics-chart-loader";
 
 export const metadata = {
   title: "Teacher Dashboard",
@@ -516,7 +514,7 @@ export default async function TeacherDashboardPage() {
         />
       </div>
 
-      <TeacherAnalyticsChart data={chartData} />
+      <TeacherAnalyticsChartLoader data={chartData} />
 
       <div className="grid gap-3 md:gap-6 lg:grid-cols-3">
         <Card>

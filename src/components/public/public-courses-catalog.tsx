@@ -25,6 +25,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/common/empty-state";
 import { CoursePreviewDrawer } from "@/components/public/course-preview-drawer";
 import { SocialShareBar } from "@/components/public/social-share-bar";
+import {
+  GRADE_BAND_OPTIONS,
+  matchesGradeBand,
+  type GradeBandKey,
+} from "@/lib/public/grade-bands";
 import { cn } from "@/lib/utils/cn";
 import type { PublicClassItem } from "@/types/public-catalog";
 
@@ -48,6 +53,7 @@ export function PublicCoursesCatalog({
   initialPreviewCourseId?: string;
 }) {
   const [search, setSearch] = useState("");
+  const [gradeBand, setGradeBand] = useState<GradeBandKey>("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [previewCourseId, setPreviewCourseId] = useState<string | null>(() =>
     initialPreviewCourseId && classesData.some((c) => c._id === initialPreviewCourseId)
@@ -76,14 +82,16 @@ export function PublicCoursesCatalog({
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return classesData;
-    return classesData.filter(
-      (c) =>
+    return classesData.filter((c) => {
+      if (!matchesGradeBand(c.name, gradeBand)) return false;
+      if (!q) return true;
+      return (
         c.name.toLowerCase().includes(q) ||
         c.description.toLowerCase().includes(q) ||
         c.subjects.some((s) => s.name.toLowerCase().includes(q))
-    );
-  }, [classesData, search]);
+      );
+    });
+  }, [classesData, search, gradeBand]);
 
   function getTargetHref(classId: string) {
     if (isSignedIn) return "/student/classes";
@@ -116,24 +124,52 @@ export function PublicCoursesCatalog({
   return (
     <div className="space-y-3 md:space-y-6">
       <Card>
-        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search classes, grades, or subjects (e.g. Science, Class 10)..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 max-md:h-9"
-            />
+        <CardContent className="p-2.5 md:p-4 space-y-2.5">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search classes, grades, or subjects (e.g. Science, Class 10)..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9 max-md:h-9"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground shrink-0">
+              <span>
+                Showing <strong className="text-foreground">{filtered.length}</strong> of{" "}
+                {classesData.length} classes
+              </span>
+              {!allowSelfRegistration ? (
+                <Badge variant="outline">Teacher-Managed Enrollment</Badge>
+              ) : null}
+            </div>
           </div>
-          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground shrink-0">
-            <span>
-              Showing <strong className="text-foreground">{filtered.length}</strong> of{" "}
-              {classesData.length} classes
-            </span>
-            {!allowSelfRegistration ? (
-              <Badge variant="outline">Teacher-Managed Enrollment</Badge>
-            ) : null}
+
+          <div
+            role="group"
+            aria-label="Filter courses by grade level"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+          >
+            {GRADE_BAND_OPTIONS.map((band) => {
+              const active = gradeBand === band.key;
+              return (
+                <button
+                  key={band.key}
+                  type="button"
+                  onClick={() => setGradeBand(band.key)}
+                  aria-pressed={active}
+                  className={cn(
+                    "inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium shrink-0 min-h-[38px] md:min-h-8 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    active
+                      ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                      : "border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
+                  )}
+                >
+                  {band.label}
+                </button>
+              );
+            })}
           </div>
         </CardContent>
       </Card>
@@ -142,10 +178,21 @@ export function PublicCoursesCatalog({
         <EmptyState
           icon={Search}
           title="No matching classes"
-          description={`Nothing matched "${search}". Try clearing your search filter.`}
+          description={
+            search
+              ? `Nothing matched "${search}" in this grade filter.`
+              : "No active classes match the selected grade band."
+          }
           action={
-            <Button variant="outline" size="sm" onClick={() => setSearch("")}>
-              Clear Search
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setSearch("");
+                setGradeBand("ALL");
+              }}
+            >
+              Reset Filters
             </Button>
           }
         />

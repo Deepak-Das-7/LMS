@@ -12,6 +12,13 @@ export interface IUser extends Document {
   avatar?: string;
   enrollmentNumber?: string;
   status: UserStatus;
+  emailVerified?: boolean;
+  emailVerifiedAt?: Date;
+  emailVerifyTokenHash?: string;
+  emailVerifyExpiresAt?: Date;
+  resetPasswordTokenHash?: string;
+  resetPasswordExpiresAt?: Date;
+  preferredLocale?: "en" | "hi";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -69,6 +76,34 @@ const UserSchema = new Schema<IUser>(
       enum: Object.values(USER_STATUS),
       default: USER_STATUS.ACTIVE,
       required: true,
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    emailVerifiedAt: {
+      type: Date,
+    },
+    emailVerifyTokenHash: {
+      type: String,
+      select: false,
+    },
+    emailVerifyExpiresAt: {
+      type: Date,
+      select: false,
+    },
+    resetPasswordTokenHash: {
+      type: String,
+      select: false,
+    },
+    resetPasswordExpiresAt: {
+      type: Date,
+      select: false,
+    },
+    preferredLocale: {
+      type: String,
+      enum: ["en", "hi"],
+      default: "en",
     },
   },
   {

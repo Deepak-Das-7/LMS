@@ -13,23 +13,18 @@ import {
   LogIn,
   Mail,
   Menu,
+  Newspaper,
   UserPlus,
   X,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
+import { LocaleToggle, useUiLocale } from "@/components/common/locale-provider";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { triggerNavigationLoader } from "@/components/common/navigation-progress";
 import { siteConfig } from "@/config/site";
 import { ORG_SLUG_COOKIE, ROLES, STAFF_ROLES } from "@/constants/roles";
 import { cn } from "@/lib/utils/cn";
-
-const links = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/courses", label: "Courses", icon: BookOpen },
-  { href: "/about", label: "About", icon: Info },
-  { href: "/contact", label: "Contact", icon: Mail },
-];
 
 interface PublicOrgDirectoryItem {
   _id: string;
@@ -43,7 +38,16 @@ export function PublicNavbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = useSession();
+  const { t } = useUiLocale();
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { href: "/", label: t.home, icon: Home },
+    { href: "/courses", label: t.courses, icon: BookOpen },
+    { href: "/blog", label: t.blog, icon: Newspaper },
+    { href: "/about", label: t.about, icon: Info },
+    { href: "/contact", label: t.contact, icon: Mail },
+  ];
   const [orgs, setOrgs] = useState<PublicOrgDirectoryItem[]>([]);
   const [selectedSlug, setSelectedSlug] = useState("");
   const [switching, setSwitching] = useState(false);
@@ -175,21 +179,22 @@ export function PublicNavbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2 shrink-0">
+          <LocaleToggle />
           <ThemeToggle />
           {session?.user ? (
             <Button asChild>
-              <Link href={dashboardHref}>Go to Dashboard</Link>
+              <Link href={dashboardHref}>{t.dashboard}</Link>
             </Button>
           ) : (
             <>
               <Button variant="ghost" asChild>
                 <Link href={selectedSlug ? `/login?org=${encodeURIComponent(selectedSlug)}` : "/login"}>
-                  Log in
+                  {t.login}
                 </Link>
               </Button>
               <Button asChild>
                 <Link href={selectedSlug ? `/register?org=${encodeURIComponent(selectedSlug)}` : "/register"}>
-                  Student Register
+                  {t.register}
                 </Link>
               </Button>
             </>
@@ -197,6 +202,7 @@ export function PublicNavbar() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden shrink-0">
+          <LocaleToggle />
           <ThemeToggle />
           <Button
             variant="ghost"
