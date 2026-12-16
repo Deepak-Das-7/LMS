@@ -22,6 +22,12 @@ export async function POST(request: Request) {
     const result = await aiRouter.tts({
       text: parsed.text,
       voice: parsed.voice,
+      ctx: {
+        organizationId: user.organizationId,
+        actorId: user.id,
+        actorRole: user.role,
+        task: "ai-tts",
+      },
     });
 
     await recordAiAuditLog({

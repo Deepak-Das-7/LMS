@@ -8,6 +8,25 @@ export function getRequiredEnv(name: string): string {
   return value;
 }
 
+function parseSecretList(pluralValue?: string, singularValue?: string): string[] {
+  const raw = pluralValue?.trim() ? pluralValue : singularValue || "";
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of raw.split(/[\r\n,]+/)) {
+    const cleaned = part.trim();
+    if (!cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    out.push(cleaned);
+  }
+  return out;
+}
+
+function parsePositiveInt(raw: string | undefined, fallback: number, min = 1, max = 10_000_000): number {
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < min) return fallback;
+  return Math.min(max, Math.floor(n));
+}
+
 export const env = {
   get MONGODB_URI(): string {
     return getRequiredEnv("MONGODB_URI");
@@ -50,14 +69,23 @@ export const env = {
   get FILEBASE_ENDPOINT(): string {
     return process.env.FILEBASE_ENDPOINT || "https://s3.filebase.io";
   },
+  get GEMINI_API_KEYS(): string[] {
+    return parseSecretList(process.env.GEMINI_API_KEYS, process.env.GEMINI_API_KEY);
+  },
   get GEMINI_API_KEY(): string {
-    return process.env.GEMINI_API_KEY?.trim() || "";
+    return this.GEMINI_API_KEYS[0] || "";
+  },
+  get GROQ_API_KEYS(): string[] {
+    return parseSecretList(process.env.GROQ_API_KEYS, process.env.GROQ_API_KEY);
   },
   get GROQ_API_KEY(): string {
-    return process.env.GROQ_API_KEY?.trim() || "";
+    return this.GROQ_API_KEYS[0] || "";
+  },
+  get OPENROUTER_API_KEYS(): string[] {
+    return parseSecretList(process.env.OPENROUTER_API_KEYS, process.env.OPENROUTER_API_KEY);
   },
   get OPENROUTER_API_KEY(): string {
-    return process.env.OPENROUTER_API_KEY?.trim() || "";
+    return this.OPENROUTER_API_KEYS[0] || "";
   },
   get GEMINI_MODEL(): string {
     return process.env.GEMINI_MODEL?.trim() || "";
@@ -68,14 +96,23 @@ export const env = {
   get OPENROUTER_MODEL(): string {
     return process.env.OPENROUTER_MODEL?.trim() || "";
   },
+  get YOUTUBE_API_KEYS(): string[] {
+    return parseSecretList(process.env.YOUTUBE_API_KEYS, process.env.YOUTUBE_API_KEY);
+  },
   get YOUTUBE_API_KEY(): string {
-    return process.env.YOUTUBE_API_KEY?.trim() || "";
+    return this.YOUTUBE_API_KEYS[0] || "";
+  },
+  get HF_TOKENS(): string[] {
+    return parseSecretList(process.env.HF_TOKENS, process.env.HF_TOKEN);
   },
   get HF_TOKEN(): string {
-    return process.env.HF_TOKEN?.trim() || "";
+    return this.HF_TOKENS[0] || "";
+  },
+  get HEYGEN_API_KEYS(): string[] {
+    return parseSecretList(process.env.HEYGEN_API_KEYS, process.env.HEYGEN_API_KEY);
   },
   get HEYGEN_API_KEY(): string {
-    return process.env.HEYGEN_API_KEY?.trim() || "";
+    return this.HEYGEN_API_KEYS[0] || "";
   },
   get AI_PROVIDERS(): string[] {
     const raw = process.env.AI_PROVIDERS?.trim() || "gemini,groq,openrouter";
@@ -91,15 +128,27 @@ export const env = {
     return process.env.AI_TTS_PROVIDER?.trim().toLowerCase() || "edge_tts";
   },
   get AI_CONCURRENCY_CAP(): number {
-    const n = Number(process.env.AI_CONCURRENCY_CAP || "2");
-    return Number.isFinite(n) && n >= 1 && n <= 10 ? Math.floor(n) : 2;
+    return parsePositiveInt(process.env.AI_CONCURRENCY_CAP, 2, 1, 20);
   },
   get AI_DAILY_ORG_REQUEST_LIMIT(): number {
-    const n = Number(process.env.AI_DAILY_ORG_REQUEST_LIMIT || "120");
-    return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 120;
+    return parsePositiveInt(process.env.AI_DAILY_ORG_REQUEST_LIMIT, 120, 1, 1_000_000);
   },
   get AI_DAILY_ORG_TOKEN_LIMIT(): number {
-    const n = Number(process.env.AI_DAILY_ORG_TOKEN_LIMIT || "250000");
-    return Number.isFinite(n) && n >= 1000 ? Math.floor(n) : 250000;
+    return parsePositiveInt(process.env.AI_DAILY_ORG_TOKEN_LIMIT, 250000, 1000, 100_000_000);
+  },
+  get AI_REQUEST_TIMEOUT_MS(): number {
+    return parsePositiveInt(process.env.AI_REQUEST_TIMEOUT_MS, 35000, 2000, 180000);
+  },
+  get AI_MAX_QUEUE_WAIT_MS(): number {
+    return parsePositiveInt(process.env.AI_MAX_QUEUE_WAIT_MS, 45000, 500, 300000);
+  },
+  get AI_MAX_RETRIES(): number {
+    return parsePositiveInt(process.env.AI_MAX_RETRIES, 3, 0, 8);
+  },
+  get AI_RETRY_BASE_MS(): number {
+    return parsePositiveInt(process.env.AI_RETRY_BASE_MS, 500, 50, 30000);
+  },
+  get AI_RETRY_MAX_MS(): number {
+    return parsePositiveInt(process.env.AI_RETRY_MAX_MS, 8000, 200, 60000);
   },
 };

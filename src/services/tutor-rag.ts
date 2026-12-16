@@ -17,7 +17,6 @@ import {
   wrapDelimitedContext,
 } from "@/lib/ai/guardrails";
 import { researchCurriculumFromWeb } from "@/lib/ai/providers/web-research";
-import { searchEducationalYouTubeVideos } from "@/lib/ai/providers/youtube";
 import type { ITutorCitation } from "@/models/TutorSession";
 import type { SessionUser } from "@/types";
 
@@ -443,7 +442,8 @@ export async function generateGroundedTutorReply({
     }
 
     if (/\b(video|lecture|watch|youtube|explain visually)\b/i.test(safePrompt)) {
-      const yt = await searchEducationalYouTubeVideos({
+      const yt = await aiRouter.youtubeSearch({
+        ctx,
         queries: [
           `${scopedClassDoc?.name || ""} ${scopedSubjectDoc?.name || ""} ${
             scopedChapterDoc?.title || safePrompt

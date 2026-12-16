@@ -30,6 +30,12 @@ export async function POST(request: Request) {
       audioBuffer: buffer,
       mimeType: audioFile.type || "audio/webm",
       fileName: audioFile.name || "question.webm",
+      ctx: {
+        organizationId: user.organizationId,
+        actorId: user.id,
+        actorRole: user.role,
+        task: "ai-stt",
+      },
     });
 
     return ok(result, "Audio transcribed cleanly");

@@ -2,117 +2,21 @@ import crypto from "node:crypto";
 import { env } from "@/config/env";
 import { AICache } from "@/models/AICache";
 import { connectDB } from "@/lib/db/connect";
+import { aiGateway, type GatewayVideoItem } from "@/lib/ai/gateway";
+import type { AiInvocationContext } from "@/lib/ai/types";
 
-export interface YouTubeSearchVideoResult {
-  title: string;
-  description: string;
-  youtubeUrl: string;
-  youtubeVideoId: string;
-  thumbnail: string;
-  duration?: string;
-}
+export type YouTubeSearchVideoResult = GatewayVideoItem;
 
 const YOUTUBE_ID_REGEX = /^[a-zA-Z0-9_-]{11}$/;
 
-async function verifyVideoViaOembed(videoId: string): Promise<{
-  title: string;
-  authorName: string;
-  thumbnailUrl: string;
-} | null> {
-  if (!YOUTUBE_ID_REGEX.test(videoId)) return null;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-  try {
-    const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
-      `https://www.youtube.com/watch?v=${videoId}`
-    )}&format=json`;
-    const res = await fetch(oembedUrl, { signal: controller.signal });
-    if (!res.ok) return null;
-    const json = (await res.json()) as {
-      title?: string;
-      author_name?: string;
-      thumbnail_url?: string;
-    };
-    if (!json.title) return null;
-    return {
-      title: json.title.slice(0, 180),
-      authorName: (json.author_name || "YouTube Educator").slice(0, 80),
-      thumbnailUrl:
-        json.thumbnail_url || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 /**
- * Keyless YouTube search fallback using public search HTML + official YouTube oEmbed verification
- * so real, embeddable educational lectures attach automatically even without YOUTUBE_API_KEY.
- */
-async function searchYouTubeKeylessWithOembed(
-  query: string,
-  maxItems = 3
-): Promise<YouTubeSearchVideoResult[]> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
-  try {
-    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-      query
-    )}`;
-    const res = await fetch(searchUrl, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9",
-      },
-    });
-    if (!res.ok) return [];
-
-    const html = await res.text();
-    const idMatches = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/g) || [];
-    const candidateIds: string[] = [];
-    const seen = new Set<string>();
-    for (const m of idMatches) {
-      const id = m.slice(11, 22);
-      if (YOUTUBE_ID_REGEX.test(id) && !seen.has(id)) {
-        seen.add(id);
-        candidateIds.push(id);
-        if (candidateIds.length >= maxItems + 3) break;
-      }
-    }
-
-    const verified: YouTubeSearchVideoResult[] = [];
-    for (const vid of candidateIds) {
-      if (verified.length >= maxItems) break;
-      const meta = await verifyVideoViaOembed(vid);
-      if (!meta) continue;
-      verified.push({
-        title: meta.title,
-        description: `Video lesson by ${meta.authorName} matching "${query}".`,
-        youtubeUrl: `https://www.youtube.com/watch?v=${vid}`,
-        youtubeVideoId: vid,
-        thumbnail: meta.thumbnailUrl,
-      });
-    }
-    return verified;
-  } catch {
-    return [];
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-/**
- * Searches real YouTube videos using YouTube Data API v3 when YOUTUBE_API_KEY is available,
- * and falls back seamlessly to keyless YouTube public search + official oEmbed verification.
- * Results are cached for 7 days in MongoDB AICache.
+ * Searches real YouTube videos strictly through the centralized AI gateway (with quota limits,
+ * multi-key rotation, and 7-day MongoDB AICache) plus keyless oEmbed fallback.
  */
 export async function searchEducationalYouTubeVideos(params: {
   queries: string[];
   maxResults?: number;
+  ctx?: AiInvocationContext;
 }): Promise<{
   quotaAvailable: boolean;
   videos: YouTubeSearchVideoResult[];
@@ -163,59 +67,33 @@ export async function searchEducationalYouTubeVideos(params: {
 
     let queryVideos: YouTubeSearchVideoResult[] = [];
 
-    // 1) Official YouTube Data API v3 when configured cleanly
-    if (env.YOUTUBE_API_KEY) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
+    if (env.YOUTUBE_API_KEYS.length > 0) {
       try {
-        const url = new URL("https://www.googleapis.com/youtube/v3/search");
-        url.searchParams.set("part", "snippet");
-        url.searchParams.set("type", "video");
-        url.searchParams.set("videoEmbeddable", "true");
-        url.searchParams.set("safeSearch", "strict");
-        url.searchParams.set("maxResults", "3");
-        url.searchParams.set("q", query);
-        url.searchParams.set("key", env.YOUTUBE_API_KEY);
-
-        const res = await fetch(url.toString(), { signal: controller.signal });
-        if (res.ok) {
-          usedOfficialApi = true;
-          const json = (await res.json()) as {
-            items?: Array<{
-              id?: { videoId?: string };
-              snippet?: {
-                title?: string;
-                description?: string;
-                thumbnails?: { high?: { url?: string }; medium?: { url?: string } };
-              };
-            }>;
-          };
-
-          for (const entry of json.items || []) {
-            const videoId = entry.id?.videoId?.trim() || "";
-            if (!YOUTUBE_ID_REGEX.test(videoId)) continue;
-            queryVideos.push({
-              title: (entry.snippet?.title || query).slice(0, 180),
-              description: (entry.snippet?.description || "").slice(0, 500),
-              youtubeUrl: `https://www.youtube.com/watch?v=${videoId}`,
-              youtubeVideoId: videoId,
-              thumbnail:
-                entry.snippet?.thumbnails?.high?.url ||
-                entry.snippet?.thumbnails?.medium?.url ||
-                `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-            });
-          }
-        }
+        const officialRes = await aiGateway.searchYouTube({
+          ctx: params.ctx,
+          query,
+          maxResults: 3,
+          forceKeylessOembed: false,
+        });
+        queryVideos = officialRes.videos;
+        if (officialRes.usedOfficialApi) usedOfficialApi = true;
       } catch {
-        // Fall through to keyless oEmbed discovery below
-      } finally {
-        clearTimeout(timeout);
+        // Fall through seamlessly to gateway-governed keyless oEmbed search
       }
     }
 
-    // 2) Keyless YouTube search + official oEmbed check when API key missing or exhausted
     if (queryVideos.length === 0) {
-      queryVideos = await searchYouTubeKeylessWithOembed(query, maxResults);
+      try {
+        const keylessRes = await aiGateway.searchYouTube({
+          ctx: params.ctx,
+          query,
+          maxResults,
+          forceKeylessOembed: true,
+        });
+        queryVideos = keylessRes.videos;
+      } catch {
+        queryVideos = [];
+      }
     }
 
     for (const v of queryVideos) {

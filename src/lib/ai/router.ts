@@ -3,20 +3,12 @@ import mongoose from "mongoose";
 import { env } from "@/config/env";
 import { connectDB } from "@/lib/db/connect";
 import { AICache } from "@/models/AICache";
-import { AIQuotaUsage } from "@/models/AIQuotaUsage";
 import { AIAuditLog, type IAiAuditLog } from "@/models/AIAuditLog";
 import { ApiHttpError } from "@/lib/utils/api-response";
-import {
-  clampAiInput,
-  extractJsonFromLlmText,
-} from "@/lib/ai/guardrails";
-import {
-  callGeminiEmbed,
-  callLlmProviderText,
-  FREE_PROVIDER_DEFAULT_MODELS,
-  isProviderConfigured,
-  transcribeAudioFreeTier,
-} from "@/lib/ai/providers/llm";
+import { clampAiInput, extractJsonFromLlmText } from "@/lib/ai/guardrails";
+import { FREE_PROVIDER_DEFAULT_MODELS } from "@/lib/ai/config";
+import { mongoOrgBudgetStore } from "@/lib/ai/budget";
+import { aiGateway } from "@/lib/ai/gateway";
 import {
   generateEducationalDiagram,
   type GeneratedDiagramAsset,
@@ -25,120 +17,17 @@ import {
   synthesizeFreeTierSpeech,
   type SynthesizedSpeechResult,
 } from "@/lib/ai/providers/tts";
-import {
-  AiProviderError,
-  type AiCallResult,
-  type AiEmbedResult,
-  type AiInvocationContext,
-  type AiProviderHealth,
-  type AiQuotaSnapshot,
-  type GenerateJsonOptions,
-  type GenerateTextOptions,
-  type LlmProviderName,
+import { searchEducationalYouTubeVideos } from "@/lib/ai/providers/youtube";
+import type {
+  AiCallResult,
+  AiEmbedResult,
+  AiGatewayProviderName,
+  AiInvocationContext,
+  AiQuotaSnapshot,
+  GenerateJsonOptions,
+  GenerateTextOptions,
+  LlmProviderName,
 } from "@/lib/ai/types";
-
-// ---------------------------------------------------------------------------
-// Per-provider in-process concurrency semaphore & circuit breaker state
-// ---------------------------------------------------------------------------
-interface CircuitState {
-  consecutiveFailures: number;
-  openUntilMs: number;
-  lastError?: string;
-}
-
-const activeCounts = new Map<string, number>();
-const waitQueues = new Map<string, Array<() => void>>();
-const circuitMap = new Map<string, CircuitState>();
-
-const CIRCUIT_FAILURE_THRESHOLD = 4;
-const CIRCUIT_OPEN_MS = 45_000;
-
-function getCircuit(provider: string): CircuitState {
-  const existing = circuitMap.get(provider);
-  if (existing) return existing;
-  const fresh: CircuitState = { consecutiveFailures: 0, openUntilMs: 0 };
-  circuitMap.set(provider, fresh);
-  return fresh;
-}
-
-function isCircuitOpen(provider: string): boolean {
-  const state = getCircuit(provider);
-  if (state.openUntilMs > Date.now()) return true;
-  if (state.openUntilMs > 0 && state.openUntilMs <= Date.now()) {
-    // Half-open reset
-    state.consecutiveFailures = 0;
-    state.openUntilMs = 0;
-  }
-  return false;
-}
-
-function recordProviderSuccess(provider: string) {
-  const state = getCircuit(provider);
-  state.consecutiveFailures = 0;
-  state.openUntilMs = 0;
-  state.lastError = undefined;
-}
-
-function recordProviderFailure(
-  provider: string,
-  billingBlocked = false,
-  errorMessage?: string
-) {
-  const state = getCircuit(provider);
-  state.consecutiveFailures += billingBlocked ? CIRCUIT_FAILURE_THRESHOLD : 1;
-  if (errorMessage) {
-    state.lastError = errorMessage.slice(0, 220);
-  }
-  if (state.consecutiveFailures >= CIRCUIT_FAILURE_THRESHOLD) {
-    state.openUntilMs = Date.now() + CIRCUIT_OPEN_MS;
-  }
-}
-
-export function resetProviderCircuits(provider?: LlmProviderName) {
-  if (provider) {
-    circuitMap.delete(provider);
-    return;
-  }
-  circuitMap.clear();
-}
-
-async function withConcurrencySlot<T>(
-  provider: string,
-  fn: () => Promise<T>
-): Promise<T> {
-  const cap = env.AI_CONCURRENCY_CAP;
-  const current = activeCounts.get(provider) || 0;
-  if (current >= cap) {
-    await new Promise<void>((resolve) => {
-      const q = waitQueues.get(provider) || [];
-      q.push(resolve);
-      waitQueues.set(provider, q);
-    });
-  }
-  activeCounts.set(provider, (activeCounts.get(provider) || 0) + 1);
-  try {
-    return await fn();
-  } finally {
-    const next = Math.max(0, (activeCounts.get(provider) || 1) - 1);
-    activeCounts.set(provider, next);
-    const q = waitQueues.get(provider);
-    if (q && q.length > 0) {
-      const wake = q.shift();
-      if (wake) wake();
-    }
-  }
-}
-
-function getOrderedProviders(
-  preferred?: LlmProviderName[]
-): LlmProviderName[] {
-  const raw = preferred?.length ? preferred : env.AI_PROVIDERS;
-  const valid = raw.filter(
-    (p): p is LlmProviderName =>
-      p === "gemini" || p === "groq" || p === "openrouter"
-  );
-  return valid.length > 0 ? valid : ["gemini", "groq", "openrouter"];
-}
 
 function todayDateKey(): string {
   return new Date().toISOString().slice(0, 10);
@@ -151,58 +40,8 @@ function computeCacheKey(parts: Record<string, unknown>): string {
     .digest("hex");
 }
 
-function sleep(ms: number) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-// ---------------------------------------------------------------------------
-// Hard per-org daily quota & usage logging
-// ---------------------------------------------------------------------------
-async function assertOrgQuotaAvailable(organizationId: string): Promise<void> {
-  await connectDB();
-  const dateKey = todayDateKey();
-  const doc = await AIQuotaUsage.findOne({ organizationId, dateKey }).lean();
-
-  if (doc) {
-    if (doc.totalRequests >= env.AI_DAILY_ORG_REQUEST_LIMIT) {
-      throw new ApiHttpError(
-        `Daily organization AI request quota exhausted (${doc.totalRequests}/${env.AI_DAILY_ORG_REQUEST_LIMIT}). Resets at 00:00 UTC.`,
-        429
-      );
-    }
-    if (doc.totalTokens >= env.AI_DAILY_ORG_TOKEN_LIMIT) {
-      throw new ApiHttpError(
-        `Daily organization AI token quota exhausted (${doc.totalTokens}/${env.AI_DAILY_ORG_TOKEN_LIMIT}). Resets at 00:00 UTC.`,
-        429
-      );
-    }
-  }
-}
-
-async function incrementOrgQuotaUsage(params: {
-  organizationId: string;
-  provider: string;
-  tokens: number;
-  failed?: boolean;
-}) {
-  const dateKey = todayDateKey();
-  const reqInc = params.failed ? 0 : 1;
-  const tokInc = Math.max(0, params.tokens);
-  const failInc = params.failed ? 1 : 0;
-
-  await AIQuotaUsage.findOneAndUpdate(
-    { organizationId: params.organizationId, dateKey },
-    {
-      $inc: {
-        totalRequests: reqInc,
-        totalTokens: tokInc,
-        [`byProvider.${params.provider}.requests`]: reqInc,
-        [`byProvider.${params.provider}.tokens`]: tokInc,
-        [`byProvider.${params.provider}.failures`]: failInc,
-      },
-    },
-    { upsert: true, returnDocument: "after" }
-  );
+export function resetProviderCircuits(provider?: AiGatewayProviderName) {
+  aiGateway.resetCircuits(provider);
 }
 
 export async function recordAiAuditLog(params: {
@@ -233,7 +72,7 @@ export async function recordAiAuditLog(params: {
       latencyMs: params.latencyMs || 0,
       success: params.success,
       cached: Boolean(params.cached),
-      detail: params.detail?.slice(0, 380),
+      detail: aiGateway.redactSecrets(params.detail || "").slice(0, 380),
     });
   } catch {
     // Audit logging never crashes main request path
@@ -243,48 +82,33 @@ export async function recordAiAuditLog(params: {
 export async function getOrgQuotaSnapshot(
   organizationId: string
 ): Promise<AiQuotaSnapshot> {
-  await connectDB();
   const dateKey = todayDateKey();
-  const doc = await AIQuotaUsage.findOne({ organizationId, dateKey }).lean();
-
-  const totalRequests = doc?.totalRequests || 0;
-  const totalTokens = doc?.totalTokens || 0;
-
-  const providers: AiProviderHealth[] = getOrderedProviders().map((p) => {
-    const state = getCircuit(p);
-    const open = isCircuitOpen(p);
-    return {
-      provider: p,
-      configured: isProviderConfigured(p),
-      circuitState: open ? "OPEN" : "CLOSED",
-      consecutiveFailures: state.consecutiveFailures,
-      ...(open ? { openUntil: new Date(state.openUntilMs).toISOString() } : {}),
-      ...(state.lastError ? { lastError: state.lastError } : {}),
-    };
-  });
+  const usage = await mongoOrgBudgetStore.getUsage(organizationId, dateKey);
+  const orderedLlm = aiGateway.getConfiguredLlmOrder();
+  const providers = aiGateway.getHealthSnapshot(orderedLlm);
 
   return {
     dateKey,
-    totalRequests,
-    totalTokens,
+    totalRequests: usage.totalRequests,
+    totalTokens: usage.totalTokens,
     requestLimit: env.AI_DAILY_ORG_REQUEST_LIMIT,
     tokenLimit: env.AI_DAILY_ORG_TOKEN_LIMIT,
-    remainingRequests: Math.max(0, env.AI_DAILY_ORG_REQUEST_LIMIT - totalRequests),
-    remainingTokens: Math.max(0, env.AI_DAILY_ORG_TOKEN_LIMIT - totalTokens),
-    byProvider: (doc?.byProvider as Record<string, { requests: number; tokens: number; failures: number }>) || {},
+    remainingRequests: Math.max(0, env.AI_DAILY_ORG_REQUEST_LIMIT - usage.totalRequests),
+    remainingTokens: Math.max(0, env.AI_DAILY_ORG_TOKEN_LIMIT - usage.totalTokens),
+    byProvider: usage.byProvider,
     providers,
     imageProvider: env.AI_IMAGE_PROVIDER,
     ttsProvider: env.AI_TTS_PROVIDER,
-    youtubeConfigured: env.YOUTUBE_API_KEY.length > 0,
+    youtubeConfigured: env.YOUTUBE_API_KEYS.length > 0,
   };
 }
 
-// ---------------------------------------------------------------------------
-// Unified Multi-Provider AI Router Methods
-// ---------------------------------------------------------------------------
+/**
+ * Backward-compatible AI Router facade over the centralized AI Gateway.
+ */
 export const aiRouter = {
   hasAnyLlmConfigured(): boolean {
-    return getOrderedProviders().some((p) => isProviderConfigured(p));
+    return aiGateway.hasAnyLlmConfigured();
   },
 
   async generateText(
@@ -296,7 +120,7 @@ export const aiRouter = {
 
     const safeSystem = clampAiInput(options.systemPrompt, 4000);
     const safePrompt = clampAiInput(options.prompt, 18000);
-    const ordered = getOrderedProviders(options.preferredProviders);
+    const ordered = aiGateway.getConfiguredLlmOrder(options.preferredProviders);
 
     const cacheKey = computeCacheKey({
       v: 1,
@@ -325,117 +149,56 @@ export const aiRouter = {
       }
     }
 
-    // Fail closed if organization exhausted daily quota
     try {
-      await assertOrgQuotaAvailable(ctx.organizationId);
-    } catch (quotaErr) {
-      await recordAiAuditLog({
+      const out = await aiGateway.chat({
         ctx,
-        action: "AI_QUOTA_BLOCKED",
-        provider: "quota",
-        model: "",
-        success: false,
-        detail: quotaErr instanceof Error ? quotaErr.message : "Quota exhausted",
+        systemPrompt: safeSystem,
+        prompt: safePrompt,
+        temperature: options.temperature,
+        maxTokens: options.maxTokens,
+        jsonMode: internal?.jsonMode,
+        responseSchema: internal?.responseSchema,
+        preferredProviders: options.preferredProviders,
+        signal: options.signal,
       });
-      throw quotaErr;
-    }
 
-    const errors: string[] = [];
-
-    for (const provider of ordered) {
-      if (!isProviderConfigured(provider)) {
-        errors.push(`${provider}: not configured`);
-        continue;
-      }
-      if (isCircuitOpen(provider)) {
-        const last = getCircuit(provider).lastError;
-        errors.push(
-          last
-            ? `${provider}: circuit open (${last.slice(0, 120)})`
-            : `${provider}: circuit open`
-        );
-        continue;
-      }
-
-      const maxAttempts = 1; // llm.ts already falls back across candidate models; move immediately to next provider to conserve quota
-      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        const start = Date.now();
-        try {
-          const out = await withConcurrencySlot(provider, () =>
-            callLlmProviderText(provider, {
-              systemPrompt: safeSystem,
-              prompt: safePrompt,
-              temperature: options.temperature,
-              maxTokens: options.maxTokens,
-              jsonMode: internal?.jsonMode,
-              responseSchema: internal?.responseSchema,
-            })
-          );
-
-          recordProviderSuccess(provider);
-          const latencyMs = Date.now() - start;
-
-          await incrementOrgQuotaUsage({
-            organizationId: ctx.organizationId,
-            provider,
-            tokens: out.usage.totalTokens,
-          });
-
-          const ttlSec = options.cacheTtlSeconds ?? 6 * 3600;
-          if (!options.skipCache && ttlSec > 0) {
-            await AICache.findOneAndUpdate(
-              { cacheKey },
-              {
-                cacheKey,
-                task: ctx.task,
-                provider,
-                model: out.model,
-                payload: out.text,
-                expiresAt: new Date(Date.now() + ttlSec * 1000),
-              },
-              { upsert: true }
-            ).catch(() => {});
-          }
-
-          return {
-            data: out.text,
-            provider,
+      const ttlSec = options.cacheTtlSeconds ?? 6 * 3600;
+      if (!options.skipCache && ttlSec > 0) {
+        await AICache.findOneAndUpdate(
+          { cacheKey },
+          {
+            cacheKey,
+            task: ctx.task,
+            provider: out.provider,
             model: out.model,
-            usage: out.usage,
-            latencyMs,
-            cached: false,
-          };
-        } catch (err) {
-          const pe =
-            err instanceof AiProviderError
-              ? err
-              : new AiProviderError(
-                  err instanceof Error ? err.message : "Unknown AI error",
-                  { provider, status: 500, retryable: false }
-                );
-
-          errors.push(`${provider}: ${pe.message}`);
-
-          if (pe.billingOrQuotaBlocked || !pe.retryable || attempt === maxAttempts - 1) {
-            recordProviderFailure(provider, pe.billingOrQuotaBlocked, pe.message);
-            await incrementOrgQuotaUsage({
-              organizationId: ctx.organizationId,
-              provider,
-              tokens: 0,
-              failed: true,
-            }).catch(() => {});
-            break; // fall back to next provider
-          }
-
-          await sleep(600);
-        }
+            payload: out.text,
+            expiresAt: new Date(Date.now() + ttlSec * 1000),
+          },
+          { upsert: true }
+        ).catch(() => {});
       }
-    }
 
-    throw new ApiHttpError(
-      `All configured free-tier AI providers failed or skipped (${errors.join(" | ")})`,
-      503
-    );
+      return {
+        data: out.text,
+        provider: out.provider,
+        model: out.model,
+        usage: out.usage,
+        latencyMs: out.latencyMs,
+        cached: false,
+      };
+    } catch (err) {
+      if (err instanceof ApiHttpError && err.status === 429) {
+        await recordAiAuditLog({
+          ctx,
+          action: "AI_QUOTA_BLOCKED",
+          provider: "quota",
+          model: "",
+          success: false,
+          detail: err.message,
+        });
+      }
+      throw err;
+    }
   },
 
   async generateJSON<T>(
@@ -461,7 +224,6 @@ export const aiRouter = {
         };
       }
 
-      // Zod repair retry (once)
       const issueSummary = validated.error.issues
         .slice(0, 5)
         .map((i) => `${i.path.join(".")}: ${i.message}`)
@@ -479,6 +241,7 @@ export const aiRouter = {
           temperature: 0.1,
           maxTokens: options.maxTokens,
           skipCache: true,
+          signal: options.signal,
         },
         {
           jsonMode: true,
@@ -514,7 +277,6 @@ export const aiRouter = {
         throw new ApiHttpError(parseErr.message, 502);
       }
 
-      // Raw JSON parse failed on first attempt -> attempt single repair retry
       const repair = await aiRouter.generateText(
         ctx,
         {
@@ -527,6 +289,7 @@ export const aiRouter = {
           temperature: 0.1,
           maxTokens: options.maxTokens,
           skipCache: true,
+          signal: options.signal,
         },
         { jsonMode: true, responseSchema: options.responseSchema }
       );
@@ -560,7 +323,7 @@ export const aiRouter = {
     ctx: AiInvocationContext,
     text: string
   ): Promise<AiEmbedResult | null> {
-    if (!env.GEMINI_API_KEY) return null;
+    if (env.GEMINI_API_KEYS.length === 0) return null;
     await connectDB();
 
     const clean = clampAiInput(text, 3000);
@@ -587,20 +350,8 @@ export const aiRouter = {
       };
     }
 
-    if (isCircuitOpen("gemini")) return null;
-
     try {
-      await assertOrgQuotaAvailable(ctx.organizationId);
-      const res = await withConcurrencySlot("gemini", () =>
-        callGeminiEmbed(clean)
-      );
-      recordProviderSuccess("gemini");
-      await incrementOrgQuotaUsage({
-        organizationId: ctx.organizationId,
-        provider: "gemini",
-        tokens: Math.ceil(clean.length / 4),
-      });
-
+      const res = await aiGateway.embed({ ctx, text: clean });
       await AICache.findOneAndUpdate(
         { cacheKey },
         {
@@ -613,13 +364,7 @@ export const aiRouter = {
         },
         { upsert: true }
       ).catch(() => {});
-
-      return {
-        vector: res.vector,
-        provider: "gemini",
-        model: res.model,
-        cached: false,
-      };
+      return res;
     } catch {
       return null;
     }
@@ -629,6 +374,7 @@ export const aiRouter = {
     prompt: string;
     label: string;
     organizationSlug: string;
+    ctx?: AiInvocationContext;
   }): Promise<GeneratedDiagramAsset | null> {
     return generateEducationalDiagram(params);
   },
@@ -636,6 +382,7 @@ export const aiRouter = {
   async tts(params: {
     text: string;
     voice?: string;
+    ctx?: AiInvocationContext;
   }): Promise<SynthesizedSpeechResult> {
     return synthesizeFreeTierSpeech(params);
   },
@@ -644,11 +391,24 @@ export const aiRouter = {
     audioBuffer: Buffer;
     mimeType: string;
     fileName: string;
+    ctx?: AiInvocationContext;
   }) {
-    return transcribeAudioFreeTier(params);
+    return aiGateway.transcribeSpeech(params);
+  },
+
+  async youtubeSearch(params: {
+    queries: string[];
+    maxResults?: number;
+    ctx?: AiInvocationContext;
+  }) {
+    return searchEducationalYouTubeVideos(params);
   },
 
   getDefaultModel(provider: LlmProviderName): string {
     return FREE_PROVIDER_DEFAULT_MODELS[provider];
+  },
+
+  getGatewayHealth() {
+    return aiGateway.getObservabilitySummary();
   },
 };

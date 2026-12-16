@@ -19,7 +19,6 @@ import {
   researchCurriculumFromWeb,
   type WebResearchSource,
 } from "@/lib/ai/providers/web-research";
-import { searchEducationalYouTubeVideos } from "@/lib/ai/providers/youtube";
 import { ApiHttpError } from "@/lib/utils/api-response";
 import type { AiInvocationContext } from "@/lib/ai/types";
 
@@ -796,7 +795,8 @@ Generate ALL sections cleanly inside ONE strict JSON object matching these exact
     // STEP 2: Real YouTube Videos (API v3 OR Free Keyless YouTube + oEmbed Verification)
     // ------------------------------------------------------------------
     if (job.input.includeVideos) {
-      const yt = await searchEducationalYouTubeVideos({
+      const yt = await aiRouter.youtubeSearch({
+        ctx,
         queries: payload.suggestedVideoQueries || [
           `${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle}`,
         ],
@@ -831,6 +831,7 @@ Generate ALL sections cleanly inside ONE strict JSON object matching these exact
           prompt: spec.prompt,
           label: spec.label,
           organizationSlug: orgSlug,
+          ctx,
         });
         if (asset?.url) {
           images.push({ label: spec.label, prompt: spec.prompt, url: asset.url });
