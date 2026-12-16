@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useUiLocale } from "@/components/common/locale-provider";
 
 export interface StudentScorePoint {
   label: string;
@@ -26,6 +27,7 @@ interface CustomTooltipProps {
 }
 
 function StudentChartTooltip({ active, payload }: CustomTooltipProps) {
+  const { tp } = useUiLocale();
   if (!active || !payload || payload.length === 0) return null;
   const item = payload[0]?.payload;
   const val = Number(payload[0]?.value ?? 0);
@@ -37,34 +39,35 @@ function StudentChartTooltip({ active, payload }: CustomTooltipProps) {
       </p>
       <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-primary">
         <span className="h-2 w-2 rounded-full bg-primary" />
-        Score: {val.toFixed(1)}%
+        {tp("studentChartScoreLabel", { pct: val.toFixed(1) })}
       </p>
     </div>
   );
 }
 
 export function StudentProgressChart({ data }: { data: StudentScorePoint[] }) {
+  const { tp } = useUiLocale();
   const latest = data.length > 0 ? data[data.length - 1].percentage : null;
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-1.5 md:pb-2">
         <div className="min-w-0">
-          <CardTitle>My Test Score Trend</CardTitle>
+          <CardTitle>{tp("studentChartTitle")}</CardTitle>
           <p className="text-[11px] md:text-xs line-clamp-1 text-muted-foreground mt-0.5 md:mt-1">
-            Recent assessment performance over time
+            {tp("studentChartSubtitle")}
           </p>
         </div>
         {latest !== null ? (
           <Badge variant="secondary" className="rounded-full px-2.5 md:px-3 shrink-0">
-            Latest: {latest.toFixed(1)}%
+            {tp("studentChartLatestBadge", { pct: latest.toFixed(1) })}
           </Badge>
         ) : null}
       </CardHeader>
       <CardContent className="pt-1 md:pt-2">
         {data.length === 0 ? (
           <p className="text-xs md:text-sm text-muted-foreground py-6 md:py-10 text-center">
-            Complete your first online test to visualize your score trend here.
+            {tp("studentChartEmpty")}
           </p>
         ) : (
           <div className="h-44 md:h-64 w-full">

@@ -6,7 +6,14 @@ import {
   parseCookieConsent,
   serializeCookieConsent,
 } from "@/lib/consent/cookie-consent";
-import { normalizeLocale, UI_TRANSLATIONS } from "@/lib/i18n/translations";
+import {
+  normalizeLocale,
+  translateNavGroup,
+  translateNavTitle,
+  translatePortalMessage,
+  translateStatus,
+  UI_TRANSLATIONS,
+} from "@/lib/i18n/translations";
 import { extractClassGradeNumber, matchesGradeBand } from "@/lib/public/grade-bands";
 import {
   buildCourseItemListJsonLd,
@@ -164,6 +171,21 @@ test("Cookie consent serialization, SaaS plan limits, i18n, and contact links", 
   assert.equal(normalizeLocale("hi"), "hi");
   assert.equal(normalizeLocale("unknown"), "en");
   assert.ok(UI_TRANSLATIONS.hi.courses.length > 0);
+
+  assert.equal(translateNavTitle("hi", "Overview"), "अवलोकन");
+  assert.equal(translateNavTitle("hi", "AI Content Studio"), "एआई सामग्री स्टूडियो");
+  assert.equal(translateNavTitle("hi", "UnknownRoute"), "UnknownRoute");
+  assert.equal(translateNavGroup("hi", "Academics"), "अकादमिक");
+  assert.equal(translateStatus("hi", "ACTIVE"), "सक्रिय");
+  assert.equal(translateStatus("hi", "Needs Review"), "समीक्षा आवश्यक");
+  assert.equal(
+    translatePortalMessage("hi", "welcomeBackName", { name: "Aarav" }),
+    "वापसी पर स्वागत है, Aarav"
+  );
+  assert.equal(
+    translatePortalMessage("hi", "missing.key", undefined, "Fallback English"),
+    "Fallback English"
+  );
 
   assert.equal(formatTelHref("+91 98111-22233"), "tel:+919811122233");
   assert.ok(

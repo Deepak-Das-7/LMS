@@ -1,4 +1,5 @@
 import { GraduationCap, User as UserIcon } from "lucide-react";
+import { LocalizedStatus, LocalizedText } from "@/components/common/localized-text";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
 import { GuardianAccessCard } from "@/components/student/guardian-access-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,10 +37,10 @@ export default async function StudentProfilePage() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <UserIcon className="h-4 w-4 md:h-5 md:w-5 text-primary md:hidden" />
-          Profile &amp; Settings
+          <LocalizedText id="navProfileSettings" />
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-          Manage your student profile, account password, and class enrollments.
+          <LocalizedText id="studentProfileSubheading" />
         </p>
       </div>
 
@@ -62,13 +63,16 @@ export default async function StudentProfilePage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-primary" />
-            Enrolled Classes ({enrollments.length})
+            <LocalizedText
+              id="profileMyEnrollmentsTitle"
+              vars={{ count: enrollments.length }}
+            />
           </CardTitle>
         </CardHeader>
         <CardContent>
           {enrollments.length === 0 ? (
             <p className="text-xs md:text-sm text-muted-foreground">
-              You are not enrolled in any classes yet.
+              <LocalizedText id="profileNoEnrollments" />
             </p>
           ) : (
             <div className="flex flex-wrap gap-1.5 md:gap-2">
@@ -76,7 +80,7 @@ export default async function StudentProfilePage() {
                 const cls = e.classId as unknown as { name?: string } | null;
                 return (
                   <Badge key={e._id.toString()} variant="secondary">
-                    {cls?.name || "Class"} · {e.status}
+                    {cls?.name || "Class"} · <LocalizedStatus status={e.status} />
                   </Badge>
                 );
               })}

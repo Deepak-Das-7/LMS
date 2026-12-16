@@ -25,6 +25,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/common/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useUiLocale } from "@/components/common/locale-provider";
 import { type StudentScorePoint } from "@/components/dashboard/student-progress-chart";
 
 const LazyStudentProgressChart = dynamic(
@@ -92,6 +93,7 @@ export function StudentProgressDashboard({
   totalAttempts: number;
   chartPoints: StudentScorePoint[];
 }) {
+  const { tp } = useUiLocale();
   const [classFilter, setClassFilter] = useState("");
   const [expandedSubjectId, setExpandedSubjectId] = useState<string | null>(null);
 
@@ -115,10 +117,10 @@ export function StudentProgressDashboard({
         <div>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
             <TrendingUp className="h-5 w-5 md:hidden text-primary shrink-0" />
-            Learning Progress &amp; Insights
+            {tp("progressPageTitle")}
           </h1>
           <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-            Track class, subject, and chapter completion across notes, lectures, books, and exams.
+            {tp("progressPageDesc")}
           </p>
         </div>
 
@@ -129,7 +131,7 @@ export function StudentProgressDashboard({
             onChange={(e) => setClassFilter(e.target.value)}
             className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm shrink-0"
           >
-            <option value="">All Enrolled Classes</option>
+            <option value="">{tp("progressClassFilterAll")}</option>
             {classes.map((c) => (
               <option key={c._id} value={c._id}>
                 {c.name}
@@ -144,7 +146,7 @@ export function StudentProgressDashboard({
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
-                Notes Read
+                {tp("progressNotesLabel")}
               </p>
               <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {totalCompletedNotes} / {totalNotes}
@@ -157,7 +159,7 @@ export function StudentProgressDashboard({
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
-                Videos Watched
+                {tp("progressVideosLabel")}
               </p>
               <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {totalCompletedVideos} / {totalVideos}
@@ -170,7 +172,7 @@ export function StudentProgressDashboard({
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
-                Books Ready
+                {tp("progressBooksReady")}
               </p>
               <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {totalBooks}
@@ -183,7 +185,7 @@ export function StudentProgressDashboard({
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
-                Avg. Score
+                {tp("progressAvgScore")}
               </p>
               <p className="text-lg md:text-2xl font-bold mt-0.5 md:mt-1">
                 {avgScore.toFixed(1)}%{" "}
@@ -204,18 +206,23 @@ export function StudentProgressDashboard({
               <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <p className="text-xs md:text-sm font-semibold truncate">
-                  Next Focus: {recommendedSubject.name} ({recommendedSubject.pct}% completed)
+                  {tp("progressNextFocus", {
+                    subject: recommendedSubject.name,
+                    pct: recommendedSubject.pct,
+                  })}
                 </p>
                 <p className="text-[11px] md:text-xs text-muted-foreground">
                   {recommendedSubject.className} ·{" "}
-                  {recommendedSubject.totalNotes - recommendedSubject.doneNotes} notes &amp;{" "}
-                  {recommendedSubject.totalVideos - recommendedSubject.doneVideos} videos remaining
+                  {tp("progressRemainingItems", {
+                    notes: recommendedSubject.totalNotes - recommendedSubject.doneNotes,
+                    videos: recommendedSubject.totalVideos - recommendedSubject.doneVideos,
+                  })}
                 </p>
               </div>
             </div>
             <Button size="sm" asChild className="shrink-0 self-start md:self-auto">
               <Link href={`/student/subjects/${recommendedSubject._id}`}>
-                Resume Subject
+                {tp("progressResumeSubject")}
                 <ChevronRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -234,10 +241,10 @@ export function StudentProgressDashboard({
               </div>
               <div className="min-w-0">
                 <p className="text-xs md:text-sm font-semibold text-foreground">
-                  Course Completion Certificates Unlocked
+                  {tp("progressCertUnlockedTitle")}
                 </p>
                 <p className="text-[11px] md:text-xs text-muted-foreground">
-                  Download your verified PDF certificate for 100% completed classes.
+                  {tp("progressCertUnlockedDesc")}
                 </p>
               </div>
             </div>
@@ -258,37 +265,43 @@ export function StudentProgressDashboard({
       <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-4">
         {[
           {
-            title: "First Step",
-            desc: "Complete your 1st study note or video",
+            title: tp("milestoneFirstTitle"),
+            desc: tp("milestoneFirstDesc"),
             unlocked: totalCompletedNotes + totalCompletedVideos >= 1,
-            progressLabel: `${Math.min(1, totalCompletedNotes + totalCompletedVideos)}/1 done`,
+            progressLabel: tp("milestoneDoneCount", {
+              count: Math.min(1, totalCompletedNotes + totalCompletedVideos),
+            }),
             icon: Sparkles,
             tone: "text-primary bg-primary/10",
           },
           {
-            title: "Note Scholar",
-            desc: "Finish 5 published study notes",
+            title: tp("milestoneNoteTitle"),
+            desc: tp("milestoneNoteDesc"),
             unlocked: totalCompletedNotes >= 5,
-            progressLabel: `${Math.min(5, totalCompletedNotes)}/5 notes`,
+            progressLabel: tp("milestoneNotesCount", {
+              count: Math.min(5, totalCompletedNotes),
+            }),
             icon: FileText,
             tone: "text-emerald-600 bg-emerald-500/12",
           },
           {
-            title: "Video Explorer",
-            desc: "Watch 5 complete video lectures",
+            title: tp("milestoneVideoTitle"),
+            desc: tp("milestoneVideoDesc"),
             unlocked: totalCompletedVideos >= 5,
-            progressLabel: `${Math.min(5, totalCompletedVideos)}/5 videos`,
+            progressLabel: tp("milestoneVideosCount", {
+              count: Math.min(5, totalCompletedVideos),
+            }),
             icon: Flame,
             tone: "text-amber-600 bg-amber-500/12",
           },
           {
-            title: "Honor Roll",
-            desc: "Pass a test with 75%+ average",
+            title: tp("milestoneHonorTitle"),
+            desc: tp("milestoneHonorDesc"),
             unlocked: passedCount >= 1 && avgScore >= 75,
             progressLabel:
               totalAttempts > 0
-                ? `${avgScore.toFixed(0)}% avg`
-                : "No tests yet",
+                ? tp("milestoneAvgLabel", { pct: avgScore.toFixed(0) })
+                : tp("milestoneNoTestsYet"),
             icon: Trophy,
             tone: "text-violet-600 bg-violet-500/12",
           },
@@ -318,7 +331,7 @@ export function StudentProgressDashboard({
                       variant={badgeItem.unlocked ? "success" : "outline"}
                       className="text-[10px] shrink-0"
                     >
-                      {badgeItem.unlocked ? "Earned" : badgeItem.progressLabel}
+                      {badgeItem.unlocked ? tp("milestoneEarned") : badgeItem.progressLabel}
                     </Badge>
                   </div>
                   <p className="text-[11px] text-muted-foreground line-clamp-2">
@@ -335,15 +348,15 @@ export function StudentProgressDashboard({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-primary" />
-            Subject &amp; Chapter Breakdown
+            {tp("progressBreakdownTitle")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           {visibleSubjects.length === 0 ? (
             <EmptyState
               icon={CheckCircle2}
-              title="No subjects tracked yet"
-              description="Enroll in a class to track subject completion progress."
+              title={tp("progressNoSubjectsTitle")}
+              description={tp("progressNoSubjectsDesc")}
             />
           ) : (
             <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4">
@@ -379,8 +392,13 @@ export function StudentProgressDashboard({
                         </div>
                         <Progress value={row.pct} className="h-1.5" />
                         <p className="text-[11px] text-muted-foreground truncate">
-                          Notes {row.doneNotes}/{row.totalNotes} · Videos {row.doneVideos}/
-                          {row.totalVideos} · {row.chapters.length} ch
+                          {tp("progressNotesVideosSummary", {
+                            doneNotes: row.doneNotes,
+                            totalNotes: row.totalNotes,
+                            doneVideos: row.doneVideos,
+                            totalVideos: row.totalVideos,
+                          })}{" "}
+                          · {row.chapters.length} ch
                         </p>
                       </div>
                       <ChevronRight
@@ -395,12 +413,20 @@ export function StudentProgressDashboard({
                         <div className="flex items-center gap-2">
                           <span className="font-semibold">{row.name}</span>
                           <Badge variant="outline">{row.className}</Badge>
-                          <Badge variant="secondary">{row.chapters.length} chapters</Badge>
+                          <Badge variant="secondary">
+                            {tp("progressChaptersCountBadge", {
+                              count: row.chapters.length,
+                            })}
+                          </Badge>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-xs text-muted-foreground">
-                            Notes {row.doneNotes}/{row.totalNotes} · Videos{" "}
-                            {row.doneVideos}/{row.totalVideos}
+                            {tp("progressNotesVideosSummary", {
+                              doneNotes: row.doneNotes,
+                              totalNotes: row.totalNotes,
+                              doneVideos: row.doneVideos,
+                              totalVideos: row.totalVideos,
+                            })}
                             {row.bookCount > 0 ? ` · ${row.bookCount} books` : ""}
                           </span>
                           <Badge variant={row.pct === 100 ? "success" : "secondary"}>
@@ -419,7 +445,9 @@ export function StudentProgressDashboard({
                             className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
                           >
                             <Layers className="h-3.5 w-3.5 text-primary" />
-                            {isExpanded ? "Hide chapter progress" : "Show chapter progress"}
+                            {isExpanded
+                              ? tp("progressHideChapters")
+                              : tp("progressShowChapters")}
                             {isExpanded ? (
                               <ChevronUp className="h-3.5 w-3.5" />
                             ) : (
@@ -431,7 +459,7 @@ export function StudentProgressDashboard({
                         )}
                         <Button variant="ghost" size="sm" asChild>
                           <Link href={`/student/subjects/${row._id}`}>
-                            Continue Studying
+                            {tp("progressContinueStudying")}
                           </Link>
                         </Button>
                       </div>
@@ -452,7 +480,10 @@ export function StudentProgressDashboard({
                               </div>
                               <Progress value={ch.pct} className="h-1.5" />
                               <p className="text-[11px] text-muted-foreground">
-                                {ch.doneItems}/{ch.totalItems} items completed
+                                {tp("progressChapterItemsDone", {
+                                  done: ch.doneItems,
+                                  total: ch.totalItems,
+                                })}
                               </p>
                             </Link>
                           ))}

@@ -21,6 +21,7 @@ import {
   type NotificationItem,
 } from "@/components/student/notifications-panel";
 import { StatCard } from "@/components/common/stat-card";
+import { LocalizedStatus, LocalizedText } from "@/components/common/localized-text";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -218,43 +219,48 @@ export default async function StudentDashboardPage() {
         <div className="space-y-0.5 md:space-y-1 min-w-0">
           {user.enrollmentNumber ? (
             <Badge variant="secondary" className="font-mono text-[11px] md:text-xs">
-              Enrollment #{user.enrollmentNumber}
+              <LocalizedText
+                id="studentEnrollmentBadge"
+                vars={{ num: user.enrollmentNumber }}
+              />
             </Badge>
           ) : null}
           <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1 flex items-center gap-2 truncate">
             <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
-            <span className="truncate">Welcome back, {user.name}</span>
+            <span className="truncate">
+              <LocalizedText id="welcomeBackName" vars={{ name: user.name }} />
+            </span>
           </h1>
           <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
-            Track your enrolled classes, study materials, and upcoming online tests.
+            <LocalizedText id="studentHeroDesc" />
           </p>
         </div>
         <div className="grid grid-cols-3 md:flex gap-1.5 md:gap-2 shrink-0">
           <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/subjects">
               <BookOpen className="h-3.5 w-3.5 md:hidden" />
-              <span className="md:hidden">Subjects</span>
-              <span className="hidden md:inline">My Subjects</span>
+              <span className="md:hidden"><LocalizedText id="navSubjects" /></span>
+              <span className="hidden md:inline"><LocalizedText id="navMySubjects" /></span>
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/progress">
               <TrendingUp className="h-3.5 w-3.5 md:hidden" />
-              <span className="md:hidden">Progress</span>
-              <span className="hidden md:inline">Learning Progress</span>
+              <span className="md:hidden"><LocalizedText id="studentProgressShort" /></span>
+              <span className="hidden md:inline"><LocalizedText id="navLearningProgress" /></span>
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild className="hidden md:inline-flex md:h-10 md:px-4 md:text-sm">
             <Link href="/student/practice">
               <Sparkles className="h-4 w-4 text-primary" />
-              Practice Lab
+              <LocalizedText id="navPracticeLab" />
             </Link>
           </Button>
           <Button size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/tests">
               <ClipboardCheck className="h-3.5 w-3.5 md:hidden" />
-              <span className="md:hidden">Tests</span>
-              <span className="hidden md:inline">Attempt Tests</span>
+              <span className="md:hidden"><LocalizedText id="studentTestsShort" /></span>
+              <span className="hidden md:inline"><LocalizedText id="studentAttemptTests" /></span>
             </Link>
           </Button>
         </div>
@@ -262,28 +268,28 @@ export default async function StudentDashboardPage() {
 
       <div className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
         <StatCard
-          title="Enrolled Classes"
+          title={<LocalizedText id="studentStatEnrolled" />}
           value={enrollments.length}
           icon={GraduationCap}
           tone="primary"
           href="/student/classes"
         />
         <StatCard
-          title="Subjects"
+          title={<LocalizedText id="navSubjects" />}
           value={subjectCount}
           icon={BookOpen}
           tone="violet"
           href="/student/subjects"
         />
         <StatCard
-          title="Books Available"
+          title={<LocalizedText id="studentBooksAvailable" />}
           value={booksCount}
           icon={Library}
           tone="emerald"
           href="/student/books"
         />
         <StatCard
-          title="Upcoming Tests"
+          title={<LocalizedText id="studentUpcomingTests" />}
           value={upcomingTests.length}
           icon={ClipboardCheck}
           tone="amber"
@@ -296,14 +302,16 @@ export default async function StudentDashboardPage() {
           <CardContent className="p-3 md:p-5 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
             <div className="space-y-0.5">
               <p className="text-sm font-semibold">
-                You haven&apos;t joined an active class yet
+                <LocalizedText id="studentNoActiveClassTitle" />
               </p>
               <p className="text-xs text-muted-foreground">
-                Browse available classes in your organization and join or request enrollment to unlock study materials.
+                <LocalizedText id="studentNoActiveClassDesc" />
               </p>
             </div>
             <Button size="sm" asChild className="shrink-0 self-start md:self-auto">
-              <Link href="/student/classes">Explore Available Classes</Link>
+              <Link href="/student/classes">
+                <LocalizedText id="studentExploreAvailableClasses" />
+              </Link>
             </Button>
           </CardContent>
         </Card>
@@ -312,7 +320,7 @@ export default async function StudentDashboardPage() {
           <CardContent className="p-2.5 md:p-4 flex items-center justify-between gap-2.5">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                Recommended Next Step
+                <LocalizedText id="studentRecommendedNext" />
               </p>
               <p className="truncate text-xs md:text-sm font-medium mt-0.5">
                 {nextStep.label}
@@ -320,7 +328,7 @@ export default async function StudentDashboardPage() {
             </div>
             <Button size="sm" asChild className="shrink-0">
               <Link href={nextStep.href}>
-                Continue
+                <LocalizedText id="commonContinue" />
                 <ChevronRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -337,13 +345,16 @@ export default async function StudentDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Practice Lab
+                <LocalizedText id="navPracticeLab" />
               </p>
               <p className="text-base md:text-xl font-bold mt-0.5">
-                {practiceQuestionsCount} Qs
+                <LocalizedText
+                  id="studentQsCount"
+                  vars={{ count: practiceQuestionsCount }}
+                />
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                Instant topic drills &amp; streak XP
+                <LocalizedText id="studentPracticeDrillSub" />
               </p>
             </div>
             <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-primary/12 text-primary flex items-center justify-center shrink-0">
@@ -359,13 +370,19 @@ export default async function StudentDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Saved Bookmarks
+                <LocalizedText id="navSavedBookmarks" />
               </p>
               <p className="text-base md:text-xl font-bold mt-0.5">
                 {bookmarksCount}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {bookmarksCount > 0 ? "Pinned revision materials" : "Save notes, videos & books"}
+                <LocalizedText
+                  id={
+                    bookmarksCount > 0
+                      ? "studentBookmarksPinned"
+                      : "studentBookmarksSavePrompt"
+                  }
+                />
               </p>
             </div>
             <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -381,13 +398,16 @@ export default async function StudentDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Course Mastery
+                <LocalizedText id="studentCourseMastery" />
               </p>
               <p className="text-base md:text-xl font-bold mt-0.5">
                 {progressPercent}%
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                {completedCount}/{totalStudyItems} lessons finished
+                <LocalizedText
+                  id="studentLessonsFinished"
+                  vars={{ completed: completedCount, total: totalStudyItems }}
+                />
               </p>
             </div>
             <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -403,13 +423,13 @@ export default async function StudentDashboardPage() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] md:text-xs font-medium text-muted-foreground truncate">
-                Test History
+                <LocalizedText id="studentTestHistory" />
               </p>
               <p className="text-base md:text-xl font-bold mt-0.5">
                 {recentResults.length}
               </p>
               <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
-                Review scores &amp; solutions
+                <LocalizedText id="studentReviewScores" />
               </p>
             </div>
             <div className="h-8 w-8 md:h-9 md:w-9 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
@@ -426,21 +446,30 @@ export default async function StudentDashboardPage() {
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="flex items-center gap-1.5">
                 <TrendingUp className="h-4 w-4 text-primary md:hidden" />
-                Overall Learning Progress
+                <LocalizedText id="studentOverallProgress" />
               </CardTitle>
-              <Badge variant="secondary">{progressPercent}% Done</Badge>
+              <Badge variant="secondary">
+                <LocalizedText
+                  id="studentPercentDone"
+                  vars={{ percent: progressPercent }}
+                />
+              </Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-2 md:space-y-3">
             <Progress value={progressPercent} />
             <p className="text-[11px] md:text-xs line-clamp-1 md:line-clamp-none text-muted-foreground">
-              Completed {completedCount} of {totalStudyItems} published notes
-              &amp; video lectures across your enrolled classes.
+              <LocalizedText
+                id="studentCompletedStudySummary"
+                vars={{ completed: completedCount, total: totalStudyItems }}
+              />
             </p>
             <div className="grid grid-cols-2 gap-2 md:gap-3 pt-1 md:pt-2 text-xs">
               <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
                 <div>
-                  <p className="text-[11px] md:text-xs text-muted-foreground">Notes Read</p>
+                  <p className="text-[11px] md:text-xs text-muted-foreground">
+                    <LocalizedText id="progressNotesLabel" />
+                  </p>
                   <p className="text-base md:text-lg font-bold mt-0.5">
                     {completedPublishedNotesCount}/{totalNotesCount}
                   </p>
@@ -449,7 +478,9 @@ export default async function StudentDashboardPage() {
               </div>
               <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
                 <div>
-                  <p className="text-[11px] md:text-xs text-muted-foreground">Videos Watched</p>
+                  <p className="text-[11px] md:text-xs text-muted-foreground">
+                    <LocalizedText id="progressVideosLabel" />
+                  </p>
                   <p className="text-base md:text-lg font-bold mt-0.5">
                     {completedPublishedVideosCount}/{totalVideosCount}
                   </p>
@@ -485,12 +516,12 @@ export default async function StudentDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
-              Recently Added Notes
+              <LocalizedText id="studentRecentNotesTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/student/notes">
-                <span className="md:hidden">All</span>
-                <span className="hidden md:inline">Browse all</span>
+                <span className="md:hidden"><LocalizedText id="commonAll" /></span>
+                <span className="hidden md:inline"><LocalizedText id="studentBrowseAll" /></span>
                 <ChevronRight className="h-3.5 w-3.5 md:hidden" />
               </Link>
             </Button>
@@ -498,7 +529,7 @@ export default async function StudentDashboardPage() {
           <CardContent>
             {recentNotes.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
-                No notes available for your enrolled classes yet.
+                <LocalizedText id="studentNoNotes" />
               </p>
             ) : (
               <div className="divide-y divide-border">
@@ -518,7 +549,13 @@ export default async function StudentDashboardPage() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-medium text-foreground">{note.title}</p>
                           <p className="truncate text-[11px] text-muted-foreground">
-                            {sub?.name || "Subject"} · {note.type}{isDone ? " · Done" : ""}
+                            {sub?.name || "Subject"} · {note.type}
+                            {isDone ? (
+                              <>
+                                {" · "}
+                                <LocalizedStatus status="Done" />
+                              </>
+                            ) : null}
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
@@ -529,7 +566,7 @@ export default async function StudentDashboardPage() {
                             <p className="truncate text-sm font-medium">{note.title}</p>
                             {isDone ? (
                               <Badge variant="success" className="text-[10px]">
-                                Done
+                                <LocalizedStatus status="Done" />
                               </Badge>
                             ) : null}
                           </div>
@@ -538,7 +575,9 @@ export default async function StudentDashboardPage() {
                           </p>
                         </div>
                         <Button variant="outline" size="sm" asChild>
-                          <Link href={noteHref}>Open</Link>
+                          <Link href={noteHref}>
+                            <LocalizedText id="commonOpen" />
+                          </Link>
                         </Button>
                       </div>
                     </div>
@@ -554,12 +593,12 @@ export default async function StudentDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <PlayCircle className="h-4 w-4 text-primary" />
-              Recently Added Lectures
+              <LocalizedText id="studentRecentLecturesTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/student/videos">
-                <span className="md:hidden">All</span>
-                <span className="hidden md:inline">Watch all</span>
+                <span className="md:hidden"><LocalizedText id="commonAll" /></span>
+                <span className="hidden md:inline"><LocalizedText id="studentWatchAll" /></span>
                 <ChevronRight className="h-3.5 w-3.5 md:hidden" />
               </Link>
             </Button>
@@ -567,7 +606,7 @@ export default async function StudentDashboardPage() {
           <CardContent>
             {recentVideos.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
-                No video lectures available yet.
+                <LocalizedText id="studentNoVideos" />
               </p>
             ) : (
               <div className="divide-y divide-border">
@@ -589,7 +628,12 @@ export default async function StudentDashboardPage() {
                           <p className="truncate text-[11px] text-muted-foreground">
                             {sub?.name || "Subject"}
                             {vid.duration ? ` · ${vid.duration}` : ""}
-                            {isDone ? " · Watched" : ""}
+                            {isDone ? (
+                              <>
+                                {" · "}
+                                <LocalizedStatus status="Watched" />
+                              </>
+                            ) : null}
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
@@ -600,7 +644,7 @@ export default async function StudentDashboardPage() {
                             <p className="truncate text-sm font-medium">{vid.title}</p>
                             {isDone ? (
                               <Badge variant="success" className="text-[10px]">
-                                Watched
+                                <LocalizedStatus status="Watched" />
                               </Badge>
                             ) : null}
                           </div>
@@ -610,7 +654,9 @@ export default async function StudentDashboardPage() {
                           </p>
                         </div>
                         <Button variant="outline" size="sm" asChild>
-                          <Link href={vidHref}>Watch</Link>
+                          <Link href={vidHref}>
+                            <LocalizedText id="studentWatch" />
+                          </Link>
                         </Button>
                       </div>
                     </div>
@@ -626,12 +672,12 @@ export default async function StudentDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <ClipboardCheck className="h-4 w-4 text-primary" />
-              Upcoming &amp; Active Tests
+              <LocalizedText id="studentUpcomingActiveTests" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/student/tests">
-                <span className="md:hidden">All</span>
-                <span className="hidden md:inline">All tests</span>
+                <span className="md:hidden"><LocalizedText id="commonAll" /></span>
+                <span className="hidden md:inline"><LocalizedText id="studentAllTests" /></span>
                 <ChevronRight className="h-3.5 w-3.5 md:hidden" />
               </Link>
             </Button>
@@ -639,7 +685,7 @@ export default async function StudentDashboardPage() {
           <CardContent>
             {upcomingTests.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
-                No upcoming tests scheduled right now.
+                <LocalizedText id="studentNoUpcomingTestsDesc" />
               </p>
             ) : (
               <div className="divide-y divide-border">
@@ -657,8 +703,14 @@ export default async function StudentDashboardPage() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-medium text-foreground">{t.title}</p>
                           <p className="truncate text-[11px] text-muted-foreground">
-                            {t.durationMinutes}m · {t.totalMarks} marks · Ends{" "}
-                            {format(new Date(t.endDate), "MMM d")}
+                            <LocalizedText
+                              id="studentTestMetaCompact"
+                              vars={{
+                                mins: t.durationMinutes,
+                                marks: t.totalMarks,
+                                date: format(new Date(t.endDate), "MMM d"),
+                              }}
+                            />
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
@@ -667,12 +719,20 @@ export default async function StudentDashboardPage() {
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium">{t.title}</p>
                           <p className="text-xs text-muted-foreground">
-                            {t.durationMinutes} mins · {t.totalMarks} marks · Ends{" "}
-                            {format(new Date(t.endDate), "MMM d, HH:mm")}
+                            <LocalizedText
+                              id="studentTestMetaFull"
+                              vars={{
+                                mins: t.durationMinutes,
+                                marks: t.totalMarks,
+                                date: format(new Date(t.endDate), "MMM d, HH:mm"),
+                              }}
+                            />
                           </p>
                         </div>
                         <Button size="sm" asChild>
-                          <Link href={testHref}>Details</Link>
+                          <Link href={testHref}>
+                            <LocalizedText id="commonDetails" />
+                          </Link>
                         </Button>
                       </div>
                     </div>
@@ -688,12 +748,12 @@ export default async function StudentDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <Award className="h-4 w-4 text-primary" />
-              Recent Test Results
+              <LocalizedText id="studentRecentResultsTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/student/results">
-                <span className="md:hidden">All</span>
-                <span className="hidden md:inline">Full history</span>
+                <span className="md:hidden"><LocalizedText id="commonAll" /></span>
+                <span className="hidden md:inline"><LocalizedText id="studentFullHistory" /></span>
                 <ChevronRight className="h-3.5 w-3.5 md:hidden" />
               </Link>
             </Button>
@@ -701,7 +761,7 @@ export default async function StudentDashboardPage() {
           <CardContent>
             {recentResults.length === 0 ? (
               <p className="text-xs md:text-sm text-muted-foreground py-2 md:py-3">
-                You haven&apos;t completed any tests yet.
+                <LocalizedText id="studentNoCompletedTests" />
               </p>
             ) : (
               <div className="divide-y divide-border">
@@ -723,9 +783,11 @@ export default async function StudentDashboardPage() {
                             {test?.title || "Test"}
                           </p>
                           <p className="text-[11px] text-muted-foreground">
-                            {canShowResult
-                              ? `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
-                              : "Submitted · Result pending release"}
+                            {canShowResult ? (
+                              `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
+                            ) : (
+                              <LocalizedText id="studentResultPendingRelease" />
+                            )}
                           </p>
                         </div>
                         <Badge
@@ -737,11 +799,15 @@ export default async function StudentDashboardPage() {
                                 : "destructive"
                           }
                         >
-                          {!canShowResult
-                            ? "Submitted"
-                            : res.isPassed
-                              ? "Passed"
-                              : "Failed"}
+                          <LocalizedStatus
+                            status={
+                              !canShowResult
+                                ? "Submitted"
+                                : res.isPassed
+                                  ? "Passed"
+                                  : "Failed"
+                            }
+                          />
                         </Badge>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                       </Link>
@@ -751,9 +817,11 @@ export default async function StudentDashboardPage() {
                             {test?.title || "Test"}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {canShowResult
-                              ? `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
-                              : "Submitted · Result pending release"}
+                            {canShowResult ? (
+                              `${res.obtainedMarks}/${res.totalMarks} (${res.percentage.toFixed(1)}%)`
+                            ) : (
+                              <LocalizedText id="studentResultPendingRelease" />
+                            )}
                           </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
@@ -766,14 +834,20 @@ export default async function StudentDashboardPage() {
                                   : "destructive"
                             }
                           >
-                            {!canShowResult
-                              ? "Submitted"
-                              : res.isPassed
-                                ? "Passed"
-                                : "Failed"}
+                            <LocalizedStatus
+                              status={
+                                !canShowResult
+                                  ? "Submitted"
+                                  : res.isPassed
+                                    ? "Passed"
+                                    : "Failed"
+                              }
+                            />
                           </Badge>
                           <Button variant="outline" size="sm" asChild>
-                            <Link href={resultHref}>View</Link>
+                            <Link href={resultHref}>
+                              <LocalizedText id="commonView" />
+                            </Link>
                           </Button>
                         </div>
                       </div>

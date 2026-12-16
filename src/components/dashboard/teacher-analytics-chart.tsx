@@ -12,6 +12,7 @@ import {
 import { BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useUiLocale } from "@/components/common/locale-provider";
 
 export interface TeacherTestStat {
   testTitle: string;
@@ -28,6 +29,7 @@ interface CustomTooltipProps {
 }
 
 function TeacherChartTooltip({ active, payload }: CustomTooltipProps) {
+  const { tp } = useUiLocale();
   if (!active || !payload || payload.length === 0) return null;
   const item = payload[0]?.payload;
   const val = Number(payload[0]?.value ?? 0);
@@ -40,11 +42,13 @@ function TeacherChartTooltip({ active, payload }: CustomTooltipProps) {
       <div className="mt-2 flex items-center gap-3 text-xs">
         <span className="inline-flex items-center gap-1.5 font-bold text-primary">
           <span className="h-2 w-2 rounded-full bg-primary" />
-          {val.toFixed(1)}% Avg
+          {tp("teacherChartTooltipAvg", { avg: val.toFixed(1) })}
         </span>
         {item?.attempts !== undefined ? (
           <span className="text-muted-foreground">
-            {item.attempts} {item.attempts === 1 ? "attempt" : "attempts"}
+            {item.attempts === 1
+              ? tp("teacherChartAttemptSingle")
+              : tp("teacherChartAttemptPlural", { count: item.attempts })}
           </span>
         ) : null}
       </div>
@@ -53,6 +57,7 @@ function TeacherChartTooltip({ active, payload }: CustomTooltipProps) {
 }
 
 export function TeacherAnalyticsChart({ data }: { data: TeacherTestStat[] }) {
+  const { tp } = useUiLocale();
   const overallAvg =
     data.length > 0
       ? data.reduce((sum, d) => sum + d.avgPercentage, 0) / data.length
@@ -64,22 +69,22 @@ export function TeacherAnalyticsChart({ data }: { data: TeacherTestStat[] }) {
         <div className="min-w-0">
           <CardTitle className="flex items-center gap-1.5">
             <BarChart3 className="h-3.5 w-3.5 text-primary shrink-0 md:hidden" />
-            <span className="truncate">Student Test Performance Overview</span>
+            <span className="truncate">{tp("teacherChartTitle")}</span>
           </CardTitle>
           <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 line-clamp-1 md:line-clamp-none">
-            Average score percentage across published tests
+            {tp("teacherChartSubtitle")}
           </p>
         </div>
         {data.length > 0 ? (
           <Badge variant="secondary" className="rounded-full px-2 md:px-3 shrink-0">
-            Avg: {overallAvg.toFixed(1)}%
+            {tp("teacherChartAvgBadge", { avg: overallAvg.toFixed(1) })}
           </Badge>
         ) : null}
       </CardHeader>
       <CardContent className="pt-1 md:pt-2">
         {data.length === 0 ? (
           <p className="text-xs md:text-sm text-muted-foreground py-6 md:py-10 text-center">
-            Performance chart will appear once students submit online tests.
+            {tp("teacherChartEmpty")}
           </p>
         ) : (
           <div className="h-48 md:h-72 w-full">

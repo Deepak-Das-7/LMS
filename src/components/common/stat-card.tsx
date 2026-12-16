@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
@@ -5,9 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils/cn";
 
 interface StatCardProps {
-  title: string;
+  title: ReactNode;
   value: string | number;
-  subtitle?: string;
+  subtitle?: ReactNode;
   icon: LucideIcon;
   tone?: "primary" | "emerald" | "amber" | "violet";
   href?: string;
