@@ -58,6 +58,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { triggerNavigationLoader } from "@/components/common/navigation-progress";
 import { LaptopStudyTools } from "@/components/layout/laptop-study-tools";
 import { siteConfig, type NavItem } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
@@ -730,6 +731,9 @@ export function DashboardShell({
                   const chosen = combinedPaletteItems[clampedSearchIdx];
                   if (chosen) {
                     setQuickOpen(false);
+                    if (chosen.href !== pathname) {
+                      triggerNavigationLoader();
+                    }
                     router.push(chosen.href);
                   }
                 }
