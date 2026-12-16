@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,8 +9,18 @@ import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Contact",
+  description:
+    "Contact EduPulse LMS or your institution support desk for enrollment assistance, study resources, and account help.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    url: "/contact",
+    title: "Contact Support | EduPulse LMS",
+    description:
+      "Reach your organization's student and teacher support desk for course access and enrollment questions.",
+  },
 };
 
 export default async function ContactPage() {

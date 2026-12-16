@@ -390,6 +390,17 @@ export function RegisterForm({
                     ? "Creating account..."
                     : "Create Student Account"}
                 </Button>
+                <p className="text-center text-[11px] text-muted-foreground">
+                  By registering, you agree to our{" "}
+                  <Link href="/terms" className="underline hover:text-foreground">
+                    Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/privacy" className="underline hover:text-foreground">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
                 <p className="text-center text-xs md:text-sm text-muted-foreground">
                   Already have an account?{" "}
                   <Link
@@ -529,6 +540,17 @@ export function RegisterForm({
                     ? "Provisioning workspace..."
                     : "Create Organization Workspace"}
                 </Button>
+                <p className="text-center text-[11px] text-muted-foreground">
+                  By creating a workspace, you agree to our{" "}
+                  <Link href="/terms" className="underline hover:text-foreground">
+                    Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/privacy" className="underline hover:text-foreground">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </CardFooter>
             </form>
           </TabsContent>

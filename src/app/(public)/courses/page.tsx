@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import mongoose from "mongoose";
 import Link from "next/link";
 import { Building2, GraduationCap, UserPlus } from "lucide-react";
@@ -21,8 +22,18 @@ import { ENTITY_STATUS, TEST_STATUS } from "@/constants/roles";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Courses & Classes",
+  description:
+    "Browse active classes, subjects, published study chapters, notes, video lectures, books, and online test series across organizations.",
+  alternates: { canonical: "/courses" },
+  openGraph: {
+    type: "website",
+    url: "/courses",
+    title: "Courses & Classes | EduPulse LMS",
+    description:
+      "Explore organized curriculum catalogs by class and subject with digital notes, videos, and assessments.",
+  },
 };
 
 export default async function CoursesPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import mongoose from "mongoose";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,8 +34,58 @@ import { Video } from "@/models/Video";
 import { Book } from "@/models/Book";
 import { Test } from "@/models/Test";
 import { ENTITY_STATUS, TEST_STATUS } from "@/constants/roles";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(props: {
+  params: Promise<{ orgSlug: string }>;
+}): Promise<Metadata> {
+  const { orgSlug } = await props.params;
+  const fallbackCanonical = `/org/${encodeURIComponent(orgSlug)}`;
+
+  try {
+    const org = await resolvePublicOrganization({
+      orgSlug,
+      fallbackToFirstActive: false,
+    });
+    if (!org) {
+      return {
+        title: "Organization Not Found",
+        alternates: { canonical: fallbackCanonical },
+      };
+    }
+
+    const title = `${org.name} Learning Portal`;
+    const description = `Explore structured classes, chapter notes, video lectures, books, and online test series at ${org.name} on ${siteConfig.name}.`;
+    const canonical = `/org/${encodeURIComponent(org.slug)}`;
+
+    return {
+      title,
+      description,
+      alternates: { canonical },
+      openGraph: {
+        type: "website",
+        url: canonical,
+        title,
+        description,
+        siteName: org.name,
+        ...(org.logo ? { images: [{ url: org.logo, alt: org.name }] } : {}),
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        ...(org.logo ? { images: [org.logo] } : {}),
+      },
+    };
+  } catch {
+    return {
+      title: `Organization Portal`,
+      alternates: { canonical: fallbackCanonical },
+    };
+  }
+}
 
 export default async function OrganizationPortalPage(props: {
   params: Promise<{ orgSlug: string }>;

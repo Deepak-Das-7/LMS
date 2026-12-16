@@ -109,6 +109,8 @@ export const config = {
     "/courses",
     "/about",
     "/contact",
+    "/privacy",
+    "/terms",
     "/org/:path*",
     "/",
   ],

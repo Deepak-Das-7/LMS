@@ -1,10 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, CheckCircle2, GraduationCap, Layers, Shield, Sparkles, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About LMS",
+  description:
+    "Learn how EduPulse LMS organizes classes, subjects, digital study notes, curated videos, books, and secure online assessments for schools and institutes.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    url: "/about",
+    title: "About EduPulse LMS",
+    description:
+      "Multi-tenant Learning Management System for structured digital notes, video lectures, e-books, AI study tools, and timed tests.",
+  },
 };
 
 const pillars = [

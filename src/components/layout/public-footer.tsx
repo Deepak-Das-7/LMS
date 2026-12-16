@@ -6,7 +6,7 @@ export function PublicFooter() {
   return (
     <footer className="mt-auto border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-3 py-5 md:px-6 md:py-10 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 md:gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 md:gap-8 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1 space-y-2 md:space-y-3">
             <div className="flex items-center gap-2 font-bold text-sm md:text-base">
               <span className="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -51,6 +51,22 @@ export function PublicFooter() {
               <li>
                 <Link href="/register" className="hover:text-foreground">
                   Student Registration
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">Legal</h4>
+            <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
+              <li>
+                <Link href="/privacy" className="hover:text-foreground">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-foreground">
+                  Terms of Service
                 </Link>
               </li>
             </ul>

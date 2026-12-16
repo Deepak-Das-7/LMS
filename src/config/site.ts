@@ -1,3 +1,29 @@
+export function getSiteBaseUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.RENDER_EXTERNAL_URL,
+    process.env.VERCEL_URL
+      ? process.env.VERCEL_URL.startsWith("http")
+        ? process.env.VERCEL_URL
+        : `https://${process.env.VERCEL_URL}`
+      : undefined,
+    process.env.AUTH_URL,
+  ];
+
+  for (const raw of candidates) {
+    const trimmed = raw?.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.origin;
+    } catch {
+      // Try next URL candidate safely
+    }
+  }
+
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   name: "EduPulse LMS",
   shortName: "EduPulse",
