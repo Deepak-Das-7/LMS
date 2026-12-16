@@ -88,6 +88,7 @@ export default async function PublicUpdatesPage(props: {
           updates={updates}
           orgName={orgName}
           orgSlug={orgSlug}
+          headingAs="h1"
           showViewAll={false}
         />
       )}

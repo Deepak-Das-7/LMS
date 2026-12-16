@@ -78,7 +78,7 @@ This audit reflects the actual implemented state of the repository based on dire
 | :--- | :--- | :--- |
 | **Multi-Tenant Architecture** | `Organization` workspace isolation (`organizationId` scoped across all models & storage keys), `/org/[orgSlug]` branding, SaaS plan capability definitions (`FREE \| PRO \| ENTERPRISE` quotas), demo workspaces (`apex-academy`, `summit-institute`), and 1-click Class 1–12 bootstrapping (`/api/ai/bootstrap-curriculum`) | **Live** |
 | **Guardian / Parent Portal & Email Scaffolding** | Scoped read-only parent progress portal (`/guardian/[token]`, `GuardianLink` expiry + revocation in `/api/guardian-links` and student profile) + Resend-compatible/env-gated transactional email scaffolding (`src/lib/email/mailer.ts` for email verification, forgot/reset password, and test reminders) | **Partial** |
-| **Webhooks, REST API & Test Suites** | Org Admin REST API keys (`GET /api/v1/catalog` Bearer auth) and HMAC-SHA256 signed outgoing webhooks (`test.submitted`, `note.published` with SSRF target filtering), plus automated AI Gateway (`npm run test:ai`, `7/7`) and Unit (`npm run test:unit`, `6/6`) test suites | **Live** |
+| **Webhooks, REST API & Test Suites** | Org Admin REST API keys (`GET /api/v1/catalog` Bearer auth) and HMAC-SHA256 signed outgoing webhooks (`test.submitted`, `note.published` with SSRF target filtering), plus automated AI Gateway (`npm run test:ai`, `7/7`), Unit (`npm run test:unit`, `6/6`), and Chromium Playwright E2E (`npm run test:e2e`, `e2e/`) suites | **Live** |
 | **Assessments & Active Learning** | Timed tests (autosave, refresh recovery, question palette, flag-for-review, negative marking, instant grading, PDF certificates), Practice Lab (+ Adaptive Coach), Spaced Repetition Flashcards (`SM-2`), Collaborative Note Annotations, Real-Time SSE Live Quiz, Study Focus Clock & Bookmarks | **Live** |
 | **Hardened AI Gateway & Studio** | Single centralized `src/lib/ai/gateway.ts` covering all 8 providers (`gemini`, `groq`, `openrouter`, `pollinations`, `edge_tts`, `youtube`, `huggingface`, `heygen`), multi-key LRU pools, shared quota buckets, FIFO concurrency queue, token-bucket RPM/TPM/RPD throttling, atomic MongoDB org budgets, secret redaction, and 1-Go Chapter Studio | **Live** |
 
@@ -94,12 +94,12 @@ This audit reflects the actual implemented state of the repository based on dire
 ### 2.2 Remaining Future Expansion Opportunities
 1. **Live SaaS Checkout Integration**: Connect Stripe or Razorpay webhooks to upgrade organization `plan` (`FREE | PRO | ENTERPRISE`) automatically.
 2. **Remaining Secondary Screen i18n Coverage**: Expand bilingual `EN / हिं` dictionary coverage from navigation, primary dashboards, analytics charts, progress insights, notifications, and profile headers into remaining management CRUD tables/modals (`Students`, `Classes`, `Subjects`, `Chapters`, `Notes`, `Videos`, `Books`, `Questions`, `Tests`, `Analytics 2.0`, `Live Quiz`, `AI Content Studio`, `Practice Lab`, `AI Tutor`, `Flashcards`, and `Study Planner`).
-3. **E2E Browser Automation (Playwright)**: Add end-to-end Playwright specs complementing `test:ai` and `test:unit`.
+3. **Authenticated Teacher CRUD & Exam Runner E2E Depth**: Extend Playwright E2E specs (`npm run test:e2e`) from smoke/public/auth/portal-i18n coverage into full test-taking flows and teacher content CRUD workflows.
 4. **External Redis Distributed Rate-Limiter**: Optional Upstash Redis adapter alongside MongoDB AI budgets if scaling horizontally across multiple Node instances.
 
 ---
 
 ## 3. Verification Governance
 
-1. Keep Section 1 synchronized with code audits and tests (`npm run lint`, `npm run test:ai`, `npm run test:unit`, `npm run build`).
+1. Keep Section 1 synchronized with code audits and tests (`npm run lint`, `npm run test:ai`, `npm run test:unit`, `npm run test:e2e`, `npm run build`).
 2. Mark external-key-dependent modules **Partial** until live credentials and manual device QA confirm end-to-end delivery.

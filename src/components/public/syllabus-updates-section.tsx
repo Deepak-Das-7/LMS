@@ -30,6 +30,7 @@ interface SyllabusUpdatesSectionProps {
   orgSlug?: string | null;
   compact?: boolean;
   showViewAll?: boolean;
+  headingAs?: "h1" | "h2";
   className?: string;
 }
 
@@ -39,8 +40,10 @@ export function SyllabusUpdatesSection({
   orgSlug,
   compact = false,
   showViewAll = true,
+  headingAs = "h2",
   className,
 }: SyllabusUpdatesSectionProps) {
+  const HeadingTag = headingAs;
   if (updates.length === 0) return null;
 
   const updatesHref = orgSlug
@@ -61,9 +64,9 @@ export function SyllabusUpdatesSection({
             <Clock className="h-3 w-3 text-primary" />
             Syllabus Changelog
           </Badge>
-          <h2 className="text-base md:text-2xl font-bold tracking-tight">
+          <HeadingTag className="text-base md:text-2xl font-bold tracking-tight">
             Latest Curriculum Updates{orgName ? ` · ${orgName}` : ""}
-          </h2>
+          </HeadingTag>
           <p className="text-xs md:text-sm text-muted-foreground">
             Newly published chapters, study notes, lectures, reference books, and online exams.
           </p>
