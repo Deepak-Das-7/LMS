@@ -1,14 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { formatTelHref } from "@/lib/utils/contact-links";
 import { useUiLocale } from "@/components/common/locale-provider";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { CookiePrefsButton } from "@/components/public/cookie-prefs-button";
 
-export function PublicFooter({ orgSlug }: { orgSlug?: string }) {
+export function PublicFooter({
+  orgSlug,
+  contactEmail,
+  contactPhone,
+}: {
+  orgSlug?: string;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+}) {
   const { tp } = useUiLocale();
+  const resolvedEmail = contactEmail?.trim() || siteConfig.contactEmail;
+  const resolvedPhone = contactPhone?.trim() || siteConfig.contactPhone;
+  const phoneHref = formatTelHref(resolvedPhone);
   const blogHref = orgSlug ? `/blog?org=${encodeURIComponent(orgSlug)}` : "/blog";
   const updatesHref = orgSlug
     ? `/updates?org=${encodeURIComponent(orgSlug)}`
@@ -28,6 +40,24 @@ export function PublicFooter({ orgSlug }: { orgSlug?: string }) {
             <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground max-w-sm">
               {tp("footerDesc")}
             </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {phoneHref ? (
+                <a
+                  href={phoneHref}
+                  className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>{resolvedPhone}</span>
+                </a>
+              ) : null}
+              <a
+                href={`mailto:${resolvedEmail}`}
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors break-all"
+              >
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>{resolvedEmail}</span>
+              </a>
+            </div>
             <div className="pt-1 space-y-1.5 max-w-md">
               <p className="text-xs font-semibold text-foreground">
                 {tp("footerAlertsHeading")}

@@ -5,8 +5,18 @@ import { User } from "@/models/User";
 import { Notification } from "@/models/Notification";
 import { NOTIFICATION_TYPES, ROLES, USER_STATUS } from "@/constants/roles";
 import { siteConfig } from "@/config/site";
+import { sendTransactionalEmail } from "@/lib/email/mailer";
 import { created, fail, handleApiError } from "@/lib/utils/api-response";
 import { checkRateLimit, getClientIp } from "@/lib/utils/rate-limit";
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -37,6 +47,8 @@ export async function POST(request: Request) {
       request,
     });
 
+    const subjectLine = parsed.subject?.trim() || "General Support Inquiry";
+
     if (org) {
       const staffUsers = await User.find({
         organizationId: org.id,
@@ -48,7 +60,6 @@ export async function POST(request: Request) {
         .lean();
 
       if (staffUsers.length > 0) {
-        const subjectLine = parsed.subject?.trim() || "General Support Inquiry";
         await Notification.insertMany(
           staffUsers.map((st) => ({
             organizationId: org.id,
@@ -61,6 +72,20 @@ export async function POST(request: Request) {
         );
       }
     }
+
+    const notifyRecipient = org?.contactEmail?.trim() || siteConfig.contactEmail;
+    await sendTransactionalEmail({
+      to: notifyRecipient,
+      subject: `[${org?.name || siteConfig.shortName}] ${subjectLine}`,
+      text: `From: ${parsed.name} <${parsed.email}>\n\n${parsed.message}`,
+      html: `<div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:20px;">
+        <h3>New Contact Inquiry (${escapeHtml(org?.name || siteConfig.name)})</h3>
+        <p><strong>Name:</strong> ${escapeHtml(parsed.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(parsed.email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(subjectLine)}</p>
+        <p style="white-space:pre-line;">${escapeHtml(parsed.message)}</p>
+      </div>`,
+    }).catch(() => undefined);
 
     return created(
       {

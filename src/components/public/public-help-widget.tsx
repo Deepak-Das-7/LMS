@@ -42,23 +42,27 @@ interface PublicHelpWidgetProps {
   orgName?: string | null;
   orgSlug?: string | null;
   phone?: string | null;
+  email?: string | null;
 }
 
 export function PublicHelpWidget({
   orgName,
   orgSlug,
   phone,
+  email,
 }: PublicHelpWidgetProps) {
   const [open, setOpen] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
 
-  const dialHref = formatTelHref(phone || siteConfig.contactPhone);
+  const displayPhone = phone?.trim() || siteConfig.contactPhone;
+  const displayEmail = email?.trim() || siteConfig.contactEmail;
+  const dialHref = formatTelHref(displayPhone);
   const smsHref = formatSmsHref(
-    phone || siteConfig.contactPhone,
+    displayPhone,
     `Hi ${orgName || siteConfig.shortName}, I would like information about batch enrollment and courses.`
   );
   const waHref = formatWhatsAppInquiryHref(
-    phone || siteConfig.contactPhone,
+    displayPhone,
     `Hello ${orgName || siteConfig.shortName}, I want to ask about admissions and available classes.`
   );
 
@@ -122,6 +126,15 @@ export function PublicHelpWidget({
               </p>
             </div>
 
+            <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-muted/40 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+              <span>{displayPhone}</span>
+              <a
+                href={`mailto:${displayEmail}`}
+                className="truncate text-primary hover:underline"
+              >
+                {displayEmail}
+              </a>
+            </div>
             <div className="grid grid-cols-2 gap-1.5 pt-1">
               <a
                 href={waHref}

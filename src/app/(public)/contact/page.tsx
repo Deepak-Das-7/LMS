@@ -88,7 +88,12 @@ export default async function ContactPage() {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold">Email Support</p>
-              <p className="truncate text-xs text-muted-foreground">{email}</p>
+              <a
+                href={`mailto:${email}`}
+                className="block truncate text-xs text-primary hover:underline"
+              >
+                {email}
+              </a>
             </div>
           </div>
           <div className="hidden md:block">
@@ -97,7 +102,9 @@ export default async function ContactPage() {
               <CardTitle>Email Support</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground break-all">
-              {email}
+              <a href={`mailto:${email}`} className="text-primary hover:underline">
+                {email}
+              </a>
             </CardContent>
           </div>
         </Card>
@@ -109,7 +116,16 @@ export default async function ContactPage() {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold">Phone</p>
-              <p className="truncate text-xs text-muted-foreground">{phone}</p>
+              {dialHref ? (
+                <a
+                  href={dialHref}
+                  className="block truncate text-xs text-primary hover:underline"
+                >
+                  {phone}
+                </a>
+              ) : (
+                <p className="truncate text-xs text-muted-foreground">{phone}</p>
+              )}
             </div>
           </div>
           <div className="hidden md:block">
@@ -118,7 +134,13 @@ export default async function ContactPage() {
               <CardTitle>Phone</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              {phone}
+              {dialHref ? (
+                <a href={dialHref} className="text-primary hover:underline">
+                  {phone}
+                </a>
+              ) : (
+                phone
+              )}
             </CardContent>
           </div>
         </Card>
