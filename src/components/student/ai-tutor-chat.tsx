@@ -7,11 +7,14 @@ import {
   Bot,
   ExternalLink,
   History,
+  Lightbulb,
   Loader2,
   MessageSquarePlus,
   Send,
+  ShieldCheck,
   Sparkles,
   Trash2,
+  Volume2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -19,9 +22,16 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils/cn";
 
+export interface TutorClassOption {
+  _id: string;
+  name: string;
+  aiTutorEnabled: boolean;
+}
+
 export interface TutorSubjectOption {
   _id: string;
   name: string;
+  classId?: string;
   className: string;
 }
 
@@ -63,6 +73,8 @@ const STARTER_PROMPTS = [
 ];
 
 export function AiTutorChat({
+  portalRole = "STUDENT",
+  classes = [],
   subjects,
   chapters,
   initialSessions,
@@ -70,6 +82,8 @@ export function AiTutorChat({
   defaultChapterId = "",
   defaultPrompt = "",
 }: {
+  portalRole?: "STUDENT" | "TEACHER";
+  classes?: TutorClassOption[];
   subjects: TutorSubjectOption[];
   chapters: TutorChapterOption[];
   initialSessions: TutorSessionItem[];
@@ -77,6 +91,7 @@ export function AiTutorChat({
   defaultChapterId?: string;
   defaultPrompt?: string;
 }) {
+  const [classList, setClassList] = useState<TutorClassOption[]>(classes);
   const [sessions, setSessions] = useState<TutorSessionItem[]>(initialSessions);
   const [activeSessionId, setActiveSessionId] = useState<string>(
     initialSessions[0]?._id || ""
@@ -84,15 +99,24 @@ export function AiTutorChat({
   const [messages, setMessages] = useState<TutorMessageItem[]>(
     initialSessions[0]?.messages || []
   );
+  const [classId, setClassId] = useState<string>("");
   const [subjectId, setSubjectId] = useState(
     defaultSubjectId || initialSessions[0]?.subjectId || ""
   );
   const [chapterId, setChapterId] = useState(
     defaultChapterId || initialSessions[0]?.chapterId || ""
   );
+  const [hintOnly, setHintOnly] = useState(false);
   const [prompt, setPrompt] = useState(defaultPrompt);
   const [sending, setSending] = useState(false);
   const [providerLabel, setProviderLabel] = useState<string>("");
+  const [hintModeServer, setHintModeServer] = useState(false);
+  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+  const [togglingClassId, setTogglingClassId] = useState<string | null>(null);
+
+  const filteredSubjects = classId
+    ? subjects.filter((s) => !s.classId || s.classId === classId)
+    : subjects;
 
   const filteredChapters = subjectId
     ? chapters.filter((c) => c.subjectId === subjectId)
@@ -109,6 +133,71 @@ export function AiTutorChat({
     setMessages(session.messages || []);
     if (session.subjectId) setSubjectId(session.subjectId);
     if (session.chapterId) setChapterId(session.chapterId);
+  }
+
+  async function toggleClassAiTutor(cls: TutorClassOption) {
+    setTogglingClassId(cls._id);
+    try {
+      const nextVal = !cls.aiTutorEnabled;
+      const res = await fetch(`/api/classes/${cls._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aiTutorEnabled: nextVal }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not update class AI Tutor setting");
+        return;
+      }
+      setClassList((prev) =>
+        prev.map((c) => (c._id === cls._id ? { ...c, aiTutorEnabled: nextVal } : c))
+      );
+      toast.success(
+        `${cls.name}: AI Tutor ${nextVal ? "enabled" : "disabled"} for students`
+      );
+    } finally {
+      setTogglingClassId(null);
+    }
+  }
+
+  async function handleReadAloud(text: string, idx: number) {
+    if (speakingIdx !== null) return;
+    setSpeakingIdx(idx);
+    try {
+      const res = await fetch("/api/ai/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text.slice(0, 1400) }),
+      });
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        audio.onended = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingIdx(null);
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingIdx(null);
+        };
+        await audio.play();
+        return;
+      }
+      throw new Error("Upstream TTS unavailable");
+    } catch {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text.slice(0, 800));
+        utt.onend = () => setSpeakingIdx(null);
+        utt.onerror = () => setSpeakingIdx(null);
+        window.speechSynthesis.speak(utt);
+        toast.info("Playing browser speech fallback (free experimental voice)");
+      } else {
+        toast.error("Voice playback unavailable in this browser");
+        setSpeakingIdx(null);
+      }
+    }
   }
 
   async function handleDeleteSession(id: string) {
@@ -147,14 +236,16 @@ export function AiTutorChat({
     setSending(true);
 
     try {
-      const res = await fetch("/api/ai-tutor", {
+      const res = await fetch("/api/ai/ai-tutor".replace("/api/ai/ai-tutor", "/api/ai-tutor"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           prompt: text,
           sessionId: activeSessionId || undefined,
+          classId: classId || undefined,
           subjectId: subjectId || undefined,
           chapterId: chapterId || undefined,
+          hintOnly,
         }),
       });
       const payload = await res.json();
@@ -168,12 +259,17 @@ export function AiTutorChat({
         sessionId: string;
         title: string;
         provider: string;
+        model?: string;
+        hintModeActive?: boolean;
         messages: TutorMessageItem[];
       };
 
       setActiveSessionId(data.sessionId);
       setMessages(data.messages || []);
-      setProviderLabel(data.provider || "local-rag");
+      setProviderLabel(
+        data.model ? `${data.provider} (${data.model})` : data.provider || "local-rag"
+      );
+      setHintModeServer(Boolean(data.hintModeActive));
       setSessions((prev) => {
         const updated: TutorSessionItem = {
           _id: data.sessionId,
@@ -183,7 +279,7 @@ export function AiTutorChat({
           messages: data.messages,
         };
         const rest = prev.filter((s) => s._id !== data.sessionId);
-        return [updated, ...rest].slice(0, 10);
+        return [updated, ...rest].slice(0, 12);
       });
     } catch {
       toast.error("Could not reach AI Tutor endpoint");
@@ -195,30 +291,72 @@ export function AiTutorChat({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl md:rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card p-3.5 md:p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="gap-1">
-              <Bot className="h-3.5 w-3.5 text-primary" />
-              Curriculum-Grounded AI Tutor
-            </Badge>
-            {providerLabel && (
-              <Badge variant="outline" className="text-[11px]">
-                Engine: {providerLabel === "gemini" ? "Gemini RAG" : "Local Syllabus RAG"}
+      <div className="rounded-xl md:rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card p-3.5 md:p-5 space-y-3">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="secondary" className="gap-1">
+                <Bot className="h-3.5 w-3.5 text-primary" />
+                {portalRole === "TEACHER"
+                  ? "AI Teacher Assistant & Sandbox"
+                  : "Curriculum-Grounded AI Tutor"}
               </Badge>
-            )}
+              {providerLabel && (
+                <Badge variant="outline" className="text-[11px]">
+                  Engine: {providerLabel}
+                </Badge>
+              )}
+              {(hintOnly || hintModeServer) && (
+                <Badge variant="warning" className="gap-1 text-[11px]">
+                  <ShieldCheck className="h-3 w-3" />
+                  Hint Mode (Test Protection)
+                </Badge>
+              )}
+            </div>
+            <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+              {portalRole === "TEACHER"
+                ? "AI Teacher Workbench & Class Tutor Controls"
+                : "Ask Anything from Your Enrolled Notes & Question Bank"}
+            </h1>
+            <p className="text-xs md:text-sm text-muted-foreground">
+              Grounded via cosine/lexical retrieval with source citations, prompt-injection defense, and automatic hint protection during live tests.
+            </p>
           </div>
-          <h1 className="text-lg md:text-2xl font-bold tracking-tight">
-            Ask Anything from Your Enrolled Notes &amp; Question Bank
-          </h1>
-          <p className="text-xs md:text-sm text-muted-foreground">
-            Answers cite your organization&apos;s published chapter notes and practice explanations directly.
-          </p>
+          <Button type="button" variant="outline" size="sm" onClick={startNewSession}>
+            <MessageSquarePlus className="h-4 w-4" />
+            New Chat
+          </Button>
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={startNewSession}>
-          <MessageSquarePlus className="h-4 w-4" />
-          New Chat
-        </Button>
+
+        {portalRole === "TEACHER" && classList.length > 0 && (
+          <div className="rounded-xl border border-border bg-background/70 p-2.5 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-muted-foreground mr-1">
+              Student AI Tutor Access per Class:
+            </span>
+            {classList.map((c) => (
+              <button
+                key={c._id}
+                type="button"
+                disabled={togglingClassId === c._id}
+                onClick={() => void toggleClassAiTutor(c)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
+                  c.aiTutorEnabled
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    : "border-border bg-muted text-muted-foreground"
+                )}
+              >
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full",
+                    c.aiTutorEnabled ? "bg-emerald-500" : "bg-muted-foreground"
+                  )}
+                />
+                {c.name}: {c.aiTutorEnabled ? "Enabled" : "Disabled"}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-4">
@@ -232,7 +370,7 @@ export function AiTutorChat({
           <CardContent className="p-3 pt-1 space-y-1.5">
             {sessions.length === 0 ? (
               <p className="text-xs text-muted-foreground py-3 text-center">
-                Ask your first study question to start a saved thread.
+                Ask your first syllabus question to start a saved thread.
               </p>
             ) : (
               sessions.map((s) => (
@@ -268,7 +406,27 @@ export function AiTutorChat({
         </Card>
 
         <Card className="flex flex-col">
-          <CardHeader className="p-3 md:p-4 border-b border-border flex flex-col gap-2 sm:flex-row sm:items-center">
+          <CardHeader className="p-3 md:p-4 border-b border-border grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 items-center">
+            {classList.length > 0 && (
+              <select
+                value={classId}
+                onChange={(e) => {
+                  setClassId(e.target.value);
+                  setSubjectId("");
+                  setChapterId("");
+                }}
+                aria-label="Scope by class"
+                className="h-9 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
+              >
+                <option value="">All Classes</option>
+                {classList.map((cls) => (
+                  <option key={cls._id} value={cls._id}>
+                    {cls.name} {!cls.aiTutorEnabled ? "(Disabled)" : ""}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <select
               value={subjectId}
               onChange={(e) => {
@@ -276,10 +434,10 @@ export function AiTutorChat({
                 setChapterId("");
               }}
               aria-label="Scope by subject"
-              className="h-9 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm flex-1"
+              className="h-9 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
             >
-              <option value="">All Enrolled Subjects</option>
-              {subjects.map((sub) => (
+              <option value="">All Subjects</option>
+              {filteredSubjects.map((sub) => (
                 <option key={sub._id} value={sub._id}>
                   {sub.name} ({sub.className})
                 </option>
@@ -290,7 +448,7 @@ export function AiTutorChat({
               value={chapterId}
               onChange={(e) => setChapterId(e.target.value)}
               aria-label="Scope by chapter"
-              className="h-9 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm flex-1"
+              className="h-9 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
             >
               <option value="">All Chapters</option>
               {filteredChapters.map((ch) => (
@@ -299,6 +457,16 @@ export function AiTutorChat({
                 </option>
               ))}
             </select>
+
+            <label className="inline-flex items-center gap-2 rounded-lg border border-input px-2.5 h-9 text-xs cursor-pointer">
+              <input
+                type="checkbox"
+                checked={hintOnly}
+                onChange={(e) => setHintOnly(e.target.checked)}
+              />
+              <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
+              <span>Hint-Only Doubt Coach</span>
+            </label>
           </CardHeader>
 
           <CardContent className="p-3 md:p-5 flex-1 flex flex-col gap-4">
@@ -309,11 +477,9 @@ export function AiTutorChat({
                     <Sparkles className="h-6 w-6" />
                   </div>
                   <div className="space-y-1 max-w-md mx-auto">
-                    <p className="text-sm font-semibold">
-                      Ready when you are!
-                    </p>
+                    <p className="text-sm font-semibold">Ready when you are!</p>
                     <p className="text-xs text-muted-foreground">
-                      Pick a starter prompt below or type any concept, theorem, or formula from your syllabus.
+                      Pick a starter prompt below or ask any syllabus concept. Out-of-syllabus queries and injection attempts are automatically refused.
                     </p>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-2xl mx-auto">
@@ -349,9 +515,24 @@ export function AiTutorChat({
                       {msg.content}
                     </div>
 
-                    {msg.role === "assistant" && msg.citations?.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {msg.citations.map((cit) => (
+                    {msg.role === "assistant" && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => void handleReadAloud(msg.content, index)}
+                          disabled={speakingIdx !== null}
+                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:border-primary/50 hover:text-foreground transition cursor-pointer"
+                          title="Free-tier Edge TTS audio playback"
+                        >
+                          {speakingIdx === index ? (
+                            <Loader2 className="h-3 w-3 animate-spin text-primary" />
+                          ) : (
+                            <Volume2 className="h-3 w-3 text-primary" />
+                          )}
+                          Read Aloud (Experimental)
+                        </button>
+
+                        {msg.citations?.map((cit) => (
                           <Link
                             key={`${cit.sourceType}-${cit.sourceId}`}
                             href={cit.href}
@@ -372,7 +553,7 @@ export function AiTutorChat({
               {sending && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground px-2">
                   <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                  Searching your chapter notes &amp; question bank...
+                  Retrieving chapter notes &amp; question bank...
                 </div>
               )}
             </div>
@@ -394,7 +575,7 @@ export function AiTutorChat({
                     void submitPrompt();
                   }
                 }}
-                placeholder="Ask a doubt from your notes (Press Enter to send, Shift+Enter for new line)..."
+                placeholder="Ask a doubt grounded in your syllabus (Enter to send)..."
                 className="flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
               <Button

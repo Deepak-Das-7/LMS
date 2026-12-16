@@ -59,6 +59,7 @@ interface ClassItem {
   thumbnail?: string;
   status: "ACTIVE" | "INACTIVE";
   order: number;
+  aiTutorEnabled?: boolean;
   subjectCount: number;
   studentCount: number;
 }
@@ -82,6 +83,7 @@ export function ClassesManager() {
   const [description, setDescription] = useState("");
   const [order, setOrder] = useState("1");
   const [status, setStatus] = useState<"ACTIVE" | "INACTIVE">("ACTIVE");
+  const [aiTutorEnabled, setAiTutorEnabled] = useState(true);
   const [thumbnailFile, setThumbnailFile] = useState<UploadedFileValue | null>(
     null
   );
@@ -129,6 +131,7 @@ export function ClassesManager() {
     setDescription("");
     setOrder(String(meta.total + 1));
     setStatus(ENTITY_STATUS.ACTIVE);
+    setAiTutorEnabled(true);
     setThumbnailFile(null);
     setDialogOpen(true);
   }
@@ -139,6 +142,7 @@ export function ClassesManager() {
     setDescription(item.description || "");
     setOrder(String(item.order ?? 0));
     setStatus(item.status);
+    setAiTutorEnabled(item.aiTutorEnabled !== false);
     setThumbnailFile(
       item.thumbnail
         ? {
@@ -173,6 +177,7 @@ export function ClassesManager() {
           thumbnail: thumbnailFile?.fileKey || "",
           order: Number(order) || 0,
           status,
+          aiTutorEnabled,
         }),
       });
       const payload = await res.json();
@@ -610,6 +615,14 @@ export function ClassesManager() {
                 </select>
               </div>
             </div>
+            <label className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs md:text-sm cursor-pointer">
+              <input
+                type="checkbox"
+                checked={aiTutorEnabled}
+                onChange={(e) => setAiTutorEnabled(e.target.checked)}
+              />
+              <span>Allow Students to use AI Tutor in this Class</span>
+            </label>
             <DialogFooter className="max-md:flex-wrap max-md:justify-end max-md:gap-2">
               {editing ? (
                 <>

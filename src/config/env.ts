@@ -53,4 +53,44 @@ export const env = {
   get GEMINI_API_KEY(): string {
     return process.env.GEMINI_API_KEY?.trim() || "";
   },
+  get GROQ_API_KEY(): string {
+    return process.env.GROQ_API_KEY?.trim() || "";
+  },
+  get OPENROUTER_API_KEY(): string {
+    return process.env.OPENROUTER_API_KEY?.trim() || "";
+  },
+  get YOUTUBE_API_KEY(): string {
+    return process.env.YOUTUBE_API_KEY?.trim() || "";
+  },
+  get HF_TOKEN(): string {
+    return process.env.HF_TOKEN?.trim() || "";
+  },
+  get HEYGEN_API_KEY(): string {
+    return process.env.HEYGEN_API_KEY?.trim() || "";
+  },
+  get AI_PROVIDERS(): string[] {
+    const raw = process.env.AI_PROVIDERS?.trim() || "gemini,groq,openrouter";
+    return raw
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter((s) => s === "gemini" || s === "groq" || s === "openrouter");
+  },
+  get AI_IMAGE_PROVIDER(): string {
+    return process.env.AI_IMAGE_PROVIDER?.trim().toLowerCase() || "pollinations";
+  },
+  get AI_TTS_PROVIDER(): string {
+    return process.env.AI_TTS_PROVIDER?.trim().toLowerCase() || "edge_tts";
+  },
+  get AI_CONCURRENCY_CAP(): number {
+    const n = Number(process.env.AI_CONCURRENCY_CAP || "2");
+    return Number.isFinite(n) && n >= 1 && n <= 10 ? Math.floor(n) : 2;
+  },
+  get AI_DAILY_ORG_REQUEST_LIMIT(): number {
+    const n = Number(process.env.AI_DAILY_ORG_REQUEST_LIMIT || "120");
+    return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 120;
+  },
+  get AI_DAILY_ORG_TOKEN_LIMIT(): number {
+    const n = Number(process.env.AI_DAILY_ORG_TOKEN_LIMIT || "250000");
+    return Number.isFinite(n) && n >= 1000 ? Math.floor(n) : 250000;
+  },
 };

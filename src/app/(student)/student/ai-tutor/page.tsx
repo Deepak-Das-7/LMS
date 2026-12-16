@@ -2,10 +2,12 @@ import mongoose from "mongoose";
 import {
   AiTutorChat,
   type TutorChapterOption,
+  type TutorClassOption,
   type TutorSessionItem,
   type TutorSubjectOption,
 } from "@/components/student/ai-tutor-chat";
 import { connectDB } from "@/lib/db/connect";
+import { ClassModel } from "@/models/Class";
 import { Enrollment } from "@/models/Enrollment";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
@@ -39,7 +41,17 @@ export default async function StudentAiTutorPage({
     (e) => new mongoose.Types.ObjectId(e.classId.toString())
   );
 
-  const [subjectDocs, chapterDocs, sessionDocs] = await Promise.all([
+  const [classDocs, subjectDocs, chapterDocs, sessionDocs] = await Promise.all([
+    classObjectIds.length > 0
+      ? ClassModel.find({
+          _id: { $in: classObjectIds },
+          organizationId: user.organizationId,
+          status: ENTITY_STATUS.ACTIVE,
+        })
+          .sort({ order: 1, name: 1 })
+          .select("_id name aiTutorEnabled")
+          .lean()
+      : [],
     classObjectIds.length > 0
       ? Subject.find({
           organizationId: user.organizationId,
@@ -69,11 +81,21 @@ export default async function StudentAiTutorPage({
       .lean(),
   ]);
 
+  const classes: TutorClassOption[] = classDocs.map((c) => ({
+    _id: c._id.toString(),
+    name: c.name,
+    aiTutorEnabled: c.aiTutorEnabled !== false,
+  }));
+
   const subjects: TutorSubjectOption[] = subjectDocs.map((s) => {
-    const cls = s.classId as unknown as { name?: string } | null;
+    const cls = s.classId as unknown as {
+      _id?: { toString(): string };
+      name?: string;
+    } | null;
     return {
       _id: s._id.toString(),
       name: s.name,
+      classId: cls?._id?.toString() || "",
       className: cls?.name || "Class",
     };
   });
@@ -100,6 +122,8 @@ export default async function StudentAiTutorPage({
 
   return (
     <AiTutorChat
+      portalRole="STUDENT"
+      classes={classes}
       subjects={subjects}
       chapters={chapters}
       initialSessions={initialSessions}

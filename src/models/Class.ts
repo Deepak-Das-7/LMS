@@ -10,6 +10,7 @@ export interface IClass extends Document {
   thumbnail?: string;
   status: EntityStatus;
   order: number;
+  aiTutorEnabled: boolean;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -54,6 +55,11 @@ const ClassSchema = new Schema<IClass>(
     order: {
       type: Number,
       default: 0,
+    },
+    aiTutorEnabled: {
+      type: Boolean,
+      default: true,
+      required: true,
     },
     createdBy: {
       type: Schema.Types.ObjectId,

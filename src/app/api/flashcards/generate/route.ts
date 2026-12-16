@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { connectDB } from "@/lib/db/connect";
 import { Flashcard } from "@/models/Flashcard";
 import { Note } from "@/models/Note";
@@ -6,9 +7,23 @@ import { Question } from "@/models/Question";
 import { requireClassAccess, requireOrgContext } from "@/lib/auth/rbac";
 import { generateFlashcardsSchema } from "@/lib/validations/nextgen";
 import { extractFlashcardsFromHtml } from "@/services/spaced-repetition";
+import { aiRouter, recordAiAuditLog } from "@/lib/ai/router";
+import { wrapDelimitedContext } from "@/lib/ai/guardrails";
 import { ATTEMPT_STATUS } from "@/constants/roles";
 import { created, fail, handleApiError } from "@/lib/utils/api-response";
 import { isValidObjectId } from "@/lib/utils/sanitize";
+
+const AiFlashcardsSchema = z.object({
+  cards: z
+    .array(
+      z.object({
+        front: z.string().min(4).max(580),
+        back: z.string().min(4).max(1800),
+      })
+    )
+    .min(1)
+    .max(20),
+});
 
 export async function POST(request: Request) {
   try {
@@ -54,11 +69,57 @@ export async function POST(request: Request) {
 
       await requireClassAccess(user, note.classId.toString());
 
-      const drafts = extractFlashcardsFromHtml(
-        note.title,
-        note.htmlContent || note.description || "",
-        parsed.limit
-      );
+      let drafts: Array<{ front: string; back: string }> = [];
+
+      if (aiRouter.hasAnyLlmConfigured() && (note.htmlContent || note.description)) {
+        try {
+          const ctx = {
+            organizationId: user.organizationId,
+            actorId: user.id,
+            actorRole: user.role,
+            task: "ai-flashcards",
+            targetType: "Note",
+            targetId: note._id.toString(),
+          };
+          const plain = (note.htmlContent || note.description || "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .slice(0, 8000);
+
+          const aiRes = await aiRouter.generateJSON(ctx, {
+            systemPrompt:
+              "Create concise active-recall study flashcards grounded strictly in the provided LMS note excerpt. Output valid JSON only.",
+            prompt: `Generate ${parsed.limit} high-yield question/answer flashcards from this note.\n\n${wrapDelimitedContext(
+              "study_note",
+              `Title: ${note.title}\n${plain}`
+            )}\n\nReturn JSON: { "cards": [{ "front": string, "back": string }] }`,
+            schema: AiFlashcardsSchema,
+            temperature: 0.25,
+            maxTokens: 1600,
+          });
+          drafts = aiRes.data.cards;
+          await recordAiAuditLog({
+            ctx,
+            action: "AI_FLASHCARDS_GENERATE",
+            provider: aiRes.provider,
+            model: aiRes.model,
+            tokensUsed: aiRes.usage.totalTokens,
+            latencyMs: aiRes.latencyMs,
+            success: true,
+            cached: aiRes.cached,
+          });
+        } catch {
+          drafts = [];
+        }
+      }
+
+      if (drafts.length === 0) {
+        drafts = extractFlashcardsFromHtml(
+          note.title,
+          note.htmlContent || note.description || "",
+          parsed.limit
+        );
+      }
 
       for (const d of drafts) {
         if (existingFronts.has(d.front.toLowerCase())) continue;

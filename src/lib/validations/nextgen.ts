@@ -4,8 +4,10 @@ import { ANNOTATION_COLORS, ANNOTATION_VISIBILITIES } from "@/models/NoteAnnotat
 export const aiTutorPromptSchema = z.object({
   prompt: z.string().trim().min(2, "Ask a question (at least 2 characters)").max(1000),
   sessionId: z.string().optional().or(z.literal("")),
+  classId: z.string().optional().or(z.literal("")),
   subjectId: z.string().optional().or(z.literal("")),
   chapterId: z.string().optional().or(z.literal("")),
+  hintOnly: z.boolean().optional().default(false),
 });
 
 export const createFlashcardSchema = z.object({
@@ -51,4 +53,112 @@ export const updateAnnotationSchema = z.object({
   toggleHelpful: z.boolean().optional(),
   isPinned: z.boolean().optional(),
   noteText: z.string().trim().min(1).max(1200).optional(),
+});
+
+export const createAiContentJobSchema = z.object({
+  classId: z.string().min(1, "Class is required"),
+  subjectId: z.string().min(1, "Subject is required"),
+  chapterId: z.string().optional().or(z.literal("")),
+  chapterTitle: z.string().trim().min(2, "Chapter topic title is required").max(180),
+  language: z.string().trim().min(2).max(40).default("English"),
+  board: z.string().trim().min(2).max(80).default("CBSE / NCERT"),
+  difficulty: z.enum(["EASY", "MEDIUM", "HARD", "MIXED"]).default("MIXED"),
+  notesLength: z.enum(["SHORT", "MEDIUM", "DETAILED"]).default("MEDIUM"),
+  mcqCount: z.coerce.number().int().min(0).max(15).default(6),
+  tfCount: z.coerce.number().int().min(0).max(8).default(2),
+  multiSelectCount: z.coerce.number().int().min(0).max(8).default(2),
+  testQuestionCount: z.coerce.number().int().min(1).max(25).default(10),
+  includeVideos: z.boolean().default(true),
+  generateDiagrams: z.boolean().default(false),
+  experimentalAiVideo: z.literal(false).optional().default(false),
+  idempotencyKey: z.string().trim().max(120).optional().or(z.literal("")),
+});
+
+export const publishAiContentJobSchema = z.object({
+  overwriteExisting: z.boolean().optional().default(false),
+  publishImmediately: z.boolean().optional().default(false),
+  payload: z
+    .object({
+      note: z
+        .object({
+          title: z.string().trim().min(2).max(180),
+          description: z.string().trim().max(2000).default(""),
+          htmlContent: z.string().min(10).max(80000),
+          thumbnail: z.string().trim().optional().or(z.literal("")),
+        })
+        .optional(),
+      questions: z
+        .array(
+          z.object({
+            questionText: z.string().trim().min(3).max(4000),
+            type: z.enum(["MCQ", "TRUE_FALSE", "MULTI_SELECT"]),
+            options: z
+              .array(z.object({ id: z.string().min(1), text: z.string().min(1) }))
+              .min(2),
+            correctAnswers: z.array(z.string().min(1)).min(1),
+            marks: z.coerce.number().min(0.25).default(1),
+            negativeMarks: z.coerce.number().min(0).default(0),
+            explanation: z.string().trim().max(3000).default(""),
+            difficulty: z.enum(["EASY", "MEDIUM", "HARD"]).default("MEDIUM"),
+            questionImage: z.string().trim().optional().or(z.literal("")),
+          })
+        )
+        .optional(),
+      test: z
+        .object({
+          title: z.string().trim().min(2).max(180),
+          description: z.string().trim().max(2000).default(""),
+          instructions: z.string().trim().max(4000).default(""),
+          durationMinutes: z.coerce.number().int().min(1).max(360).default(20),
+          passingPercentage: z.coerce.number().min(0).max(100).default(40),
+        })
+        .optional(),
+      videos: z
+        .array(
+          z.object({
+            title: z.string().trim().min(2).max(180),
+            description: z.string().trim().max(2000).default(""),
+            youtubeUrl: z.string().trim().url(),
+            youtubeVideoId: z.string().regex(/^[a-zA-Z0-9_-]{11}$/),
+            thumbnail: z.string().trim().optional().or(z.literal("")),
+            duration: z.string().trim().max(20).optional().or(z.literal("")),
+          })
+        )
+        .optional(),
+    })
+    .optional(),
+});
+
+export const aiQuizGeneratorSchema = z.object({
+  noteId: z.string().optional().or(z.literal("")),
+  subjectId: z.string().optional().or(z.literal("")),
+  topic: z.string().trim().max(180).optional().or(z.literal("")),
+  count: z.coerce.number().int().min(3).max(10).default(5),
+  difficulty: z.enum(["EASY", "MEDIUM", "HARD", "MIXED"]).default("MIXED"),
+  saveDrafts: z.boolean().optional().default(false),
+});
+
+export const aiNoteTransformSchema = z.object({
+  mode: z.enum(["SIMPLIFY", "TRANSLATE"]),
+  targetLanguage: z.string().trim().min(2).max(40).default("Hindi"),
+  readingLevel: z.enum(["ELI5", "REVISION", "STANDARD"]).default("ELI5"),
+});
+
+export const aiStudyPlannerSchema = z.object({
+  dailyMinutes: z.coerce.number().int().min(15).max(360).default(60),
+  focusExam: z.string().trim().max(120).optional().or(z.literal("")),
+});
+
+export const aiLessonPlannerSchema = z.object({
+  classId: z.string().min(1),
+  subjectId: z.string().min(1),
+  chapterId: z.string().optional().or(z.literal("")),
+  topic: z.string().trim().min(2).max(180),
+  durationMinutes: z.coerce.number().int().min(15).max(120).default(40),
+  teachingStyle: z.enum(["INTERACTIVE", "LECTURE", "LAB_ACTIVITY"]).default("INTERACTIVE"),
+});
+
+export const aiTtsSchema = z.object({
+  text: z.string().trim().min(2).max(1800),
+  voice: z.string().trim().max(80).optional(),
 });

@@ -3,7 +3,7 @@
 ## 1. Platform Architecture
 
 - **Framework**: Next.js 16 (App Router + Turbopack + `src/proxy.ts`) + TypeScript + React Server Components (RSC) + Client Components for interactive workflows.
-- **Database**: MongoDB with Mongoose ODM (`src/lib/db/connect.ts` cached connection singleton) and 18 tenant-scoped Mongoose models with `organizationId` compound indexes (`src/models/*`).
+- **Database**: MongoDB with Mongoose ODM (`src/lib/db/connect.ts` cached connection singleton) and 22 tenant-scoped Mongoose models with `organizationId` compound indexes (`src/models/*`).
 - **Multi-Tenancy & Tenant Resolution**: `Organization` workspace isolation (`src/lib/tenant/resolve-org.ts`, `src/services/organization.ts`) via active session `organizationId`, `x-org-slug` header, `lms_org_slug` cookie, URL `?org=` query parameters, and `/org/[orgSlug]` dedicated portals.
 - **Authentication & RBAC**: Auth.js v5 (`next-auth`) with Credentials provider, `bcryptjs` password hashing, and JWT/Session payload storing `id`, `role` (`SUPER_ADMIN | ADMIN | TEACHER | STUDENT`), `status`, `image`, and active organization metadata (`organizationId`, `organizationSlug`, `organizationName`, `organizationLogo`, `organizationPrimaryColor`, `organizationPlan`). Server guards (`requireAuth`, `requireRole`, `requireOrgAdmin`, `requirePageRole`, `requireClassAccess`, `requireEnrollment`) verify ownership on every page and API route.
 - **Validation & API Layer**: Shared Zod schemas (`src/lib/validations/`) across client forms and REST API route handlers (`src/app/api/**`), returning standardized JSON envelopes (`{ success, message, data, errors?, meta? }`) with in-memory rate limiting on auth, contact inquiries, and test submissions.
@@ -12,7 +12,7 @@
 
 ---
 
-## 2. Database Schema & Relationships (18 Models)
+## 2. Database Schema & Relationships (22 Models)
 
 ```text
 Organization (multi-tenant workspace, slug, customDomain, branding, plan, status, settings)
@@ -50,6 +50,10 @@ Organization (multi-tenant workspace, slug, customDomain, branding, plan, status
 16. **Flashcard**: `organizationId`, `studentId`, `front`, `back`, `sourceType` (`MANUAL|NOTE|WRONG_ANSWER`), `sourceId?`, `subjectId?`, `chapterId?`, `easeFactor`, `intervalDays`, `repetitions`, `lapses`, `nextReviewAt`, `lastReviewedAt?`, timestamps.
 17. **LiveQuizSession**: `organizationId`, `code` (unique uppercase), `title`, `classId`, `subjectId?`, `testId?`, `hostId`, `questionIds[]`, `questionDurationSeconds`, `status` (`LOBBY|ACTIVE|QUESTION_ENDED|FINISHED`), `currentQuestionIndex`, `questionStartedAt?`, `participants[]`, timestamps.
 18. **NoteAnnotation**: `organizationId`, `noteId`, `classId`, `authorId`, `authorName`, `authorRole`, `quote?`, `noteText`, `color` (`amber|sky|emerald|rose`), `visibility` (`CLASS|PRIVATE`), `isPinned`, `helpfulBy[]`, timestamps.
+19. **AIContentJob**: `organizationId`, `status` (`QUEUED|RUNNING|DONE|FAILED|CANCELLED`), `input`, `step`, `progress`, `generatedPayload`, `provider`, `model`, `tokenUsage`, `error`, `idempotencyKey`, `reviewedBy?`, `publishedArtifacts?`, `createdBy`, timestamps.
+20. **AIQuotaUsage**: `organizationId`, `dateKey` (`YYYY-MM-DD`), `totalRequests`, `totalTokens`, `byProvider`, timestamps (enforces daily per-org AI budget fail-closed).
+21. **AICache**: `cacheKey` (SHA-256 unique), `task`, `provider`, `model`, `payload`, TTL `expiresAt` index.
+22. **AIAuditLog**: `organizationId`, `actorId?`, `actorRole`, `action`, `provider`, `model`, `targetType?`, `targetId?`, `tokensUsed`, `latencyMs`, `success`, `cached`, `detail?`, `createdAt`.
 
 ---
 
@@ -62,11 +66,13 @@ src/
     org/[orgSlug]/      # Tenant-specific public course & onboarding portals
     (auth)/             # /login, /register (org join & org creation onboarding)
     (student)/student/  # dashboard, classes, subjects, chapters, notes, videos, books, bookmarks,
-                        # ai-tutor, flashcards, practice, live-quiz, tests, results, progress, notifications, profile, settings
+                        # ai-tutor, flashcards, study-planner, practice, live-quiz, tests, results, progress, notifications, profile, settings
     (teacher)/teacher/  # dashboard, notifications, students, students/[studentId], classes, subjects,
-                        # chapters, notes, videos, books, questions, tests, live-quiz, results, analytics, profile, settings
-    api/                # REST & SSE endpoints (ai-tutor, analytics/teacher, attempts, auth, bookmarks, books,
-                        # chapters, classes, contact, enrollments (+ /self), flashcards (+ /generate, /[id]/review),
+                        # chapters, notes, videos, books, questions, tests, live-quiz, ai-studio, ai-tutor, results, analytics, profile, settings
+    api/                # REST & SSE endpoints (ai/content-jobs, ai/quiz-generator, ai/notes/[id]/transform,
+                        # ai/study-planner, ai/lesson-planner, ai/test-insights, ai/tts, ai/stt,
+                        # ai-tutor, analytics/teacher, attempts, auth, bookmarks, books, chapters, classes,
+                        # contact, enrollments (+ /self), flashcards (+ /generate, /[id]/review),
                         # live-quiz (+ /[code]/stream), notes (+ /[id]/annotations), notifications,
                         # organizations (+ /switch), practice (+ /adaptive), profile, questions, search,
                         # staff, students, subjects, tests, uploads, videos)
@@ -79,21 +85,21 @@ src/
     forms/              # contact, login (demo org fill), and onboarding register forms
     tables/             # TanStack DataTable wrapper
     live-quiz/          # Shared host + student real-time SSE Live Quiz Arena (`live-quiz-arena.tsx`)
-    learning/           # Note viewer (TOC, font sizing, focus/zen mode, bookmark, flashcard extract, AI tutor link, collaborative annotations)
-    student/            # ai-tutor-chat, flashcards-deck, bookmark button, bookmarks view, practice playground (+ adaptive coach),
+    learning/           # Note viewer (TOC, font sizing, focus/zen mode, bookmark, flashcard extract, AI Simplify/Translate, AI tutor link, collaborative annotations)
+    student/            # ai-tutor-chat (+ TTS & Hint Mode), flashcards-deck, study-planner-view, bookmark button, bookmarks view, practice playground (+ adaptive coach + AI Quiz gen),
                         # self-enroll button, progress dashboard + milestone badges, notifications inbox, browsers
-    teacher/            # analytics-v2 dashboard, CRUD managers (3–4 card desktop grids + Table switcher), CSV export,
-                        # announcements, student actions panel, results viewer, org & staff roster settings panel
+    teacher/            # ai-content-studio (+ Lesson Planner), analytics-v2 dashboard (+ AI Test Insights), CRUD managers, CSV export, announcements, student actions, results, org settings
     test/               # timer, question palette, autosaved attempt runner, result review
   lib/
+    ai/                 # router.ts (multi-provider fallback, circuit breaker, concurrency cap, quota, cache, audit), guardrails.ts, types.ts, providers/ (llm, image, tts, youtube)
     db/                 # connect.ts
     auth/               # auth.ts, rbac.ts
     tenant/             # resolve-org.ts
     validations/        # Zod schemas (academic, auth, content, organization, test)
     storage/            # Cloudinary (images) & Filebase S3 (PDFs) storage adapters
     utils/              # api-response, cn, csv, pagination, rate-limit, sanitize, slug, youtube
-  models/               # 18 Mongoose schemas + model barrel index (`ensureModelsRegistered`)
-  services/             # domain services (adaptive-practice, analytics, live-quiz, organization, spaced-repetition, test-engine, tutor-rag)
+  models/               # 22 Mongoose schemas + model barrel index (`ensureModelsRegistered`)
+  services/             # domain services (adaptive-practice, ai-content-studio, analytics, live-quiz, organization, spaced-repetition, test-engine, tutor-rag)
   scripts/              # seed.ts, seed_class1..12.ts, data/class1..12/, lib/pdf-builder.ts, lib/seed-runner.ts
   types/                # TypeScript & NextAuth module augmentations
   constants/            # roles, enums, cookies/headers
@@ -113,6 +119,7 @@ src/
 - [x] **Phase 7 – Multi-Tenant Platform & NCERT Class 1–12 Content**: `Organization` model, strict `organizationId` tenant isolation across all schemas/APIs/services/storage, `/org/[orgSlug]` & switcher flows, Organization/Staff Admin settings, and modular NCERT CBSE Classes 1–12 seed content & question banks.
 - [x] **Phase 8 – Full-Stack Parity, Laptop 3–4 Card UI & Interactive Learning Tools**: Staff announcement composer, student self-enrollment, contact inquiry delivery, avatar uploads, teacher Action Center + Top Performers + CSV exports + Cards/Table switcher, student Practice Quiz Playground, Bookmarks Hub, Focus Timer, and Achievement Milestones.
 - [x] **Phase 9 – Next-Gen Learning & Analytics Suite (7 Features)**: Grounded AI Study Tutor (RAG + optional `GEMINI_API_KEY` + clickable citations), SM-2 Spaced Repetition Flashcards (auto-extracted from Notes & wrong test answers), SSE Real-Time Live Quiz Arena, Adaptive Weak-Topic Practice Coach, Global `⌘K` Multi-Entity Search (`/api/search`), Collaborative Note Annotations, and Teacher Analytics 2.0 (Retention Funnel, Chapter Accuracy Heatmap & Psychometric Discrimination Index `D`).
+- [x] **Phase 10 – Multi-Provider Free-Tier AI Stack, AI Content Studio & AI Pedagogy Suite**: Zero-card free-tier AI Router (`gemini` → `groq` → `openrouter :free`, Pollinations/HuggingFace diagrams, Edge TTS/HeyGen Voice Turbo, YouTube Data API cache), per-org daily quotas & circuit breakers, `/teacher/ai-studio` async 6-step chapter generator with 5-tab review-before-publish workflow, upgraded cosine-embedding RAG AI Tutor (`/student/ai-tutor` + `/teacher/ai-tutor`, per-class toggle, `IN_PROGRESS` test hint lock, prompt-injection guards, experimental TTS), AI Quiz Generator, AI Flashcards distillation, AI Study Planner (`/student/study-planner`), AI Note Simplify/Translate, AI Lesson Planner, and AI Test Insights.
 
 ---
 
@@ -140,3 +147,7 @@ src/
   - **APIs & Real-Time**: Added 12 tenant-scoped endpoints (`/api/ai-tutor`, `/api/flashcards`, `/api/flashcards/generate`, `/api/flashcards/[id]`, `/api/flashcards/[id]/review`, `/api/live-quiz`, `/api/live-quiz/[code]`, `/api/live-quiz/[code]/stream` SSE, `/api/practice/adaptive`, `/api/search`, `/api/notes/[id]/annotations`, `/api/notes/[id]/annotations/[annotationId]`, and `/api/analytics/teacher`).
   - **UI & Navigation**: Added `/student/ai-tutor`, `/student/flashcards`, `/student/live-quiz`, `/teacher/live-quiz`, `/teacher/analytics`, upgraded `Cmd+K` Global Search with live `/api/search` results and arrow-key navigation in `dashboard-shell.tsx`, added Adaptive Coach & Weak-Topic targeting inside `student-practice-playground.tsx`, and embedded Collaborative Annotations + `"Flashcards"` extraction + `"Ask AI Tutor"` inside `professional-note-viewer.tsx`.
   - **Verification**: Verified clean `npx tsc --noEmit` (exit `0`), `npm run lint` (exit `0`, zero warnings/errors), and `npm run build` (`Next.js 16.5.0 Turbopack`, `34/34` static pages, zero errors).
+- **Free-Tier AI Content Studio & Pedagogy Suite (2026-12-16)**:
+  - **Provider Router (`src/lib/ai/`)**: Multi-provider zero-card router (`AI_PROVIDERS=gemini,groq,openrouter`) exposing `generateText`, `generateJSON` (with Zod validation + 1 repair retry), `embed` (Gemini `text-embedding-004`), `image` (Pollinations primary + optional Hugging Face ZeroGPU fallback), `tts` (`msedge-tts` primary + optional HeyGen Voice fallback), `stt` (Groq Whisper / Gemini multimodal), per-provider concurrency cap (`AI_CONCURRENCY_CAP=2`), exponential backoff, circuit breakers, persistent `AICache`, fail-closed daily `AIQuotaUsage`, PII scrubbing, delimiter anti-injection guardrails, and `AIAuditLog`.
+  - **AI Content Studio**: Background `AIContentJob` (`next/server` `after()`) executing 6 isolated steps (Outline JSON -> Sanitized Notes HTML -> Questions Array -> Draft Test -> Cached YouTube Data API Videos / fallback queries -> Opt-in Pollinations Diagrams), `/api/ai/content-jobs/**` (create/list/detail/cancel/publish), and `/teacher/ai-studio` 5-tab inline preview & draft review workflow (`aiGenerated=true`, `reviewedBy`).
+  - **AI Teacher/Tutor & 5+ AI Pedagogy Features**: Per-class `Class.aiTutorEnabled` toggle, cosine-similarity RAG over `Note.embedding` & `Question` (`IN_PROGRESS` test lock forcing step-by-step Socratic hints), experimental Edge TTS read-aloud, `/teacher/ai-tutor`, `/student/study-planner`, AI Quiz Generator (`/api/ai/quiz-generator`), AI Flashcard distillation (`/api/flashcards/generate`), AI Simplify/Translate (`/api/ai/notes/[id]/transform`), AI Lesson Planner (`/api/ai/lesson-planner`), and AI Test Insights (`/api/ai/test-insights`).

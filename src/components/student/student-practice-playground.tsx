@@ -182,6 +182,72 @@ export function StudentPracticePlayground({
     return chapters.filter((ch) => allowedSubjectIds.has(ch.subjectId));
   }, [subjectId, visibleSubjects, chapters]);
 
+  async function startAiGeneratedQuiz() {
+    setLoadingQuiz(true);
+    try {
+      const chosenSubject = subjectId || weakTopics[0]?.subjectId || visibleSubjects[0]?._id || "";
+      const chosenTopic = chapters.find((c) => c._id === chapterId)?.title || "";
+
+      const res = await fetch("/api/ai/quiz-generator", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subjectId: chosenSubject || undefined,
+          topic: chosenTopic || undefined,
+          count: 5,
+          difficulty: (difficulty as "EASY" | "MEDIUM" | "HARD") || "MIXED",
+          saveDrafts: false,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not generate AI practice quiz");
+        return;
+      }
+
+      const rawQs = (payload.data?.questions || []) as Array<{
+        questionText: string;
+        type: "MCQ" | "TRUE_FALSE";
+        options: Array<{ id: string; text: string }>;
+        correctAnswers: string[];
+        explanation: string;
+        difficulty: "EASY" | "MEDIUM" | "HARD";
+      }>;
+
+      if (rawQs.length === 0) {
+        toast.error("AI returned empty quiz");
+        return;
+      }
+
+      const mapped: PracticeQuestion[] = rawQs.map((q, i) => ({
+        _id: `ai-q-${Date.now()}-${i}`,
+        questionText: q.questionText,
+        type: q.type,
+        options: q.options,
+        correctAnswers: q.correctAnswers,
+        marks: 1,
+        negativeMarks: 0,
+        explanation: q.explanation,
+        difficulty: q.difficulty,
+        subjectName: payload.data?.title || "AI Practice Quiz",
+        chapterTitle: `AI · ${payload.data?.provider || "router"}`,
+      }));
+
+      setQuestions(mapped);
+      setIdx(0);
+      setSelected([]);
+      setChecked(false);
+      setStreak(0);
+      setBestStreak(0);
+      setXp(0);
+      setHistory([]);
+      setFinished(false);
+      toast.success("AI Practice Quiz generated!");
+    } finally {
+      setLoadingQuiz(false);
+    }
+  }
+
   async function startDrill(overrideSubjectId?: string) {
     const effectiveSubject = overrideSubjectId ?? subjectId;
     if (overrideSubjectId !== undefined) {
@@ -917,6 +983,21 @@ export function StudentPracticePlayground({
               <Brain className="h-4 w-4 text-primary" />
             )}
             Adaptive Coach ({adaptiveDifficulty})
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loadingQuiz}
+            onClick={() => void startAiGeneratedQuiz()}
+            className="md:h-11 md:px-4"
+          >
+            {loadingQuiz ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="h-4 w-4 text-primary" />
+            )}
+            AI Quiz (5 Qs)
           </Button>
           <Button
             type="button"

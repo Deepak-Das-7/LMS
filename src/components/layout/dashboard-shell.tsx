@@ -14,6 +14,7 @@ import {
   Bot,
   Brain,
   Building2,
+  CalendarDays,
   ChevronRight,
   ClipboardCheck,
   FileText,
@@ -33,6 +34,7 @@ import {
   TrendingUp,
   User,
   Users,
+  Wand2,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,6 +70,7 @@ const iconMap: Record<string, LucideIcon> = {
   Bookmark,
   Bot,
   Brain,
+  CalendarDays,
   Sparkles,
   Users,
   GraduationCap,
@@ -83,6 +86,7 @@ const iconMap: Record<string, LucideIcon> = {
   Settings,
   TrendingUp,
   User,
+  Wand2,
 };
 
 function resolveRouteMeta(
@@ -134,11 +138,20 @@ function resolveRouteMeta(
   if (pathname === "/student/flashcards") {
     return { title: "Spaced Repetition Deck", parentLabel: "Overview", parentHref: "/student/dashboard" };
   }
+  if (pathname === "/student/study-planner") {
+    return { title: "AI Study Planner", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
   if (pathname === "/student/live-quiz") {
     return { title: "Live Quiz Arena", parentLabel: "Test Series", parentHref: "/student/tests" };
   }
   if (pathname === "/teacher/live-quiz") {
     return { title: "Live Quiz Host", parentLabel: "Test Series", parentHref: "/teacher/tests" };
+  }
+  if (pathname === "/teacher/ai-studio") {
+    return { title: "AI Content Studio", parentLabel: "Overview", parentHref: "/teacher/dashboard" };
+  }
+  if (pathname === "/teacher/ai-tutor") {
+    return { title: "AI Teacher Assistant", parentLabel: "Overview", parentHref: "/teacher/dashboard" };
   }
   if (pathname === "/teacher/analytics") {
     return { title: "Analytics 2.0", parentLabel: "Results & Analytics", parentHref: "/teacher/results" };

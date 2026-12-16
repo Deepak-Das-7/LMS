@@ -9,6 +9,10 @@ export interface IChapter extends Document {
   classId: mongoose.Types.ObjectId;
   subjectId: mongoose.Types.ObjectId;
   isPublished: boolean;
+  aiGenerated?: boolean;
+  aiModel?: string;
+  reviewedBy?: mongoose.Types.ObjectId;
+  reviewedAt?: Date;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -53,6 +57,21 @@ const ChapterSchema = new Schema<IChapter>(
       type: Boolean,
       default: false,
       required: true,
+    },
+    aiGenerated: {
+      type: Boolean,
+      default: false,
+    },
+    aiModel: {
+      type: String,
+      trim: true,
+    },
+    reviewedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    reviewedAt: {
+      type: Date,
     },
     createdBy: {
       type: Schema.Types.ObjectId,

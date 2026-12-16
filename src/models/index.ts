@@ -16,6 +16,10 @@ import { TutorSession } from "./TutorSession";
 import { Flashcard } from "./Flashcard";
 import { LiveQuizSession } from "./LiveQuizSession";
 import { NoteAnnotation } from "./NoteAnnotation";
+import { AIContentJob } from "./AIContentJob";
+import { AIQuotaUsage } from "./AIQuotaUsage";
+import { AICache } from "./AICache";
+import { AIAuditLog } from "./AIAuditLog";
 
 export {
   Organization,
@@ -54,6 +58,24 @@ export {
   ANNOTATION_VISIBILITIES,
   type AnnotationVisibility,
 } from "./NoteAnnotation";
+export {
+  AIContentJob,
+  type IAiContentJob,
+  type IAiJobInput,
+  type IAiGeneratedPayload,
+  type IAiGeneratedOutline,
+  type IAiGeneratedQuestionDraft,
+  type IAiGeneratedVideoDraft,
+  AI_JOB_STATUSES,
+  type AiJobStatus,
+} from "./AIContentJob";
+export {
+  AIQuotaUsage,
+  type IAiQuotaUsage,
+  type IProviderUsageCounter,
+} from "./AIQuotaUsage";
+export { AICache, type IAiCache } from "./AICache";
+export { AIAuditLog, type IAiAuditLog } from "./AIAuditLog";
 
 /** Ensures all Mongoose schemas are registered in the current server bundle before .populate() runs. */
 export function ensureModelsRegistered() {
@@ -76,5 +98,9 @@ export function ensureModelsRegistered() {
     Flashcard,
     LiveQuizSession,
     NoteAnnotation,
+    AIContentJob,
+    AIQuotaUsage,
+    AICache,
+    AIAuditLog,
   };
 }

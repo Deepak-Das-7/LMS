@@ -1,0 +1,90 @@
+import {
+  AiContentStudio,
+  type StudioChapterOption,
+  type StudioClassOption,
+  type StudioSubjectOption,
+} from "@/components/teacher/ai-content-studio";
+import { connectDB } from "@/lib/db/connect";
+import { ClassModel } from "@/models/Class";
+import { Subject } from "@/models/Subject";
+import { Chapter } from "@/models/Chapter";
+import { AIContentJob } from "@/models/AIContentJob";
+import { getOrgQuotaSnapshot } from "@/lib/ai/router";
+import { ENTITY_STATUS, STAFF_ROLES } from "@/constants/roles";
+import { requirePageRole } from "@/lib/auth/rbac";
+
+export const metadata = {
+  title: "AI Content Studio",
+};
+
+export default async function TeacherAiStudioPage() {
+  const user = await requirePageRole(STAFF_ROLES);
+  await connectDB();
+
+  const [classDocs, subjectDocs, chapterDocs, jobDocs, quota] = await Promise.all([
+    ClassModel.find({
+      organizationId: user.organizationId,
+      status: ENTITY_STATUS.ACTIVE,
+    })
+      .sort({ order: 1, name: 1 })
+      .select("_id name")
+      .lean(),
+    Subject.find({
+      organizationId: user.organizationId,
+      status: ENTITY_STATUS.ACTIVE,
+    })
+      .sort({ order: 1, name: 1 })
+      .select("_id name classId")
+      .lean(),
+    Chapter.find({ organizationId: user.organizationId })
+      .sort({ order: 1, createdAt: 1 })
+      .select("_id title subjectId")
+      .lean(),
+    AIContentJob.find({ organizationId: user.organizationId })
+      .populate("input.classId", "name")
+      .populate("input.subjectId", "name")
+      .populate("input.chapterId", "title")
+      .sort({ createdAt: -1 })
+      .limit(15)
+      .lean(),
+    getOrgQuotaSnapshot(user.organizationId),
+  ]);
+
+  const classes: StudioClassOption[] = classDocs.map((c) => ({
+    _id: c._id.toString(),
+    name: c.name,
+  }));
+
+  const subjects: StudioSubjectOption[] = subjectDocs.map((s) => ({
+    _id: s._id.toString(),
+    name: s.name,
+    classId: s.classId.toString(),
+  }));
+
+  const chapters: StudioChapterOption[] = chapterDocs.map((ch) => ({
+    _id: ch._id.toString(),
+    title: ch.title,
+    subjectId: ch.subjectId.toString(),
+  }));
+
+  const initialJobs = JSON.parse(
+    JSON.stringify(
+      jobDocs.map((j) => ({
+        ...j,
+        _id: j._id.toString(),
+        organizationId: j.organizationId.toString(),
+        createdBy: j.createdBy.toString(),
+      }))
+    )
+  );
+
+  return (
+    <AiContentStudio
+      classes={classes}
+      subjects={subjects}
+      chapters={chapters}
+      initialJobs={initialJobs}
+      initialQuota={quota}
+    />
+  );
+}

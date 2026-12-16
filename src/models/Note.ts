@@ -18,6 +18,12 @@ export interface INote extends Document {
   chapterId: mongoose.Types.ObjectId;
   isPublished: boolean;
   allowDownload: boolean;
+  aiGenerated?: boolean;
+  aiModel?: string;
+  reviewedBy?: mongoose.Types.ObjectId;
+  reviewedAt?: Date;
+  embedding?: number[];
+  embeddingModel?: string;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -95,6 +101,29 @@ const NoteSchema = new Schema<INote>(
       type: Boolean,
       default: true,
       required: true,
+    },
+    aiGenerated: {
+      type: Boolean,
+      default: false,
+    },
+    aiModel: {
+      type: String,
+      trim: true,
+    },
+    reviewedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    reviewedAt: {
+      type: Date,
+    },
+    embedding: {
+      type: [Number],
+      select: false,
+    },
+    embeddingModel: {
+      type: String,
+      trim: true,
     },
     createdBy: {
       type: Schema.Types.ObjectId,

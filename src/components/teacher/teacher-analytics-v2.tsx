@@ -9,13 +9,27 @@ import {
   CheckCircle2,
   Lightbulb,
   Loader2,
+  Sparkles,
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { TeacherAnalyticsV2Data } from "@/services/analytics";
 import { cn } from "@/lib/utils/cn";
+
+interface AiInsightsPayload {
+  executiveSummary: string;
+  remedialPriorities: Array<{
+    area: string;
+    observation: string;
+    recommendedAction: string;
+  }>;
+  itemQualityNotes: string[];
+  provider?: string;
+  model?: string;
+}
 
 export function TeacherAnalyticsV2({
   initialData,
@@ -24,6 +38,28 @@ export function TeacherAnalyticsV2({
 }) {
   const [data, setData] = useState<TeacherAnalyticsV2Data>(initialData);
   const [loadingTest, setLoadingTest] = useState(false);
+  const [loadingAi, setLoadingAi] = useState(false);
+  const [aiInsights, setAiInsights] = useState<AiInsightsPayload | null>(null);
+
+  async function handleGenerateAiInsights() {
+    setLoadingAi(true);
+    try {
+      const res = await fetch("/api/ai/test-insights", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ testId: data.selectedTestId || undefined }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not synthesize AI test insights");
+        return;
+      }
+      setAiInsights(payload.data as AiInsightsPayload);
+      toast.success("AI Teaching Insights generated!");
+    } finally {
+      setLoadingAi(false);
+    }
+  }
 
   async function handleTestChange(testId: string) {
     setLoadingTest(true);
@@ -44,20 +80,71 @@ export function TeacherAnalyticsV2({
 
   return (
     <div className="space-y-4 md:space-y-6">
-      <div className="rounded-xl md:rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card p-3.5 md:p-5 flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="gap-1">
-            <Activity className="h-3.5 w-3.5 text-primary" />
-            Cohort &amp; Psychometric Insights
-          </Badge>
+      <div className="rounded-xl md:rounded-2xl border border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card p-3.5 md:p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="secondary" className="gap-1">
+              <Activity className="h-3.5 w-3.5 text-primary" />
+              Cohort &amp; Psychometric Insights
+            </Badge>
+          </div>
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+            Analytics 2.0 — Retention, Heatmaps &amp; Item Discrimination
+          </h1>
+          <p className="text-xs md:text-sm text-muted-foreground">
+            Monitor student funnel drop-offs, per-chapter mastery accuracy, and top-vs-bottom question discrimination index (D).
+          </p>
         </div>
-        <h1 className="text-lg md:text-2xl font-bold tracking-tight">
-          Analytics 2.0 — Retention, Heatmaps &amp; Item Discrimination
-        </h1>
-        <p className="text-xs md:text-sm text-muted-foreground">
-          Monitor student funnel drop-offs, per-chapter mastery accuracy, and top-vs-bottom question discrimination index (D).
-        </p>
+        <Button
+          type="button"
+          size="sm"
+          disabled={loadingAi}
+          onClick={() => void handleGenerateAiInsights()}
+          className="shrink-0"
+        >
+          {loadingAi ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Sparkles className="h-4 w-4" />
+          )}
+          Generate AI Remedial Plan
+        </Button>
       </div>
+
+      {aiInsights && (
+        <Card className="border-primary/35 bg-gradient-to-br from-primary/5 via-card to-accent/20">
+          <CardHeader className="p-3.5 pb-1.5 flex flex-row items-center justify-between gap-2">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-primary" />
+              AI Psychometric Insights &amp; Remedial Actions
+            </CardTitle>
+            {aiInsights.provider && (
+              <Badge variant="outline" className="text-[11px]">
+                {aiInsights.provider} · {aiInsights.model}
+              </Badge>
+            )}
+          </CardHeader>
+          <CardContent className="p-3.5 pt-1 space-y-3 text-xs md:text-sm">
+            <p className="font-medium">{aiInsights.executiveSummary}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {aiInsights.remedialPriorities.map((p, i) => (
+                <div key={i} className="rounded-lg border border-border bg-background/80 p-2.5 space-y-1 text-xs">
+                  <p className="font-semibold text-primary">{p.area}</p>
+                  <p className="text-muted-foreground">{p.observation}</p>
+                  <p className="font-medium">Action: {p.recommendedAction}</p>
+                </div>
+              ))}
+            </div>
+            {aiInsights.itemQualityNotes.length > 0 && (
+              <ul className="list-disc pl-5 text-xs text-muted-foreground space-y-0.5">
+                {aiInsights.itemQualityNotes.map((n, i) => (
+                  <li key={i}>{n}</li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Automated Insights */}
       {data.insights.length > 0 && (

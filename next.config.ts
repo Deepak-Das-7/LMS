@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     "bcryptjs",
     "cloudinary",
     "@aws-sdk/client-s3",
+    "msedge-tts",
   ],
 
   images: {
@@ -17,6 +18,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "image.pollinations.ai",
       },
     ],
   },

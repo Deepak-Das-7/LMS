@@ -11,11 +11,13 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Languages,
   List,
   Loader2,
   Maximize2,
   Minimize2,
   Printer,
+  Sparkles,
   Type,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -96,6 +98,9 @@ export function ProfessionalNoteViewer({
   const [zenMode, setZenMode] = useState(false);
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
   const { savedIds, toggleBookmark } = useStudentBookmarks("NOTE");
+  const [transforming, setTransforming] = useState(false);
+  const [adaptedHtml, setAdaptedHtml] = useState<{ label: string; htmlContent: string; provider: string } | null>(null);
+  const [targetLang, setTargetLang] = useState("Hindi");
 
   async function handleGenerateFlashcards() {
     setGeneratingCards(true);
@@ -115,6 +120,34 @@ export function ProfessionalNoteViewer({
       );
     } finally {
       setGeneratingCards(false);
+    }
+  }
+
+  async function handleTransformNote(mode: "SIMPLIFY" | "TRANSLATE", readingLevel: "ELI5" | "REVISION" = "ELI5") {
+    setTransforming(true);
+    try {
+      const res = await fetch(`/api/ai/notes/${note._id}/transform`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          readingLevel,
+          targetLanguage: targetLang,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not adapt study note");
+        return;
+      }
+      setAdaptedHtml({
+        label: payload.data.label,
+        htmlContent: payload.data.htmlContent,
+        provider: payload.data.provider,
+      });
+      toast.success(payload.data.label);
+    } finally {
+      setTransforming(false);
     }
   }
 
@@ -359,6 +392,71 @@ export function ProfessionalNoteViewer({
             )}
           </CardContent>
         </Card>
+
+        {note.type === "HTML" && (
+          <Card className="border-primary/25 bg-primary/5">
+            <CardHeader className="p-3.5 pb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Languages className="h-4 w-4 text-primary" />
+                AI Simplify &amp; Language Companion
+              </CardTitle>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={transforming}
+                  onClick={() => void handleTransformNote("SIMPLIFY", "ELI5")}
+                >
+                  {transforming ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-primary" />}
+                  Simplify (ELI5)
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={transforming}
+                  onClick={() => void handleTransformNote("SIMPLIFY", "REVISION")}
+                >
+                  1-Min Cheat Sheet
+                </Button>
+                <select
+                  value={targetLang}
+                  onChange={(e) => setTargetLang(e.target.value)}
+                  aria-label="Target language"
+                  className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+                >
+                  <option value="Hindi">Hindi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Spanish">Spanish</option>
+                </select>
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={transforming}
+                  onClick={() => void handleTransformNote("TRANSLATE")}
+                >
+                  Translate
+                </Button>
+              </div>
+            </CardHeader>
+            {adaptedHtml && (
+              <CardContent className="p-3.5 pt-1 space-y-2">
+                <div className="flex items-center justify-between">
+                  <Badge variant="secondary">{adaptedHtml.label}</Badge>
+                  <Badge variant="outline">AI Adapted · {adaptedHtml.provider}</Badge>
+                </div>
+                <article
+                  className="lms-note-prose rounded-xl border border-border bg-card p-4 text-xs md:text-sm"
+                  dangerouslySetInnerHTML={{ __html: adaptedHtml.htmlContent }}
+                />
+              </CardContent>
+            )}
+          </Card>
+        )}
 
         <NoteAnnotationsPanel noteId={note._id} />
         </div>

@@ -17,7 +17,7 @@ export async function GET() {
       studentId: user.id,
     })
       .sort({ updatedAt: -1 })
-      .limit(10)
+      .limit(12)
       .lean();
 
     return ok(
@@ -50,12 +50,15 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = aiTutorPromptSchema.parse(body);
 
-    const { answer, citations, provider } = await generateGroundedTutorReply({
-      user,
-      prompt: parsed.prompt,
-      subjectId: parsed.subjectId || undefined,
-      chapterId: parsed.chapterId || undefined,
-    });
+    const { answer, citations, provider, model, hintModeActive } =
+      await generateGroundedTutorReply({
+        user,
+        prompt: parsed.prompt,
+        classId: parsed.classId || undefined,
+        subjectId: parsed.subjectId || undefined,
+        chapterId: parsed.chapterId || undefined,
+        hintOnly: parsed.hintOnly,
+      });
 
     await connectDB();
 
@@ -106,6 +109,8 @@ export async function POST(request: Request) {
         reply: answer,
         citations,
         provider,
+        model,
+        hintModeActive,
         messages: sessionDoc.messages,
       },
       "Tutor response generated"
