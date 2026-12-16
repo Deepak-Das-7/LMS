@@ -26,7 +26,9 @@ export const teacherNavItems: NavItem[] = [
   { title: "Books", href: "/teacher/books", icon: "Library", group: "Content Library" },
   { title: "Question Bank", href: "/teacher/questions", icon: "HelpCircle", group: "Assessments" },
   { title: "Test Series", href: "/teacher/tests", icon: "ClipboardCheck", group: "Assessments" },
+  { title: "Live Quiz Host", href: "/teacher/live-quiz", icon: "Radio", group: "Assessments" },
   { title: "Results & Analytics", href: "/teacher/results", icon: "BarChart3", group: "Assessments" },
+  { title: "Analytics 2.0", href: "/teacher/analytics", icon: "Activity", group: "Assessments" },
   { title: "Profile & Settings", href: "/teacher/settings", icon: "Settings", group: "Account" },
 ];
 
@@ -39,8 +41,11 @@ export const studentNavItems: NavItem[] = [
   { title: "Video Lectures", href: "/student/videos", icon: "PlayCircle", group: "Study Materials" },
   { title: "Books", href: "/student/books", icon: "Library", group: "Study Materials" },
   { title: "Saved Bookmarks", href: "/student/bookmarks", icon: "Bookmark", group: "Study Materials" },
+  { title: "AI Tutor", href: "/student/ai-tutor", icon: "Bot", group: "Study Materials" },
+  { title: "Flashcards", href: "/student/flashcards", icon: "Brain", group: "Study Materials" },
   { title: "Practice Lab", href: "/student/practice", icon: "Sparkles", group: "Assessments" },
   { title: "Test Series", href: "/student/tests", icon: "ClipboardCheck", group: "Assessments" },
+  { title: "Live Quiz Arena", href: "/student/live-quiz", icon: "Radio", group: "Assessments" },
   { title: "My Results", href: "/student/results", icon: "BarChart3", group: "Assessments" },
   { title: "Learning Progress", href: "/student/progress", icon: "TrendingUp", group: "Assessments" },
   { title: "Profile & Settings", href: "/student/profile", icon: "User", group: "Account" },

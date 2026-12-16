@@ -11,6 +11,11 @@ import { Question } from "./Question";
 import { Test } from "./Test";
 import { TestAttempt } from "./TestAttempt";
 import { Notification } from "./Notification";
+import { Bookmark } from "./Bookmark";
+import { TutorSession } from "./TutorSession";
+import { Flashcard } from "./Flashcard";
+import { LiveQuizSession } from "./LiveQuizSession";
+import { NoteAnnotation } from "./NoteAnnotation";
 
 export {
   Organization,
@@ -30,6 +35,25 @@ export { Question, type IQuestion, type IQuestionOption } from "./Question";
 export { Test, type ITest } from "./Test";
 export { TestAttempt, type ITestAttempt, type IAttemptAnswer } from "./TestAttempt";
 export { Notification, type INotification } from "./Notification";
+export { Bookmark, type IBookmark, BOOKMARK_ITEM_TYPES, type BookmarkItemType } from "./Bookmark";
+export { TutorSession, type ITutorSession, type ITutorCitation, type ITutorMessage } from "./TutorSession";
+export { Flashcard, type IFlashcard, FLASHCARD_SOURCES, type FlashcardSource } from "./Flashcard";
+export {
+  LiveQuizSession,
+  type ILiveQuizSession,
+  type ILiveQuizParticipant,
+  type ILiveQuizAnswer,
+  LIVE_QUIZ_STATUSES,
+  type LiveQuizStatus,
+} from "./LiveQuizSession";
+export {
+  NoteAnnotation,
+  type INoteAnnotation,
+  ANNOTATION_COLORS,
+  type AnnotationColor,
+  ANNOTATION_VISIBILITIES,
+  type AnnotationVisibility,
+} from "./NoteAnnotation";
 
 /** Ensures all Mongoose schemas are registered in the current server bundle before .populate() runs. */
 export function ensureModelsRegistered() {
@@ -47,5 +71,10 @@ export function ensureModelsRegistered() {
     Test,
     TestAttempt,
     Notification,
+    Bookmark,
+    TutorSession,
+    Flashcard,
+    LiveQuizSession,
+    NoteAnnotation,
   };
 }

@@ -50,4 +50,7 @@ export const env = {
   get FILEBASE_ENDPOINT(): string {
     return process.env.FILEBASE_ENDPOINT || "https://s3.filebase.io";
   },
+  get GEMINI_API_KEY(): string {
+    return process.env.GEMINI_API_KEY?.trim() || "";
+  },
 };

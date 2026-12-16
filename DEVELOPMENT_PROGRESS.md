@@ -3,7 +3,7 @@
 ## 1. Platform Architecture
 
 - **Framework**: Next.js 16 (App Router + Turbopack + `src/proxy.ts`) + TypeScript + React Server Components (RSC) + Client Components for interactive workflows.
-- **Database**: MongoDB with Mongoose ODM (`src/lib/db/connect.ts` cached connection singleton) and 14 tenant-scoped Mongoose models with `organizationId` compound indexes (`src/models/*`).
+- **Database**: MongoDB with Mongoose ODM (`src/lib/db/connect.ts` cached connection singleton) and 18 tenant-scoped Mongoose models with `organizationId` compound indexes (`src/models/*`).
 - **Multi-Tenancy & Tenant Resolution**: `Organization` workspace isolation (`src/lib/tenant/resolve-org.ts`, `src/services/organization.ts`) via active session `organizationId`, `x-org-slug` header, `lms_org_slug` cookie, URL `?org=` query parameters, and `/org/[orgSlug]` dedicated portals.
 - **Authentication & RBAC**: Auth.js v5 (`next-auth`) with Credentials provider, `bcryptjs` password hashing, and JWT/Session payload storing `id`, `role` (`SUPER_ADMIN | ADMIN | TEACHER | STUDENT`), `status`, `image`, and active organization metadata (`organizationId`, `organizationSlug`, `organizationName`, `organizationLogo`, `organizationPrimaryColor`, `organizationPlan`). Server guards (`requireAuth`, `requireRole`, `requireOrgAdmin`, `requirePageRole`, `requireClassAccess`, `requireEnrollment`) verify ownership on every page and API route.
 - **Validation & API Layer**: Shared Zod schemas (`src/lib/validations/`) across client forms and REST API route handlers (`src/app/api/**`), returning standardized JSON envelopes (`{ success, message, data, errors?, meta? }`) with in-memory rate limiting on auth, contact inquiries, and test submissions.
@@ -12,7 +12,7 @@
 
 ---
 
-## 2. Database Schema & Relationships (14 Models)
+## 2. Database Schema & Relationships (18 Models)
 
 ```text
 Organization (multi-tenant workspace, slug, customDomain, branding, plan, status, settings)
@@ -20,12 +20,15 @@ Organization (multi-tenant workspace, slug, customDomain, branding, plan, status
  ├──< Enrollment >── Class (unique per org slug)
  │                     ├──< Subject
  │                     │      └──< Chapter
- │                     │             ├──< Note (PDF | HTML)
+ │                     │             ├──< Note (PDF | HTML) ──< NoteAnnotation (CLASS | PRIVATE, pinned, helpfulBy)
  │                     │             └──< Video (YouTube embed)
  │                     ├──< Book (PDF, restricted/downloadable)
- │                     └──< Test >──< Question (MCQ | TRUE_FALSE | MULTI_SELECT)
- │                            └──< TestAttempt (server-scored, autosaved)
+ │                     ├──< Test >──< Question (MCQ | TRUE_FALSE | MULTI_SELECT)
+ │                     │                └──< TestAttempt (server-scored, autosaved)
+ │                     └──< LiveQuizSession (SSE room, join code, speed+streak leaderboard)
  ├──< Bookmark (studentId × NOTE | VIDEO | BOOK)
+ ├──< Flashcard (studentId, SM-2 ease/interval/repetitions/lapses/nextReviewAt)
+ ├──< TutorSession (studentId, scoped subject/chapter, RAG messages + citations)
  └──< Notification (scoped by recipientId, classId, or org-wide broadcast)
 ```
 
@@ -43,6 +46,10 @@ Organization (multi-tenant workspace, slug, customDomain, branding, plan, status
 12. **Test**: `organizationId`, `title`, `description`, `instructions`, `classId`, `subjectId`, `chapterIds[]`, `questionIds[]`, `totalMarks`, `passingMarks`, `durationMinutes`, `startDate`, `endDate`, `maxAttempts`, `enableNegativeMarking`, `shuffleQuestions`, `showResultsImmediately`, `allowAnswerReview`, `status` (`DRAFT|PUBLISHED|ARCHIVED`), `createdBy`, timestamps.
 13. **TestAttempt**: `organizationId`, `testId`, `studentId`, `attemptNumber`, `questionOrder[]`, `answers[]`, `status` (`IN_PROGRESS|SUBMITTED|AUTO_SUBMITTED`), `startedAt`, `expiresAt`, `submittedAt`, `timeTakenSeconds`, score & accuracy breakdown fields, timestamps.
 14. **Notification**: `organizationId`, `recipientId`, `classId`, `type` (`NOTE|VIDEO|BOOK|TEST|RESULT|SYSTEM`), `title`, `message`, `link`, `readBy[]`, `createdBy`, timestamps.
+15. **TutorSession**: `organizationId`, `studentId`, `title`, `subjectId?`, `chapterId?`, `messages[]` (`role`, `content`, `citations[]` pointing to `NOTE|QUESTION`), timestamps.
+16. **Flashcard**: `organizationId`, `studentId`, `front`, `back`, `sourceType` (`MANUAL|NOTE|WRONG_ANSWER`), `sourceId?`, `subjectId?`, `chapterId?`, `easeFactor`, `intervalDays`, `repetitions`, `lapses`, `nextReviewAt`, `lastReviewedAt?`, timestamps.
+17. **LiveQuizSession**: `organizationId`, `code` (unique uppercase), `title`, `classId`, `subjectId?`, `testId?`, `hostId`, `questionIds[]`, `questionDurationSeconds`, `status` (`LOBBY|ACTIVE|QUESTION_ENDED|FINISHED`), `currentQuestionIndex`, `questionStartedAt?`, `participants[]`, timestamps.
+18. **NoteAnnotation**: `organizationId`, `noteId`, `classId`, `authorId`, `authorName`, `authorRole`, `quote?`, `noteText`, `color` (`amber|sky|emerald|rose`), `visibility` (`CLASS|PRIVATE`), `isPinned`, `helpfulBy[]`, timestamps.
 
 ---
 
@@ -54,13 +61,15 @@ src/
     (public)/           # /, /about, /courses, /contact
     org/[orgSlug]/      # Tenant-specific public course & onboarding portals
     (auth)/             # /login, /register (org join & org creation onboarding)
-    (student)/student/  # dashboard, classes, subjects, chapters, notes, videos, books,
-                        # bookmarks, practice, tests, results, progress, notifications, profile, settings
+    (student)/student/  # dashboard, classes, subjects, chapters, notes, videos, books, bookmarks,
+                        # ai-tutor, flashcards, practice, live-quiz, tests, results, progress, notifications, profile, settings
     (teacher)/teacher/  # dashboard, notifications, students, students/[studentId], classes, subjects,
-                        # chapters, notes, videos, books, questions, tests, results, profile, settings
-    api/                # REST endpoints (attempts, auth, bookmarks, books, chapters, classes, contact,
-                        # enrollments (+ /self), notes, notifications, organizations (+ /switch),
-                        # practice, profile, questions, staff, students, subjects, tests, uploads, videos)
+                        # chapters, notes, videos, books, questions, tests, live-quiz, results, analytics, profile, settings
+    api/                # REST & SSE endpoints (ai-tutor, analytics/teacher, attempts, auth, bookmarks, books,
+                        # chapters, classes, contact, enrollments (+ /self), flashcards (+ /generate, /[id]/review),
+                        # live-quiz (+ /[code]/stream), notes (+ /[id]/annotations), notifications,
+                        # organizations (+ /switch), practice (+ /adaptive), profile, questions, search,
+                        # staff, students, subjects, tests, uploads, videos)
   components/
     ui/                 # shadcn/ui primitives
     common/             # theme toggle, pagination, empty/error states, confirm dialog, file uploader, stat cards
@@ -69,11 +78,12 @@ src/
     public/             # searchable/expandable public syllabus catalog
     forms/              # contact, login (demo org fill), and onboarding register forms
     tables/             # TanStack DataTable wrapper
-    learning/           # Note viewer (TOC, font sizing, focus/zen mode, bookmark, print, completion toggle)
-    student/            # bookmark button, bookmarks view, practice quiz playground, self-enroll button,
-                        # progress dashboard + milestone badges, notifications inbox, note/video/book/test browsers
-    teacher/            # CRUD managers (3–4 card desktop grids + Table switcher), CSV export, announcements,
-                        # student actions panel, results viewer, org & staff roster settings panel
+    live-quiz/          # Shared host + student real-time SSE Live Quiz Arena (`live-quiz-arena.tsx`)
+    learning/           # Note viewer (TOC, font sizing, focus/zen mode, bookmark, flashcard extract, AI tutor link, collaborative annotations)
+    student/            # ai-tutor-chat, flashcards-deck, bookmark button, bookmarks view, practice playground (+ adaptive coach),
+                        # self-enroll button, progress dashboard + milestone badges, notifications inbox, browsers
+    teacher/            # analytics-v2 dashboard, CRUD managers (3–4 card desktop grids + Table switcher), CSV export,
+                        # announcements, student actions panel, results viewer, org & staff roster settings panel
     test/               # timer, question palette, autosaved attempt runner, result review
   lib/
     db/                 # connect.ts
@@ -82,8 +92,8 @@ src/
     validations/        # Zod schemas (academic, auth, content, organization, test)
     storage/            # Cloudinary (images) & Filebase S3 (PDFs) storage adapters
     utils/              # api-response, cn, csv, pagination, rate-limit, sanitize, slug, youtube
-  models/               # 14 Mongoose schemas + model barrel index
-  services/             # domain services (organization, test-engine)
+  models/               # 18 Mongoose schemas + model barrel index (`ensureModelsRegistered`)
+  services/             # domain services (adaptive-practice, analytics, live-quiz, organization, spaced-repetition, test-engine, tutor-rag)
   scripts/              # seed.ts, seed_class1..12.ts, data/class1..12/, lib/pdf-builder.ts, lib/seed-runner.ts
   types/                # TypeScript & NextAuth module augmentations
   constants/            # roles, enums, cookies/headers
@@ -102,6 +112,7 @@ src/
 - [x] **Phase 6 – Cloud Storage & Mobile Experience**: Complete Cloudinary + Filebase S3 migration and high-density compact mobile UI (`max-md:` horizontal media-object cards, slide-over drawer, sticky headers, accessible touch targets).
 - [x] **Phase 7 – Multi-Tenant Platform & NCERT Class 1–12 Content**: `Organization` model, strict `organizationId` tenant isolation across all schemas/APIs/services/storage, `/org/[orgSlug]` & switcher flows, Organization/Staff Admin settings, and modular NCERT CBSE Classes 1–12 seed content & question banks.
 - [x] **Phase 8 – Full-Stack Parity, Laptop 3–4 Card UI & Interactive Learning Tools**: Staff announcement composer, student self-enrollment, contact inquiry delivery, avatar uploads, teacher Action Center + Top Performers + CSV exports + Cards/Table switcher, student Practice Quiz Playground, Bookmarks Hub, Focus Timer, and Achievement Milestones.
+- [x] **Phase 9 – Next-Gen Learning & Analytics Suite (7 Features)**: Grounded AI Study Tutor (RAG + optional `GEMINI_API_KEY` + clickable citations), SM-2 Spaced Repetition Flashcards (auto-extracted from Notes & wrong test answers), SSE Real-Time Live Quiz Arena, Adaptive Weak-Topic Practice Coach, Global `⌘K` Multi-Entity Search (`/api/search`), Collaborative Note Annotations, and Teacher Analytics 2.0 (Retention Funnel, Chapter Accuracy Heatmap & Psychometric Discrimination Index `D`).
 
 ---
 
@@ -124,3 +135,8 @@ src/
   - **Laptop Grid & Shell**: Widened dashboard container (`max-w-[1480px]`), upgraded Public/Student/Teacher card grids to `3–4` cards per row (`md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`), turned Student Subject chapters into 3–4 column laptop cards, added desktop video lecture cards below the theater player, and added a desktop `Cards / Table` switcher (`DesktopViewToggle`) across Classes, Subjects, Notes, Videos, Books, and Tests managers (leaving mobile compact views untouched).
   - **Interactive Learning & Teacher Tools**: Added `Bookmark` model + `/api/bookmarks` + `/student/bookmarks` Hub (with Bookmark toggles on Note/Video/Book cards and Note Reader), randomized topic-drill **Practice Quiz Playground** (`/student/practice` + `/api/practice`) with explanations, streak & XP tracking, topbar **Study Focus Clock** (Pomodoro timer) & staff **Quick Create** dropdown (`LaptopStudyTools`), Student **Achievement Milestones** + Quick Study Hub cards, Teacher Dashboard **Top Student Performers** 3-card row, and UTF-8 CSV exports (`src/lib/utils/csv.ts`) on Student Roster & Test Results.
   - **Verification**: Verified clean `npx tsc --noEmit` (exit `0`), `npm run lint` (exit `0`, zero warnings/errors), and `npm run build` (`Next.js 16.5.0 Turbopack`, `27/27` static steps, zero errors).
+- **Next-Gen Suite (2026-12-16)**:
+  - **Models & Services**: Added 4 additive tenant-scoped Mongoose models (`TutorSession`, `Flashcard`, `LiveQuizSession`, `NoteAnnotation`), Zod validators (`src/lib/validations/nextgen.ts`), optional `env.GEMINI_API_KEY`, and domain services (`tutor-rag.ts`, `spaced-repetition.ts`, `adaptive-practice.ts`, `live-quiz.ts`, `analytics.ts`).
+  - **APIs & Real-Time**: Added 12 tenant-scoped endpoints (`/api/ai-tutor`, `/api/flashcards`, `/api/flashcards/generate`, `/api/flashcards/[id]`, `/api/flashcards/[id]/review`, `/api/live-quiz`, `/api/live-quiz/[code]`, `/api/live-quiz/[code]/stream` SSE, `/api/practice/adaptive`, `/api/search`, `/api/notes/[id]/annotations`, `/api/notes/[id]/annotations/[annotationId]`, and `/api/analytics/teacher`).
+  - **UI & Navigation**: Added `/student/ai-tutor`, `/student/flashcards`, `/student/live-quiz`, `/teacher/live-quiz`, `/teacher/analytics`, upgraded `Cmd+K` Global Search with live `/api/search` results and arrow-key navigation in `dashboard-shell.tsx`, added Adaptive Coach & Weak-Topic targeting inside `student-practice-playground.tsx`, and embedded Collaborative Annotations + `"Flashcards"` extraction + `"Ask AI Tutor"` inside `professional-note-viewer.tsx`.
+  - **Verification**: Verified clean `npx tsc --noEmit` (exit `0`), `npm run lint` (exit `0`, zero warnings/errors), and `npm run build` (`Next.js 16.5.0 Turbopack`, `34/34` static pages, zero errors).

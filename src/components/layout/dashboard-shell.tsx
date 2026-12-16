@@ -5,11 +5,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   Bell,
   BookOpen,
   Bookmark,
+  Bot,
+  Brain,
   Building2,
   ChevronRight,
   ClipboardCheck,
@@ -19,9 +22,11 @@ import {
   Layers,
   LayoutDashboard,
   Library,
+  Loader2,
   LogOut,
   Menu,
   PlayCircle,
+  Radio,
   Search,
   Settings,
   Sparkles,
@@ -57,9 +62,12 @@ import { cn } from "@/lib/utils/cn";
 import type { SessionUser } from "@/types";
 
 const iconMap: Record<string, LucideIcon> = {
+  Activity,
   LayoutDashboard,
   Bell,
   Bookmark,
+  Bot,
+  Brain,
   Sparkles,
   Users,
   GraduationCap,
@@ -70,6 +78,7 @@ const iconMap: Record<string, LucideIcon> = {
   Library,
   HelpCircle,
   ClipboardCheck,
+  Radio,
   BarChart3,
   Settings,
   TrendingUp,
@@ -118,6 +127,21 @@ function resolveRouteMeta(
   }
   if (pathname === "/student/practice") {
     return { title: "Practice Quiz Lab", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/ai-tutor") {
+    return { title: "AI Study Tutor", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/flashcards") {
+    return { title: "Spaced Repetition Deck", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/live-quiz") {
+    return { title: "Live Quiz Arena", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (pathname === "/teacher/live-quiz") {
+    return { title: "Live Quiz Host", parentLabel: "Test Series", parentHref: "/teacher/tests" };
+  }
+  if (pathname === "/teacher/analytics") {
+    return { title: "Analytics 2.0", parentLabel: "Results & Analytics", parentHref: "/teacher/results" };
   }
 
   return { title: navMatch?.title || portalLabel };
@@ -204,6 +228,18 @@ export function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<
+    Array<{
+      id: string;
+      type: string;
+      title: string;
+      subtitle: string;
+      href: string;
+      badge: string;
+    }>
+  >([]);
+  const [searching, setSearching] = useState(false);
+  const [selectedSearchIdx, setSelectedSearchIdx] = useState(0);
   const [orgOptions, setOrgOptions] = useState<
     Array<{ _id: string; name: string; slug: string }>
   >([]);
@@ -215,12 +251,46 @@ export function DashboardShell({
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setSelectedSearchIdx(0);
         setQuickOpen((prev) => !prev);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!quickOpen) return;
+    const trimmed = quickQuery.trim();
+    if (trimmed.length < 2) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(trimmed)}&limit=15`,
+          { signal: controller.signal }
+        );
+        const payload = await res.json();
+        if (res.ok && payload.success && Array.isArray(payload.data?.items)) {
+          setSearchResults(payload.data.items);
+          setSelectedSearchIdx(0);
+        }
+      } catch {
+        // Ignore aborted requests
+      } finally {
+        setSearching(false);
+      }
+    }, 220);
+
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [quickOpen, quickQuery]);
 
   useEffect(() => {
     if (!isSuperAdmin) return;
@@ -273,6 +343,38 @@ export function DashboardShell({
       (item.group || "").toLowerCase().includes(q)
     );
   });
+
+  const combinedPaletteItems: Array<{
+    key: string;
+    title: string;
+    subtitle: string;
+    href: string;
+    badge: string;
+    iconName?: string;
+  }> = [
+    ...quickFilteredItems.slice(0, 6).map((item) => ({
+      key: `nav-${item.href}`,
+      title: item.title,
+      subtitle: item.group || "Portal Module",
+      href: item.href,
+      badge: "Page",
+      iconName: item.icon,
+    })),
+    ...(quickQuery.trim().length >= 2
+      ? searchResults.map((hit) => ({
+          key: `hit-${hit.type}-${hit.id}`,
+          title: hit.title,
+          subtitle: hit.subtitle,
+          href: hit.href,
+          badge: hit.badge,
+        }))
+      : []),
+  ];
+
+  const clampedSearchIdx =
+    combinedPaletteItems.length > 0
+      ? Math.min(selectedSearchIdx, combinedPaletteItems.length - 1)
+      : 0;
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -551,60 +653,116 @@ export function DashboardShell({
         </main>
       </div>
 
-      <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
-        <DialogContent className="max-w-lg">
+      <Dialog
+        open={quickOpen}
+        onOpenChange={(open) => {
+          setQuickOpen(open);
+          if (!open) {
+            setQuickQuery("");
+            setSearchResults([]);
+            setSelectedSearchIdx(0);
+          }
+        }}
+      >
+        <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Search className="h-4 w-4 text-primary" />
-              Quick Navigation
+            <DialogTitle className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <Search className="h-4 w-4 text-primary" />
+                Global Search &amp; Jump
+              </span>
+              {searching && (
+                <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Searching...
+                </span>
+              )}
             </DialogTitle>
             <DialogDescription>
-              Jump cleanly to any module in {orgDisplayName}.
+              Search chapters, notes, videos, books, tests, or modules across {orgDisplayName}. Use ↑↓ and Enter.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2.5">
             <Input
               autoFocus
-              placeholder="Type a section name (e.g. Tests, Notes, Progress, Students)..."
+              placeholder="Search anything (e.g. Polynomials, Quadratic, Light, Class 10)..."
               value={quickQuery}
-              onChange={(e) => setQuickQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setQuickQuery(next);
+                setSelectedSearchIdx(0);
+                if (next.trim().length < 2) {
+                  setSearchResults([]);
+                }
+              }}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && quickFilteredItems.length > 0) {
+                if (e.key === "ArrowDown") {
                   e.preventDefault();
-                  const first = quickFilteredItems[0];
-                  setQuickOpen(false);
-                  router.push(first.href);
+                  if (combinedPaletteItems.length > 0) {
+                    setSelectedSearchIdx(
+                      (prev) => (prev + 1) % combinedPaletteItems.length
+                    );
+                  }
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  if (combinedPaletteItems.length > 0) {
+                    setSelectedSearchIdx(
+                      (prev) =>
+                        (prev - 1 + combinedPaletteItems.length) %
+                        combinedPaletteItems.length
+                    );
+                  }
+                } else if (e.key === "Enter" && combinedPaletteItems.length > 0) {
+                  e.preventDefault();
+                  const chosen = combinedPaletteItems[clampedSearchIdx];
+                  if (chosen) {
+                    setQuickOpen(false);
+                    router.push(chosen.href);
+                  }
                 }
               }}
             />
-            <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
-              {quickFilteredItems.length === 0 ? (
+            <div className="max-h-80 overflow-y-auto space-y-1 pr-1">
+              {combinedPaletteItems.length === 0 ? (
                 <p className="py-6 text-center text-xs text-muted-foreground">
-                  No matching portal pages found.
+                  {quickQuery.trim().length < 2
+                    ? "No matching portal pages. Type at least 2 characters to search curriculum content."
+                    : searching
+                      ? "Searching curriculum index..."
+                      : "No matching chapters, notes, videos, or tests found."}
                 </p>
               ) : (
-                quickFilteredItems.map((item) => {
-                  const Icon = iconMap[item.icon] || LayoutDashboard;
-                  const active = pathname === item.href;
+                combinedPaletteItems.map((item, idx) => {
+                  const Icon =
+                    (item.iconName && iconMap[item.iconName]) || Search;
+                  const highlighted = idx === clampedSearchIdx;
                   return (
                     <Link
-                      key={item.href}
+                      key={item.key}
                       href={item.href}
+                      onMouseEnter={() => setSelectedSearchIdx(idx)}
                       onClick={() => setQuickOpen(false)}
                       className={cn(
-                        "flex items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-sm transition hover:border-primary/40 hover:bg-accent/40",
-                        active
+                        "flex items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-sm transition",
+                        highlighted || pathname === item.href
                           ? "border-primary/40 bg-accent/50 font-medium"
-                          : "border-transparent"
+                          : "border-transparent hover:border-primary/30 hover:bg-accent/30"
                       )}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
                         <Icon className="h-4 w-4 text-primary shrink-0" />
-                        <span className="truncate">{item.title}</span>
+                        <span className="min-w-0">
+                          <span className="block truncate">{item.title}</span>
+                          <span className="block truncate text-[11px] font-normal text-muted-foreground">
+                            {item.subtitle}
+                          </span>
+                        </span>
                       </span>
-                      <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground shrink-0">
-                        {item.group}
-                        <ArrowRight className="h-3.5 w-3.5" />
+                      <span className="flex items-center gap-1.5 shrink-0">
+                        <Badge variant="outline" className="text-[10px]">
+                          {item.badge}
+                        </Badge>
+                        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
                       </span>
                     </Link>
                   );

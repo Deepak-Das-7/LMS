@@ -5,11 +5,14 @@ import Link from "next/link";
 import {
   ArrowLeft,
   BookOpen,
+  Bot,
+  Brain,
   CheckCircle2,
   Download,
   ExternalLink,
   FileText,
   List,
+  Loader2,
   Maximize2,
   Minimize2,
   Printer,
@@ -21,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
+import { NoteAnnotationsPanel } from "@/components/learning/note-annotations-panel";
 import { cn } from "@/lib/utils/cn";
 
 export interface NoteDetailData {
@@ -88,9 +92,31 @@ export function ProfessionalNoteViewer({
 }) {
   const [completed, setCompleted] = useState(note.isCompleted);
   const [toggling, setToggling] = useState(false);
+  const [generatingCards, setGeneratingCards] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
   const { savedIds, toggleBookmark } = useStudentBookmarks("NOTE");
+
+  async function handleGenerateFlashcards() {
+    setGeneratingCards(true);
+    try {
+      const res = await fetch("/api/flashcards/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "NOTE", noteId: note._id, limit: 8 }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not extract flashcards");
+        return;
+      }
+      toast.success(
+        payload.message || "Flashcards generated! Review them in Flashcards Deck."
+      );
+    } finally {
+      setGeneratingCards(false);
+    }
+  }
 
   const { processedHtml, headings } = useMemo(() => {
     if (note.type !== "HTML" || !note.htmlContent) {
@@ -241,6 +267,35 @@ export function ProfessionalNoteViewer({
               {completed ? "Completed" : "Mark Completed"}
             </span>
           </Button>
+          {note.type === "HTML" && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={generatingCards}
+              onClick={() => void handleGenerateFlashcards()}
+              title="Extract spaced-repetition flashcards from this note"
+            >
+              {generatingCards ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Brain className="h-4 w-4 text-primary" />
+              )}
+              <span className="hidden lg:inline">Flashcards</span>
+            </Button>
+          )}
+          <Button variant="outline" size="sm" asChild title="Ask AI Tutor about this note">
+            <Link
+              href={`/student/ai-tutor?subjectId=${encodeURIComponent(
+                note.subjectId
+              )}&chapterId=${encodeURIComponent(
+                note.chapterId
+              )}&prompt=${encodeURIComponent(`Explain key concepts from ${note.title}`)}`}
+            >
+              <Bot className="h-4 w-4 text-primary" />
+              <span className="hidden lg:inline">Ask AI Tutor</span>
+            </Link>
+          </Button>
         </div>
       </div>
 
@@ -251,6 +306,7 @@ export function ProfessionalNoteViewer({
           showSidebar ? "xl:grid-cols-[minmax(0,1fr)_300px]" : "grid-cols-1"
         )}
       >
+        <div className="space-y-4 min-w-0">
         {/* Document Canvas */}
         <Card className="overflow-hidden border-border/80 shadow-sm">
           {/* Document Header Banner */}
@@ -303,6 +359,9 @@ export function ProfessionalNoteViewer({
             )}
           </CardContent>
         </Card>
+
+        <NoteAnnotationsPanel noteId={note._id} />
+        </div>
 
         {/* Sticky Outline & Chapter Notes Sidebar */}
         {showSidebar ? (

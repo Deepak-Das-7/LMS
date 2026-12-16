@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   CheckCircle2,
   Flame,
   HelpCircle,
@@ -14,8 +15,10 @@ import {
   RotateCcw,
   Sparkles,
   Target,
+  TrendingUp,
   Trophy,
   XCircle,
+  Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -59,6 +62,25 @@ interface PracticeQuestion {
   chapterTitle: string;
 }
 
+interface AdaptiveQuestion {
+  _id: string;
+  questionText: string;
+  questionImage?: string;
+  type: "MCQ" | "TRUE_FALSE" | "MULTI_SELECT";
+  options: Array<{ id: string; text: string }>;
+  marks: number;
+  difficulty: "EASY" | "MEDIUM" | "HARD";
+  subjectName: string;
+  chapterTitle: string;
+}
+
+interface WeakTopicMetric {
+  subjectId: string;
+  subjectName: string;
+  accuracyPct: number;
+  attempts: number;
+}
+
 interface PracticeResultRecord {
   questionId: string;
   isCorrect: boolean;
@@ -92,6 +114,60 @@ export function StudentPracticePlayground({
   const [xp, setXp] = useState(0);
   const [history, setHistory] = useState<PracticeResultRecord[]>([]);
   const [finished, setFinished] = useState(false);
+
+  // Adaptive Practice state
+  const [weakTopics, setWeakTopics] = useState<WeakTopicMetric[]>([]);
+  const [adaptiveActive, setAdaptiveActive] = useState(false);
+  const [adaptiveLoading, setAdaptiveLoading] = useState(false);
+  const [adaptiveDifficulty, setAdaptiveDifficulty] = useState<
+    "EASY" | "MEDIUM" | "HARD"
+  >("MEDIUM");
+  const [adaptiveSubjectOverride, setAdaptiveSubjectOverride] = useState("");
+  const [adaptiveFocusWeak, setAdaptiveFocusWeak] = useState(true);
+  const [adaptiveQuestion, setAdaptiveQuestion] =
+    useState<AdaptiveQuestion | null>(null);
+  const [adaptiveSelected, setAdaptiveSelected] = useState<string[]>([]);
+  const [adaptiveFeedback, setAdaptiveFeedback] = useState<{
+    isCorrect: boolean;
+    correctAnswers: string[];
+    explanation: string;
+    nextDifficulty: "EASY" | "MEDIUM" | "HARD";
+    xpAwarded: number;
+  } | null>(null);
+  const [adaptiveSeenIds, setAdaptiveSeenIds] = useState<string[]>([]);
+  const [adaptiveStats, setAdaptiveStats] = useState({
+    answered: 0,
+    correct: 0,
+    streak: 0,
+    xp: 0,
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch("/api/practice/adaptive", {
+          signal: controller.signal,
+        });
+        const payload = await res.json();
+        if (res.ok && payload.success && payload.data) {
+          if (Array.isArray(payload.data.weakTopics)) {
+            setWeakTopics(payload.data.weakTopics);
+          }
+          if (payload.data.targetDifficulty) {
+            setAdaptiveDifficulty(payload.data.targetDifficulty);
+          }
+        }
+      } catch {
+        // Non-blocking weak-topic preload
+      }
+    }, 80);
+
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, []);
 
   const visibleSubjects = useMemo(
     () => (classId ? subjects.filter((s) => s.classId === classId) : subjects),
@@ -238,6 +314,321 @@ export function StudentPracticePlayground({
             </Button>
           }
         />
+      </div>
+    );
+  }
+
+  async function fetchAdaptiveQuestion(options?: {
+    difficultyOverride?: "EASY" | "MEDIUM" | "HARD";
+    subjectOverride?: string;
+    excludeOverride?: string[];
+    focusWeakOverride?: boolean;
+  }) {
+    const effDifficulty = options?.difficultyOverride ?? adaptiveDifficulty;
+    const effSubject =
+      options?.subjectOverride !== undefined
+        ? options.subjectOverride
+        : adaptiveSubjectOverride || subjectId;
+    const effExclude = options?.excludeOverride ?? adaptiveSeenIds;
+    const effFocusWeak =
+      options?.focusWeakOverride !== undefined
+        ? options.focusWeakOverride
+        : adaptiveFocusWeak;
+
+    setAdaptiveLoading(true);
+    try {
+      const params = new URLSearchParams({
+        difficulty: effDifficulty,
+        focusWeak: effFocusWeak ? "1" : "0",
+      });
+      if (effSubject) params.set("subjectId", effSubject);
+      if (chapterId) params.set("chapterId", chapterId);
+      if (effExclude.length > 0) {
+        params.set("exclude", effExclude.slice(-25).join(","));
+      }
+
+      const res = await fetch(`/api/practice/adaptive?${params.toString()}`);
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not load adaptive question");
+        return;
+      }
+
+      const q = (payload.data?.question as AdaptiveQuestion | null) || null;
+      if (!q) {
+        toast.info("All matching questions seen! Resetting unseen cycle.");
+        setAdaptiveSeenIds([]);
+        setAdaptiveActive(false);
+        return;
+      }
+
+      setAdaptiveActive(true);
+      setAdaptiveQuestion(q);
+      setAdaptiveSelected([]);
+      setAdaptiveFeedback(null);
+      if (payload.data?.targetDifficulty) {
+        setAdaptiveDifficulty(payload.data.targetDifficulty);
+      }
+      if (Array.isArray(payload.data?.weakTopics)) {
+        setWeakTopics(payload.data.weakTopics);
+      }
+    } finally {
+      setAdaptiveLoading(false);
+    }
+  }
+
+  async function startAdaptiveCoach(targetSubId = "") {
+    setAdaptiveSubjectOverride(targetSubId);
+    setAdaptiveSeenIds([]);
+    setAdaptiveStats({ answered: 0, correct: 0, streak: 0, xp: 0 });
+    await fetchAdaptiveQuestion({
+      subjectOverride: targetSubId,
+      excludeOverride: [],
+      focusWeakOverride: targetSubId ? false : adaptiveFocusWeak,
+    });
+  }
+
+  async function checkAdaptiveAnswer() {
+    if (!adaptiveQuestion || adaptiveSelected.length === 0 || adaptiveFeedback) {
+      return;
+    }
+    setAdaptiveLoading(true);
+    try {
+      const res = await fetch("/api/practice/adaptive", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: adaptiveQuestion._id,
+          selectedOptions: adaptiveSelected,
+          currentDifficulty: adaptiveDifficulty,
+          streak: adaptiveStats.streak,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not grade answer");
+        return;
+      }
+      const result = payload.data as {
+        isCorrect: boolean;
+        correctAnswers: string[];
+        explanation: string;
+        nextStreak: number;
+        nextDifficulty: "EASY" | "MEDIUM" | "HARD";
+        xpAwarded: number;
+      };
+
+      setAdaptiveFeedback(result);
+      setAdaptiveDifficulty(result.nextDifficulty);
+      setAdaptiveSeenIds((prev) => [...prev, adaptiveQuestion._id]);
+      setAdaptiveStats((prev) => ({
+        answered: prev.answered + 1,
+        correct: prev.correct + (result.isCorrect ? 1 : 0),
+        streak: result.nextStreak,
+        xp: prev.xp + result.xpAwarded,
+      }));
+    } finally {
+      setAdaptiveLoading(false);
+    }
+  }
+
+  if (adaptiveActive && adaptiveQuestion) {
+    const rightSet = new Set(adaptiveFeedback?.correctAnswers || []);
+    const accuracy =
+      adaptiveStats.answered > 0
+        ? Math.round((adaptiveStats.correct / adaptiveStats.answered) * 100)
+        : 0;
+
+    return (
+      <div className="space-y-3 md:space-y-6 max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setAdaptiveActive(false);
+                setAdaptiveQuestion(null);
+              }}
+            >
+              Exit Adaptive Coach
+            </Button>
+            <Badge variant="secondary" className="gap-1">
+              <Brain className="h-3 w-3 text-primary" />
+              Adaptive Target: {adaptiveDifficulty}
+            </Badge>
+            <Badge variant="outline">{adaptiveQuestion.subjectName}</Badge>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="outline">
+              {adaptiveStats.correct}/{adaptiveStats.answered} ({accuracy}%)
+            </Badge>
+            <Badge variant="warning" className="gap-1">
+              <Flame className="h-3 w-3" />
+              {adaptiveStats.streak}
+            </Badge>
+            <Badge variant="success" className="gap-1">
+              <Zap className="h-3 w-3" />
+              {adaptiveStats.xp} XP
+            </Badge>
+          </div>
+        </div>
+
+        <Card className="border-primary/25">
+          <CardHeader className="pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="outline">{adaptiveQuestion.type}</Badge>
+                <Badge
+                  variant={
+                    adaptiveQuestion.difficulty === "EASY"
+                      ? "success"
+                      : adaptiveQuestion.difficulty === "HARD"
+                        ? "destructive"
+                        : "warning"
+                  }
+                >
+                  {adaptiveQuestion.difficulty}
+                </Badge>
+                {adaptiveQuestion.chapterTitle && (
+                  <Badge variant="secondary">{adaptiveQuestion.chapterTitle}</Badge>
+                )}
+              </div>
+              <span className="text-xs text-muted-foreground">
+                +{adaptiveQuestion.marks} marks
+              </span>
+            </div>
+            <CardTitle className="pt-2 text-base md:text-lg leading-relaxed whitespace-pre-wrap">
+              {adaptiveQuestion.questionText}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+              {adaptiveQuestion.options.map((opt) => {
+                const isSelected = adaptiveSelected.includes(opt.id);
+                const isRight = rightSet.has(opt.id);
+
+                let style = "border-border hover:border-primary/40 hover:bg-accent/40";
+                if (adaptiveFeedback) {
+                  if (isRight) {
+                    style =
+                      "border-emerald-500 bg-emerald-500/12 text-emerald-950 dark:text-emerald-100";
+                  } else if (isSelected) {
+                    style = "border-destructive bg-destructive/12 text-destructive";
+                  } else {
+                    style = "border-border opacity-60";
+                  }
+                } else if (isSelected) {
+                  style = "border-primary bg-primary/10 ring-1 ring-primary/40";
+                }
+
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={Boolean(adaptiveFeedback)}
+                    onClick={() => {
+                      if (adaptiveQuestion.type === "MULTI_SELECT") {
+                        setAdaptiveSelected((prev) =>
+                          prev.includes(opt.id)
+                            ? prev.filter((id) => id !== opt.id)
+                            : [...prev, opt.id]
+                        );
+                      } else {
+                        setAdaptiveSelected([opt.id]);
+                      }
+                    }}
+                    className={cn(
+                      "w-full text-left flex items-center gap-3 rounded-xl border p-3 md:p-3.5 text-xs md:text-sm transition cursor-pointer disabled:cursor-default",
+                      style
+                    )}
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-current/25 font-mono text-xs font-bold uppercase">
+                      {opt.id}
+                    </span>
+                    <span className="flex-1 font-medium">{opt.text}</span>
+                    {adaptiveFeedback && isRight && (
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                    )}
+                    {adaptiveFeedback && isSelected && !isRight && (
+                      <XCircle className="h-4 w-4 text-destructive shrink-0" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {adaptiveFeedback && (
+              <div
+                className={cn(
+                  "rounded-xl border p-3.5 space-y-1.5",
+                  adaptiveFeedback.isCorrect
+                    ? "border-emerald-500/30 bg-emerald-500/10"
+                    : "border-amber-500/30 bg-amber-500/10"
+                )}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs md:text-sm font-semibold flex items-center gap-1.5">
+                    <Lightbulb className="h-4 w-4 text-primary shrink-0" />
+                    {adaptiveFeedback.isCorrect
+                      ? `Correct! +${adaptiveFeedback.xpAwarded} XP`
+                      : `Correct answer: ${adaptiveFeedback.correctAnswers
+                          .map((id) => id.toUpperCase())
+                          .join(", ")}`}
+                  </p>
+                  <Badge variant="outline" className="text-[11px]">
+                    Next Difficulty: {adaptiveFeedback.nextDifficulty}
+                  </Badge>
+                </div>
+                {adaptiveFeedback.explanation && (
+                  <p className="text-xs md:text-sm text-muted-foreground">
+                    {adaptiveFeedback.explanation}
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between pt-2 border-t border-border">
+              <span className="text-xs text-muted-foreground">
+                Difficulty adjusts automatically based on your streak &amp; accuracy
+              </span>
+              {!adaptiveFeedback ? (
+                <Button
+                  type="button"
+                  disabled={adaptiveLoading || adaptiveSelected.length === 0}
+                  onClick={() => void checkAdaptiveAnswer()}
+                >
+                  {adaptiveLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    "Check Answer"
+                  )}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  disabled={adaptiveLoading}
+                  onClick={() =>
+                    void fetchAdaptiveQuestion({
+                      difficultyOverride: adaptiveFeedback.nextDifficulty,
+                      excludeOverride: adaptiveSeenIds,
+                    })
+                  }
+                >
+                  {adaptiveLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      Next Adaptive Question
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -511,21 +902,75 @@ export function StudentPracticePlayground({
             {totalBankQuestions} questions unlocked across your enrolled classes with instant explanations and streak XP.
           </p>
         </div>
-        <Button
-          type="button"
-          size="sm"
-          disabled={loadingQuiz}
-          onClick={() => void startDrill()}
-          className="md:h-11 md:px-5 shrink-0"
-        >
-          {loadingQuiz ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Play className="h-4 w-4" />
-          )}
-          Start {limit}-Q Practice
-        </Button>
+        <div className="flex flex-wrap gap-2 shrink-0">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={adaptiveLoading}
+            onClick={() => void startAdaptiveCoach()}
+            className="md:h-11 md:px-4"
+          >
+            {adaptiveLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Brain className="h-4 w-4 text-primary" />
+            )}
+            Adaptive Coach ({adaptiveDifficulty})
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            disabled={loadingQuiz}
+            onClick={() => void startDrill()}
+            className="md:h-11 md:px-5 shrink-0"
+          >
+            {loadingQuiz ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Play className="h-4 w-4" />
+            )}
+            Start {limit}-Q Practice
+          </Button>
+        </div>
       </div>
+
+      {weakTopics.length > 0 && (
+        <Card className="border-amber-500/30 bg-amber-500/5">
+          <CardContent className="p-3 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-2.5">
+              <TrendingUp className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="text-xs md:text-sm font-semibold">
+                  Recommended Weak Topics (from Test History)
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {weakTopics.slice(0, 4).map((w) => (
+                    <button
+                      key={w.subjectId}
+                      type="button"
+                      onClick={() => void startAdaptiveCoach(w.subjectId)}
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-background px-2.5 py-0.5 text-[11px] font-medium hover:border-primary hover:text-primary transition cursor-pointer"
+                    >
+                      <span>{w.subjectName}</span>
+                      <span className="text-muted-foreground">({w.accuracyPct}%)</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <label className="inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={adaptiveFocusWeak}
+                onChange={(e) => setAdaptiveFocusWeak(e.target.checked)}
+                className="rounded border-input"
+              />
+              Auto-target weak subjects in Coach
+            </label>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="p-3 md:p-4 grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-3">
