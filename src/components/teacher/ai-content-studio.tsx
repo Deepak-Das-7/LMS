@@ -249,6 +249,8 @@ export function AiContentStudio({
   const [testQuestionCount, setTestQuestionCount] = useState("10");
   const [includeVideos, setIncludeVideos] = useState(true);
   const [generateDiagrams, setGenerateDiagrams] = useState(false);
+  const [generationMode, setGenerationMode] = useState<"AI_1GO" | "WEB_FREE">("AI_1GO");
+  const [useAiSyllabusRefresh, setUseAiSyllabusRefresh] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // Auto-Syllabus Discovery Batch state
@@ -603,6 +605,7 @@ export function AiContentStudio({
           board,
           language,
           maxChapters: 18,
+          useAiRefresh: useAiSyllabusRefresh,
         }),
       });
       const payload = await res.json();
@@ -671,6 +674,7 @@ export function AiContentStudio({
           includeVideos,
           generateDiagrams,
           autoCreateMissingChapters: true,
+          generationMode,
           chapters: selected.map((c) => ({
             title: c.title,
             description: c.description,
@@ -764,6 +768,7 @@ export function AiContentStudio({
           includeVideos,
           generateDiagrams,
           experimentalAiVideo: false,
+          generationMode,
           idempotencyKey: idemKey,
         }),
       });
@@ -1323,6 +1328,20 @@ export function AiContentStudio({
                 </Button>
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                <span>
+                  Quota Saver: Core subjects &amp; web research use <strong>0 AI calls</strong> automatically. Check below only for rare regional state-board subjects.
+                </span>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer text-foreground">
+                  <input
+                    type="checkbox"
+                    checked={useAiSyllabusRefresh}
+                    onChange={(e) => setUseAiSyllabusRefresh(e.target.checked)}
+                  />
+                  <span>Deep AI Syllabus Lookup (1 cached API call)</span>
+                </label>
+              </div>
+
               {effectiveClassId && visibleSubjects.length === 0 && (
                 <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span>
@@ -1474,6 +1493,17 @@ export function AiContentStudio({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3">
                     <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <select
+                        value={generationMode}
+                        onChange={(e) =>
+                          setGenerationMode(e.target.value as "AI_1GO" | "WEB_FREE")
+                        }
+                        aria-label="Generation quota mode"
+                        className="h-8 rounded-md border border-input bg-background px-2 font-medium"
+                      >
+                        <option value="AI_1GO">Smart 1-Call AI (~1 req/chapter + Web Backup)</option>
+                        <option value="WEB_FREE">100% Free Web Mode (0 AI Quota)</option>
+                      </select>
                       <select
                         value={notesLength}
                         onChange={(e) =>
@@ -2030,6 +2060,19 @@ export function AiContentStudio({
                   </div>
 
                   <div className="space-y-2 rounded-lg border border-border bg-muted/30 p-2.5 text-xs">
+                    <div className="space-y-1">
+                      <Label className="text-[11px]">Engine / Quota Mode</Label>
+                      <select
+                        value={generationMode}
+                        onChange={(e) =>
+                          setGenerationMode(e.target.value as "AI_1GO" | "WEB_FREE")
+                        }
+                        className="w-full h-8 rounded-md border border-input bg-background px-2 text-xs font-medium"
+                      >
+                        <option value="AI_1GO">Smart 1-Call AI (1 req/chapter + Web Backup)</option>
+                        <option value="WEB_FREE">100% Free Web Mode (0 AI Quota)</option>
+                      </select>
+                    </div>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -2054,7 +2097,9 @@ export function AiContentStudio({
                     ) : (
                       <>
                         <Play className="h-4 w-4" />
-                        Research Internet &amp; Generate Draft
+                        {generationMode === "WEB_FREE"
+                          ? "Generate from Web (0 AI Quota)"
+                          : "Generate Complete Chapter (1 AI Call)"}
                       </>
                     )}
                   </Button>

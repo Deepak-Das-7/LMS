@@ -72,6 +72,7 @@ export const createAiContentJobSchema = z.object({
   includeVideos: z.boolean().default(true),
   generateDiagrams: z.boolean().default(false),
   experimentalAiVideo: z.literal(false).optional().default(false),
+  generationMode: z.enum(["AI_1GO", "WEB_FREE"]).optional().default("AI_1GO"),
   idempotencyKey: z.string().trim().max(120).optional().or(z.literal("")),
 });
 
@@ -170,6 +171,7 @@ export const syllabusDiscoverSchema = z.object({
   board: z.string().trim().min(2).max(80).default("CBSE / NCERT"),
   language: z.string().trim().min(2).max(40).default("English"),
   maxChapters: z.coerce.number().int().min(3).max(24).optional().default(16),
+  useAiRefresh: z.boolean().optional().default(false),
 });
 
 export const batchContentJobsSchema = z.object({
@@ -186,6 +188,7 @@ export const batchContentJobsSchema = z.object({
   includeVideos: z.boolean().default(true),
   generateDiagrams: z.boolean().default(false),
   autoCreateMissingChapters: z.boolean().optional().default(true),
+  generationMode: z.enum(["AI_1GO", "WEB_FREE"]).optional().default("AI_1GO"),
   chapters: z
     .array(
       z.object({

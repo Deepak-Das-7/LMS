@@ -109,26 +109,28 @@ export async function POST(request: Request) {
       }
     }
 
-    // Fail closed if organization daily quota is already exhausted
-    const quota = await getOrgQuotaSnapshot(staff.organizationId);
-    if (quota.remainingRequests <= 0 || quota.remainingTokens <= 0) {
-      await recordAiAuditLog({
-        ctx: {
-          organizationId: staff.organizationId,
-          actorId: staff.id,
-          actorRole: staff.role,
-          task: "ai-content-studio",
-        },
-        action: "AI_QUOTA_BLOCKED",
-        provider: "quota",
-        model: "",
-        success: false,
-        detail: "Blocked content job creation due to exhausted daily AI quota",
-      });
-      return fail(
-        "Organization daily AI quota exhausted. Try again tomorrow UTC.",
-        429
-      );
+    // Fail closed if organization daily quota is already exhausted (free web mode consumes 0 AI quota)
+    if (parsed.generationMode !== "WEB_FREE") {
+      const quota = await getOrgQuotaSnapshot(staff.organizationId);
+      if (quota.remainingRequests <= 0 || quota.remainingTokens <= 0) {
+        await recordAiAuditLog({
+          ctx: {
+            organizationId: staff.organizationId,
+            actorId: staff.id,
+            actorRole: staff.role,
+            task: "ai-content-studio",
+          },
+          action: "AI_QUOTA_BLOCKED",
+          provider: "quota",
+          model: "",
+          success: false,
+          detail: "Blocked content job creation due to exhausted daily AI quota",
+        });
+        return fail(
+          "Organization daily AI quota exhausted. Use Free Web Mode or try again tomorrow UTC.",
+          429
+        );
+      }
     }
 
     const job = await AIContentJob.create({
@@ -152,6 +154,7 @@ export async function POST(request: Request) {
         includeVideos: parsed.includeVideos,
         generateDiagrams: parsed.generateDiagrams,
         experimentalAiVideo: false,
+        generationMode: parsed.generationMode,
       },
       ...(trimmedIdemKey ? { idempotencyKey: trimmedIdemKey } : {}),
       createdBy: staff.id,

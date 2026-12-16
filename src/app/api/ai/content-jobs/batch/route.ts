@@ -46,13 +46,15 @@ export async function POST(request: Request) {
       return fail("Class or Subject not found in your organization", 404);
     }
 
-    // Fail closed if organization daily quota is insufficient for requested batch size
-    const quota = await getOrgQuotaSnapshot(staff.organizationId);
-    if (quota.remainingRequests < parsed.chapters.length || quota.remainingTokens <= 0) {
-      return fail(
-        `Insufficient daily AI request quota for ${parsed.chapters.length} chapter(s) (${quota.remainingRequests} requests remaining today).`,
-        429
-      );
+    // Fail closed if organization daily quota is insufficient for requested batch size (WEB_FREE consumes 0 AI quota)
+    if (parsed.generationMode !== "WEB_FREE") {
+      const quota = await getOrgQuotaSnapshot(staff.organizationId);
+      if (quota.remainingRequests < parsed.chapters.length || quota.remainingTokens <= 0) {
+        return fail(
+          `Insufficient daily AI request quota for ${parsed.chapters.length} chapter(s) (${quota.remainingRequests} requests remaining today). Switch to Free Web Mode or reduce batch size.`,
+          429
+        );
+      }
     }
 
     let currentChapterOrder = await Chapter.countDocuments({
@@ -107,6 +109,7 @@ export async function POST(request: Request) {
           includeVideos: parsed.includeVideos,
           generateDiagrams: parsed.generateDiagrams,
           experimentalAiVideo: false,
+          generationMode: parsed.generationMode,
         },
         createdBy: staff.id,
       });

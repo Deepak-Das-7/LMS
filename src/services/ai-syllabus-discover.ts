@@ -178,6 +178,28 @@ function buildZeroKeyBoardSyllabus(
   };
 }
 
+/** Returns true when subject falls under our local curated CBSE/NCERT/JCERT syllabus catalog. */
+function isCuratedSubjectCovered(subjectName: string): boolean {
+  const sLow = subjectName.toLowerCase();
+  return (
+    sLow.includes("math") ||
+    sLow.includes("science") ||
+    sLow.includes("physic") ||
+    sLow.includes("chem") ||
+    sLow.includes("bio") ||
+    sLow.includes("social") ||
+    sLow.includes("history") ||
+    sLow.includes("geo") ||
+    sLow.includes("civics") ||
+    sLow.includes("politic") ||
+    sLow.includes("econ") ||
+    sLow.includes("computer") ||
+    sLow.includes("informatics") ||
+    sLow.includes("python") ||
+    sLow.includes("ai")
+  );
+}
+
 export async function discoverOfficialSyllabusChapters(params: {
   organizationId: string;
   actorId: string;
@@ -187,6 +209,7 @@ export async function discoverOfficialSyllabusChapters(params: {
   board: string;
   language: string;
   maxChapters: number;
+  useAiRefresh?: boolean;
 }): Promise<{
   className: string;
   subjectName: string;
@@ -232,6 +255,7 @@ export async function discoverOfficialSyllabusChapters(params: {
     subjectName: sub.name,
     topic: `complete official chapters syllabus index textbook list`,
     language: params.language,
+    allowAiGrounding: false,
   });
 
   const ctx = {
@@ -254,7 +278,12 @@ export async function discoverOfficialSyllabusChapters(params: {
   let usedProvider = "internet-syllabus";
   let usedModel = "curated-web";
 
-  if (aiRouter.hasAnyLlmConfigured()) {
+  // Conserve free LLM quota: use curated board index + zero-key web sources when available unless teacher requests AI refresh.
+  const shouldCallLlm =
+    aiRouter.hasAnyLlmConfigured() &&
+    (Boolean(params.useAiRefresh) || !isCuratedSubjectCovered(sub.name));
+
+  if (shouldCallLlm) {
     try {
       const webContextBlock = web.combinedContext
         ? `\n\nInternet Syllabus Research:\n${wrapDelimitedContext(

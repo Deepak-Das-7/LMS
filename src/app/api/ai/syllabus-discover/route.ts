@@ -24,6 +24,7 @@ export async function POST(request: Request) {
       board: parsed.board,
       language: parsed.language,
       maxChapters: parsed.maxChapters,
+      useAiRefresh: parsed.useAiRefresh,
     });
 
     return ok(

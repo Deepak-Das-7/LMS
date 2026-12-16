@@ -357,7 +357,7 @@ export const aiRouter = {
         continue;
       }
 
-      const maxAttempts = 2; // 1 initial attempt + 1 exponential backoff retry on 429/5xx
+      const maxAttempts = 1; // llm.ts already falls back across candidate models; move immediately to next provider to conserve quota
       for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
         const start = Date.now();
         try {
@@ -427,8 +427,7 @@ export const aiRouter = {
             break; // fall back to next provider
           }
 
-          const backoffMs = 500 * Math.pow(2, attempt) + Math.floor(Math.random() * 250);
-          await sleep(backoffMs);
+          await sleep(600);
         }
       }
     }

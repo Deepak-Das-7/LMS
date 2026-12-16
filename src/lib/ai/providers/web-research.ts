@@ -311,6 +311,7 @@ export async function researchCurriculumFromWeb(params: {
   subjectName: string;
   topic: string;
   language?: string;
+  allowAiGrounding?: boolean;
 }): Promise<{
   sources: WebResearchSource[];
   combinedContext: string;
@@ -339,16 +340,21 @@ export async function researchCurriculumFromWeb(params: {
     return { sources, combinedContext };
   }
 
-  const [geminiWeb, wikiWeb, ddgWeb, bookWeb] = await Promise.all([
-    fetchGeminiGroundedBoardResearch(fullQuery),
+  // Query strictly zero-quota public internet APIs first so free LLM quotas are preserved for actual generation.
+  const [wikiWeb, ddgWeb, bookWeb] = await Promise.all([
     fetchWikipediaSources(wikiQuery),
     fetchDuckDuckGoSources(wikiQuery),
     fetchOpenLibraryReferences(`${params.subjectName} ${safeTopic}`),
   ]);
 
+  let geminiWeb: WebResearchSource[] = [];
+  if (params.allowAiGrounding && wikiWeb.length + ddgWeb.length === 0) {
+    geminiWeb = await fetchGeminiGroundedBoardResearch(fullQuery);
+  }
+
   const seenUrls = new Set<string>();
   const combined: WebResearchSource[] = [];
-  for (const item of [...geminiWeb, ...wikiWeb, ...ddgWeb, ...bookWeb]) {
+  for (const item of [...wikiWeb, ...ddgWeb, ...bookWeb, ...geminiWeb]) {
     if (!item.url || seenUrls.has(item.url)) continue;
     seenUrls.add(item.url);
     combined.push(item);

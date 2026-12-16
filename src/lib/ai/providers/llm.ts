@@ -42,6 +42,8 @@ const discoveredModelCache = new Map<
   { models: string[]; expiresAt: number }
 >();
 
+let geminiEmbedUnsupportedUntilMs = 0;
+
 function dedupeStrings(items: Array<string | undefined>): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
@@ -176,8 +178,17 @@ async function discoverLiveProviderModels(provider: LlmProviderName): Promise<st
   return found;
 }
 
-function shouldTryNextModel(err: AiProviderError): boolean {
-  if (err.billingOrQuotaBlocked) return false;
+function shouldTryNextModel(
+  provider: LlmProviderName,
+  err: AiProviderError
+): boolean {
+  if (err.billingOrQuotaBlocked || err.status === 401 || err.status === 403) {
+    return false;
+  }
+  // Gemini & Groq enforce RPM/RPD per API key; retrying 429 on another model wastes quota on the same key.
+  if (err.status === 429 && provider !== "openrouter") {
+    return false;
+  }
   return (
     err.status === 404 ||
     err.status === 400 ||
@@ -438,9 +449,9 @@ export async function callLlmProviderText(
   }
 
   let lastErr: AiProviderError | null = null;
-  let triedAllBase404Or429 = true;
+  let shouldDiscoverOn404 = false;
 
-  for (const model of baseCandidates.slice(0, 5)) {
+  for (const model of baseCandidates.slice(0, 3)) {
     try {
       if (provider === "gemini") {
         return await callSingleGeminiModel(model, params);
@@ -469,22 +480,24 @@ export async function callLlmProviderText(
               { provider, status: 502, retryable: true }
             );
       lastErr = pe;
-      if (!shouldTryNextModel(pe)) {
-        triedAllBase404Or429 = false;
+      if (pe.status === 404) {
+        shouldDiscoverOn404 = true;
+      }
+      if (!shouldTryNextModel(provider, pe)) {
         throw pe;
       }
     }
   }
 
-  // Fallback live /models discovery in case provider deprecated hardcoded slugs
-  if (triedAllBase404Or429) {
+  // Only query /models if a model slug returned 404 (retired), avoiding extra API calls on 429/auth errors
+  if (shouldDiscoverOn404) {
     const discovered = (await discoverLiveProviderModels(provider)).filter(
       (m) => !baseCandidates.includes(m)
     );
     const dynamicSlice =
       provider === "openrouter"
-        ? discovered.filter((m) => m.endsWith(":free")).slice(0, 3)
-        : discovered.slice(0, 3);
+        ? discovered.filter((m) => m.endsWith(":free")).slice(0, 2)
+        : discovered.slice(0, 2);
 
     for (const model of dynamicSlice) {
       try {
@@ -527,6 +540,13 @@ export async function callGeminiEmbed(text: string): Promise<{
     });
   }
 
+  if (geminiEmbedUnsupportedUntilMs > Date.now()) {
+    throw new AiProviderError("Gemini embedding models unavailable on this key (cached)", {
+      provider: "gemini",
+      status: 404,
+    });
+  }
+
   const embedCandidates = ["text-embedding-004", "gemini-embedding-001"];
 
   for (const model of embedCandidates) {
@@ -564,6 +584,8 @@ export async function callGeminiEmbed(text: string): Promise<{
     }
   }
 
+  // Remember 404s for 6 hours so AI Tutor & Notes don't fire repeated doomed embed requests
+  geminiEmbedUnsupportedUntilMs = Date.now() + 6 * 60 * 60 * 1000;
   throw new AiProviderError("No Gemini embedding model available on this key", {
     provider: "gemini",
     status: 404,

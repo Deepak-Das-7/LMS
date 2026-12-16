@@ -25,6 +25,7 @@ export interface IAiJobInput {
   includeVideos: boolean;
   generateDiagrams: boolean;
   experimentalAiVideo: boolean;
+  generationMode?: "AI_1GO" | "WEB_FREE";
 }
 
 export interface IAiGeneratedOutline {
@@ -152,6 +153,11 @@ const AiContentJobSchema = new Schema<IAiContentJob>(
       includeVideos: { type: Boolean, default: true },
       generateDiagrams: { type: Boolean, default: false },
       experimentalAiVideo: { type: Boolean, default: false },
+      generationMode: {
+        type: String,
+        enum: ["AI_1GO", "WEB_FREE"],
+        default: "AI_1GO",
+      },
     },
     step: { type: String, default: "QUEUED" },
     progress: { type: Number, default: 0, min: 0, max: 100 },
