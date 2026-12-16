@@ -26,6 +26,10 @@ import {
   formatWhatsAppInquiryHref,
 } from "@/lib/utils/contact-links";
 import {
+  buildChapterConfidenceMap,
+  isValidRevisionConfidence,
+} from "@/lib/student/confidence";
+import {
   decryptWebhookSecret,
   encryptWebhookSecret,
   signWebhookPayload,
@@ -196,4 +200,22 @@ test("Cookie consent serialization, SaaS plan limits, i18n, and contact links", 
       "https://wa.me/919811122233?text="
     )
   );
+});
+
+test("Chapter revision confidence validator & enrollment map handle mixed entries safely", () => {
+  assert.equal(isValidRevisionConfidence("NEEDS_REVISION"), true);
+  assert.equal(isValidRevisionConfidence("PRACTICED"), true);
+  assert.equal(isValidRevisionConfidence("MASTERED"), true);
+  assert.equal(isValidRevisionConfidence("INVALID"), false);
+
+  const map = buildChapterConfidenceMap([
+    { chapterId: "ch-1", status: "MASTERED" },
+    { chapterId: "ch-2", status: "NEEDS_REVISION" },
+    { chapterId: "ch-3", status: "UNKNOWN" },
+    { chapterId: null, status: "PRACTICED" },
+  ]);
+  assert.deepEqual(map, {
+    "ch-1": "MASTERED",
+    "ch-2": "NEEDS_REVISION",
+  });
 });

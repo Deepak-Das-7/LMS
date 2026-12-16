@@ -20,7 +20,14 @@ export const metadata: Metadata = {
   title: "Syllabus Updates & Changelog",
   description:
     "Track newly published chapters, study notes, video lectures, books, and online tests across active classes.",
-  alternates: { canonical: "/updates" },
+  alternates: {
+    canonical: "/updates",
+    types: {
+      "application/rss+xml": [
+        { url: "/api/updates/rss", title: "Syllabus Updates RSS Feed" },
+      ],
+    },
+  },
   openGraph: {
     type: "website",
     url: "/updates",

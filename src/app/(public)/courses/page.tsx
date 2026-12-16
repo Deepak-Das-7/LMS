@@ -43,7 +43,14 @@ export const metadata: Metadata = {
   title: "Courses & Classes",
   description:
     "Browse active classes, subjects, published study chapters, notes, video lectures, books, and online test series across organizations.",
-  alternates: { canonical: "/courses" },
+  alternates: {
+    canonical: "/courses",
+    types: {
+      "application/rss+xml": [
+        { url: "/api/updates/rss", title: "Courses & Syllabus Updates RSS" },
+      ],
+    },
+  },
   openGraph: {
     type: "website",
     url: "/courses",

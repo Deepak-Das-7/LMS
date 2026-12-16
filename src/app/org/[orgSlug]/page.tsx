@@ -64,7 +64,17 @@ export async function generateMetadata(props: {
     return {
       title,
       description,
-      alternates: { canonical },
+      alternates: {
+        canonical,
+        types: {
+          "application/rss+xml": [
+            {
+              url: `/api/updates/rss?org=${encodeURIComponent(org.slug)}`,
+              title: `${org.name} — Syllabus Updates RSS`,
+            },
+          ],
+        },
+      },
       openGraph: {
         type: "website",
         url: canonical,

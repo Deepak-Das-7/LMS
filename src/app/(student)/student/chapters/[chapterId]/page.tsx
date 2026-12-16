@@ -27,6 +27,9 @@ import { ENROLLMENT_STATUS, ROLES, TEST_STATUS } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
 import { isValidObjectId } from "@/lib/utils/sanitize";
 import { getTestAvailability } from "@/services/test-engine";
+import { buildChapterConfidenceMap } from "@/lib/student/confidence";
+import { ChapterConfidenceControl } from "@/components/student/chapter-confidence-control";
+import { PrintButton } from "@/components/common/print-button";
 
 export const metadata = {
   title: "Chapter Study Hub",
@@ -118,6 +121,8 @@ export default async function StudentChapterDetailPage(props: {
   const chIndex = siblingChapters.findIndex(
     (c) => c._id.toString() === chapterId
   );
+  const confidenceMap = buildChapterConfidenceMap(enrollment.chapterConfidence);
+  const initialConfidence = confidenceMap[chapterId] ?? null;
   const prevChapter = chIndex > 0 ? siblingChapters[chIndex - 1] : null;
   const nextChapter =
     chIndex >= 0 && chIndex < siblingChapters.length - 1
@@ -126,8 +131,19 @@ export default async function StudentChapterDetailPage(props: {
 
   return (
     <div className="space-y-3 md:space-y-6">
+      <div className="hidden print:block border-b border-slate-300 pb-2 mb-3 text-xs text-slate-600">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-semibold text-slate-900">
+            {user.organizationName || "EduPulse LMS"} · Chapter Revision Sheet
+          </span>
+          <span>
+            {cls.name} · {sub.name}
+          </span>
+        </div>
+      </div>
+
       <div className="space-y-1.5 md:space-y-2">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="print:hidden flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <Link href={`/student/classes/${cls._id.toString()}`} className="hover:text-foreground">
             {cls.name}
           </Link>
@@ -154,7 +170,8 @@ export default async function StudentChapterDetailPage(props: {
                 {chapter.description}
               </p>
             ) : null}
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="print:hidden flex flex-wrap items-center gap-2 pt-1">
+              <PrintButton />
               <Button variant="outline" size="sm" asChild>
                 <Link
                   href={`/student/ai-tutor?subjectId=${encodeURIComponent(
@@ -171,6 +188,12 @@ export default async function StudentChapterDetailPage(props: {
                   Practice Quiz
                 </Link>
               </Button>
+            </div>
+            <div className="pt-1">
+              <ChapterConfidenceControl
+                chapterId={chapterId}
+                initialStatus={initialConfidence}
+              />
             </div>
           </div>
 
@@ -368,7 +391,7 @@ export default async function StudentChapterDetailPage(props: {
       ) : null}
 
       {prevChapter || nextChapter ? (
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+        <div className="print:hidden flex items-center justify-between gap-2 pt-2 border-t border-border">
           {prevChapter ? (
             <Button variant="outline" size="sm" asChild className="max-w-[48%]">
               <Link href={`/student/chapters/${prevChapter._id.toString()}`}>

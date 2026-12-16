@@ -2,12 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  Activity,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Key,
   Layers,
   Loader2,
   Plus,
+  Rss,
   Trash2,
   Webhook,
 } from "lucide-react";
@@ -72,6 +75,45 @@ export function OrgIntegrationsPanel({
   const [hookUrl, setHookUrl] = useState("");
   const [creatingHook, setCreatingHook] = useState(false);
   const [revealedSecret, setRevealedSecret] = useState<string | null>(null);
+  const [origin, setOrigin] = useState("");
+  const [pingingHealth, setPingingHealth] = useState(false);
+  const [healthStatus, setHealthStatus] = useState<{
+    status: string;
+    httpStatus: number;
+    latencyMs?: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (typeof window !== "undefined") {
+        setOrigin(window.location.origin);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const healthUrl = `${origin}/api/health`;
+  const rssUrl = `${origin}/api/updates/rss?org=${encodeURIComponent(orgSlug)}`;
+
+  async function runHealthPing() {
+    setPingingHealth(true);
+    try {
+      const res = await fetch("/api/health", { cache: "no-store" });
+      const payload = (await res.json().catch(() => ({}))) as {
+        status?: string;
+        db?: { latencyMs?: number };
+      };
+      setHealthStatus({
+        status: payload.status || (res.ok ? "ok" : "degraded"),
+        httpStatus: res.status,
+        latencyMs: payload.db?.latencyMs,
+      });
+    } catch {
+      setHealthStatus({ status: "error", httpStatus: 0 });
+    } finally {
+      setPingingHealth(false);
+    }
+  }
 
   const loadIntegrations = useCallback(async () => {
     if (!canManage) return;
@@ -212,6 +254,123 @@ export function OrgIntegrationsPanel({
               <CheckCircle2 className="h-3.5 w-3.5" />
               {planCaps.customDomainAllowed ? "Full Access" : "API + Webhooks Ready"}
             </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Free Uptime Monitoring & RSS Feed Discovery Helper */}
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Activity className="h-4 w-4 text-primary" />
+                Uptime Monitoring &amp; RSS Feed Discovery
+              </CardTitle>
+              <CardDescription className="text-xs mt-1">
+                Point free monitors (UptimeRobot, BetterStack, Render) to your lightweight{" "}
+                <code className="font-mono">/api/health</code> endpoint or subscribe to tenant syllabus RSS updates.
+              </CardDescription>
+            </div>
+            {healthStatus ? (
+              <Badge
+                variant={healthStatus.httpStatus === 200 ? "success" : "destructive"}
+                className="shrink-0"
+              >
+                HTTP {healthStatus.httpStatus || "ERR"} · {healthStatus.status}
+                {typeof healthStatus.latencyMs === "number"
+                  ? ` (${healthStatus.latencyMs}ms)`
+                  : ""}
+              </Badge>
+            ) : null}
+          </div>
+        </CardHeader>
+        <CardContent className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-border bg-muted/25 p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold flex items-center gap-1.5">
+                <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                Health Monitor URL (Expect HTTP 200)
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={pingingHealth}
+                onClick={() => void runHealthPing()}
+                className="h-7 px-2.5 text-[11px]"
+              >
+                {pingingHealth ? (
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                ) : (
+                  <Activity className="h-3 w-3 text-primary" />
+                )}
+                Test Ping
+              </Button>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Input
+                readOnly
+                aria-label="Health Monitor URL"
+                value={healthUrl}
+                className="font-mono text-xs h-8"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-label="Copy Health Monitor URL"
+                onClick={() => {
+                  navigator.clipboard.writeText(healthUrl).then(() => {
+                    toast.success("Copied health monitor URL");
+                  });
+                }}
+                className="h-8 px-2.5 shrink-0"
+              >
+                <Copy className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-border bg-muted/25 p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold flex items-center gap-1.5">
+                <Rss className="h-3.5 w-3.5 text-amber-500" />
+                Tenant Syllabus RSS Feed
+              </span>
+              <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-[11px]">
+                <a
+                  href={`/api/updates/rss?org=${encodeURIComponent(orgSlug)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Feed
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </Button>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Input
+                readOnly
+                aria-label="Tenant RSS Feed URL"
+                value={rssUrl}
+                className="font-mono text-xs h-8"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-label="Copy Tenant RSS Feed URL"
+                onClick={() => {
+                  navigator.clipboard.writeText(rssUrl).then(() => {
+                    toast.success("Copied RSS feed URL");
+                  });
+                }}
+                className="h-8 px-2.5 shrink-0"
+              >
+                <Copy className="h-3.5 w-3.5" />
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>

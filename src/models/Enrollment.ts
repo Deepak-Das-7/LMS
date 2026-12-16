@@ -1,5 +1,16 @@
 import mongoose, { Schema, type Document, type Model } from "mongoose";
-import { ENROLLMENT_STATUS, type EnrollmentStatus } from "@/constants/roles";
+import {
+  ENROLLMENT_STATUS,
+  REVISION_CONFIDENCE,
+  type EnrollmentStatus,
+  type RevisionConfidence,
+} from "@/constants/roles";
+
+export interface IChapterConfidenceEntry {
+  chapterId: mongoose.Types.ObjectId;
+  status: RevisionConfidence;
+  updatedAt: Date;
+}
 
 export interface IEnrollment extends Document {
   _id: mongoose.Types.ObjectId;
@@ -10,6 +21,7 @@ export interface IEnrollment extends Document {
   enrolledBy?: mongoose.Types.ObjectId;
   completedVideos: mongoose.Types.ObjectId[];
   completedNotes: mongoose.Types.ObjectId[];
+  chapterConfidence?: IChapterConfidenceEntry[];
   enrolledAt: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -53,6 +65,24 @@ const EnrollmentSchema = new Schema<IEnrollment>(
       {
         type: Schema.Types.ObjectId,
         ref: "Note",
+      },
+    ],
+    chapterConfidence: [
+      {
+        chapterId: {
+          type: Schema.Types.ObjectId,
+          ref: "Chapter",
+          required: true,
+        },
+        status: {
+          type: String,
+          enum: Object.values(REVISION_CONFIDENCE),
+          required: true,
+        },
+        updatedAt: {
+          type: Date,
+          default: Date.now,
+        },
       },
     ],
     enrolledAt: {

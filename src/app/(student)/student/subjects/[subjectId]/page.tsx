@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, ClipboardCheck, FileText, Layers, PlayCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowLeft, BookOpen, ClipboardCheck, Layers } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/common/empty-state";
+import {
+  SubjectChaptersBrowser,
+  type SubjectChapterCardItem,
+} from "@/components/student/subject-chapters-browser";
+import { buildChapterConfidenceMap } from "@/lib/student/confidence";
 import { connectDB } from "@/lib/db/connect";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
@@ -103,6 +106,31 @@ export default async function StudentSubjectDetailPage(props: {
     totalSubjectItems > 0
       ? Math.min(100, Math.round((doneSubjectItems / totalSubjectItems) * 100))
       : 0;
+  const confidenceMap = buildChapterConfidenceMap(enrollment.chapterConfidence);
+
+  const chapterItems: SubjectChapterCardItem[] = chapters.map((ch, idx) => {
+    const chId = ch._id.toString();
+    const chNotes = notes.filter((n) => n.chapterId.toString() === chId);
+    const chVideos = videos.filter((v) => v.chapterId.toString() === chId);
+    const doneCount =
+      chNotes.filter((n) => completedNoteIds.has(n._id.toString())).length +
+      chVideos.filter((v) => completedVideoIds.has(v._id.toString())).length;
+    const totalCount = chNotes.length + chVideos.length;
+    const pct =
+      totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
+
+    return {
+      _id: chId,
+      orderNumber: idx + 1,
+      title: ch.title,
+      description: ch.description,
+      noteCount: chNotes.length,
+      videoCount: chVideos.length,
+      totalCount,
+      pct,
+      confidence: confidenceMap[chId] ?? null,
+    };
+  });
 
   return (
     <div className="space-y-3 md:space-y-6">
@@ -146,113 +174,14 @@ export default async function StudentSubjectDetailPage(props: {
         </div>
       </div>
 
-      {chapters.length === 0 ? (
+      {chapterItems.length === 0 ? (
         <EmptyState
           icon={Layers}
           title="No chapters published yet"
           description="Chapters will appear here once published by your teacher."
         />
       ) : (
-        <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
-          {chapters.map((ch, idx) => {
-            const chId = ch._id.toString();
-            const chNotes = notes.filter((n) => n.chapterId.toString() === chId);
-            const chVideos = videos.filter((v) => v.chapterId.toString() === chId);
-            const doneCount =
-              chNotes.filter((n) => completedNoteIds.has(n._id.toString())).length +
-              chVideos.filter((v) => completedVideoIds.has(v._id.toString())).length;
-            const totalCount = chNotes.length + chVideos.length;
-            const pct =
-              totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
-            const href = `/student/chapters/${chId}`;
-
-            return (
-              <div key={chId}>
-                {/* Mobile Clickable Media-Object Chapter Card */}
-                <Link
-                  href={href}
-                  aria-label={`Study Chapter ${idx + 1}: ${ch.title} (${pct}% done)`}
-                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider opacity-80">Ch</span>
-                    <span className="text-lg font-bold leading-none">{idx + 1}</span>
-                  </div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-sm font-semibold text-foreground">
-                        {ch.title}
-                      </p>
-                      <span className="text-[10px] font-semibold text-primary shrink-0">
-                        {pct}%
-                      </span>
-                    </div>
-                    <Progress value={pct} className="h-1.5" />
-                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <FileText className="h-3 w-3 text-primary" />
-                        {chNotes.length} {chNotes.length === 1 ? "Note" : "Notes"}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <PlayCircle className="h-3 w-3 text-violet-500" />
-                        {chVideos.length} {chVideos.length === 1 ? "Video" : "Videos"}
-                      </span>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
-                </Link>
-
-                {/* Desktop Card */}
-                <Card className="hidden md:flex md:flex-col md:justify-between hover:shadow-md transition-all h-full">
-                  <CardContent className="p-5 flex flex-col justify-between gap-4 h-full">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <Badge variant="secondary">Chapter {idx + 1}</Badge>
-                        {totalCount > 0 && pct === 100 ? (
-                          <Badge variant="success" className="gap-1">
-                            <CheckCircle2 className="h-3 w-3" />
-                            Done
-                          </Badge>
-                        ) : (
-                          <span className="text-xs font-semibold text-primary">
-                            {pct}%
-                          </span>
-                        )}
-                      </div>
-                      <h2 className="text-base font-semibold leading-snug line-clamp-2">
-                        {ch.title}
-                      </h2>
-                      {ch.description ? (
-                        <p className="text-xs text-muted-foreground line-clamp-2">
-                          {ch.description}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="space-y-3 pt-1">
-                      <Progress value={pct} className="h-1.5" />
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <FileText className="h-3.5 w-3.5 text-primary" />
-                          {chNotes.length} notes
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <PlayCircle className="h-3.5 w-3.5 text-violet-500" />
-                          {chVideos.length} videos
-                        </span>
-                      </div>
-                      <Button asChild className="w-full" size="sm">
-                        <Link href={href}>
-                          Study Chapter
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            );
-          })}
-        </div>
+        <SubjectChaptersBrowser chapters={chapterItems} />
       )}
     </div>
   );

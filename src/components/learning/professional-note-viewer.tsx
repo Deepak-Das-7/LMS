@@ -45,6 +45,7 @@ export interface NoteDetailData {
   subjectName: string;
   chapterId: string;
   chapterTitle: string;
+  organizationName?: string;
 }
 
 export interface SiblingNoteItem {
@@ -192,7 +193,7 @@ export function ProfessionalNoteViewer({
   return (
     <div className="space-y-3 md:space-y-5">
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3 rounded-xl border border-border bg-card px-2.5 py-2 md:px-4 md:py-3 shadow-xs">
+      <div className="print:hidden flex flex-wrap items-center justify-between gap-2 md:gap-3 rounded-xl border border-border bg-card px-2.5 py-2 md:px-4 md:py-3 shadow-xs">
         <div className="flex flex-wrap items-center gap-1 md:gap-2 min-w-0">
           <Button variant="ghost" size="sm" asChild className="-ml-1">
             <Link href="/student/notes">
@@ -234,9 +235,11 @@ export function ProfessionalNoteViewer({
                 variant="outline"
                 size="sm"
                 onClick={() => window.print()}
+                title="Print or save clean study note as PDF"
               >
                 <Printer className="h-4 w-4" />
-                <span className="hidden md:inline">Print</span>
+                <span className="md:hidden">Print</span>
+                <span className="hidden md:inline">Print / Save PDF</span>
               </Button>
             </>
           ) : (
@@ -340,8 +343,20 @@ export function ProfessionalNoteViewer({
         )}
       >
         <div className="space-y-4 min-w-0">
+        {/* Print-only Multi-Tenant Header Attribution */}
+        <div className="hidden print:block border-b border-slate-300 pb-2 mb-3 text-xs text-slate-600">
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-semibold text-slate-900">
+              {note.organizationName || "EduPulse LMS"} · Print-Ready Study Sheet
+            </span>
+            <span>
+              {note.className} · {note.subjectName} · {note.chapterTitle}
+            </span>
+          </div>
+        </div>
+
         {/* Document Canvas */}
-        <Card className="overflow-hidden border-border/80 shadow-sm">
+        <Card className="overflow-hidden border-border/80 shadow-sm print:border-0 print:shadow-none">
           {/* Document Header Banner */}
           <div className="border-b border-border bg-gradient-to-r from-primary/10 via-accent/35 to-card px-3.5 py-3.5 md:px-10 md:py-6">
             <div className="flex flex-wrap items-center gap-1.5 md:gap-2 mb-2 md:mb-3">
@@ -394,8 +409,13 @@ export function ProfessionalNoteViewer({
         </Card>
 
         {note.type === "HTML" && (
-          <Card className="border-primary/25 bg-primary/5">
-            <CardHeader className="p-3.5 pb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <Card
+            className={cn(
+              "border-primary/25 bg-primary/5 print:border-slate-300 print:bg-white",
+              !adaptedHtml && "print:hidden"
+            )}
+          >
+            <CardHeader className="print:hidden p-3.5 pb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-sm flex items-center gap-2">
                 <Languages className="h-4 w-4 text-primary" />
                 AI Simplify &amp; Language Companion
@@ -458,12 +478,14 @@ export function ProfessionalNoteViewer({
           </Card>
         )}
 
-        <NoteAnnotationsPanel noteId={note._id} />
+        <div className="print:hidden">
+          <NoteAnnotationsPanel noteId={note._id} />
+        </div>
         </div>
 
         {/* Sticky Outline & Chapter Notes Sidebar */}
         {showSidebar ? (
-          <aside className="space-y-3 md:space-y-5 xl:sticky xl:top-20 xl:self-start">
+          <aside className="print:hidden space-y-3 md:space-y-5 xl:sticky xl:top-20 xl:self-start">
             {headings.length > 0 ? (
               <Card>
                 <CardHeader className="pb-2 md:pb-3">

@@ -19,6 +19,7 @@ import {
   ROLES,
 } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
+import { buildChapterConfidenceMap } from "@/lib/student/confidence";
 
 export const metadata = {
   title: "Learning Progress",
@@ -56,6 +57,9 @@ export default async function StudentProgressPage() {
   const completedVideoIds = new Set(
     enrollments.flatMap((e) => (e.completedVideos || []).map((id) => id.toString()))
   );
+  const confidenceMap = enrollments.reduce<
+    ReturnType<typeof buildChapterConfidenceMap>
+  >((acc, e) => Object.assign(acc, buildChapterConfidenceMap(e.chapterConfidence)), {});
 
   const [subjects, chapters, notes, videos, books, attempts] = await Promise.all([
     Subject.find({
@@ -149,6 +153,7 @@ export default async function StudentProgressPage() {
         doneItems: chDone,
         totalItems: chTotal,
         pct: chTotal > 0 ? Math.min(100, Math.round((chDone / chTotal) * 100)) : 0,
+        confidence: confidenceMap[chId] ?? null,
       };
     });
 
