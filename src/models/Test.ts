@@ -22,6 +22,10 @@ export interface ITest extends Document {
   showResultsImmediately: boolean;
   allowAnswerReview: boolean;
   status: TestStatus;
+  aiGenerated?: boolean;
+  aiModel?: string;
+  reviewedBy?: mongoose.Types.ObjectId;
+  reviewedAt?: Date;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -135,6 +139,21 @@ const TestSchema = new Schema<ITest>(
       enum: Object.values(TEST_STATUS),
       default: TEST_STATUS.DRAFT,
       required: true,
+    },
+    aiGenerated: {
+      type: Boolean,
+      default: false,
+    },
+    aiModel: {
+      type: String,
+      trim: true,
+    },
+    reviewedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    reviewedAt: {
+      type: Date,
     },
     createdBy: {
       type: Schema.Types.ObjectId,

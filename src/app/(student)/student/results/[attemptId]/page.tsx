@@ -67,6 +67,7 @@ export default async function StudentResultDetailPage(props: {
   let reviewItems: Array<{
     id: string;
     questionText: string;
+    questionImage?: string;
     options: Array<{ id: string; text: string }>;
     selected: string[];
     correct: string[];
@@ -74,6 +75,7 @@ export default async function StudentResultDetailPage(props: {
     isUnanswered: boolean;
     explanation?: string;
     marks: number;
+    negativeMarks: number;
   }> = [];
 
   if (test.allowAnswerReview) {
@@ -101,6 +103,7 @@ export default async function StudentResultDetailPage(props: {
         return {
           id: q._id.toString(),
           questionText: q.questionText,
+          questionImage: q.questionImage,
           options: q.options,
           selected,
           correct,
@@ -108,6 +111,7 @@ export default async function StudentResultDetailPage(props: {
           isUnanswered: selected.length === 0,
           explanation: q.explanation,
           marks: q.marks,
+          negativeMarks: q.negativeMarks || 0,
         };
       })
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -117,7 +121,7 @@ export default async function StudentResultDetailPage(props: {
   const secs = attempt.timeTakenSeconds % 60;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-3 md:space-y-6">
       <Button variant="ghost" size="sm" asChild className="-ml-2">
         <Link href="/student/results">
           <ArrowLeft className="h-4 w-4" />
@@ -126,23 +130,23 @@ export default async function StudentResultDetailPage(props: {
       </Button>
 
       <Card>
-        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <CardTitle className="text-2xl">{test.title}</CardTitle>
-            <p className="text-sm text-muted-foreground">
+        <CardHeader className="flex flex-row items-start justify-between gap-2 md:items-center">
+          <div className="min-w-0">
+            <CardTitle className="text-base md:text-2xl truncate">{test.title}</CardTitle>
+            <p className="text-xs md:text-sm text-muted-foreground">
               Attempt #{attempt.attemptNumber} · {attempt.status}
             </p>
           </div>
           <Badge
             variant={attempt.isPassed ? "success" : "destructive"}
-            className="text-sm px-3 py-1"
+            className="text-xs md:text-sm px-2.5 py-0.5 md:px-3 md:py-1 shrink-0"
           >
             {attempt.isPassed ? "PASSED" : "FAILED"}
           </Badge>
         </CardHeader>
-        <CardContent className="space-y-5">
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm font-medium">
+        <CardContent className="space-y-3 md:space-y-5">
+          <div className="space-y-1.5 md:space-y-2">
+            <div className="flex justify-between text-xs md:text-sm font-medium">
               <span>
                 Score: {attempt.obtainedMarks} / {attempt.totalMarks}
               </span>
@@ -151,33 +155,33 @@ export default async function StudentResultDetailPage(props: {
             <Progress value={Math.min(100, Math.max(0, attempt.percentage))} />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-5">
-            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
-              <p className="text-xs text-muted-foreground">Total Qs</p>
-              <p className="text-lg font-bold">{attempt.totalQuestions}</p>
+          <div className="grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5">
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-3.5 text-center">
+              <p className="text-[11px] md:text-xs text-muted-foreground">Total Qs</p>
+              <p className="text-base md:text-lg font-bold">{attempt.totalQuestions}</p>
             </div>
-            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
-              <p className="text-xs text-muted-foreground">Attempted</p>
-              <p className="text-lg font-bold">{attempt.attemptedCount}</p>
+            <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-3.5 text-center">
+              <p className="text-[11px] md:text-xs text-muted-foreground">Attempted</p>
+              <p className="text-base md:text-lg font-bold">{attempt.attemptedCount}</p>
             </div>
-            <div className="rounded-2xl bg-emerald-500/10 p-3.5 text-center">
-              <p className="text-xs text-emerald-600">Correct</p>
-              <p className="text-lg font-bold text-emerald-600">
+            <div className="rounded-xl md:rounded-2xl bg-emerald-500/10 p-2 md:p-3.5 text-center">
+              <p className="text-[11px] md:text-xs text-emerald-600">Correct</p>
+              <p className="text-base md:text-lg font-bold text-emerald-600">
                 {attempt.correctCount}
               </p>
             </div>
-            <div className="rounded-2xl bg-destructive/10 p-3.5 text-center">
-              <p className="text-xs text-destructive">Incorrect</p>
-              <p className="text-lg font-bold text-destructive">
+            <div className="rounded-xl md:rounded-2xl bg-destructive/10 p-2 md:p-3.5 text-center">
+              <p className="text-[11px] md:text-xs text-destructive">Incorrect</p>
+              <p className="text-base md:text-lg font-bold text-destructive">
                 {attempt.incorrectCount}
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/50 p-3.5 text-center">
-              <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
+            <div className="col-span-2 md:col-span-1 rounded-xl md:rounded-2xl bg-muted/50 p-2 md:p-3.5 text-center">
+              <p className="text-[11px] md:text-xs text-muted-foreground flex items-center justify-center gap-1">
                 <Clock className="h-3 w-3" />
                 Time
               </p>
-              <p className="text-lg font-bold">
+              <p className="text-base md:text-lg font-bold">
                 {mins}m {secs}s
               </p>
             </div>
@@ -186,14 +190,21 @@ export default async function StudentResultDetailPage(props: {
       </Card>
 
       {test.allowAnswerReview ? (
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Answer Review</h2>
+        <div className="space-y-2.5 md:space-y-4">
+          <h2 className="text-base md:text-lg font-semibold flex items-center gap-2">
+            <HelpCircle className="h-4 w-4 text-primary md:hidden" />
+            Answer Review ({reviewItems.length})
+          </h2>
           {reviewItems.map((item, idx) => (
             <Card key={item.id}>
-              <CardContent className="p-5 space-y-3">
+              <CardContent className="p-3 md:p-5 space-y-2 md:space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-muted-foreground">
-                    Question {idx + 1} ({item.marks} marks)
+                    Q{idx + 1} (+{item.marks}
+                    {item.negativeMarks > 0 && test.enableNegativeMarking
+                      ? ` / -${item.negativeMarks}`
+                      : ""}{" "}
+                    marks)
                   </span>
                   <Badge
                     variant={
@@ -223,8 +234,16 @@ export default async function StudentResultDetailPage(props: {
                     )}
                   </Badge>
                 </div>
-                <p className="text-sm font-medium">{item.questionText}</p>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <p className="text-xs md:text-sm font-medium">{item.questionText}</p>
+                {item.questionImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.questionImage}
+                    alt={`Question ${idx + 1} illustration`}
+                    className="max-h-56 rounded-lg border border-border object-contain bg-muted/20 p-1"
+                  />
+                ) : null}
+                <div className="grid gap-1.5 md:gap-2 md:grid-cols-2">
                   {item.options.map((opt) => {
                     const isSelected = item.selected.includes(opt.id);
                     const isRight = item.correct.includes(opt.id);

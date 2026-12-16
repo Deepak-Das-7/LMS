@@ -5,10 +5,17 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import {
+  Activity,
+  ArrowRight,
   BarChart3,
   Bell,
   BookOpen,
+  Bookmark,
+  Bot,
+  Brain,
   Building2,
+  CalendarDays,
+  ChevronRight,
   ClipboardCheck,
   FileText,
   GraduationCap,
@@ -16,18 +23,31 @@ import {
   Layers,
   LayoutDashboard,
   Library,
+  Loader2,
   LogOut,
   Menu,
   PlayCircle,
+  Radio,
+  Search,
   Settings,
+  Sparkles,
   TrendingUp,
   User,
   Users,
+  Wand2,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,12 +58,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { LaptopStudyTools } from "@/components/layout/laptop-study-tools";
 import { siteConfig, type NavItem } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 import type { SessionUser } from "@/types";
 
 const iconMap: Record<string, LucideIcon> = {
+  Activity,
   LayoutDashboard,
+  Bell,
+  Bookmark,
+  Bot,
+  Brain,
+  CalendarDays,
+  Sparkles,
   Users,
   GraduationCap,
   BookOpen,
@@ -53,11 +81,84 @@ const iconMap: Record<string, LucideIcon> = {
   Library,
   HelpCircle,
   ClipboardCheck,
+  Radio,
   BarChart3,
   Settings,
   TrendingUp,
   User,
+  Wand2,
 };
+
+function resolveRouteMeta(
+  pathname: string,
+  navItems: NavItem[],
+  portalLabel: string
+): { title: string; parentLabel?: string; parentHref?: string } {
+  const navMatch = navItems.find(
+    (item) =>
+      pathname === item.href ||
+      (item.href !== "/teacher/dashboard" &&
+        item.href !== "/student/dashboard" &&
+        pathname.startsWith(`${item.href}/`))
+  );
+
+  if (/^\/student\/classes\/[^/]+$/.test(pathname)) {
+    return { title: "Class Subjects", parentLabel: "My Classes", parentHref: "/student/classes" };
+  }
+  if (/^\/student\/subjects\/[^/]+$/.test(pathname)) {
+    return { title: "Subject Chapters", parentLabel: "My Subjects", parentHref: "/student/subjects" };
+  }
+  if (/^\/student\/chapters\/[^/]+$/.test(pathname)) {
+    return { title: "Chapter Study Hub", parentLabel: "My Subjects", parentHref: "/student/subjects" };
+  }
+  if (/^\/student\/notes\/[^/]+$/.test(pathname)) {
+    return { title: "Study Note Reader", parentLabel: "Notes", parentHref: "/student/notes" };
+  }
+  if (/^\/student\/tests\/[^/]+\/attempt$/.test(pathname)) {
+    return { title: "Live Assessment", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (/^\/student\/tests\/[^/]+$/.test(pathname)) {
+    return { title: "Test Overview", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (/^\/student\/results\/[^/]+$/.test(pathname)) {
+    return { title: "Scorecard & Review", parentLabel: "My Results", parentHref: "/student/results" };
+  }
+  if (/^\/teacher\/students\/[^/]+$/.test(pathname)) {
+    return { title: "Student Profile & Progress", parentLabel: "Students", parentHref: "/teacher/students" };
+  }
+  if (pathname === "/student/bookmarks") {
+    return { title: "Saved Bookmarks", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/practice") {
+    return { title: "Practice Quiz Lab", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/ai-tutor") {
+    return { title: "AI Study Tutor", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/flashcards") {
+    return { title: "Spaced Repetition Deck", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/study-planner") {
+    return { title: "AI Study Planner", parentLabel: "Overview", parentHref: "/student/dashboard" };
+  }
+  if (pathname === "/student/live-quiz") {
+    return { title: "Live Quiz Arena", parentLabel: "Test Series", parentHref: "/student/tests" };
+  }
+  if (pathname === "/teacher/live-quiz") {
+    return { title: "Live Quiz Host", parentLabel: "Test Series", parentHref: "/teacher/tests" };
+  }
+  if (pathname === "/teacher/ai-studio") {
+    return { title: "AI Content Studio", parentLabel: "Overview", parentHref: "/teacher/dashboard" };
+  }
+  if (pathname === "/teacher/ai-tutor") {
+    return { title: "AI Teacher Assistant", parentLabel: "Overview", parentHref: "/teacher/dashboard" };
+  }
+  if (pathname === "/teacher/analytics") {
+    return { title: "Analytics 2.0", parentLabel: "Results & Analytics", parentHref: "/teacher/results" };
+  }
+
+  return { title: navMatch?.title || portalLabel };
+}
 
 interface DashboardShellProps {
   user: SessionUser;
@@ -89,10 +190,10 @@ function SidebarNav({
   }
 
   return (
-    <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+    <nav className="flex-1 space-y-5 max-md:space-y-3 overflow-y-auto px-3 max-md:px-2 py-4 max-md:py-2.5">
       {groups.map((group) => (
-        <div key={group.name} className="space-y-1">
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+        <div key={group.name} className="space-y-1 max-md:space-y-0.5">
+          <p className="px-3 max-md:px-2 text-[11px] max-md:text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
             {group.name}
           </p>
           {group.items.map((item) => {
@@ -109,7 +210,7 @@ function SidebarNav({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2.5 lg:py-2 text-sm font-medium transition-all",
+                  "flex items-center gap-3 max-md:gap-2.5 rounded-lg px-3 max-md:px-2.5 py-2.5 lg:py-2 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -138,12 +239,71 @@ export function DashboardShell({
   const router = useRouter();
   const { update } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<
+    Array<{
+      id: string;
+      type: string;
+      title: string;
+      subtitle: string;
+      href: string;
+      badge: string;
+    }>
+  >([]);
+  const [searching, setSearching] = useState(false);
+  const [selectedSearchIdx, setSelectedSearchIdx] = useState(0);
   const [orgOptions, setOrgOptions] = useState<
     Array<{ _id: string; name: string; slug: string }>
   >([]);
   const [switchingOrg, setSwitchingOrg] = useState(false);
 
   const isSuperAdmin = user.role === "SUPER_ADMIN";
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSelectedSearchIdx(0);
+        setQuickOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!quickOpen) return;
+    const trimmed = quickQuery.trim();
+    if (trimmed.length < 2) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(trimmed)}&limit=15`,
+          { signal: controller.signal }
+        );
+        const payload = await res.json();
+        if (res.ok && payload.success && Array.isArray(payload.data?.items)) {
+          setSearchResults(payload.data.items);
+          setSelectedSearchIdx(0);
+        }
+      } catch {
+        // Ignore aborted requests
+      } finally {
+        setSearching(false);
+      }
+    }, 220);
+
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [quickOpen, quickQuery]);
 
   useEffect(() => {
     if (!isSuperAdmin) return;
@@ -186,20 +346,53 @@ export function DashboardShell({
 
   const orgDisplayName = user.organizationName || siteConfig.shortName;
   const brandColor = user.organizationPrimaryColor || "#2563eb";
+  const routeMeta = resolveRouteMeta(pathname, navItems, portalLabel);
 
-  const activeTitle =
-    navItems.find(
-      (item) =>
-        pathname === item.href ||
-        (item.href !== "/teacher/dashboard" &&
-          item.href !== "/student/dashboard" &&
-          pathname.startsWith(`${item.href}/`))
-    )?.title || portalLabel;
+  const quickFilteredItems = navItems.filter((item) => {
+    const q = quickQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      (item.group || "").toLowerCase().includes(q)
+    );
+  });
+
+  const combinedPaletteItems: Array<{
+    key: string;
+    title: string;
+    subtitle: string;
+    href: string;
+    badge: string;
+    iconName?: string;
+  }> = [
+    ...quickFilteredItems.slice(0, 6).map((item) => ({
+      key: `nav-${item.href}`,
+      title: item.title,
+      subtitle: item.group || "Portal Module",
+      href: item.href,
+      badge: "Page",
+      iconName: item.icon,
+    })),
+    ...(quickQuery.trim().length >= 2
+      ? searchResults.map((hit) => ({
+          key: `hit-${hit.type}-${hit.id}`,
+          title: hit.title,
+          subtitle: hit.subtitle,
+          href: hit.href,
+          badge: hit.badge,
+        }))
+      : []),
+  ];
+
+  const clampedSearchIdx =
+    combinedPaletteItems.length > 0
+      ? Math.min(selectedSearchIdx, combinedPaletteItems.length - 1)
+      : 0;
 
   return (
     <div className="flex min-h-screen bg-background">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80">
+      <aside className="hidden lg:flex lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80 shrink-0">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             {user.organizationLogo ? (
@@ -278,8 +471,8 @@ export function DashboardShell({
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
+          <div className="flex items-center gap-1.5 md:gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -292,7 +485,7 @@ export function DashboardShell({
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[82vw] max-w-72 p-0">
-                <div className="flex h-16 items-center gap-2.5 border-b border-border px-5 pr-12">
+                <div className="flex h-12 md:h-16 items-center gap-2.5 border-b border-border px-3 md:px-5 pr-12">
                   {user.organizationLogo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -365,24 +558,57 @@ export function DashboardShell({
               </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
               <Badge variant="outline" className="hidden sm:inline-flex shrink-0">
                 {user.organizationName || portalLabel}
               </Badge>
               <span className="hidden md:inline text-muted-foreground">/</span>
-              <span className="truncate text-sm font-semibold">
-                {activeTitle}
+              {routeMeta.parentHref && routeMeta.parentLabel ? (
+                <>
+                  <Link
+                    href={routeMeta.parentHref}
+                    className="hidden sm:inline-flex items-center gap-1 text-xs md:text-sm text-muted-foreground hover:text-foreground truncate max-w-[140px]"
+                  >
+                    {routeMeta.parentLabel}
+                  </Link>
+                  <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                </>
+              ) : null}
+              <span className="truncate text-[13px] md:text-sm font-semibold">
+                {routeMeta.title}
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <LaptopStudyTools role={user.role} />
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setQuickQuery("");
+                setQuickOpen(true);
+              }}
+              aria-label="Quick navigation search"
+              className="max-md:h-9 max-md:w-9 max-md:p-0 max-md:border-0 max-md:bg-transparent md:h-9 md:gap-2 md:px-3 md:text-xs md:text-muted-foreground"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden md:inline">Quick jump...</span>
+              <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono">
+                ⌘K
+              </kbd>
+            </Button>
+
             {notificationsHref ? (
               <Button variant="ghost" size="icon" asChild className="relative">
                 <Link href={notificationsHref} aria-label="Notifications">
                   <Bell className="h-4 w-4" />
                   {unreadNotifications > 0 ? (
-                    <span className="absolute right-1.5 top-1.5 flex h-2 w-2 rounded-full bg-destructive" />
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
+                      {unreadNotifications > 9 ? "9+" : unreadNotifications}
+                    </span>
                   ) : null}
                 </Link>
               </Button>
@@ -435,10 +661,130 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-7xl">
+        <main className="flex-1 min-w-0 p-2.5 md:p-6 xl:p-7 mx-auto w-full max-w-[1480px]">
           {children}
         </main>
       </div>
+
+      <Dialog
+        open={quickOpen}
+        onOpenChange={(open) => {
+          setQuickOpen(open);
+          if (!open) {
+            setQuickQuery("");
+            setSearchResults([]);
+            setSelectedSearchIdx(0);
+          }
+        }}
+      >
+        <DialogContent className="max-w-xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <Search className="h-4 w-4 text-primary" />
+                Global Search &amp; Jump
+              </span>
+              {searching && (
+                <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Searching...
+                </span>
+              )}
+            </DialogTitle>
+            <DialogDescription>
+              Search chapters, notes, videos, books, tests, or modules across {orgDisplayName}. Use ↑↓ and Enter.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2.5">
+            <Input
+              autoFocus
+              placeholder="Search anything (e.g. Polynomials, Quadratic, Light, Class 10)..."
+              value={quickQuery}
+              onChange={(e) => {
+                const next = e.target.value;
+                setQuickQuery(next);
+                setSelectedSearchIdx(0);
+                if (next.trim().length < 2) {
+                  setSearchResults([]);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  if (combinedPaletteItems.length > 0) {
+                    setSelectedSearchIdx(
+                      (prev) => (prev + 1) % combinedPaletteItems.length
+                    );
+                  }
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  if (combinedPaletteItems.length > 0) {
+                    setSelectedSearchIdx(
+                      (prev) =>
+                        (prev - 1 + combinedPaletteItems.length) %
+                        combinedPaletteItems.length
+                    );
+                  }
+                } else if (e.key === "Enter" && combinedPaletteItems.length > 0) {
+                  e.preventDefault();
+                  const chosen = combinedPaletteItems[clampedSearchIdx];
+                  if (chosen) {
+                    setQuickOpen(false);
+                    router.push(chosen.href);
+                  }
+                }
+              }}
+            />
+            <div className="max-h-80 overflow-y-auto space-y-1 pr-1">
+              {combinedPaletteItems.length === 0 ? (
+                <p className="py-6 text-center text-xs text-muted-foreground">
+                  {quickQuery.trim().length < 2
+                    ? "No matching portal pages. Type at least 2 characters to search curriculum content."
+                    : searching
+                      ? "Searching curriculum index..."
+                      : "No matching chapters, notes, videos, or tests found."}
+                </p>
+              ) : (
+                combinedPaletteItems.map((item, idx) => {
+                  const Icon =
+                    (item.iconName && iconMap[item.iconName]) || Search;
+                  const highlighted = idx === clampedSearchIdx;
+                  return (
+                    <Link
+                      key={item.key}
+                      href={item.href}
+                      onMouseEnter={() => setSelectedSearchIdx(idx)}
+                      onClick={() => setQuickOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between gap-2.5 rounded-lg border px-3 py-2 text-sm transition",
+                        highlighted || pathname === item.href
+                          ? "border-primary/40 bg-accent/50 font-medium"
+                          : "border-transparent hover:border-primary/30 hover:bg-accent/30"
+                      )}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <Icon className="h-4 w-4 text-primary shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block truncate">{item.title}</span>
+                          <span className="block truncate text-[11px] font-normal text-muted-foreground">
+                            {item.subtitle}
+                          </span>
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0">
+                        <Badge variant="outline" className="text-[10px]">
+                          {item.badge}
+                        </Badge>
+                        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+                      </span>
+                    </Link>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

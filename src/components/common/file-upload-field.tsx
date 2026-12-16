@@ -15,7 +15,7 @@ export interface UploadedFileValue {
 
 interface FileUploadFieldProps {
   label: string;
-  category: "notes" | "books" | "thumbnails" | "questions";
+  category: "notes" | "books" | "thumbnails" | "questions" | "avatars";
   accept: string;
   value?: UploadedFileValue | null;
   onUploaded: (meta: UploadedFileValue) => void;
@@ -63,9 +63,9 @@ export function FileUploadField({
   }
 
   return (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-border p-3 bg-muted/30">
+    <div className="space-y-2 max-md:space-y-1">
+      <Label className="max-md:text-xs">{label}</Label>
+      <div className="flex flex-wrap items-center gap-3 max-md:gap-2 rounded-lg border border-dashed border-border p-3 max-md:p-2 bg-muted/30">
         <label className="cursor-pointer">
           <input
             type="file"

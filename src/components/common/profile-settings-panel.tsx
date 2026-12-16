@@ -16,11 +16,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+import { Avatar } from "@/components/ui/avatar";
+import {
+  FileUploadField,
+  type UploadedFileValue,
+} from "@/components/common/file-upload-field";
+
 interface ProfileSettingsPanelProps {
   initialUser: {
     name: string;
     email: string;
     phone?: string;
+    avatar?: string;
     role: string;
     status: string;
     enrollmentNumber?: string;
@@ -33,6 +40,16 @@ export function ProfileSettingsPanel({
   const { update } = useSession();
   const [name, setName] = useState(initialUser.name);
   const [phone, setPhone] = useState(initialUser.phone || "");
+  const [avatarFile, setAvatarFile] = useState<UploadedFileValue | null>(
+    initialUser.avatar
+      ? {
+          fileKey: initialUser.avatar,
+          fileName: "profile-photo",
+          fileSize: 0,
+          mimeType: "image/png",
+        }
+      : null
+  );
   const [savingProfile, setSavingProfile] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState("");
@@ -50,6 +67,7 @@ export function ProfileSettingsPanel({
         body: JSON.stringify({
           name: name.trim(),
           phone: phone.trim(),
+          avatar: avatarFile?.fileKey || "",
         }),
       });
       const payload = await res.json();
@@ -57,7 +75,10 @@ export function ProfileSettingsPanel({
         toast.error(payload.message || "Could not update profile");
         return;
       }
-      await update({ name: name.trim() });
+      await update({
+        name: name.trim(),
+        image: avatarFile?.fileKey || null,
+      });
       toast.success("Profile updated successfully");
     } finally {
       setSavingProfile(false);
@@ -97,7 +118,7 @@ export function ProfileSettingsPanel({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-3 md:gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between gap-2">
@@ -110,20 +131,38 @@ export function ProfileSettingsPanel({
               <Badge variant="success">{initialUser.status}</Badge>
             </div>
           </div>
-          <CardDescription>
+          <CardDescription className="line-clamp-1 md:line-clamp-none">
             Update your display name and contact phone number.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleProfileSave} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="prof-email">Email</Label>
+          <form onSubmit={handleProfileSave} className="space-y-2.5 md:space-y-4">
+            <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/25 p-2.5 md:p-3">
+              <Avatar
+                src={avatarFile?.fileKey || initialUser.avatar}
+                name={name}
+                className="h-12 w-12 md:h-14 md:w-14 shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <FileUploadField
+                  label="Profile Avatar (optional)"
+                  category="avatars"
+                  accept="image/jpeg,image/png,image/webp"
+                  value={avatarFile}
+                  onUploaded={setAvatarFile}
+                  helperText="Upload a profile photo"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="prof-email" className="text-xs md:text-sm">Email</Label>
               <Input id="prof-email" value={initialUser.email} disabled />
             </div>
 
             {initialUser.enrollmentNumber ? (
-              <div className="space-y-2">
-                <Label htmlFor="prof-enr">Enrollment Number</Label>
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-enr" className="text-xs md:text-sm">Enrollment Number</Label>
                 <Input
                   id="prof-enr"
                   value={initialUser.enrollmentNumber}
@@ -133,28 +172,30 @@ export function ProfileSettingsPanel({
               </div>
             ) : null}
 
-            <div className="space-y-2">
-              <Label htmlFor="prof-name">Full Name</Label>
-              <Input
-                id="prof-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                minLength={2}
-              />
+            <div className="grid gap-2.5 md:gap-4 md:grid-cols-2">
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-name" className="text-xs md:text-sm">Full Name</Label>
+                <Input
+                  id="prof-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  minLength={2}
+                />
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="prof-phone" className="text-xs md:text-sm">Phone Number</Label>
+                <Input
+                  id="prof-phone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Optional phone number"
+                />
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="prof-phone">Phone Number</Label>
-              <Input
-                id="prof-phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Optional phone number"
-              />
-            </div>
-
-            <Button type="submit" disabled={savingProfile}>
+            <Button type="submit" disabled={savingProfile} className="max-md:w-full">
               {savingProfile ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -172,14 +213,14 @@ export function ProfileSettingsPanel({
             <KeyRound className="h-4 w-4 text-primary" />
             Change Password
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="line-clamp-1 md:line-clamp-none">
             Use a strong password with at least 6 characters.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handlePasswordSave} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="pw-cur">Current Password</Label>
+          <form onSubmit={handlePasswordSave} className="space-y-2.5 md:space-y-4">
+            <div className="space-y-1 md:space-y-2">
+              <Label htmlFor="pw-cur" className="text-xs md:text-sm">Current Password</Label>
               <Input
                 id="pw-cur"
                 type="password"
@@ -188,29 +229,31 @@ export function ProfileSettingsPanel({
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="pw-new">New Password</Label>
-              <Input
-                id="pw-new"
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                minLength={6}
-                required
-              />
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-4">
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="pw-new" className="text-xs md:text-sm">New Password</Label>
+                <Input
+                  id="pw-new"
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  minLength={6}
+                  required
+                />
+              </div>
+              <div className="space-y-1 md:space-y-2">
+                <Label htmlFor="pw-conf" className="text-xs md:text-sm">Confirm Password</Label>
+                <Input
+                  id="pw-conf"
+                  type="password"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  minLength={6}
+                  required
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="pw-conf">Confirm New Password</Label>
-              <Input
-                id="pw-conf"
-                type="password"
-                value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                minLength={6}
-                required
-              />
-            </div>
-            <Button type="submit" disabled={savingPassword}>
+            <Button type="submit" disabled={savingPassword} className="max-md:w-full">
               {savingPassword ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (

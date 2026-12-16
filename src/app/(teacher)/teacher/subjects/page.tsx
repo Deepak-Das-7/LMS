@@ -6,7 +6,16 @@ export const metadata = {
   title: "Subject Management",
 };
 
-export default async function TeacherSubjectsPage() {
+export default async function TeacherSubjectsPage(props: {
+  searchParams: Promise<{ classId?: string; search?: string }>;
+}) {
   await requirePageRole(STAFF_ROLES);
-  return <SubjectsManager />;
+  const sp = await props.searchParams;
+
+  return (
+    <SubjectsManager
+      initialClassId={sp.classId || ""}
+      initialSearch={sp.search || ""}
+    />
+  );
 }

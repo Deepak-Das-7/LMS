@@ -16,13 +16,18 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/common/empty-state";
+import { PaginationControls } from "@/components/common/pagination-controls";
+import { BookmarkButton, useStudentBookmarks } from "@/components/student/bookmark-button";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 import { cn } from "@/lib/utils/cn";
+import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
   _id: string;
   name?: string;
   title?: string;
+  classId?: RefDoc | string;
+  subjectId?: RefDoc | string;
 }
 
 interface StudentVideo {
@@ -49,6 +54,12 @@ export function StudentVideosBrowser() {
   const [chapters, setChapters] = useState<RefDoc[]>([]);
 
   const [videos, setVideos] = useState<StudentVideo[]>([]);
+  const [meta, setMeta] = useState<PaginationMeta>({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
   const [selectedVideo, setSelectedVideo] = useState<StudentVideo | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -56,6 +67,8 @@ export function StudentVideosBrowser() {
   const [classFilter, setClassFilter] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [chapterFilter, setChapterFilter] = useState(initialChapterId);
+  const [page, setPage] = useState(1);
+  const { savedIds, toggleBookmark } = useStudentBookmarks("VIDEO");
 
   useEffect(() => {
     Promise.all([
@@ -74,7 +87,10 @@ export function StudentVideosBrowser() {
   const fetchVideos = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({ limit: "50" });
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: "12",
+      });
       if (search.trim()) params.set("search", search.trim());
       if (classFilter) params.set("classId", classFilter);
       if (subjectFilter) params.set("subjectId", subjectFilter);
@@ -85,6 +101,7 @@ export function StudentVideosBrowser() {
       if (res.ok && payload.success) {
         const list = payload.data as StudentVideo[];
         setVideos(list);
+        if (payload.meta) setMeta(payload.meta);
         if (list.length > 0) {
           const matched =
             (initialVideoId && list.find((v) => v._id === initialVideoId)) ||
@@ -97,7 +114,7 @@ export function StudentVideosBrowser() {
     } finally {
       setLoading(false);
     }
-  }, [search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
+  }, [page, search, classFilter, subjectFilter, chapterFilter, initialVideoId]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -129,23 +146,52 @@ export function StudentVideosBrowser() {
     ? videos.findIndex((v) => v._id === selectedVideo._id)
     : -1;
 
+  const visibleSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const visibleChapters = chapterFilter
+    ? chapters
+    : subjectFilter
+      ? chapters.filter((ch) => {
+          const sid =
+            typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+          return sid === subjectFilter;
+        })
+      : classFilter
+        ? chapters.filter((ch) => {
+            const cid =
+              typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+            return cid === classFilter;
+          })
+        : chapters;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Video Lectures</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <PlayCircle className="h-5 w-5 md:hidden text-primary shrink-0" />
+          Video Lectures
+        </h1>
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Watch chapter-wise video playlists and track your completed lectures.
         </p>
       </div>
 
       <Card>
-        <CardContent className="p-4 grid gap-3 md:grid-cols-4">
-          <div className="relative">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
+          <div className="relative col-span-2 md:col-span-1">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search lectures..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
               className="pl-9"
             />
           </div>
@@ -155,8 +201,9 @@ export function StudentVideosBrowser() {
               setClassFilter(e.target.value);
               setSubjectFilter("");
               setChapterFilter("");
+              setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -170,11 +217,12 @@ export function StudentVideosBrowser() {
             onChange={(e) => {
               setSubjectFilter(e.target.value);
               setChapterFilter("");
+              setPage(1);
             }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Subjects</option>
-            {subjects.map((s) => (
+            {visibleSubjects.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.name}
               </option>
@@ -182,11 +230,14 @@ export function StudentVideosBrowser() {
           </select>
           <select
             value={chapterFilter}
-            onChange={(e) => setChapterFilter(e.target.value)}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
+            onChange={(e) => {
+              setChapterFilter(e.target.value);
+              setPage(1);
+            }}
+            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
           >
             <option value="">All Chapters</option>
-            {chapters.map((ch) => (
+            {visibleChapters.map((ch) => (
               <option key={ch._id} value={ch._id}>
                 {ch.title}
               </option>
@@ -196,7 +247,7 @@ export function StudentVideosBrowser() {
       </Card>
 
       {loading ? (
-        <Skeleton className="h-[420px] w-full" />
+        <Skeleton className="h-56 md:h-[420px] w-full" />
       ) : videos.length === 0 ? (
         <EmptyState
           icon={PlayCircle}
@@ -204,7 +255,7 @@ export function StudentVideosBrowser() {
           description="No published lectures match your current filter."
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-3 md:gap-6 lg:grid-cols-3">
           {/* Player */}
           <Card className="lg:col-span-2 overflow-hidden">
             {selectedVideo ? (
@@ -218,10 +269,10 @@ export function StudentVideosBrowser() {
                     allowFullScreen
                   />
                 </div>
-                <CardContent className="p-5 space-y-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                <CardContent className="p-3 md:p-5 space-y-2.5 md:space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2 md:gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
                         <Badge variant="outline">
                           Lecture #{selectedVideo.sequence}
                         </Badge>
@@ -235,33 +286,45 @@ export function StudentVideosBrowser() {
                             {selectedVideo.chapterId.title}
                           </Badge>
                         ) : null}
+                        {selectedVideo.duration ? (
+                          <Badge variant="outline">{selectedVideo.duration}</Badge>
+                        ) : null}
                       </div>
-                      <h2 className="text-xl font-bold pt-1">
+                      <h2 className="text-base md:text-xl font-bold pt-0.5 md:pt-1">
                         {selectedVideo.title}
                       </h2>
                     </div>
 
-                    <Button
-                      variant={
-                        selectedVideo.isCompleted ? "secondary" : "default"
-                      }
-                      size="sm"
-                      onClick={() => void toggleCompleted(selectedVideo)}
-                    >
-                      <CheckCircle2 className="h-4 w-4" />
-                      {selectedVideo.isCompleted
-                        ? "Completed"
-                        : "Mark Completed"}
-                    </Button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <BookmarkButton
+                        itemType="VIDEO"
+                        itemId={selectedVideo._id}
+                        bookmarked={savedIds.has(selectedVideo._id)}
+                        onToggle={toggleBookmark}
+                        showLabel
+                      />
+                      <Button
+                        variant={
+                          selectedVideo.isCompleted ? "secondary" : "default"
+                        }
+                        size="sm"
+                        onClick={() => void toggleCompleted(selectedVideo)}
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        {selectedVideo.isCompleted
+                          ? "Completed"
+                          : "Mark Done"}
+                      </Button>
+                    </div>
                   </div>
 
                   {selectedVideo.description ? (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs md:text-sm line-clamp-2 md:line-clamp-none text-muted-foreground">
                       {selectedVideo.description}
                     </p>
                   ) : null}
 
-                  <div className="flex items-center justify-between border-t border-border pt-4">
+                  <div className="flex items-center justify-between border-t border-border pt-2.5 md:pt-4 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -272,7 +335,8 @@ export function StudentVideosBrowser() {
                       }
                     >
                       <ChevronLeft className="h-4 w-4" />
-                      Previous Lecture
+                      <span className="md:hidden">Previous</span>
+                      <span className="hidden md:inline">Previous Lecture</span>
                     </Button>
                     <Button
                       variant="outline"
@@ -285,7 +349,8 @@ export function StudentVideosBrowser() {
                         setSelectedVideo(videos[currentIdx + 1])
                       }
                     >
-                      Next Lecture
+                      <span className="md:hidden">Next</span>
+                      <span className="hidden md:inline">Next Lecture</span>
                       <ChevronRight className="h-4 w-4" />
                     </Button>
                   </div>
@@ -297,9 +362,12 @@ export function StudentVideosBrowser() {
           {/* Playlist */}
           <Card className="h-fit">
             <CardHeader>
-              <CardTitle>Playlist ({videos.length})</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <PlayCircle className="h-4 w-4 text-primary" />
+                Playlist ({videos.length})
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2 max-h-[520px] overflow-y-auto">
+            <CardContent className="space-y-1.5 md:space-y-2 max-h-72 md:max-h-[520px] overflow-y-auto">
               {videos.map((v, idx) => {
                 const active = selectedVideo?._id === v._id;
                 return (
@@ -308,20 +376,31 @@ export function StudentVideosBrowser() {
                     type="button"
                     onClick={() => setSelectedVideo(v)}
                     className={cn(
-                      "w-full flex items-start gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer",
+                      "w-full flex items-center md:items-start gap-2.5 md:gap-3 rounded-lg border p-2 md:p-2.5 text-left transition-colors cursor-pointer",
                       active
                         ? "border-primary bg-accent/50"
                         : "border-border hover:bg-secondary/60"
                     )}
                   >
-                    <span className="mt-0.5 text-xs font-mono text-muted-foreground">
+                    {/* Mobile Compact Video Thumbnail */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        v.thumbnail ||
+                        `https://img.youtube.com/vi/${v.youtubeVideoId}/mqdefault.jpg`
+                      }
+                      alt=""
+                      className="md:hidden h-12 w-20 shrink-0 rounded object-cover border border-border"
+                    />
+                    <span className="hidden md:inline mt-0.5 text-xs font-mono text-muted-foreground">
                       {idx + 1}.
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium line-clamp-2">
+                      <p className="text-xs md:text-sm font-medium line-clamp-2">
+                        <span className="md:hidden font-mono text-primary mr-1">#{idx + 1}</span>
                         {v.title}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5">
                         {v.duration || "YouTube"}
                       </p>
                     </div>
@@ -335,6 +414,110 @@ export function StudentVideosBrowser() {
           </Card>
         </div>
       )}
+
+      {!loading && videos.length > 0 ? (
+        <section className="hidden md:block space-y-3 pt-2 border-t border-border">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold flex items-center gap-2">
+              <PlayCircle className="h-4 w-4 text-primary" />
+              All Lectures on This Page ({videos.length})
+            </h2>
+            <span className="text-xs text-muted-foreground">
+              Click any card to play above
+            </span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {videos.map((v) => {
+              const active = selectedVideo?._id === v._id;
+              const subName =
+                typeof v.subjectId === "object" ? v.subjectId?.name : "";
+              const chTitle =
+                typeof v.chapterId === "object" ? v.chapterId?.title : "";
+              return (
+                <Card
+                  key={v._id}
+                  className={cn(
+                    "overflow-hidden flex flex-col justify-between transition-all hover:shadow-md h-full",
+                    active && "ring-2 ring-primary/50 border-primary/50"
+                  )}
+                >
+                  <div>
+                    <div className="relative h-36 w-full bg-black overflow-hidden border-b border-border">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          v.thumbnail ||
+                          `https://img.youtube.com/vi/${v.youtubeVideoId}/hqdefault.jpg`
+                        }
+                        alt={v.title}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                        #{v.sequence}
+                      </span>
+                      {v.duration ? (
+                        <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                          {v.duration}
+                        </span>
+                      ) : null}
+                    </div>
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between gap-1.5">
+                        {subName ? (
+                          <Badge variant="outline" className="max-w-[140px] truncate">
+                            {subName}
+                          </Badge>
+                        ) : (
+                          <span />
+                        )}
+                        {v.isCompleted ? (
+                          <Badge variant="success" className="gap-1 shrink-0">
+                            <CheckCircle2 className="h-3 w-3" />
+                            Done
+                          </Badge>
+                        ) : null}
+                      </div>
+                      <CardTitle className="pt-1 text-sm line-clamp-2">
+                        {v.title}
+                      </CardTitle>
+                      {chTitle ? (
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {chTitle}
+                        </p>
+                      ) : null}
+                    </CardHeader>
+                  </div>
+                  <CardContent className="pt-0 flex items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={active ? "secondary" : "default"}
+                      className="flex-1"
+                      onClick={() => {
+                        setSelectedVideo(v);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      <PlayCircle className="h-4 w-4" />
+                      {active ? "Playing" : "Watch"}
+                    </Button>
+                    <BookmarkButton
+                      itemType="VIDEO"
+                      itemId={v._id}
+                      bookmarked={savedIds.has(v._id)}
+                      onToggle={toggleBookmark}
+                    />
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {!loading && meta.totalPages > 1 ? (
+        <PaginationControls meta={meta} onPageChange={setPage} />
+      ) : null}
     </div>
   );
 }

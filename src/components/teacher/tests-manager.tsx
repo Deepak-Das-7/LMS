@@ -1,13 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
+  Calendar,
+  ChevronRight,
   ClipboardCheck,
+  Clock,
   Edit,
   Eye,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -41,6 +47,10 @@ import { EmptyState } from "@/components/common/empty-state";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { PaginationControls } from "@/components/common/pagination-controls";
 import { TEST_STATUS } from "@/constants/roles";
+import {
+  DesktopViewToggle,
+  type DesktopViewMode,
+} from "@/components/teacher/desktop-view-toggle";
 import type { PaginationMeta } from "@/types";
 
 interface RefDoc {
@@ -91,7 +101,19 @@ function toLocalDateTimeInput(date: Date): string {
   )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-export function TestsManager() {
+interface TestsManagerProps {
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialStatus?: string;
+  initialSearch?: string;
+}
+
+export function TestsManager({
+  initialClassId = "",
+  initialSubjectId = "",
+  initialStatus = "",
+  initialSearch = "",
+}: TestsManagerProps) {
   const [classes, setClasses] = useState<RefDoc[]>([]);
   const [subjects, setSubjects] = useState<RefDoc[]>([]);
   const [chapters, setChapters] = useState<RefDoc[]>([]);
@@ -105,8 +127,10 @@ export function TestsManager() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [search, setSearch] = useState(initialSearch);
+  const [classFilter, setClassFilter] = useState(initialClassId);
+  const [subjectFilter, setSubjectFilter] = useState(initialSubjectId);
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [page, setPage] = useState(1);
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -140,6 +164,7 @@ export function TestsManager() {
     questions: Array<{
       _id: string;
       questionText: string;
+      questionImage?: string;
       options: Array<{ id: string; text: string }>;
       correctAnswers: string[];
       marks: number;
@@ -148,6 +173,7 @@ export function TestsManager() {
 
   const [deleteTarget, setDeleteTarget] = useState<TestItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [viewMode, setViewMode] = useState<DesktopViewMode>("grid");
 
   useEffect(() => {
     Promise.all([
@@ -191,6 +217,8 @@ export function TestsManager() {
         limit: "12",
       });
       if (search.trim()) params.set("search", search.trim());
+      if (classFilter) params.set("classId", classFilter);
+      if (subjectFilter) params.set("subjectId", subjectFilter);
       if (statusFilter) params.set("status", statusFilter);
 
       const res = await fetch(`/api/tests?${params.toString()}`);
@@ -202,7 +230,7 @@ export function TestsManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, statusFilter]);
+  }, [page, search, classFilter, subjectFilter, statusFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -414,27 +442,68 @@ export function TestsManager() {
     return cid === classId;
   });
 
+  const filterSubjects = classFilter
+    ? subjects.filter((s) => {
+        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+        return cid === classFilter;
+      })
+    : subjects;
+
+  const hasActiveFilters = Boolean(
+    search.trim() || classFilter || subjectFilter || statusFilter
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setClassFilter("");
+    setSubjectFilter("");
+    setStatusFilter("");
+    setPage(1);
+  }
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Test Series Management
+    <div className="space-y-3 md:space-y-6">
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="min-w-0">
+          <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
+            <ClipboardCheck className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <span>Test Series Management</span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">
             Assemble tests from your question bank, configure timing &amp; negative marking, and publish.
           </p>
         </div>
-        <Button onClick={openCreate} disabled={subjects.length === 0}>
-          <Plus className="h-4 w-4" />
-          Create Test
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild className="max-md:h-9 max-md:px-2.5 max-md:text-xs">
+            <Link
+              href={`/teacher/ai-studio?mode=batch${
+                classFilter ? `&classId=${encodeURIComponent(classFilter)}` : ""
+              }${
+                subjectFilter ? `&subjectId=${encodeURIComponent(subjectFilter)}` : ""
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="hidden md:inline">AI Build Test</span>
+              <span className="md:hidden">AI</span>
+            </Link>
+          </Button>
+          <DesktopViewToggle value={viewMode} onChange={setViewMode} />
+          <Button
+            onClick={openCreate}
+            disabled={subjects.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Create</span>
+            <span className="hidden md:inline">Create Test</span>
+          </Button>
+        </div>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <CardContent className="p-2.5 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search tests..."
               value={search}
@@ -442,29 +511,77 @@ export function TestsManager() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 max-md:h-9"
             />
           </div>
-          <select
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="">All Statuses</option>
-            <option value="DRAFT">Draft</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="ARCHIVED">Archived</option>
-          </select>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:flex md:flex-wrap md:items-center">
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setPage(1);
+              }}
+              aria-label="Filter by class"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by subject"
+              className="h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {filterSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter by status"
+              className="col-span-2 sm:col-span-1 h-9 md:h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
+            >
+              <option value="">All Statuses</option>
+              <option value="DRAFT">Draft</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={resetFilters}
+                className="col-span-2 sm:col-span-3 md:col-span-1 h-9 px-2.5 text-xs shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
+        <div className="space-y-2 md:space-y-3">
+          <Skeleton className="h-16 md:h-14 w-full" />
+          <Skeleton className="h-16 md:h-14 w-full" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -481,98 +598,258 @@ export function TestsManager() {
           }
         />
       ) : (
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Test Title</TableHead>
-                <TableHead>Class / Subject</TableHead>
-                <TableHead>Questions / Marks</TableHead>
-                <TableHead>Window</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+        <>
+          <div className="md:hidden space-y-2">
+            {items.map((t) => {
+              const cName =
+                typeof t.classId === "object" ? t.classId?.name : "";
+              const sName =
+                typeof t.subjectId === "object" ? t.subjectId?.name : "";
+              return (
+                <button
+                  key={t._id}
+                  type="button"
+                  onClick={() => openEdit(t)}
+                  aria-label={`Edit test ${t.title}`}
+                  className="w-full text-left flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="h-[72px] w-[72px] rounded-lg bg-primary/10 text-primary flex flex-col items-center justify-center shrink-0">
+                    <ClipboardCheck className="h-5 w-5" />
+                    <span className="text-[11px] font-bold mt-0.5">
+                      {t.questionCount} Qs
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-1 flex-wrap">
+                      {cName ? (
+                        <Badge variant="outline" className="max-w-[90px] truncate">
+                          {cName}
+                        </Badge>
+                      ) : null}
+                      {sName ? (
+                        <Badge variant="secondary" className="max-w-[100px] truncate">
+                          {sName}
+                        </Badge>
+                      ) : null}
+                      <Badge
+                        variant={
+                          t.status === "PUBLISHED"
+                            ? "success"
+                            : t.status === "ARCHIVED"
+                              ? "secondary"
+                              : "warning"
+                        }
+                      >
+                        {t.status}
+                      </Badge>
+                    </div>
+                    <p className="text-sm font-semibold leading-tight truncate">
+                      {t.title}
+                    </p>
+                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
+                      <span className="inline-flex items-center gap-1 shrink-0">
+                        <Clock className="h-3 w-3" />
+                        {t.durationMinutes}m
+                      </span>
+                      <span>· {t.totalMarks} marks (Pass {t.passingMarks})</span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
+                      <Calendar className="h-3 w-3 shrink-0" />
+                      {format(new Date(t.startDate), "MMM d")} –{" "}
+                      {format(new Date(t.endDate), "MMM d, yyyy")}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+
+          {viewMode === "grid" ? (
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4">
               {items.map((t) => {
                 const cName =
                   typeof t.classId === "object" ? t.classId?.name : "";
                 const sName =
                   typeof t.subjectId === "object" ? t.subjectId?.name : "";
                 return (
-                  <TableRow key={t._id}>
-                    <TableCell>
-                      <p className="font-medium">{t.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {t.durationMinutes} mins · Max {t.maxAttempts} attempt(s)
+                  <Card
+                    key={t._id}
+                    className="overflow-hidden flex flex-col justify-between h-full hover:shadow-md transition-all"
+                  >
+                    <CardContent className="p-4 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap gap-1">
+                          {cName ? <Badge variant="outline">{cName}</Badge> : null}
+                          {sName ? <Badge variant="secondary">{sName}</Badge> : null}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void quickPublish(t)}
+                          className="cursor-pointer shrink-0"
+                          title="Toggle status"
+                        >
+                          <Badge
+                            variant={
+                              t.status === "PUBLISHED"
+                                ? "success"
+                                : t.status === "ARCHIVED"
+                                  ? "secondary"
+                                  : "warning"
+                            }
+                          >
+                            {t.status}
+                          </Badge>
+                        </button>
+                      </div>
+                      <h3 className="text-sm font-semibold line-clamp-2 leading-snug">
+                        {t.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 text-primary" />
+                          {t.durationMinutes}m
+                        </span>
+                        <span>{t.questionCount} Qs</span>
+                        <span>{t.totalMarks} marks</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground flex items-center gap-1">
+                        <Calendar className="h-3 w-3 shrink-0" />
+                        {format(new Date(t.startDate), "MMM d")} –{" "}
+                        {format(new Date(t.endDate), "MMM d, yyyy")}
                       </p>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap gap-1">
-                        <Badge variant="outline">{cName}</Badge>
-                        <Badge variant="secondary">{sName}</Badge>
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-xs">
-                      {t.questionCount} Qs · {t.totalMarks} marks (Pass:{" "}
-                      {t.passingMarks})
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {format(new Date(t.startDate), "MMM d")} –{" "}
-                      {format(new Date(t.endDate), "MMM d, yyyy")}
-                    </TableCell>
-                    <TableCell>
-                      <button
+                    </CardContent>
+                    <div className="border-t border-border px-3 py-2 flex items-center gap-1.5 bg-muted/20">
+                      <Button
                         type="button"
-                        onClick={() => void quickPublish(t)}
-                        className="cursor-pointer"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1 h-8 text-xs"
+                        onClick={() => void openPreview(t)}
                       >
-                        <Badge
-                          variant={
-                            t.status === "PUBLISHED"
-                              ? "success"
-                              : t.status === "ARCHIVED"
-                                ? "secondary"
-                                : "warning"
-                          }
-                        >
-                          {t.status}
-                        </Badge>
-                      </button>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => void openPreview(t)}
-                          title="Preview Test"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEdit(t)}
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteTarget(t)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
+                        <Eye className="h-3.5 w-3.5" />
+                        Preview
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => openEdit(t)}
+                        title="Edit"
+                      >
+                        <Edit className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
+                        onClick={() => setDeleteTarget(t)}
+                        title="Delete"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  </Card>
                 );
               })}
-            </TableBody>
-          </Table>
-        </Card>
+            </div>
+          ) : (
+          <Card className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Test Title</TableHead>
+                  <TableHead>Class / Subject</TableHead>
+                  <TableHead>Questions / Marks</TableHead>
+                  <TableHead>Window</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((t) => {
+                  const cName =
+                    typeof t.classId === "object" ? t.classId?.name : "";
+                  const sName =
+                    typeof t.subjectId === "object" ? t.subjectId?.name : "";
+                  return (
+                    <TableRow key={t._id}>
+                      <TableCell>
+                        <p className="font-medium">{t.title}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {t.durationMinutes} mins · Max {t.maxAttempts} attempt(s)
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex flex-wrap gap-1">
+                          <Badge variant="outline">{cName}</Badge>
+                          <Badge variant="secondary">{sName}</Badge>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-xs">
+                        {t.questionCount} Qs · {t.totalMarks} marks (Pass:{" "}
+                        {t.passingMarks})
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {format(new Date(t.startDate), "MMM d")} –{" "}
+                        {format(new Date(t.endDate), "MMM d, yyyy")}
+                      </TableCell>
+                      <TableCell>
+                        <button
+                          type="button"
+                          onClick={() => void quickPublish(t)}
+                          className="cursor-pointer"
+                        >
+                          <Badge
+                            variant={
+                              t.status === "PUBLISHED"
+                                ? "success"
+                                : t.status === "ARCHIVED"
+                                  ? "secondary"
+                                  : "warning"
+                            }
+                          >
+                            {t.status}
+                          </Badge>
+                        </button>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => void openPreview(t)}
+                            title="Preview Test"
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEdit(t)}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => setDeleteTarget(t)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </Card>
+          )}
+        </>
       )}
 
       <PaginationControls meta={meta} onPageChange={setPage} />
@@ -588,9 +865,9 @@ export function TestsManager() {
               Configure test timing, rules, and select questions from your bank.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+          <form onSubmit={handleSave} className="space-y-2.5 md:space-y-4">
+            <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Class</Label>
                 <select
                   value={classId}
@@ -607,7 +884,7 @@ export function TestsManager() {
                       })?._id || "";
                     setSubjectId(firstSub);
                   }}
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                   required
                 >
                   <option value="">Select class</option>
@@ -618,12 +895,12 @@ export function TestsManager() {
                   ))}
                 </select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Subject</Label>
                 <select
                   value={subjectId}
                   onChange={(e) => setSubjectId(e.target.value)}
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                   required
                 >
                   <option value="">Select subject</option>
@@ -636,7 +913,7 @@ export function TestsManager() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <Label>Test Title</Label>
               <Input
                 placeholder="e.g. Midterm Assessment — Mathematics"
@@ -646,15 +923,15 @@ export function TestsManager() {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Description</Label>
                 <Textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Instructions</Label>
                 <Textarea
                   value={instructions}
@@ -663,8 +940,8 @@ export function TestsManager() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-4">
-              <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Duration (mins)</Label>
                 <Input
                   type="number"
@@ -674,7 +951,7 @@ export function TestsManager() {
                   onChange={(e) => setDurationMinutes(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Passing Marks</Label>
                 <Input
                   type="number"
@@ -684,7 +961,7 @@ export function TestsManager() {
                   onChange={(e) => setPassingMarks(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Max Attempts</Label>
                 <Input
                   type="number"
@@ -694,7 +971,7 @@ export function TestsManager() {
                   onChange={(e) => setMaxAttempts(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Status</Label>
                 <select
                   value={status}
@@ -703,7 +980,7 @@ export function TestsManager() {
                       e.target.value as "DRAFT" | "PUBLISHED" | "ARCHIVED"
                     )
                   }
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="flex h-9 md:h-10 w-full rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
                 >
                   <option value="DRAFT">DRAFT</option>
                   <option value="PUBLISHED">PUBLISHED</option>
@@ -712,8 +989,8 @@ export function TestsManager() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Start Date &amp; Time</Label>
                 <Input
                   type="datetime-local"
@@ -722,7 +999,7 @@ export function TestsManager() {
                   required
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>End Date &amp; Time</Label>
                 <Input
                   type="datetime-local"
@@ -733,29 +1010,29 @@ export function TestsManager() {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 pt-1">
-              <div className="flex items-center gap-2.5">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 pt-0.5 md:pt-1">
+              <div className="flex items-center gap-2 md:gap-2.5">
                 <Switch
                   checked={enableNegativeMarking}
                   onCheckedChange={setEnableNegativeMarking}
                 />
                 <Label>Enable negative marking</Label>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 md:gap-2.5">
                 <Switch
                   checked={shuffleQuestions}
                   onCheckedChange={setShuffleQuestions}
                 />
                 <Label>Randomize question order</Label>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 md:gap-2.5">
                 <Switch
                   checked={showResultsImmediately}
                   onCheckedChange={setShowResultsImmediately}
                 />
                 <Label>Show results immediately</Label>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 md:gap-2.5">
                 <Switch
                   checked={allowAnswerReview}
                   onCheckedChange={setAllowAnswerReview}
@@ -765,9 +1042,9 @@ export function TestsManager() {
             </div>
 
             {subjectChapters.length > 0 ? (
-              <div className="space-y-2">
+              <div className="space-y-1.5 md:space-y-2">
                 <Label>Chapters Covered (optional)</Label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
                   {subjectChapters.map((ch) => {
                     const checked = selectedChapterIds.includes(ch._id);
                     return (
@@ -775,7 +1052,7 @@ export function TestsManager() {
                         key={ch._id}
                         type="button"
                         onClick={() => toggleChapterTag(ch._id)}
-                        className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`rounded-full border px-2.5 md:px-3 py-1 text-[11px] md:text-xs font-medium transition-colors cursor-pointer ${
                           checked
                             ? "border-primary bg-primary text-primary-foreground"
                             : "border-border bg-background hover:bg-secondary"
@@ -789,7 +1066,7 @@ export function TestsManager() {
               </div>
             ) : null}
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label>
                   Select Questions ({selectedQuestionIds.length} selected · Total{" "}
@@ -799,7 +1076,7 @@ export function TestsManager() {
                   <select
                     value={questionChapterFilter}
                     onChange={(e) => setQuestionChapterFilter(e.target.value)}
-                    className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+                    className="h-8 rounded-md border border-input bg-background px-2 text-xs max-w-full"
                   >
                     <option value="">Filter by chapter (All)</option>
                     {subjectChapters.map((ch) => (
@@ -810,16 +1087,16 @@ export function TestsManager() {
                   </select>
                 ) : null}
               </div>
-              <div className="max-h-52 overflow-y-auto rounded-lg border border-border p-2 space-y-1.5">
+              <div className="max-h-40 md:max-h-52 overflow-y-auto rounded-lg border border-border p-1.5 md:p-2 space-y-1 md:space-y-1.5">
                 {subjectQuestions.length === 0 ? (
-                  <p className="p-3 text-xs text-muted-foreground">
+                  <p className="p-2.5 md:p-3 text-xs text-muted-foreground">
                     No questions found for this subject. Add questions in the Question Bank first.
                   </p>
                 ) : (
                   subjectQuestions.map((q) => (
                     <label
                       key={q._id}
-                      className="flex items-start gap-2.5 rounded-md p-2 hover:bg-secondary/60 cursor-pointer"
+                      className="flex items-start gap-2 md:gap-2.5 rounded-md p-1.5 md:p-2 hover:bg-secondary/60 cursor-pointer"
                     >
                       <Checkbox
                         checked={selectedQuestionIds.includes(q._id)}
@@ -827,7 +1104,7 @@ export function TestsManager() {
                         className="mt-0.5"
                       />
                       <div className="flex-1 min-w-0 text-xs">
-                        <p className="font-medium text-foreground">
+                        <p className="font-medium text-foreground line-clamp-2 md:line-clamp-none">
                           {q.questionText}
                         </p>
                         <p className="text-muted-foreground">
@@ -840,7 +1117,35 @@ export function TestsManager() {
               </div>
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="max-md:flex-row max-md:flex-wrap max-md:justify-end max-md:gap-1.5">
+              {editing ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="md:hidden mr-auto"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setDeleteTarget(editing);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="md:hidden"
+                    onClick={() => {
+                      setDialogOpen(false);
+                      void openPreview(editing);
+                    }}
+                  >
+                    <Eye className="h-4 w-4" />
+                    Preview
+                  </Button>
+                </>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"
@@ -869,11 +1174,11 @@ export function TestsManager() {
               {previewTest?.questions.length || 0} questions configured
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-[65vh] overflow-y-auto space-y-4">
+          <div className="max-h-[60vh] md:max-h-[65vh] overflow-y-auto space-y-2.5 md:space-y-4">
             {previewTest?.questions.map((q, idx) => (
               <div
                 key={q._id}
-                className="rounded-lg border border-border p-4 space-y-2"
+                className="rounded-lg border border-border p-2.5 md:p-4 space-y-1.5 md:space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-muted-foreground">
@@ -881,14 +1186,24 @@ export function TestsManager() {
                   </span>
                   <Badge variant="outline">{q.marks} marks</Badge>
                 </div>
-                <p className="text-sm font-medium">{q.questionText}</p>
-                <div className="grid gap-1.5 sm:grid-cols-2">
+                <p className="text-xs md:text-sm font-medium">{q.questionText}</p>
+                {q.questionImage ? (
+                  <div className="overflow-hidden rounded-lg border border-border bg-muted/30 max-w-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={q.questionImage}
+                      alt={`Question ${idx + 1} visual`}
+                      className="max-h-48 w-full object-contain"
+                    />
+                  </div>
+                ) : null}
+                <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2">
                   {q.options.map((opt) => {
                     const isAns = q.correctAnswers?.includes(opt.id);
                     return (
                       <div
                         key={opt.id}
-                        className={`rounded-md border px-3 py-1.5 text-xs ${
+                        className={`rounded-md border px-2.5 md:px-3 py-1 md:py-1.5 text-xs ${
                           isAns
                             ? "border-emerald-500 bg-emerald-500/10 font-medium"
                             : "border-border"

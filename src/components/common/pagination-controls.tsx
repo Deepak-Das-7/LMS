@@ -16,13 +16,18 @@ export function PaginationControls({
   if (meta.totalPages <= 1) return null;
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-2">
-      <p className="text-xs text-muted-foreground">
-        Showing page <span className="font-medium text-foreground">{meta.page}</span> of{" "}
-        <span className="font-medium text-foreground">{meta.totalPages}</span> ({meta.total}{" "}
-        total records)
+    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 max-md:pt-1">
+      <p className="text-xs max-md:text-[11px] text-muted-foreground">
+        <span className="max-md:hidden">Showing page </span>
+        <span className="md:hidden">Page </span>
+        <span className="font-medium text-foreground">{meta.page}</span>
+        <span className="max-md:hidden"> of </span>
+        <span className="md:hidden">/</span>
+        <span className="font-medium text-foreground">{meta.totalPages}</span>{" "}
+        <span className="max-md:hidden">({meta.total} total records)</span>
+        <span className="md:hidden">({meta.total})</span>
       </p>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 md:gap-2">
         <Button
           variant="outline"
           size="sm"
@@ -30,7 +35,8 @@ export function PaginationControls({
           onClick={() => onPageChange(meta.page - 1)}
         >
           <ChevronLeft className="h-4 w-4" />
-          Previous
+          <span className="max-md:sr-only">Previous</span>
+          <span className="md:hidden">Prev</span>
         </Button>
         <Button
           variant="outline"

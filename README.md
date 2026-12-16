@@ -72,6 +72,30 @@ MAX_IMAGE_SIZE_MB=5
 
 > **Note**: Missing `MONGODB_URI` or `AUTH_SECRET` fails safely at runtime with a clear configuration error.
 
+### AI Gateway, Multi-Key Pools & Quota-Bucket Configuration
+
+All AI calls across **Gemini, Groq, OpenRouter, Pollinations, Edge TTS, YouTube Data API, Hugging Face, and HeyGen** route through a single centralized gateway (`src/lib/ai/gateway.ts`).
+
+- **Multiple keys per provider** (backward-compatible with singular env vars):
+  ```env
+  GEMINI_API_KEYS=key1,key2,key3       # falls back to GEMINI_API_KEY
+  GROQ_API_KEYS=key1,key2              # falls back to GROQ_API_KEY
+  OPENROUTER_API_KEYS=key1,key2        # falls back to OPENROUTER_API_KEY
+  YOUTUBE_API_KEYS=key1,key2           # falls back to YOUTUBE_API_KEY
+  HF_TOKENS=tok1,tok2                  # falls back to HF_TOKEN
+  HEYGEN_API_KEYS=key1,key2            # falls back to HEYGEN_API_KEY
+  ```
+- **Quota-bucket grouping** (keys on the same billing project/account share RPM/TPM/RPD rather than bypassing shared limits):
+  ```env
+  GEMINI_KEY_GROUPS=projA,projA,projB  # positional list, or '{"0":"projA","1":"projA","2":"projB"}'
+  ```
+- **Concurrency, retries, timeouts & daily org budgets**:
+  - Global queue & concurrency cap: `AI_CONCURRENCY_CAP=2`, `AI_MAX_QUEUE_WAIT_MS=45000`, `AI_REQUEST_TIMEOUT_MS=35000`, `AI_MAX_RETRIES=3`, `AI_RETRY_BASE_MS=500`, `AI_RETRY_MAX_MS=8000`
+  - Per-provider bucket limits can be tuned with `AI_<PROVIDER>_RPM`, `AI_<PROVIDER>_TPM`, `AI_<PROVIDER>_RPD`, `AI_<PROVIDER>_CONCURRENCY` (e.g. `AI_GEMINI_RPM=15`, `AI_GROQ_TPM=6000`), or `AI_PROVIDER_LIMITS_JSON`.
+  - Atomic MongoDB per-org daily caps checked before dispatch: `AI_DAILY_ORG_REQUEST_LIMIT=120`, `AI_DAILY_ORG_TOKEN_LIMIT=250000`.
+  - Staff observability endpoint: `GET /api/ai/providers/health` (and `POST /api/ai/providers/reset`).
+  - Run AI gateway unit tests: `npm run test:ai`.
+
 ---
 
 ## Database Setup & Local Development

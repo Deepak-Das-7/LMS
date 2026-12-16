@@ -132,6 +132,7 @@ export async function POST(request: Request) {
       thumbnail: parsed.thumbnail || undefined,
       status: parsed.status,
       order: existingOrder,
+      aiTutorEnabled: parsed.aiTutorEnabled ?? true,
       createdBy: user.id,
     });
 

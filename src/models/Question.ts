@@ -26,6 +26,12 @@ export interface IQuestion extends Document {
   classId: mongoose.Types.ObjectId;
   subjectId: mongoose.Types.ObjectId;
   chapterId?: mongoose.Types.ObjectId;
+  aiGenerated?: boolean;
+  aiModel?: string;
+  reviewedBy?: mongoose.Types.ObjectId;
+  reviewedAt?: Date;
+  embedding?: number[];
+  embeddingModel?: string;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -116,6 +122,29 @@ const QuestionSchema = new Schema<IQuestion>(
     chapterId: {
       type: Schema.Types.ObjectId,
       ref: "Chapter",
+    },
+    aiGenerated: {
+      type: Boolean,
+      default: false,
+    },
+    aiModel: {
+      type: String,
+      trim: true,
+    },
+    reviewedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    reviewedAt: {
+      type: Date,
+    },
+    embedding: {
+      type: [Number],
+      select: false,
+    },
+    embeddingModel: {
+      type: String,
+      trim: true,
     },
     createdBy: {
       type: Schema.Types.ObjectId,

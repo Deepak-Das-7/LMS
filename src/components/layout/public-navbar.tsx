@@ -1,28 +1,108 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { GraduationCap, Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import {
+  BookOpen,
+  Building2,
+  GraduationCap,
+  Home,
+  Info,
+  LayoutDashboard,
+  LogIn,
+  Mail,
+  Menu,
+  UserPlus,
+  X,
+} from "lucide-react";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { siteConfig } from "@/config/site";
-import { STAFF_ROLES } from "@/constants/roles";
+import { ORG_SLUG_COOKIE, ROLES, STAFF_ROLES } from "@/constants/roles";
 import { cn } from "@/lib/utils/cn";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/courses", label: "Courses", icon: BookOpen },
+  { href: "/about", label: "About", icon: Info },
+  { href: "/contact", label: "Contact", icon: Mail },
 ];
+
+interface PublicOrgDirectoryItem {
+  _id: string;
+  name: string;
+  slug: string;
+  logo?: string;
+  primaryColor?: string;
+}
 
 export function PublicNavbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
+  const [orgs, setOrgs] = useState<PublicOrgDirectoryItem[]>([]);
+  const [selectedSlug, setSelectedSlug] = useState("");
+  const [switching, setSwitching] = useState(false);
 
+  const canSwitchOrg = !session?.user || session.user.role === ROLES.SUPER_ADMIN;
+
+  useEffect(() => {
+    let active = true;
+    const pathMatch = pathname.match(/^\/org\/([^/]+)/);
+    const cookieMatch = document.cookie
+      .split(";")
+      .map((p) => p.trim())
+      .find((p) => p.startsWith(`${ORG_SLUG_COOKIE}=`));
+    const cookieSlug = cookieMatch
+      ? decodeURIComponent(cookieMatch.slice(ORG_SLUG_COOKIE.length + 1))
+      : "";
+
+    async function loadOrgs() {
+      try {
+        const res = await fetch("/api/organizations");
+        const payload = await res.json();
+        if (!active || !res.ok || !payload.success || !Array.isArray(payload.data)) {
+          return;
+        }
+        setOrgs(payload.data);
+        const preferred =
+          pathMatch?.[1] || cookieSlug || payload.data[0]?.slug || "";
+        setSelectedSlug(preferred);
+      } catch {
+        // Ignore directory fetch error on public shell
+      }
+    }
+    void loadOrgs();
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  async function handlePublicOrgChange(slug: string) {
+    if (!slug || !canSwitchOrg) return;
+    setSwitching(true);
+    setSelectedSlug(slug);
+    try {
+      const res = await fetch("/api/organizations/switch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ organizationSlug: slug }),
+      });
+      if (res.ok) {
+        if (pathname.startsWith("/org/")) {
+          router.push(`/org/${encodeURIComponent(slug)}`);
+        }
+        router.refresh();
+      }
+    } finally {
+      setSwitching(false);
+    }
+  }
+
+  const activeOrg = orgs.find((o) => o.slug === selectedSlug) || orgs[0];
   const dashboardHref =
     session?.user?.role && STAFF_ROLES.includes(session.user.role)
       ? "/teacher/dashboard"
@@ -30,13 +110,50 @@ export function PublicNavbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-lg">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="h-5 w-5" />
-          </span>
-          <span>{siteConfig.name}</span>
-        </Link>
+      <div className="mx-auto flex h-12 md:h-16 max-w-7xl items-center justify-between gap-2 px-3 md:px-6 lg:px-8">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Link href="/" className="flex items-center gap-2 md:gap-2.5 font-bold text-base md:text-lg min-w-0">
+            {activeOrg?.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={activeOrg.logo}
+                alt={activeOrg.name}
+                className="h-8 w-8 md:h-9 md:w-9 rounded-lg object-cover border border-border shrink-0"
+              />
+            ) : (
+              <span
+                className="flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+                style={
+                  activeOrg?.primaryColor
+                    ? { backgroundColor: activeOrg.primaryColor }
+                    : undefined
+                }
+              >
+                <GraduationCap className="h-4 w-4 md:h-5 md:w-5" />
+              </span>
+            )}
+            <span className="truncate">{siteConfig.name}</span>
+          </Link>
+
+          {canSwitchOrg && orgs.length > 1 ? (
+            <div className="hidden lg:flex items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-2 py-1">
+              <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+              <select
+                aria-label="Select organization portal"
+                disabled={switching}
+                value={selectedSlug}
+                onChange={(e) => void handlePublicOrgChange(e.target.value)}
+                className="bg-transparent text-xs font-medium focus:outline-none max-w-[160px] truncate cursor-pointer"
+              >
+                {orgs.map((org) => (
+                  <option key={org._id} value={org.slug}>
+                    {org.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+        </div>
 
         <nav className="hidden md:flex items-center gap-6">
           {links.map((item) => (
@@ -55,7 +172,7 @@ export function PublicNavbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           {session?.user ? (
             <Button asChild>
@@ -64,16 +181,20 @@ export function PublicNavbar() {
           ) : (
             <>
               <Button variant="ghost" asChild>
-                <Link href="/login">Log in</Link>
+                <Link href={selectedSlug ? `/login?org=${encodeURIComponent(selectedSlug)}` : "/login"}>
+                  Log in
+                </Link>
               </Button>
               <Button asChild>
-                <Link href="/register">Student Register</Link>
+                <Link href={selectedSlug ? `/register?org=${encodeURIComponent(selectedSlug)}` : "/register"}>
+                  Student Register
+                </Link>
               </Button>
             </>
           )}
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 md:hidden shrink-0">
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -87,36 +208,73 @@ export function PublicNavbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-border bg-card px-4 py-4 md:hidden space-y-3">
-          <nav className="flex flex-col gap-2">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium",
-                  pathname === item.href
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-secondary"
-                )}
+        <div className="border-t border-border bg-card px-3 py-2.5 md:hidden space-y-2">
+          {canSwitchOrg && orgs.length > 1 ? (
+            <div className="space-y-1 pb-1.5 border-b border-border">
+              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                <Building2 className="h-3.5 w-3.5 text-primary" />
+                Active Organization
+              </label>
+              <select
+                disabled={switching}
+                value={selectedSlug}
+                onChange={(e) => {
+                  setOpen(false);
+                  void handlePublicOrgChange(e.target.value);
+                }}
+                className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-medium"
               >
-                {item.label}
-              </Link>
-            ))}
+                {orgs.map((org) => (
+                  <option key={org._id} value={org.slug}>
+                    {org.name} (@{org.slug})
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+
+          <nav className="grid grid-cols-2 gap-1.5">
+            {links.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center gap-2 rounded-lg min-h-10 px-3 py-2 text-xs font-medium",
+                    pathname === item.href
+                      ? "bg-accent text-accent-foreground"
+                      : "text-muted-foreground hover:bg-secondary"
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
-          <div className="flex flex-col gap-2 pt-2 border-t border-border">
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border">
             {session?.user ? (
-              <Button asChild onClick={() => setOpen(false)}>
-                <Link href={dashboardHref}>Go to Dashboard</Link>
+              <Button asChild className="col-span-2" onClick={() => setOpen(false)}>
+                <Link href={dashboardHref}>
+                  <LayoutDashboard className="h-4 w-4" />
+                  Go to Dashboard
+                </Link>
               </Button>
             ) : (
               <>
                 <Button variant="outline" asChild onClick={() => setOpen(false)}>
-                  <Link href="/login">Log in</Link>
+                  <Link href={selectedSlug ? `/login?org=${encodeURIComponent(selectedSlug)}` : "/login"}>
+                    <LogIn className="h-4 w-4" />
+                    Log in
+                  </Link>
                 </Button>
                 <Button asChild onClick={() => setOpen(false)}>
-                  <Link href="/register">Student Register</Link>
+                  <Link href={selectedSlug ? `/register?org=${encodeURIComponent(selectedSlug)}` : "/register"}>
+                    <UserPlus className="h-4 w-4" />
+                    Register
+                  </Link>
                 </Button>
               </>
             )}

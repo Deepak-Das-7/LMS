@@ -1,14 +1,16 @@
+import mongoose from "mongoose";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Test } from "@/models/Test";
 import { Question } from "@/models/Question";
 import { TestAttempt } from "@/models/TestAttempt";
+import { User } from "@/models/User";
 import { requireAuth, requireClassAccess, requireRole } from "@/lib/auth/rbac";
 import { ATTEMPT_STATUS, ROLES, TEST_STATUS } from "@/constants/roles";
 import { created, fail, handleApiError, ok } from "@/lib/utils/api-response";
 import { buildPaginationMeta, parsePagination } from "@/lib/utils/pagination";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
-import { isValidObjectId } from "@/lib/utils/sanitize";
+import { escapeRegex, isValidObjectId } from "@/lib/utils/sanitize";
 import {
   finalizeAndScoreAttempt,
   sanitizeQuestionsForStudent,
@@ -24,33 +26,52 @@ export async function GET(request: Request) {
     const testId = searchParams.get("testId")?.trim() || "";
     const studentId = searchParams.get("studentId")?.trim() || "";
     const status = searchParams.get("status")?.trim() || "";
+    const passed = searchParams.get("passed")?.trim() || "";
+    const search = searchParams.get("search")?.trim() || "";
+    const withSummary = searchParams.get("withSummary") === "1";
 
     await connectDB();
 
     const filter: Record<string, unknown> = {
-      organizationId: user.organizationId,
+      organizationId: new mongoose.Types.ObjectId(user.organizationId),
     };
     if (testId) {
       if (!isValidObjectId(testId)) return fail("Invalid test ID", 400);
-      filter.testId = testId;
+      filter.testId = new mongoose.Types.ObjectId(testId);
     }
 
     if (user.role === ROLES.STUDENT) {
-      filter.studentId = user.id;
+      filter.studentId = new mongoose.Types.ObjectId(user.id);
     } else if (studentId) {
       if (!isValidObjectId(studentId)) return fail("Invalid student ID", 400);
-      filter.studentId = studentId;
+      filter.studentId = new mongoose.Types.ObjectId(studentId);
+    } else if (search) {
+      const rx = new RegExp(escapeRegex(search), "i");
+      const matchedStudents = await User.find({
+        organizationId: user.organizationId,
+        role: ROLES.STUDENT,
+        $or: [{ name: rx }, { email: rx }, { enrollmentNumber: rx }],
+      })
+        .select("_id")
+        .lean();
+      filter.studentId = { $in: matchedStudents.map((s) => s._id) };
     }
 
     if (status) {
       filter.status = status;
-    } else if (!status && user.role !== ROLES.STUDENT) {
+    } else if (user.role !== ROLES.STUDENT) {
       filter.status = {
         $in: [ATTEMPT_STATUS.SUBMITTED, ATTEMPT_STATUS.AUTO_SUBMITTED],
       };
     }
 
-    const [items, total] = await Promise.all([
+    if (passed === "true") {
+      filter.isPassed = true;
+    } else if (passed === "false") {
+      filter.isPassed = false;
+    }
+
+    const [items, total, summaryAgg] = await Promise.all([
       TestAttempt.find(filter)
         .sort({ createdAt: -1 })
         .skip(skip)
@@ -59,7 +80,45 @@ export async function GET(request: Request) {
         .populate("studentId", "name email enrollmentNumber")
         .lean(),
       TestAttempt.countDocuments(filter),
+      withSummary
+        ? TestAttempt.aggregate<{
+            avgPercentage: number;
+            passedCount: number;
+            totalCount: number;
+          }>([
+            { $match: filter },
+            {
+              $group: {
+                _id: null,
+                avgPercentage: { $avg: "$percentage" },
+                passedCount: {
+                  $sum: { $cond: [{ $eq: ["$isPassed", true] }, 1, 0] },
+                },
+                totalCount: { $sum: 1 },
+              },
+            },
+          ])
+        : Promise.resolve([]),
     ]);
+
+    if (withSummary) {
+      const agg = summaryAgg[0];
+      const summary = {
+        totalAttempts: agg?.totalCount ?? total,
+        avgPercentage: Number((agg?.avgPercentage ?? 0).toFixed(1)),
+        passedCount: agg?.passedCount ?? 0,
+        passRate:
+          agg && agg.totalCount > 0
+            ? Number(((agg.passedCount / agg.totalCount) * 100).toFixed(0))
+            : 0,
+      };
+      return ok(
+        { items, summary },
+        "Attempts fetched successfully",
+        200,
+        buildPaginationMeta(page, limit, total)
+      );
+    }
 
     return ok(
       items,

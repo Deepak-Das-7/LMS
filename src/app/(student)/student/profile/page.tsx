@@ -1,3 +1,4 @@
+import { GraduationCap, User as UserIcon } from "lucide-react";
 import { ProfileSettingsPanel } from "@/components/common/profile-settings-panel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,10 +31,13 @@ export default async function StudentProfilePage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Profile &amp; Settings</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <UserIcon className="h-4 w-4 md:h-5 md:w-5 text-primary md:hidden" />
+          Profile &amp; Settings
+        </h1>
+        <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
           Manage your student profile, account password, and class enrollments.
         </p>
       </div>
@@ -43,6 +47,7 @@ export default async function StudentProfilePage() {
           name: dbUser.name,
           email: dbUser.email,
           phone: dbUser.phone,
+          avatar: dbUser.avatar,
           role: dbUser.role,
           status: dbUser.status,
           enrollmentNumber: dbUser.enrollmentNumber,
@@ -51,15 +56,18 @@ export default async function StudentProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Enrolled Classes ({enrollments.length})</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <GraduationCap className="h-4 w-4 text-primary" />
+            Enrolled Classes ({enrollments.length})
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {enrollments.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs md:text-sm text-muted-foreground">
               You are not enrolled in any classes yet.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
               {enrollments.map((e) => {
                 const cls = e.classId as unknown as { name?: string } | null;
                 return (

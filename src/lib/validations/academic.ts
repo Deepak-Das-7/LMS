@@ -7,6 +7,7 @@ export const classSchema = z.object({
   thumbnail: z.string().trim().optional().or(z.literal("")),
   status: z.enum([ENTITY_STATUS.ACTIVE, ENTITY_STATUS.INACTIVE]).default(ENTITY_STATUS.ACTIVE),
   order: z.coerce.number().int().min(0).default(0),
+  aiTutorEnabled: z.boolean().optional().default(true),
 });
 
 export const classUpdateSchema = classSchema.partial();
@@ -18,6 +19,7 @@ export const subjectSchema = z.object({
   classId: z.string().min(1, "Class is required"),
   status: z.enum([ENTITY_STATUS.ACTIVE, ENTITY_STATUS.INACTIVE]).default(ENTITY_STATUS.ACTIVE),
   order: z.coerce.number().int().min(0).default(0),
+  aiTutorEnabled: z.boolean().optional().default(true),
 });
 
 export const subjectUpdateSchema = subjectSchema.partial();

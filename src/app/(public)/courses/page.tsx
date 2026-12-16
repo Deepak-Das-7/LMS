@@ -1,14 +1,23 @@
+import mongoose from "mongoose";
 import Link from "next/link";
-import { BookOpen, GraduationCap } from "lucide-react";
+import { Building2, GraduationCap, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState } from "@/components/common/empty-state";
+import {
+  PublicCoursesCatalog,
+  type PublicClassItem,
+} from "@/components/public/public-courses-catalog";
+import { getActiveSessionUser } from "@/lib/auth/rbac";
 import { connectDB } from "@/lib/db/connect";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
-import { ENTITY_STATUS } from "@/constants/roles";
+import { Chapter } from "@/models/Chapter";
+import { Note } from "@/models/Note";
+import { Video } from "@/models/Video";
+import { Book } from "@/models/Book";
+import { Test } from "@/models/Test";
+import { ENTITY_STATUS, TEST_STATUS } from "@/constants/roles";
 
 export const dynamic = "force-dynamic";
 
@@ -17,20 +26,30 @@ export const metadata = {
 };
 
 export default async function CoursesPage() {
-  let classesData: Array<{
-    _id: string;
-    name: string;
-    description: string;
-    subjects: Array<{ _id: string; name: string }>;
-  }> = [];
+  let classesData: PublicClassItem[] = [];
   let orgName = "";
+  let orgSlug = "";
+  let allowSelfRegistration = true;
+  const sessionUser = await getActiveSessionUser().catch(() => null);
 
   try {
     await connectDB();
     const org = await resolvePublicOrganization();
     if (org) {
       orgName = org.name;
-      const [classes, subjects] = await Promise.all([
+      orgSlug = org.slug;
+      allowSelfRegistration = org.settings.allowSelfRegistration;
+      const orgObjectId = new mongoose.Types.ObjectId(org.id);
+
+      const [
+        classes,
+        subjects,
+        chapterBySubAgg,
+        noteByClassAgg,
+        videoByClassAgg,
+        bookByClassAgg,
+        testByClassAgg,
+      ] = await Promise.all([
         ClassModel.find({
           organizationId: org.id,
           status: ENTITY_STATUS.ACTIVE,
@@ -43,102 +62,121 @@ export default async function CoursesPage() {
         })
           .sort({ order: 1, name: 1 })
           .lean(),
+        Chapter.aggregate<{ _id: string; count: number }>([
+          { $match: { organizationId: orgObjectId, isPublished: true } },
+          { $group: { _id: "$subjectId", count: { $sum: 1 } } },
+        ]),
+        Note.aggregate<{ _id: string; count: number }>([
+          { $match: { organizationId: orgObjectId, isPublished: true } },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Video.aggregate<{ _id: string; count: number }>([
+          { $match: { organizationId: orgObjectId, isPublished: true } },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Book.aggregate<{ _id: string; count: number }>([
+          { $match: { organizationId: orgObjectId, isPublished: true } },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Test.aggregate<{ _id: string; count: number }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              status: TEST_STATUS.PUBLISHED,
+            },
+          },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
       ]);
 
-      const byClass = new Map<string, Array<{ _id: string; name: string }>>();
+      const subChapterMap = new Map(
+        chapterBySubAgg.map((r) => [r._id.toString(), r.count])
+      );
+      const noteMap = new Map(
+        noteByClassAgg.map((r) => [r._id.toString(), r.count])
+      );
+      const videoMap = new Map(
+        videoByClassAgg.map((r) => [r._id.toString(), r.count])
+      );
+      const bookMap = new Map(
+        bookByClassAgg.map((r) => [r._id.toString(), r.count])
+      );
+      const testMap = new Map(
+        testByClassAgg.map((r) => [r._id.toString(), r.count])
+      );
+
+      const byClass = new Map<
+        string,
+        Array<{ _id: string; name: string; chapterCount: number }>
+      >();
       for (const s of subjects) {
         const cid = s.classId.toString();
+        const sid = s._id.toString();
         const arr = byClass.get(cid) ?? [];
-        arr.push({ _id: s._id.toString(), name: s.name });
+        arr.push({
+          _id: sid,
+          name: s.name,
+          chapterCount: subChapterMap.get(sid) ?? 0,
+        });
         byClass.set(cid, arr);
       }
 
-      classesData = classes.map((c) => ({
-        _id: c._id.toString(),
-        name: c.name,
-        description: c.description,
-        subjects: byClass.get(c._id.toString()) ?? [],
-      }));
+      classesData = classes.map((c) => {
+        const cid = c._id.toString();
+        const clsSubjects = byClass.get(cid) ?? [];
+        return {
+          _id: cid,
+          name: c.name,
+          description: c.description,
+          thumbnail: (c as { thumbnail?: string }).thumbnail,
+          subjects: clsSubjects,
+          chapterCount: clsSubjects.reduce((acc, s) => acc + s.chapterCount, 0),
+          noteCount: noteMap.get(cid) ?? 0,
+          videoCount: videoMap.get(cid) ?? 0,
+          bookCount: bookMap.get(cid) ?? 0,
+          testCount: testMap.get(cid) ?? 0,
+        };
+      });
     }
   } catch {
     classesData = [];
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">
-            {orgName ? `${orgName} — Courses & Classes` : "Courses & Classes"}
+    <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 py-5 md:px-6 md:py-12 lg:px-8 space-y-4 md:space-y-8">
+      <div className="flex items-start justify-between gap-2 md:items-end">
+        <div className="min-w-0 space-y-1">
+          {orgName ? (
+            <Badge variant="outline" className="gap-1">
+              <Building2 className="h-3 w-3 text-primary" />
+              {orgName}
+            </Badge>
+          ) : null}
+          <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
+            <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
+            <span className="truncate">Courses &amp; Curriculum Catalog</span>
           </h1>
-          <p className="mt-1 text-muted-foreground">
-            Explore all active academic classes and their included subjects.
+          <p className="text-xs md:text-base line-clamp-1 md:line-clamp-none text-muted-foreground">
+            Explore all active academic classes, syllabus subjects, chapters, and study resources.
           </p>
         </div>
-        <Button asChild>
-          <Link href="/register">Register as Student</Link>
-        </Button>
+        {allowSelfRegistration && !sessionUser ? (
+          <Button asChild className="shrink-0">
+            <Link href={orgSlug ? `/register?org=${encodeURIComponent(orgSlug)}` : "/register"}>
+              <UserPlus className="h-4 w-4 md:hidden" />
+              <span className="md:hidden">Register</span>
+              <span className="hidden md:inline">Register as Student</span>
+            </Link>
+          </Button>
+        ) : null}
       </div>
 
-      {classesData.length === 0 ? (
-        <EmptyState
-          icon={GraduationCap}
-          title="No active classes published yet"
-          description="Once a teacher creates and activates classes, they will appear here."
-          action={
-            <Button asChild>
-              <Link href="/login">Teacher Login</Link>
-            </Button>
-          }
-        />
-      ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {classesData.map((cls) => (
-            <Card key={cls._id} className="flex flex-col justify-between">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <GraduationCap className="h-5 w-5" />
-                  </span>
-                  <Badge variant="secondary">
-                    {cls.subjects.length}{" "}
-                    {cls.subjects.length === 1 ? "Subject" : "Subjects"}
-                  </Badge>
-                </div>
-                <CardTitle className="pt-3 text-xl">{cls.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  {cls.description ||
-                    "Includes chapter-wise study notes, curated video lectures, reference books, and practice test series."}
-                </p>
-
-                {cls.subjects.length > 0 ? (
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      Subjects
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cls.subjects.map((sub) => (
-                        <Badge key={sub._id} variant="outline">
-                          {sub.name}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
-                <Button className="w-full" asChild>
-                  <Link href={`/register?classId=${cls._id}`}>
-                    Register &amp; Enroll
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+      <PublicCoursesCatalog
+        classesData={classesData}
+        orgSlug={orgSlug}
+        allowSelfRegistration={allowSelfRegistration}
+        isSignedIn={Boolean(sessionUser)}
+      />
     </div>
   );
 }

@@ -3,14 +3,18 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Bookmark,
   CheckCircle2,
+  ChevronRight,
   ClipboardCheck,
   FileText,
   GraduationCap,
   Layers,
+  LogIn,
   PlayCircle,
   ShieldCheck,
   Sparkles,
+  UserPlus,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +24,7 @@ import { connectDB } from "@/lib/db/connect";
 import { resolvePublicOrganization } from "@/lib/tenant/resolve-org";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
+import { Chapter } from "@/models/Chapter";
 import { Note } from "@/models/Note";
 import { Video } from "@/models/Video";
 import { Test } from "@/models/Test";
@@ -59,6 +64,18 @@ const features = [
       "Attempt MCQs, True/False, and multi-select exams with autosave, review marking, and server scoring.",
   },
   {
+    icon: Sparkles,
+    title: "Practice Quiz Playground",
+    description:
+      "Generate instant topic-wise practice drills by subject, chapter, and difficulty with explanations.",
+  },
+  {
+    icon: Bookmark,
+    title: "Focus Clock & Bookmarks",
+    description:
+      "Study with a built-in Pomodoro timer and save key notes, books, and lectures for quick revision.",
+  },
+  {
     icon: ShieldCheck,
     title: "Role-Based Access Control",
     description:
@@ -71,57 +88,89 @@ export default async function HomePage() {
     _id: string;
     name: string;
     description: string;
+    thumbnail?: string;
     subjectCount: number;
+    chapterCount: number;
   }> = [];
   let stats = { classes: 0, subjects: 0, resources: 0, tests: 0 };
   let activeOrgName: string | null = null;
+  let activeOrgSlug: string | null = null;
+  let allowSelfRegistration = true;
 
   try {
     await connectDB();
     const org = await resolvePublicOrganization();
     activeOrgName = org?.name || null;
+    activeOrgSlug = org?.slug || null;
+    allowSelfRegistration = org?.settings?.allowSelfRegistration ?? true;
 
     if (org) {
       const orgObjectId = new mongoose.Types.ObjectId(org.id);
-      const [classes, subjectCounts, totalSubjects, totalNotes, totalVideos, totalTests] =
-        await Promise.all([
-          ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
-            .sort({ order: 1, createdAt: -1 })
-            .limit(6)
-            .lean(),
-          Subject.aggregate<{ _id: string; count: number }>([
-            {
-              $match: {
-                organizationId: orgObjectId,
-                status: ENTITY_STATUS.ACTIVE,
-              },
+      const [
+        classes,
+        totalClasses,
+        subjectCounts,
+        chapterCounts,
+        totalSubjects,
+        totalNotes,
+        totalVideos,
+        totalTests,
+      ] = await Promise.all([
+        ClassModel.find({ organizationId: org.id, status: ENTITY_STATUS.ACTIVE })
+          .sort({ order: 1, createdAt: -1 })
+          .limit(8)
+          .lean(),
+        ClassModel.countDocuments({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        }),
+        Subject.aggregate<{ _id: string; count: number }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              status: ENTITY_STATUS.ACTIVE,
             },
-            { $group: { _id: "$classId", count: { $sum: 1 } } },
-          ]),
-          Subject.countDocuments({
-            organizationId: org.id,
-            status: ENTITY_STATUS.ACTIVE,
-          }),
-          Note.countDocuments({ organizationId: org.id, isPublished: true }),
-          Video.countDocuments({ organizationId: org.id, isPublished: true }),
-          Test.countDocuments({
-            organizationId: org.id,
-            status: TEST_STATUS.PUBLISHED,
-          }),
-        ]);
+          },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Chapter.aggregate<{ _id: string; count: number }>([
+          {
+            $match: {
+              organizationId: orgObjectId,
+              isPublished: true,
+            },
+          },
+          { $group: { _id: "$classId", count: { $sum: 1 } } },
+        ]),
+        Subject.countDocuments({
+          organizationId: org.id,
+          status: ENTITY_STATUS.ACTIVE,
+        }),
+        Note.countDocuments({ organizationId: org.id, isPublished: true }),
+        Video.countDocuments({ organizationId: org.id, isPublished: true }),
+        Test.countDocuments({
+          organizationId: org.id,
+          status: TEST_STATUS.PUBLISHED,
+        }),
+      ]);
 
       const countMap = new Map(
         subjectCounts.map((s) => [s._id.toString(), s.count])
+      );
+      const chapterMap = new Map(
+        chapterCounts.map((c) => [c._id.toString(), c.count])
       );
 
       activeClasses = classes.map((c) => ({
         _id: c._id.toString(),
         name: c.name,
         description: c.description,
+        thumbnail: (c as { thumbnail?: string }).thumbnail,
         subjectCount: countMap.get(c._id.toString()) ?? 0,
+        chapterCount: chapterMap.get(c._id.toString()) ?? 0,
       }));
       stats = {
-        classes: classes.length,
+        classes: totalClasses,
         subjects: totalSubjects,
         resources: totalNotes + totalVideos,
         tests: totalTests,
@@ -134,94 +183,112 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/8 via-accent/30 to-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <Badge variant="secondary" className="gap-1.5 px-3.5 py-1 text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              {activeOrgName
-                ? `${activeOrgName} · Academic & Online Test Series Portal`
-                : "Multi-Organization Academic & Online Test Series Portal"}
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/8 via-accent/30 to-background py-6 md:py-24">
+        <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center space-y-3 md:space-y-6">
+            <Badge variant="secondary" className="gap-1.5 px-2.5 md:px-3.5 py-0.5 md:py-1 text-[11px] md:text-xs max-w-full truncate">
+              <Sparkles className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary shrink-0" />
+              <span className="truncate">
+                {activeOrgName
+                  ? `${activeOrgName} · Academic & Online Test Series Portal`
+                  : "Multi-Organization Academic & Online Test Series Portal"}
+              </span>
             </Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
+            <h1 className="text-2xl font-extrabold tracking-tight md:text-5xl lg:text-6xl leading-[1.12]">
               Learn Smarter with{" "}
               <span className="bg-gradient-to-r from-primary to-blue-700 bg-clip-text text-transparent">
                 Structured Content
               </span>{" "}
               &amp; Live Tests
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xs md:text-lg line-clamp-2 md:line-clamp-none text-muted-foreground max-w-2xl mx-auto">
               A unified Learning Management System where teachers publish
               chapter-wise notes, books, video lectures, and online tests—and
               students track every learning milestone.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 pt-1 md:pt-2">
               <Button size="lg" asChild>
                 <Link href="/register">
-                  Get Started as Student
+                  <UserPlus className="h-4 w-4 md:hidden" />
+                  <span className="md:hidden">Get Started</span>
+                  <span className="hidden md:inline">Get Started as Student</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/courses">Explore Classes</Link>
+                <Link href="/courses">
+                  <GraduationCap className="h-4 w-4 md:hidden" />
+                  <span className="md:hidden">Classes</span>
+                  <span className="hidden md:inline">Explore Classes</span>
+                </Link>
               </Button>
               <Button size="lg" variant="ghost" asChild>
-                <Link href="/login">Teacher / Student Login</Link>
+                <Link href="/login">
+                  <LogIn className="h-4 w-4 md:hidden" />
+                  <span className="md:hidden">Sign In</span>
+                  <span className="hidden md:inline">Teacher / Student Login</span>
+                </Link>
               </Button>
             </div>
           </div>
 
           {/* Live Platform Metrics */}
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mx-auto mt-5 md:mt-12 grid max-w-3xl grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
             {[
-              { label: "Active Classes", value: stats.classes },
-              { label: "Subjects", value: stats.subjects },
-              { label: "Notes & Lectures", value: stats.resources },
-              { label: "Published Tests", value: stats.tests },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-border bg-card/80 px-4 py-3 text-center shadow-xs backdrop-blur-xs"
-              >
-                <p className="text-2xl font-bold text-primary">{item.value}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {item.label}
-                </p>
-              </div>
-            ))}
+              { label: "Active Classes", value: stats.classes, icon: GraduationCap },
+              { label: "Subjects", value: stats.subjects, icon: BookOpen },
+              { label: "Notes & Lectures", value: stats.resources, icon: FileText },
+              { label: "Published Tests", value: stats.tests, icon: ClipboardCheck },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-border bg-card/80 px-2.5 py-2 md:px-4 md:py-3 text-center shadow-xs backdrop-blur-xs"
+                >
+                  <p className="text-lg md:text-2xl font-bold text-primary inline-flex items-center justify-center gap-1.5">
+                    <Icon className="h-4 w-4 md:hidden text-primary/80" />
+                    {item.value}
+                  </p>
+                  <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 truncate">
+                    {item.label}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Role Workflows */}
-      <section className="py-14 border-b border-border bg-card/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
+      <section className="py-6 md:py-14 border-b border-border bg-card/40">
+        <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
+          <div className="grid gap-3 md:gap-6 md:grid-cols-2">
             <Card className="border-primary/20">
               <CardHeader>
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Layers className="h-5 w-5" />
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
+                    <Layers className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-xl">For Teachers &amp; Admins</CardTitle>
+                  <CardTitle className="text-base md:text-xl">For Teachers &amp; Admins</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm text-muted-foreground">
-                <p>
+              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground">
+                <p className="line-clamp-2 md:line-clamp-none">
                   Build a clean curriculum hierarchy and evaluate student mastery from one central dashboard.
                 </p>
-                <ul className="space-y-2 text-foreground">
+                <ul className="space-y-1.5 md:space-y-2 text-foreground">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Organize Classes → Subjects → Reorderable Chapters
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Organize Classes → Subjects → Reorderable Chapters</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Upload PDFs, HTML notes, YouTube lectures, and books
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Upload PDFs, HTML notes, YouTube lectures, and books</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Manage Question Bank, timed Test Series, and Student analytics
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Manage Question Bank, timed Test Series, and Student analytics</span>
                   </li>
                 </ul>
               </CardContent>
@@ -229,29 +296,29 @@ export default async function HomePage() {
 
             <Card className="border-emerald-500/20">
               <CardHeader>
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    <Users className="h-5 w-5" />
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                    <Users className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-xl">For Students</CardTitle>
+                  <CardTitle className="text-base md:text-xl">For Students</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm text-muted-foreground">
-                <p>
+              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground">
+                <p className="line-clamp-2 md:line-clamp-none">
                   Stay focused with chapter-wise materials, built-in readers, and real exam simulations.
                 </p>
-                <ul className="space-y-2 text-foreground">
+                <ul className="space-y-1.5 md:space-y-2 text-foreground">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Access notes, books, and video playlists for enrolled classes
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Access notes, books, and video playlists for enrolled classes</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Attempt timed online tests with autosave &amp; refresh recovery
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Attempt timed online tests with autosave &amp; refresh recovery</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    Track subject completion progress &amp; detailed answer reviews
+                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <span className="truncate md:whitespace-normal">Track subject completion progress &amp; detailed answer reviews</span>
                   </li>
                 </ul>
               </CardContent>
@@ -261,18 +328,19 @@ export default async function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="py-6 md:py-16">
+        <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
+          <div className="mb-4 md:mb-10 max-w-2xl">
+            <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
+              <Sparkles className="h-4 w-4 md:hidden text-primary shrink-0" />
               Everything needed for modern teaching and exam readiness
             </h2>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-1 md:mt-2 text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
               Built for clarity, speed, and security across desktop and mobile
               devices.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {features.map((feat) => {
               const Icon = feat.icon;
               return (
@@ -280,17 +348,32 @@ export default async function HomePage() {
                   key={feat.title}
                   className="transition-all hover:shadow-md hover:border-primary/30"
                 >
-                  <CardHeader>
-                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                  {/* Mobile Horizontal Layout */}
+                  <div className="flex items-center gap-3 p-2.5 md:hidden">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <CardTitle>{feat.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      {feat.description}
-                    </p>
-                  </CardContent>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm font-semibold truncate">{feat.title}</h3>
+                      <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">
+                        {feat.description}
+                      </p>
+                    </div>
+                  </div>
+                  {/* Desktop Layout */}
+                  <div className="hidden md:block">
+                    <CardHeader>
+                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <CardTitle>{feat.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">
+                        {feat.description}
+                      </p>
+                    </CardContent>
+                  </div>
                 </Card>
               );
             })}
@@ -299,60 +382,137 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Classes */}
-      <section className="border-t border-border bg-card/40 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="border-t border-border bg-card/40 py-6 md:py-16">
+        <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
+          <div className="mb-4 md:mb-8 flex flex-row items-end justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
                 Available Classes &amp; Courses
               </h2>
-              <p className="mt-1 text-muted-foreground">
+              <p className="mt-0.5 md:mt-1 text-xs md:text-base line-clamp-1 md:line-clamp-none text-muted-foreground">
                 Enroll during registration or request class access from your
                 teacher.
               </p>
             </div>
-            <Button variant="outline" asChild>
-              <Link href="/courses">View all classes</Link>
+            <Button variant="outline" size="sm" asChild className="shrink-0 md:h-10 md:px-4 md:text-sm">
+              <Link href="/courses">
+                <span className="md:hidden">All</span>
+                <span className="hidden md:inline">View all classes</span>
+                <ChevronRight className="h-3.5 w-3.5 md:hidden" />
+              </Link>
             </Button>
           </div>
 
           {activeClasses.length === 0 ? (
             <Card>
-              <CardContent className="p-8 text-center text-sm text-muted-foreground">
+              <CardContent className="p-4 md:p-8 text-center text-xs md:text-sm text-muted-foreground">
                 Classes are being published. Log in as a teacher to create
                 classes and subjects, or register as a student to get started.
               </CardContent>
             </Card>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {activeClasses.map((cls) => (
-                <Card
-                  key={cls._id}
-                  className="flex flex-col justify-between transition-all hover:shadow-md hover:border-primary/30"
-                >
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="secondary">
-                        {cls.subjectCount}{" "}
-                        {cls.subjectCount === 1 ? "Subject" : "Subjects"}
-                      </Badge>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {activeClasses.map((cls) => {
+                const classTargetHref = allowSelfRegistration
+                  ? `/register?${new URLSearchParams({
+                      ...(activeOrgSlug ? { org: activeOrgSlug } : {}),
+                      classId: cls._id,
+                    }).toString()}`
+                  : activeOrgSlug
+                    ? `/login?org=${encodeURIComponent(activeOrgSlug)}`
+                    : "/login";
+
+                return (
+                <div key={cls._id}>
+                  {/* Mobile Clickable Media-Object Card */}
+                  <Link
+                    href={classTargetHref}
+                    aria-label={`Enroll in ${cls.name} (${cls.subjectCount} ${cls.subjectCount === 1 ? "subject" : "subjects"})`}
+                    className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {cls.thumbnail ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={cls.thumbnail}
+                        alt={cls.name}
+                        className="h-20 w-20 shrink-0 rounded-lg object-cover border border-border"
+                      />
+                    ) : (
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15">
+                        <GraduationCap className="h-7 w-7" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[11px] font-medium text-secondary-foreground">
+                          <BookOpen className="h-3 w-3 text-primary" />
+                          {cls.subjectCount} {cls.subjectCount === 1 ? "Subject" : "Subjects"}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[11px] font-medium text-secondary-foreground">
+                          <Layers className="h-3 w-3 text-primary" />
+                          {cls.chapterCount} ch
+                        </span>
+                      </div>
+                      <p className="truncate text-sm font-semibold text-foreground flex items-center gap-1.5">
+                        <GraduationCap className="h-3.5 w-3.5 shrink-0 text-primary" />
+                        <span className="truncate">{cls.name}</span>
+                      </p>
+                      <p className="line-clamp-2 text-xs text-muted-foreground leading-snug">
+                        {cls.description ||
+                          "Structured curriculum with chapter-wise notes, lectures, and test series."}
+                      </p>
                     </div>
-                    <CardTitle className="pt-2 text-lg">{cls.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="line-clamp-3 text-sm text-muted-foreground">
-                      {cls.description ||
-                        "Structured curriculum with chapter-wise notes, lectures, and test series."}
-                    </p>
-                    <Button variant="outline" className="w-full" asChild>
-                      <Link href={`/register?classId=${cls._id}`}>
-                        Enroll in {cls.name}
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                  </Link>
+
+                  {/* Desktop Card */}
+                  <Card className="hidden md:flex flex-col justify-between overflow-hidden transition-all hover:shadow-md hover:border-primary/30 h-full">
+                    <div>
+                      {cls.thumbnail ? (
+                        <div className="h-36 w-full overflow-hidden border-b border-border bg-muted">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={cls.thumbnail}
+                            alt={cls.name}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : null}
+                      <CardHeader>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <Badge variant="secondary">
+                              {cls.subjectCount}{" "}
+                              {cls.subjectCount === 1 ? "Subject" : "Subjects"}
+                            </Badge>
+                            <Badge variant="outline">
+                              {cls.chapterCount}{" "}
+                              {cls.chapterCount === 1 ? "Chapter" : "Chapters"}
+                            </Badge>
+                          </div>
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        </div>
+                        <CardTitle className="pt-2 text-lg">{cls.name}</CardTitle>
+                      </CardHeader>
+                    </div>
+                    <CardContent className="space-y-4">
+                      <p className="line-clamp-3 text-sm text-muted-foreground">
+                        {cls.description ||
+                          "Structured curriculum with chapter-wise notes, lectures, and test series."}
+                      </p>
+                      <Button variant="outline" className="w-full" asChild>
+                        <Link href={classTargetHref}>
+                          {allowSelfRegistration
+                            ? `Enroll in ${cls.name}`
+                            : `Sign In (${cls.name})`}
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+                );
+              })}
             </div>
           )}
         </div>

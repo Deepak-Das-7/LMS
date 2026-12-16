@@ -301,13 +301,13 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
   ).length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 md:space-y-5">
       {/* Top Bar */}
       <Card>
-        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-lg font-bold">{testTitle}</h1>
-            <p className="text-xs text-muted-foreground">
+        <CardContent className="p-2.5 md:p-4 flex flex-wrap items-center justify-between gap-2 md:gap-3">
+          <div className="min-w-0">
+            <h1 className="text-sm md:text-lg font-bold truncate">{testTitle}</h1>
+            <p className="text-[11px] md:text-xs text-muted-foreground">
               {answeredCount}/{questions.length} answered ·{" "}
               {savingStatus === "saving"
                 ? "Saving..."
@@ -316,12 +316,12 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                   : "Ready"}
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
             <Badge
               variant={remainingSeconds <= 120 ? "destructive" : "secondary"}
-              className="px-3 py-1.5 text-sm font-mono gap-1.5"
+              className="px-2.5 py-1 md:px-3 md:py-1.5 text-xs md:text-sm font-mono gap-1.5"
             >
-              <Clock className="h-4 w-4" />
+              <Clock className="h-3.5 w-3.5 md:h-4 md:w-4" />
               {formatTimer(remainingSeconds)}
             </Badge>
             <Button
@@ -333,36 +333,37 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
               ) : (
                 <Send className="h-4 w-4" />
               )}
-              Submit Test
+              <span className="md:hidden">Submit</span>
+              <span className="hidden md:inline">Submit Test</span>
             </Button>
           </div>
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-4">
+      <div className="grid gap-3 md:gap-6 lg:grid-cols-4">
         {/* Question Card */}
         <Card className="lg:col-span-3">
           {currentQuestion ? (
             <>
-              <CardHeader className="border-b border-border pb-4">
+              <CardHeader className="border-b border-border pb-2.5 md:pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 md:gap-2">
                     <Badge variant="outline">
-                      Question {currentIdx + 1} of {questions.length}
+                      Q{currentIdx + 1}/{questions.length}
                     </Badge>
                     <Badge variant="secondary">{currentQuestion.type}</Badge>
                   </div>
-                  <div className="text-xs text-muted-foreground">
-                    +{currentQuestion.marks} marks
+                  <div className="text-[11px] md:text-xs text-muted-foreground">
+                    +{currentQuestion.marks}m
                     {enableNeg && currentQuestion.negativeMarks > 0
-                      ? ` / -${currentQuestion.negativeMarks} negative`
+                      ? ` / -${currentQuestion.negativeMarks}`
                       : ""}
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="p-6 space-y-6">
-                <div className="space-y-4">
-                  <p className="text-base font-medium leading-relaxed whitespace-pre-line">
+              <CardContent className="p-3 md:p-6 space-y-3 md:space-y-6">
+                <div className="space-y-2.5 md:space-y-4">
+                  <p className="text-sm md:text-base font-medium leading-snug md:leading-relaxed whitespace-pre-line">
                     {currentQuestion.questionText}
                   </p>
                   {currentQuestion.questionImage ? (
@@ -370,11 +371,11 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                     <img
                       src={currentQuestion.questionImage}
                       alt="Question visual"
-                      className="max-h-64 rounded-lg border border-border"
+                      className="max-h-40 md:max-h-64 rounded-lg border border-border"
                     />
                   ) : null}
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-2 md:space-y-2.5">
                   {currentQuestion.options.map((opt) => {
                     const checked = currentState.selectedOptions.includes(opt.id);
                     return (
@@ -390,7 +391,7 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                           }
                         }}
                         className={cn(
-                          "w-full flex items-center gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "w-full flex items-center gap-2.5 md:gap-3 rounded-xl border p-2.5 md:p-3.5 min-h-[42px] text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           checked
                             ? "border-primary bg-accent/60"
                             : "border-border hover:bg-secondary/50"
@@ -405,20 +406,21 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                         <span className="font-mono text-xs uppercase text-muted-foreground">
                           {opt.id}.
                         </span>
-                        <span className="text-sm">{opt.text}</span>
+                        <span className="text-xs md:text-sm">{opt.text}</span>
                       </div>
                     );
                   })}
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                  <div className="flex gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3 border-t border-border pt-2.5 md:pt-4">
+                  <div className="flex gap-1.5 md:gap-2">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={clearResponse}
                       disabled={currentState.selectedOptions.length === 0}
                     >
-                      Clear Response
+                      <span className="md:hidden">Clear</span>
+                      <span className="hidden md:inline">Clear Response</span>
                     </Button>
                     <Button
                       variant={
@@ -427,14 +429,19 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                       size="sm"
                       onClick={toggleReview}
                     >
-                      <Flag className="h-4 w-4" />
-                      {currentState.markedForReview
-                        ? "Marked for Review"
-                        : "Mark for Review"}
+                      <Flag className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                      <span className="md:hidden">
+                        {currentState.markedForReview ? "Reviewed" : "Review"}
+                      </span>
+                      <span className="hidden md:inline">
+                        {currentState.markedForReview
+                          ? "Marked for Review"
+                          : "Mark for Review"}
+                      </span>
                     </Button>
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex gap-1.5 md:gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -442,7 +449,8 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                       onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
                     >
                       <ChevronLeft className="h-4 w-4" />
-                      Previous
+                      <span className="md:hidden">Prev</span>
+                      <span className="hidden md:inline">Previous</span>
                     </Button>
                     <Button
                       size="sm"
@@ -465,11 +473,11 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
 
         {/* Question Palette */}
         <Card className="h-fit">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Question Palette</CardTitle>
+          <CardHeader className="pb-2 md:pb-3">
+            <CardTitle className="text-sm md:text-base">Question Palette</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-5 gap-2">
+          <CardContent className="space-y-2.5 md:space-y-4">
+            <div className="grid grid-cols-6 md:grid-cols-5 gap-1.5 md:gap-2">
               {questions.map((q, idx) => {
                 const st = answersMap[q._id];
                 const isAnswered = (st?.selectedOptions.length ?? 0) > 0;
@@ -482,7 +490,7 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
                     type="button"
                     onClick={() => setCurrentIdx(idx)}
                     className={cn(
-                      "h-9 rounded-lg border text-xs font-semibold transition-colors cursor-pointer",
+                      "h-10 md:h-9 rounded-lg border text-xs font-semibold transition-colors cursor-pointer",
                       isCurrent && "ring-2 ring-primary",
                       isReview
                         ? "border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300"
@@ -497,27 +505,27 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
               })}
             </div>
 
-            <div className="space-y-1.5 border-t border-border pt-3 text-xs text-muted-foreground">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                  Answered
+            <div className="grid grid-cols-3 md:grid-cols-1 gap-1.5 border-t border-border pt-2.5 md:pt-3 text-[11px] md:text-xs text-muted-foreground">
+              <div className="flex items-center justify-between gap-1">
+                <span className="flex items-center gap-1">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                  <span className="truncate">Answered</span>
                 </span>
                 <span className="font-medium text-foreground">
                   {answeredCount}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <Flag className="h-3.5 w-3.5 text-amber-500" />
-                  Marked for Review
+              <div className="flex items-center justify-between gap-1">
+                <span className="flex items-center gap-1">
+                  <Flag className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                  <span className="truncate">Review</span>
                 </span>
                 <span className="font-medium text-foreground">
                   {reviewCount}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
-                <span>Unanswered</span>
+              <div className="flex items-center justify-between gap-1">
+                <span className="truncate">Left</span>
                 <span className="font-medium text-foreground">
                   {questions.length - answeredCount}
                 </span>

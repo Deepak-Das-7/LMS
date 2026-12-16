@@ -1,7 +1,17 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["mongoose", "bcryptjs", "cloudinary", "@aws-sdk/client-s3"],
+  allowedDevOrigins: ["192.168.31.161"],
+
+  serverExternalPackages: [
+    "mongoose",
+    "bcryptjs",
+    "cloudinary",
+    "@aws-sdk/client-s3",
+    "msedge-tts",
+  ],
+
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -9,8 +19,13 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      {
+        protocol: "https",
+        hostname: "image.pollinations.ai",
+      },
     ],
   },
+
   turbopack: {
     rules: {
       "*.css": {
