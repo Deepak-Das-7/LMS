@@ -27,7 +27,8 @@ import {
   type OrganizationTrustMetricsSummary,
 } from "@/lib/tenant/resolve-org";
 import { JsonLd } from "@/components/public/json-ld";
-import { FaqSection, getPublicFaqs } from "@/components/public/faq-section";
+import { FaqSection } from "@/components/public/faq-section";
+import { getPublicFaqs } from "@/lib/public/faqs";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { TrustBadgesStrip } from "@/components/public/trust-badges-strip";
 import { SyllabusUpdatesSection } from "@/components/public/syllabus-updates-section";
@@ -325,61 +326,61 @@ export default async function HomePage() {
       <section className="py-6 md:py-14 border-b border-border bg-card/40">
         <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
           <div className="grid gap-3 md:gap-6 md:grid-cols-2">
-            <Card className="border-primary/20">
+            <Card className="min-w-0 border-primary/20">
               <CardHeader>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
                     <Layers className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-base md:text-xl">For Teachers &amp; Admins</CardTitle>
+                  <CardTitle className="text-base md:text-xl min-w-0 truncate">For Teachers &amp; Admins</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground">
+              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground min-w-0">
                 <p className="line-clamp-2 md:line-clamp-none">
                   Build a clean curriculum hierarchy and evaluate student mastery from one central dashboard.
                 </p>
-                <ul className="space-y-1.5 md:space-y-2 text-foreground">
-                  <li className="flex items-center gap-2">
+                <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Organize Classes → Subjects → Reorderable Chapters</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Organize Classes → Subjects → Reorderable Chapters</span>
                   </li>
-                  <li className="flex items-center gap-2">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Upload PDFs, HTML notes, YouTube lectures, and books</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Upload PDFs, HTML notes, YouTube lectures, and books</span>
                   </li>
-                  <li className="flex items-center gap-2">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Manage Question Bank, timed Test Series, and Student analytics</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Manage Question Bank, timed Test Series, and Student analytics</span>
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
-            <Card className="border-emerald-500/20">
+            <Card className="min-w-0 border-emerald-500/20">
               <CardHeader>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                     <Users className="h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <CardTitle className="text-base md:text-xl">For Students</CardTitle>
+                  <CardTitle className="text-base md:text-xl min-w-0 truncate">For Students</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground">
+              <CardContent className="space-y-2 md:space-y-3 text-xs md:text-sm text-muted-foreground min-w-0">
                 <p className="line-clamp-2 md:line-clamp-none">
                   Stay focused with chapter-wise materials, built-in readers, and real exam simulations.
                 </p>
-                <ul className="space-y-1.5 md:space-y-2 text-foreground">
-                  <li className="flex items-center gap-2">
+                <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Access notes, books, and video playlists for enrolled classes</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Access notes, books, and video playlists for enrolled classes</span>
                   </li>
-                  <li className="flex items-center gap-2">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Attempt timed online tests with autosave &amp; refresh recovery</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Attempt timed online tests with autosave &amp; refresh recovery</span>
                   </li>
-                  <li className="flex items-center gap-2">
+                  <li className="flex items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
-                    <span className="truncate md:whitespace-normal">Track subject completion progress &amp; detailed answer reviews</span>
+                    <span className="min-w-0 truncate md:whitespace-normal">Track subject completion progress &amp; detailed answer reviews</span>
                   </li>
                 </ul>
               </CardContent>
