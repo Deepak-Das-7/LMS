@@ -1,4 +1,5 @@
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { AIContentJob } from "@/models/AIContentJob";
 import { requireRole } from "@/lib/auth/rbac";
 import { STAFF_ROLES } from "@/constants/roles";
@@ -14,6 +15,7 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!isValidObjectId(id)) return fail("Invalid AI job ID", 400);
 
     await connectDB();
+    ensureModelsRegistered();
     const job = await AIContentJob.findOne({
       _id: id,
       organizationId: staff.organizationId,

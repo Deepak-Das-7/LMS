@@ -167,9 +167,61 @@ export async function POST(request: Request) {
     };
 
     if (!aiRouter.hasAnyLlmConfigured()) {
-      return fail(
-        "Configure at least one free-tier LLM key (GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY) to use AI Quiz Generator.",
-        503
+      // Zero-key local synthesis from note excerpts or matching QBank items
+      const bankQs = await Question.find({
+        organizationId: user.organizationId,
+        ...(targetSubjectId && isValidObjectId(targetSubjectId)
+          ? { subjectId: targetSubjectId }
+          : {}),
+        ...(targetChapterId && isValidObjectId(targetChapterId)
+          ? { chapterId: targetChapterId }
+          : {}),
+      })
+        .select("+correctAnswers questionText type options explanation difficulty")
+        .limit(parsed.count)
+        .lean();
+
+      const fallbackQuestions =
+        bankQs.length > 0
+          ? bankQs.map((q) => ({
+              questionText: q.questionText,
+              type: (q.type === "TRUE_FALSE" ? "TRUE_FALSE" : "MCQ") as
+                | "MCQ"
+                | "TRUE_FALSE",
+              options: q.options.slice(0, 4),
+              correctAnswers: q.correctAnswers || [q.options[0]?.id || "a"],
+              explanation:
+                q.explanation ||
+                "Reviewed from your organization's syllabus Question Bank.",
+              difficulty: q.difficulty,
+            }))
+          : contextText
+              .split(/(?<=[.!?])\s+/)
+              .map((s) => s.trim())
+              .filter((s) => s.length >= 30)
+              .slice(0, Math.min(parsed.count, 5))
+              .map((fact) => ({
+                questionText: `True or False (${sourceTitle}): ${fact.slice(0, 240)}`,
+                type: "TRUE_FALSE" as const,
+                options: [
+                  { id: "true", text: "True" },
+                  { id: "false", text: "False" },
+                ],
+                correctAnswers: ["true"],
+                explanation: `From course material: ${fact.slice(0, 260)}`,
+                difficulty: "MEDIUM" as const,
+              }));
+
+      return ok(
+        {
+          title: `${sourceTitle} — Quick Drill`,
+          aiGenerated: true,
+          provider: "local-synthesizer",
+          model: "extractive-qbank",
+          savedDraftIds: [],
+          questions: fallbackQuestions,
+        },
+        "Quick study quiz prepared (upgradeable with Gemini/Groq keys)"
       );
     }
 

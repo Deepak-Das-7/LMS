@@ -1,7 +1,7 @@
 import mongoose, { Schema, type Document, type Model } from "mongoose";
 
 export interface ITutorCitation {
-  sourceType: "NOTE" | "QUESTION";
+  sourceType: "NOTE" | "QUESTION" | "WEB" | "VIDEO";
   sourceId: string;
   title: string;
   href: string;
@@ -29,7 +29,7 @@ export interface ITutorSession extends Document {
 
 const TutorCitationSchema = new Schema<ITutorCitation>(
   {
-    sourceType: { type: String, enum: ["NOTE", "QUESTION"], required: true },
+    sourceType: { type: String, enum: ["NOTE", "QUESTION", "WEB", "VIDEO"], required: true },
     sourceId: { type: String, required: true },
     title: { type: String, required: true },
     href: { type: String, required: true },

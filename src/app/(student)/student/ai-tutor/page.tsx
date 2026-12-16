@@ -7,6 +7,7 @@ import {
   type TutorSubjectOption,
 } from "@/components/student/ai-tutor-chat";
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { ClassModel } from "@/models/Class";
 import { Enrollment } from "@/models/Enrollment";
 import { Subject } from "@/models/Subject";
@@ -28,6 +29,7 @@ export default async function StudentAiTutorPage({
   const params = await searchParams;
 
   await connectDB();
+  ensureModelsRegistered();
 
   const enrollments = await Enrollment.find({
     organizationId: user.organizationId,

@@ -51,9 +51,49 @@ export async function POST(request: Request) {
     if (!cls || !sub) return fail("Class or subject not found", 404);
 
     if (!aiRouter.hasAnyLlmConfigured()) {
-      return fail(
-        "Configure at least one free-tier LLM key (GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY) to use AI Lesson Planner.",
-        503
+      const mins = parsed.durationMinutes || 40;
+      const hookMins = Math.max(5, Math.round(mins * 0.15));
+      const explainMins = Math.max(10, Math.round(mins * 0.45));
+      const practiceMins = Math.max(8, mins - hookMins - explainMins);
+
+      return ok(
+        {
+          title: `${cls.name} ${sub.name}: ${parsed.topic} (${parsed.teachingStyle})`,
+          objectives: [
+            `Define and explain core principles of ${parsed.topic}.`,
+            `Solve guided ${cls.name}-level conceptual problems on ${parsed.topic}.`,
+            `Connect real-life applications to upcoming board assessments.`,
+          ],
+          hookActivity: `Ask students a 3-question diagnostic warmup about ${parsed.topic} from everyday observation before introducing formal rules.`,
+          segments: [
+            {
+              phase: "Warm-Up & Prior Check",
+              minutes: hookMins,
+              teacherActions: `Recap prerequisite concepts and preview ${parsed.topic} objectives on board.`,
+              studentActivity: "Discuss prompt questions in pairs and share 1 intuition.",
+            },
+            {
+              phase: "Core Concept Walkthrough",
+              minutes: explainMins,
+              teacherActions: `Demonstrate definitions, formulas, and 2 worked examples of ${parsed.topic}.`,
+              studentActivity: "Follow structured notes and ask clarifying questions.",
+            },
+            {
+              phase: "Guided Practice & Exit Check",
+              minutes: practiceMins,
+              teacherActions: "Assign quick MCQ/short problems and review common errors.",
+              studentActivity: "Solve 3 practice questions independently and self-check.",
+            },
+          ],
+          homework: `Complete chapter study notes reading and attempt a 5-question Practice Lab quiz on "${parsed.topic}".`,
+          differentiationTip:
+            "Provide visual summary hints and Flashcards SM-2 deck to learners needing reinforcement; challenge fast finishers with Multi-Select questions.",
+          aiGenerated: true,
+          provider: "local-pedagogy",
+          model: "structured-template",
+          requiresReview: true,
+        },
+        "Structured lesson plan prepared (configure LLM keys for custom generative expansion)"
       );
     }
 

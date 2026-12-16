@@ -1,23 +1,28 @@
 import { z } from "zod";
 import { connectDB } from "@/lib/db/connect";
-import { AIContentJob, type IAiGeneratedPayload } from "@/models/AIContentJob";
+import { ensureModelsRegistered } from "@/models";
+import {
+  AIContentJob,
+  type IAiGeneratedPayload,
+  type IAiGeneratedQuestionDraft,
+} from "@/models/AIContentJob";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Organization } from "@/models/Organization";
-import {
-  aiRouter,
-  recordAiAuditLog,
-} from "@/lib/ai/router";
+import { aiRouter, recordAiAuditLog } from "@/lib/ai/router";
 import {
   sanitizeAiHtmlOutput,
   wrapDelimitedContext,
 } from "@/lib/ai/guardrails";
-import { researchCurriculumFromWeb } from "@/lib/ai/providers/web-research";
+import {
+  researchCurriculumFromWeb,
+  type WebResearchSource,
+} from "@/lib/ai/providers/web-research";
 import { searchEducationalYouTubeVideos } from "@/lib/ai/providers/youtube";
 import type { AiInvocationContext } from "@/lib/ai/types";
 
 const OutlineSchema = z.object({
-  chapterTitle: z.string().min(2).max(180),
+  chapterTitle: z.string().min(2).max(160),
   summary: z.string().min(10).max(1500),
   learningObjectives: z.array(z.string().min(2)).min(2).max(8),
   sections: z
@@ -87,18 +92,187 @@ function accumulateUsage(
   jobUsage.totalTokens += stepUsage.totalTokens;
 }
 
+/** Synthesizes structured student notes & review questions directly from live web extracts when no LLM keys exist yet. */
+function synthesizeChapterDraftFromWeb(params: {
+  board: string;
+  className: string;
+  subjectName: string;
+  chapterTitle: string;
+  language: string;
+  sources: WebResearchSource[];
+  mcqCount: number;
+  tfCount: number;
+}): {
+  outline: NonNullable<IAiGeneratedPayload["outline"]>;
+  note: NonNullable<IAiGeneratedPayload["note"]>;
+  questions: IAiGeneratedQuestionDraft[];
+  test: NonNullable<IAiGeneratedPayload["test"]>;
+  suggestedVideoQueries: string[];
+} {
+  const { board, className, subjectName, chapterTitle, sources, mcqCount, tfCount } = params;
+  const primaryText =
+    sources
+      .filter((s) => s.provider !== "openlibrary")
+      .map((s) => s.snippet)
+      .join(" ") ||
+    `${chapterTitle} is a core chapter in ${board} ${className} ${subjectName}. Study its fundamental principles, key definitions, standard formulas, and NCERT/board practice problems.`;
+
+  const sentences = primaryText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 25)
+    .slice(0, 12);
+
+  const outline = {
+    chapterTitle: chapterTitle.slice(0, 160),
+    summary:
+      sentences[0]?.slice(0, 300) ||
+      `${board} ${className} ${subjectName}: Concept overview and exam study guide for ${chapterTitle}.`,
+    learningObjectives: [
+      `Understand the core principles and terminology of ${chapterTitle}.`,
+      `Connect real-world examples and ${board} textbook concepts systematically.`,
+      `Solve conceptual, True/False, and board-style practice questions accurately.`,
+    ],
+    sections: [
+      {
+        heading: "Core Concept Introduction",
+        keyPoints: sentences.slice(0, 3).length
+          ? sentences.slice(0, 3)
+          : [`Fundamental principles of ${chapterTitle} in ${subjectName}.`],
+      },
+      {
+        heading: "Key Facts & Study Takeaways",
+        keyPoints: sentences.slice(3, 6).length
+          ? sentences.slice(3, 6)
+          : [`Review definitions, formulas, and chapter exercises from ${board} syllabus.`],
+      },
+    ],
+  };
+
+  const overviewParas =
+    sentences.slice(0, 4).map((s) => `<p>${s}</p>`).join("\n") ||
+    `<p>${outline.summary}</p>`;
+
+  const keyTakeawaysHtml =
+    sentences.slice(4, 9).length > 0
+      ? `<ul>${sentences
+          .slice(4, 9)
+          .map((s) => `<li>${s}</li>`)
+          .join("")}</ul>`
+      : `<ul><li>Revise key terms and definitions in ${chapterTitle}.</li><li>Practice examples aligned with ${board} ${className} ${subjectName}.</li></ul>`;
+
+  const sourcesHtml =
+    sources.length > 0
+      ? `<h3>Verified Reference Sources</h3><ul>${sources
+          .map(
+            (s) =>
+              `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a> — ${s.snippet.slice(
+                0,
+                160
+              )}...</li>`
+          )
+          .join("")}</ul>`
+      : "";
+
+  const htmlContent = sanitizeAiHtmlOutput(`
+    <h2>${chapterTitle} — Study Guide (${board})</h2>
+    <p><em>Prepared from internet educational references for ${className} · ${subjectName}. Add a free Gemini/Groq API key in <code>.env.local</code> anytime to unlock full narrative derivations &amp; custom question generation.</em></p>
+    <h3>Learning Objectives</h3>
+    <ul>${outline.learningObjectives.map((o) => `<li>${o}</li>`).join("")}</ul>
+    <h3>Concept Overview (Web Research Summary)</h3>
+    ${overviewParas}
+    <h3>Important Points to Remember</h3>
+    ${keyTakeawaysHtml}
+    ${sourcesHtml}
+  `);
+
+  const questions: IAiGeneratedQuestionDraft[] = [];
+  const totalWantedMcq = Math.min(4, Math.max(1, mcqCount));
+  for (let i = 0; i < totalWantedMcq; i += 1) {
+    const fact =
+      sentences[i] ||
+      `${chapterTitle} forms an essential part of the ${board} ${className} ${subjectName} curriculum.`;
+    questions.push({
+      questionText: `Regarding "${chapterTitle}" (${subjectName}), which statement is accurate?`,
+      type: "MCQ",
+      options: [
+        { id: "a", text: fact.slice(0, 220) },
+        {
+          id: "b",
+          text: `${chapterTitle} has zero conceptual link to ${subjectName} or ${board}.`,
+        },
+        {
+          id: "c",
+          text: "None of the scientific/academic definitions apply in this unit.",
+        },
+        {
+          id: "d",
+          text: "Only non-academic historical trivia is examined here.",
+        },
+      ],
+      correctAnswers: ["a"],
+      marks: 1,
+      negativeMarks: 0,
+      explanation: `Source takeaway: ${fact.slice(0, 320)}`,
+      difficulty: "MEDIUM",
+    });
+  }
+
+  for (let i = 0; i < Math.min(2, tfCount); i += 1) {
+    const fact =
+      sentences[i + 1] ||
+      `${chapterTitle} builds foundational concepts required in ${className} ${subjectName}.`;
+    questions.push({
+      questionText: `True or False: ${fact.slice(0, 260)}`,
+      type: "TRUE_FALSE",
+      options: [
+        { id: "true", text: "True" },
+        { id: "false", text: "False" },
+      ],
+      correctAnswers: ["true"],
+      marks: 1,
+      negativeMarks: 0,
+      explanation: `Verified from reference notes: ${fact.slice(0, 280)}`,
+      difficulty: "EASY",
+    });
+  }
+
+  return {
+    outline,
+    note: {
+      title: `${chapterTitle} — Study Notes`.slice(0, 180),
+      description: `${board} ${className} ${subjectName} study notes compiled from verified internet educational sources.`,
+      htmlContent,
+    },
+    questions,
+    test: {
+      title: `${chapterTitle} Practice Check`.slice(0, 180),
+      description: `Starter concept check for ${chapterTitle} (${className} ${subjectName}).`,
+      instructions:
+        "Read each question carefully. Review AI-synthesized draft questions before publishing live.",
+      durationMinutes: 15,
+      passingPercentage: 40,
+    },
+    suggestedVideoQueries: [
+      `${board} ${className} ${subjectName} ${chapterTitle}`,
+      `${chapterTitle} ${subjectName} full chapter explanation`,
+    ],
+  };
+}
+
 /**
  * Executes a background AIContentJob step-by-step:
- * 0) Free Internet Web Research (Wikipedia, DuckDuckGo, Gemini Search Grounding)
- * 1) Chapter outline JSON grounded in web sources
+ * 0) Free Internet Web Research (Wikipedia, DuckDuckGo, OpenLibrary, Gemini Search Grounding)
+ * 1) Chapter outline JSON grounded in web sources (or Web-Synthesizer when no LLM key yet)
  * 2) Theory/Notes sanitized HTML
  * 3) Question bank drafts (MCQ / TRUE_FALSE / MULTI_SELECT)
  * 4) Practice/Mock Test configuration
  * 5) Real YouTube lecture links (Data API v3 or keyless YouTube + oEmbed verification)
- * 6) Optional Pollinations diagram generation (only when opt-in)
+ * 6) Optional Pollinations diagram generation (keyless, opt-in)
  */
 export async function runAiContentJob(jobId: string): Promise<void> {
   await connectDB();
+  ensureModelsRegistered();
 
   const job = await AIContentJob.findById(jobId);
   if (!job || job.status === "CANCELLED") return;
@@ -132,23 +306,6 @@ export async function runAiContentJob(jobId: string): Promise<void> {
     targetId: job._id.toString(),
   };
 
-  if (!aiRouter.hasAnyLlmConfigured()) {
-    job.status = "FAILED";
-    job.step = "CONFIG_CHECK";
-    job.error =
-      "No free-tier LLM API key configured. Add GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY in .env.local.";
-    await job.save();
-    await recordAiAuditLog({
-      ctx,
-      action: "CONTENT_JOB_FAIL",
-      provider: "none",
-      model: "",
-      success: false,
-      detail: job.error,
-    });
-    return;
-  }
-
   const startTime = Date.now();
   const payload: IAiGeneratedPayload = {};
   const usage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
@@ -157,11 +314,11 @@ export async function runAiContentJob(jobId: string): Promise<void> {
 
   try {
     // ------------------------------------------------------------------
-    // STEP 0: Free Internet Research Grounding (Wikipedia + DDG + Gemini Web)
+    // STEP 0: Free Internet Research Grounding (works with zero API keys!)
     // ------------------------------------------------------------------
     job.status = "RUNNING";
     job.step = "WEB_RESEARCH";
-    job.progress = 8;
+    job.progress = 10;
     await job.save();
 
     const web = await researchCurriculumFromWeb({
@@ -173,26 +330,52 @@ export async function runAiContentJob(jobId: string): Promise<void> {
     });
     payload.webSources = web.sources;
 
-    const delimitedWebBlock = web.combinedContext
-      ? `\n\nGrounded Internet Reference Materials:\n${wrapDelimitedContext(
-          "internet_curriculum_sources",
-          web.combinedContext
-        )}`
-      : "";
+    if (!aiRouter.hasAnyLlmConfigured()) {
+      // Zero-Key Internet Mode: synthesize clean draft directly from internet + YouTube + Pollinations!
+      job.step = "WEB_SYNTHESIS";
+      job.progress = 55;
+      job.generatedPayload = { ...payload };
+      await job.save();
 
-    if (await isJobCancelled(jobId)) return;
-    job.step = "OUTLINE";
-    job.progress = 18;
-    job.generatedPayload = { ...payload };
-    await job.save();
+      const synth = synthesizeChapterDraftFromWeb({
+        board: job.input.board,
+        className,
+        subjectName,
+        chapterTitle: job.input.chapterTitle,
+        language: job.input.language,
+        sources: web.sources,
+        mcqCount: job.input.mcqCount,
+        tfCount: job.input.tfCount,
+      });
 
-    // ------------------------------------------------------------------
-    // STEP 1: Structured Chapter Outline (JSON)
-    // ------------------------------------------------------------------
-    const outlineRes = await aiRouter.generateJSON(ctx, {
-      systemPrompt:
-        "You are an expert CBSE/NCERT/JCERT/Indian School Board curriculum designer. Ground the outline cleanly in the internet reference sources inside <lms_context>. Output strictly valid JSON.",
-      prompt: `Create a structured chapter outline for:
+      payload.outline = synth.outline;
+      payload.note = synth.note;
+      payload.questions = synth.questions;
+      payload.test = synth.test;
+      payload.suggestedVideoQueries = synth.suggestedVideoQueries;
+      lastProvider = "web-synthesizer";
+      lastModel = "wikipedia-ddg-openlibrary";
+    } else {
+      const delimitedWebBlock = web.combinedContext
+        ? `\n\nGrounded Internet Reference Materials:\n${wrapDelimitedContext(
+            "internet_curriculum_sources",
+            web.combinedContext
+          )}`
+        : "";
+
+      if (await isJobCancelled(jobId)) return;
+      job.step = "OUTLINE";
+      job.progress = 20;
+      job.generatedPayload = { ...payload };
+      await job.save();
+
+      // ------------------------------------------------------------------
+      // STEP 1: Structured Chapter Outline (JSON)
+      // ------------------------------------------------------------------
+      const outlineRes = await aiRouter.generateJSON(ctx, {
+        systemPrompt:
+          "You are an expert CBSE/NCERT/JCERT/Indian School Board curriculum designer. Ground the outline cleanly in the internet reference sources inside <lms_context>. Output strictly valid JSON.",
+        prompt: `Create a structured chapter outline for:
 - Board: ${job.input.board}
 - Class: ${className}
 - Subject: ${subjectName}
@@ -206,184 +389,158 @@ Return JSON:
   "summary": string,
   "learningObjectives": string[] (3-6 clear objectives),
   "sections": [{ "heading": string, "keyPoints": string[] }],
-  "suggestedVideoQueries": string[] (2-3 educational YouTube search strings like "${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle} full chapter"),
+  "suggestedVideoQueries": string[] (2-3 educational YouTube search strings),
   "diagramPrompts": [{ "label": string, "prompt": string }] (1-2 educational schematic prompts)
 }`,
-      schema: OutlineSchema,
-      temperature: 0.25,
-      maxTokens: 1700,
-    });
+        schema: OutlineSchema,
+        temperature: 0.25,
+        maxTokens: 1700,
+      });
 
-    accumulateUsage(usage, outlineRes.usage);
-    lastProvider = outlineRes.provider;
-    lastModel = outlineRes.model;
-    payload.outline = {
-      chapterTitle: outlineRes.data.chapterTitle,
-      summary: outlineRes.data.summary,
-      learningObjectives: outlineRes.data.learningObjectives,
-      sections: outlineRes.data.sections,
-    };
-    payload.suggestedVideoQueries = outlineRes.data.suggestedVideoQueries?.length
-      ? outlineRes.data.suggestedVideoQueries
-      : [`${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle}`];
+      accumulateUsage(usage, outlineRes.usage);
+      lastProvider = outlineRes.provider;
+      lastModel = outlineRes.model;
+      payload.outline = {
+        chapterTitle: outlineRes.data.chapterTitle,
+        summary: outlineRes.data.summary,
+        learningObjectives: outlineRes.data.learningObjectives,
+        sections: outlineRes.data.sections,
+      };
+      payload.suggestedVideoQueries = outlineRes.data.suggestedVideoQueries?.length
+        ? outlineRes.data.suggestedVideoQueries
+        : [`${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle}`];
 
-    if (await isJobCancelled(jobId)) return;
-    job.step = "NOTES";
-    job.progress = 38;
-    job.provider = lastProvider;
-    job.set("model", lastModel);
-    job.tokenUsage = { ...usage };
-    job.generatedPayload = { ...payload };
-    await job.save();
+      if (await isJobCancelled(jobId)) return;
+      job.step = "NOTES";
+      job.progress = 40;
+      job.provider = lastProvider;
+      job.set("model", lastModel);
+      job.tokenUsage = { ...usage };
+      job.generatedPayload = { ...payload };
+      await job.save();
 
-    // ------------------------------------------------------------------
-    // STEP 2: Theory & Study Notes (Web-Researched Sanitized HTML)
-    // ------------------------------------------------------------------
-    const lengthGuidance =
-      job.input.notesLength === "SHORT"
-        ? "concise revision notes (~450-650 words)"
-        : job.input.notesLength === "DETAILED"
-          ? "comprehensive textbook-grade chapter notes with derivations, solved examples, formulas, comparison tables, and NCERT/board practice highlights (~1300-1900 words)"
-          : "well-structured student-friendly study notes with definitions, key formulas/rules, and solved examples (~800-1100 words)";
+      // ------------------------------------------------------------------
+      // STEP 2: Theory & Study Notes (Web-Researched Sanitized HTML)
+      // ------------------------------------------------------------------
+      const lengthGuidance =
+        job.input.notesLength === "SHORT"
+          ? "concise revision notes (~450-650 words)"
+          : job.input.notesLength === "DETAILED"
+            ? "comprehensive textbook-grade chapter notes with derivations, solved examples, formulas, comparison tables, and NCERT/board practice highlights (~1300-1900 words)"
+            : "well-structured student-friendly study notes with definitions, key formulas/rules, and solved examples (~800-1100 words)";
 
-    const notesRes = await aiRouter.generateJSON(ctx, {
-      systemPrompt:
-        "You are an expert Indian board textbook author writing student-ready HTML study notes from retrieved internet sources and syllabus requirements. Use semantic HTML (<h2>, <h3>, <p>, <ul>, <li>, <table>, <strong>, <blockquote>). Never output <script>, <style>, or <iframe>. Return JSON only.",
-      prompt: `Write ${lengthGuidance} in ${job.input.language} for:
+      const notesRes = await aiRouter.generateJSON(ctx, {
+        systemPrompt:
+          "You are an expert Indian board textbook author writing student-ready HTML study notes from retrieved internet sources and syllabus requirements. Use semantic HTML (<h2>, <h3>, <p>, <ul>, <li>, <table>, <strong>, <blockquote>). Never output <script>, <style>, or <iframe>. Return JSON only.",
+        prompt: `Write ${lengthGuidance} in ${job.input.language} for:
 - Board: ${job.input.board}, Class: ${className}, Subject: ${subjectName}, Chapter: ${job.input.chapterTitle}
 - Target Difficulty: ${job.input.difficulty}
 - Approved Outline: ${JSON.stringify(payload.outline)}${delimitedWebBlock}
 
-Structure clearly with: Learning Objectives, Core Concepts & Definitions, Important Formulas / Rules, At least 2 Step-by-Step Solved Examples, Quick Comparison Table or Summary Points, and Common Board Exam Mistakes to Avoid.
+Structure clearly with: Learning Objectives, Core Concepts & Definitions, Important Formulas / Rules, At least 2 Step-by-Step Solved Examples, Comparison Table, and Common Board Exam Mistakes to Avoid.
 
 Return JSON:
 {
   "title": string,
   "description": string,
-  "htmlContent": string (valid sanitized semantic HTML)
+  "htmlContent": string
 }`,
-      schema: NotesOutputSchema,
-      temperature: 0.3,
-      maxTokens: 3400,
-    });
+        schema: NotesOutputSchema,
+        temperature: 0.3,
+        maxTokens: 3400,
+      });
 
-    accumulateUsage(usage, notesRes.usage);
-    lastProvider = notesRes.provider;
-    lastModel = notesRes.model;
+      accumulateUsage(usage, notesRes.usage);
+      lastProvider = notesRes.provider;
+      lastModel = notesRes.model;
 
-    let finalHtml = sanitizeAiHtmlOutput(notesRes.data.htmlContent);
-    if (web.sources.length > 0 && !finalHtml.includes("Verified Reference Sources")) {
-      const refsHtml = `<hr /><h3>Verified Reference Sources</h3><ul>${web.sources
-        .slice(0, 4)
-        .map(
-          (s) =>
-            `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a></li>`
-        )
-        .join("")}</ul>`;
-      finalHtml = sanitizeAiHtmlOutput(`${finalHtml}\n${refsHtml}`);
-    }
+      let finalHtml = sanitizeAiHtmlOutput(notesRes.data.htmlContent);
+      if (web.sources.length > 0 && !finalHtml.includes("Verified Reference Sources")) {
+        const refsHtml = `<hr /><h3>Verified Reference Sources</h3><ul>${web.sources
+          .slice(0, 4)
+          .map(
+            (s) =>
+              `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a></li>`
+          )
+          .join("")}</ul>`;
+        finalHtml = sanitizeAiHtmlOutput(`${finalHtml}\n${refsHtml}`);
+      }
 
-    payload.note = {
-      title: notesRes.data.title,
-      description: notesRes.data.description,
-      htmlContent: finalHtml,
-    };
-
-    if (await isJobCancelled(jobId)) return;
-    job.step = "QUESTIONS";
-    job.progress = 60;
-    job.tokenUsage = { ...usage };
-    job.generatedPayload = { ...payload };
-    await job.save();
-
-    // ------------------------------------------------------------------
-    // STEP 3: Question Bank Drafts (MCQ / TRUE_FALSE / MULTI_SELECT)
-    // ------------------------------------------------------------------
-    const totalRequestedQs = Math.max(
-      1,
-      job.input.mcqCount + job.input.tfCount + job.input.multiSelectCount
-    );
-
-    const qRes = await aiRouter.generateJSON(ctx, {
-      systemPrompt:
-        "You create rigorous Indian board assessment questions (CBSE/NCERT/JCERT aligned) with accurate answers and clear step-by-step explanations. Return strict JSON only.",
-      prompt: `Generate exactly ${totalRequestedQs} curriculum questions in ${job.input.language} for ${job.input.board} ${className} ${subjectName} — "${job.input.chapterTitle}".
-Counts breakdown:
-- MCQ: ${job.input.mcqCount} (4 options with ids "a","b","c","d"; 1 item in correctAnswers)
-- TRUE_FALSE: ${job.input.tfCount} (2 options with ids "true" ("True") and "false" ("False"); 1 item in correctAnswers)
-- MULTI_SELECT: ${job.input.multiSelectCount} (4 options with ids "a","b","c","d"; 2+ items in correctAnswers)
-- Difficulty preference: ${job.input.difficulty === "MIXED" ? "Balanced EASY, MEDIUM, HARD" : job.input.difficulty}
-
-Outline context: ${JSON.stringify(payload.outline)}
-
-Return JSON:
-{
-  "questions": [
-    {
-      "questionText": string,
-      "type": "MCQ" | "TRUE_FALSE" | "MULTI_SELECT",
-      "options": [{ "id": string, "text": string }],
-      "correctAnswers": string[],
-      "marks": 1,
-      "negativeMarks": 0,
-      "explanation": string,
-      "difficulty": "EASY" | "MEDIUM" | "HARD"
-    }
-  ]
-}`,
-      schema: QuestionsArraySchema,
-      temperature: 0.25,
-      maxTokens: 3400,
-    });
-
-    accumulateUsage(usage, qRes.usage);
-    lastProvider = qRes.provider;
-    lastModel = qRes.model;
-
-    payload.questions = qRes.data.questions.map((q) => {
-      const validIds = new Set(q.options.map((o) => o.id));
-      const cleanAnswers = q.correctAnswers.filter((ans) => validIds.has(ans));
-      return {
-        ...q,
-        correctAnswers:
-          cleanAnswers.length > 0 ? cleanAnswers : [q.options[0].id],
+      payload.note = {
+        title: notesRes.data.title,
+        description: notesRes.data.description,
+        htmlContent: finalHtml,
       };
-    });
 
-    if (await isJobCancelled(jobId)) return;
-    job.step = "TEST";
-    job.progress = 74;
-    job.tokenUsage = { ...usage };
-    job.generatedPayload = { ...payload };
-    await job.save();
+      if (await isJobCancelled(jobId)) return;
+      job.step = "QUESTIONS";
+      job.progress = 60;
+      job.tokenUsage = { ...usage };
+      job.generatedPayload = { ...payload };
+      await job.save();
 
-    // ------------------------------------------------------------------
-    // STEP 4: Assessment / Test Blueprint
-    // ------------------------------------------------------------------
-    const actualTestQCount = Math.min(
-      job.input.testQuestionCount,
-      payload.questions.length
-    );
+      // ------------------------------------------------------------------
+      // STEP 3: Question Bank Drafts (MCQ / TRUE_FALSE / MULTI_SELECT)
+      // ------------------------------------------------------------------
+      const totalRequestedQs = Math.max(
+        1,
+        job.input.mcqCount + job.input.tfCount + job.input.multiSelectCount
+      );
 
-    const testRes = await aiRouter.generateJSON(ctx, {
-      systemPrompt:
-        "You prepare assessment test metadata for teachers. Return strict JSON only.",
-      prompt: `Generate test metadata for ${job.input.board} ${className} ${subjectName} — ${job.input.chapterTitle} covering ${actualTestQCount} questions in ${job.input.language}.
-Return JSON:
-{
-  "title": string,
-  "description": string,
-  "instructions": string,
-  "durationMinutes": number (between 10 and 60),
-  "passingPercentage": number (between 33 and 50)
-}`,
-      schema: TestMetaSchema,
-      temperature: 0.2,
-      maxTokens: 700,
-    });
+      const qRes = await aiRouter.generateJSON(ctx, {
+        systemPrompt:
+          "You create rigorous Indian board assessment questions (CBSE/NCERT/JCERT aligned) with accurate answers and clear explanations. Return strict JSON only.",
+        prompt: `Generate exactly ${totalRequestedQs} questions in ${job.input.language} for ${job.input.board} ${className} ${subjectName} — "${job.input.chapterTitle}".
+Breakdown: MCQ=${job.input.mcqCount}, TRUE_FALSE=${job.input.tfCount}, MULTI_SELECT=${job.input.multiSelectCount}.
+Difficulty: ${job.input.difficulty === "MIXED" ? "Balanced EASY, MEDIUM, HARD" : job.input.difficulty}.
+Outline context: ${JSON.stringify(payload.outline)}
+Return JSON: { "questions": [{ "questionText": string, "type": "MCQ"|"TRUE_FALSE"|"MULTI_SELECT", "options": [{"id":string,"text":string}], "correctAnswers": string[], "marks": 1, "negativeMarks": 0, "explanation": string, "difficulty": "EASY"|"MEDIUM"|"HARD" }] }`,
+        schema: QuestionsArraySchema,
+        temperature: 0.25,
+        maxTokens: 3400,
+      });
 
-    accumulateUsage(usage, testRes.usage);
-    payload.test = testRes.data;
+      accumulateUsage(usage, qRes.usage);
+      lastProvider = qRes.provider;
+      lastModel = qRes.model;
+
+      payload.questions = qRes.data.questions.map((q) => {
+        const validIds = new Set(q.options.map((o) => o.id));
+        const cleanAnswers = q.correctAnswers.filter((ans) => validIds.has(ans));
+        return {
+          ...q,
+          correctAnswers:
+            cleanAnswers.length > 0 ? cleanAnswers : [q.options[0].id],
+        };
+      });
+
+      if (await isJobCancelled(jobId)) return;
+      job.step = "TEST";
+      job.progress = 74;
+      job.tokenUsage = { ...usage };
+      job.generatedPayload = { ...payload };
+      await job.save();
+
+      // ------------------------------------------------------------------
+      // STEP 4: Assessment / Test Blueprint
+      // ------------------------------------------------------------------
+      const actualTestQCount = Math.min(
+        job.input.testQuestionCount,
+        payload.questions.length
+      );
+
+      const testRes = await aiRouter.generateJSON(ctx, {
+        systemPrompt: "You prepare assessment test metadata for teachers. Return strict JSON only.",
+        prompt: `Generate test metadata for ${job.input.board} ${className} ${subjectName} — ${job.input.chapterTitle} covering ${actualTestQCount} questions in ${job.input.language}.
+Return JSON: { "title": string, "description": string, "instructions": string, "durationMinutes": number, "passingPercentage": number }`,
+        schema: TestMetaSchema,
+        temperature: 0.2,
+        maxTokens: 700,
+      });
+
+      accumulateUsage(usage, testRes.usage);
+      payload.test = testRes.data;
+    }
 
     if (await isJobCancelled(jobId)) return;
     job.step = "VIDEOS";
@@ -411,17 +568,17 @@ Return JSON:
     if (await isJobCancelled(jobId)) return;
 
     // ------------------------------------------------------------------
-    // STEP 6: Opt-in Educational Diagrams (Pollinations primary)
+    // STEP 6: Opt-in Educational Diagrams (Keyless Pollinations primary)
     // ------------------------------------------------------------------
     if (job.input.generateDiagrams) {
       job.step = "IMAGES";
       job.progress = 95;
       await job.save();
 
-      const diagramSpecs = outlineRes.data.diagramPrompts?.slice(0, 2) || [
+      const diagramSpecs = [
         {
           label: "Chapter Concept Diagram",
-          prompt: `${className} ${subjectName} ${job.input.chapterTitle} educational concept illustration`,
+          prompt: `${className} ${subjectName} ${job.input.chapterTitle} educational textbook concept diagram`,
         },
       ];
 
@@ -490,7 +647,6 @@ Return JSON:
   }
 }
 
-/** Processes a queued batch of AIContentJobs sequentially with polite pacing for free tiers. */
 export async function runBatchAiContentJobs(jobIds: string[]): Promise<void> {
   for (const jobId of jobIds) {
     await runAiContentJob(jobId);

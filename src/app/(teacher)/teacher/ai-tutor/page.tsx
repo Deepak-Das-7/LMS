@@ -6,12 +6,15 @@ import {
   type TutorSubjectOption,
 } from "@/components/student/ai-tutor-chat";
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
 import { Chapter } from "@/models/Chapter";
 import { TutorSession } from "@/models/TutorSession";
-import { ENTITY_STATUS, STAFF_ROLES } from "@/constants/roles";
+import { STAFF_ROLES } from "@/constants/roles";
 import { requirePageRole } from "@/lib/auth/rbac";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "AI Teacher Assistant",
@@ -20,18 +23,17 @@ export const metadata = {
 export default async function TeacherAiTutorPage() {
   const user = await requirePageRole(STAFF_ROLES);
   await connectDB();
+  ensureModelsRegistered();
 
   const [classDocs, subjectDocs, chapterDocs, sessionDocs] = await Promise.all([
     ClassModel.find({
       organizationId: user.organizationId,
-      status: ENTITY_STATUS.ACTIVE,
     })
       .sort({ order: 1, name: 1 })
       .select("_id name aiTutorEnabled")
       .lean(),
     Subject.find({
       organizationId: user.organizationId,
-      status: ENTITY_STATUS.ACTIVE,
     })
       .populate("classId", "name")
       .sort({ order: 1, name: 1 })
@@ -68,7 +70,7 @@ export default async function TeacherAiTutorPage() {
   const chapters: TutorChapterOption[] = chapterDocs.map((ch) => ({
     _id: ch._id.toString(),
     title: ch.title,
-    subjectId: ch.subjectId.toString(),
+    subjectId: ch.subjectId?.toString() || "",
   }));
 
   const initialSessions: TutorSessionItem[] = sessionDocs.map((s) => ({

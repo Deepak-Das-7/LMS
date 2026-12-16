@@ -58,6 +58,7 @@ export async function POST(request: Request) {
         subjectId: parsed.subjectId || undefined,
         chapterId: parsed.chapterId || undefined,
         hintOnly: parsed.hintOnly,
+        includeWeb: parsed.includeWeb,
       });
 
     await connectDB();

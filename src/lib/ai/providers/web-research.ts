@@ -8,7 +8,7 @@ export interface WebResearchSource {
   title: string;
   url: string;
   snippet: string;
-  provider: "wikipedia" | "duckduckgo" | "gemini-grounding";
+  provider: "wikipedia" | "duckduckgo" | "gemini-grounding" | "openlibrary";
 }
 
 function stripHtmlTags(raw: string): string {
@@ -233,9 +233,60 @@ async function fetchGeminiGroundedBoardResearch(
   }
 }
 
+async function fetchOpenLibraryReferences(
+  query: string
+): Promise<WebResearchSource[]> {
+  const results: WebResearchSource[] = [];
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+
+  try {
+    const url = new URL("https://openlibrary.org/search.json");
+    url.searchParams.set("q", query);
+    url.searchParams.set("limit", "3");
+    url.searchParams.set("fields", "key,title,author_name,first_publish_year,subject");
+
+    const res = await fetch(url.toString(), {
+      signal: controller.signal,
+      headers: { "User-Agent": "EduPulseLMS/1.0 (Educational Research)" },
+    });
+    if (!res.ok) return results;
+
+    const json = (await res.json()) as {
+      docs?: Array<{
+        key?: string;
+        title?: string;
+        author_name?: string[];
+        first_publish_year?: number;
+        subject?: string[];
+      }>;
+    };
+
+    for (const doc of (json.docs || []).slice(0, 2)) {
+      if (!doc.key || !doc.title) continue;
+      const authors = doc.author_name?.slice(0, 2).join(", ") || "Open Library Reference";
+      const subjects = doc.subject?.slice(0, 4).join(", ") || "";
+      results.push({
+        title: `Book Ref: ${doc.title}`,
+        url: `https://openlibrary.org${doc.key}`,
+        snippet: `By ${authors}${doc.first_publish_year ? ` (${doc.first_publish_year})` : ""}${
+          subjects ? `. Topics: ${subjects}` : ""
+        }`,
+        provider: "openlibrary",
+      });
+    }
+  } catch {
+    // Non-fatal
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  return results;
+}
+
 /**
  * Gathers free-tier internet curriculum sources across Wikimedia, DuckDuckGo,
- * and optional Gemini Google Search Grounding (cached 7 days per query in MongoDB).
+ * Open Library, and optional Gemini Google Search Grounding (cached 7 days in MongoDB).
  */
 export async function researchCurriculumFromWeb(params: {
   board: string;
@@ -255,7 +306,7 @@ export async function researchCurriculumFromWeb(params: {
 
   const cacheKey = crypto
     .createHash("sha256")
-    .update(`web:research:v1:${fullQuery.toLowerCase()}`)
+    .update(`web:research:v2:${fullQuery.toLowerCase()}`)
     .digest("hex");
 
   const hit = await AICache.findOne({
@@ -271,15 +322,16 @@ export async function researchCurriculumFromWeb(params: {
     return { sources, combinedContext };
   }
 
-  const [geminiWeb, wikiWeb, ddgWeb] = await Promise.all([
+  const [geminiWeb, wikiWeb, ddgWeb, bookWeb] = await Promise.all([
     fetchGeminiGroundedBoardResearch(fullQuery),
     fetchWikipediaSources(wikiQuery),
     fetchDuckDuckGoSources(wikiQuery),
+    fetchOpenLibraryReferences(`${params.subjectName} ${safeTopic}`),
   ]);
 
   const seenUrls = new Set<string>();
   const combined: WebResearchSource[] = [];
-  for (const item of [...geminiWeb, ...wikiWeb, ...ddgWeb]) {
+  for (const item of [...geminiWeb, ...wikiWeb, ...ddgWeb, ...bookWeb]) {
     if (!item.url || seenUrls.has(item.url)) continue;
     seenUrls.add(item.url);
     combined.push(item);

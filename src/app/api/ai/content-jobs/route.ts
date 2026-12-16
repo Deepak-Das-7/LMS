@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { AIContentJob } from "@/models/AIContentJob";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
@@ -16,6 +17,7 @@ export async function GET() {
   try {
     const staff = await requireRole(STAFF_ROLES);
     await connectDB();
+    ensureModelsRegistered();
 
     const [jobs, quota] = await Promise.all([
       AIContentJob.find({ organizationId: staff.organizationId })
@@ -92,10 +94,11 @@ export async function POST(request: Request) {
       if (!ch) return fail("Chapter not found under selected subject", 404);
     }
 
-    if (parsed.idempotencyKey) {
+    const trimmedIdemKey = parsed.idempotencyKey?.trim();
+    if (trimmedIdemKey) {
       const existing = await AIContentJob.findOne({
         organizationId: staff.organizationId,
-        idempotencyKey: parsed.idempotencyKey,
+        idempotencyKey: trimmedIdemKey,
       }).lean();
       if (existing) {
         return ok(
@@ -150,7 +153,7 @@ export async function POST(request: Request) {
         generateDiagrams: parsed.generateDiagrams,
         experimentalAiVideo: false,
       },
-      ...(parsed.idempotencyKey ? { idempotencyKey: parsed.idempotencyKey } : {}),
+      ...(trimmedIdemKey ? { idempotencyKey: trimmedIdemKey } : {}),
       createdBy: staff.id,
     });
 

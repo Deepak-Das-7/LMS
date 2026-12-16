@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { AIContentJob, type IAiGeneratedPayload } from "@/models/AIContentJob";
 import { Chapter } from "@/models/Chapter";
 import { Note } from "@/models/Note";
@@ -49,7 +50,7 @@ export interface PublishOverridePayload {
 
 /**
  * Shared atomic-order publisher used by both single-job publish and batch-publish endpoints.
- * Enforces organizationId scoping, aiGenerated/reviewedBy tags, unique slugs, and overwrite checks.
+ * Enforces strict organizationId scoping, Mongoose schema field bounds, and overwrite checks.
  */
 export async function publishReviewedAiJob(params: {
   staff: SessionUser;
@@ -60,6 +61,7 @@ export async function publishReviewedAiJob(params: {
 }) {
   const { staff, jobId, overwriteExisting, publishImmediately, overridePayload } = params;
   await connectDB();
+  ensureModelsRegistered();
 
   const job = await AIContentJob.findOne({
     _id: jobId,
@@ -85,9 +87,10 @@ export async function publishReviewedAiJob(params: {
   const subjectId = job.input.subjectId.toString();
   const now = new Date();
   const jobModelStr = String(job.get("model") || "");
-  const aiModelTag = jobModelStr
+  const aiModelTag = (jobModelStr
     ? `${job.provider || "ai"}:${jobModelStr}`
-    : job.provider || "ai";
+    : job.provider || "ai"
+  ).slice(0, 100);
 
   let targetChapterId = job.input.chapterId?.toString();
   if (targetChapterId) {
@@ -120,8 +123,8 @@ export async function publishReviewedAiJob(params: {
     });
     const createdChapter = await Chapter.create({
       organizationId: orgId,
-      title: job.input.chapterTitle,
-      description: basePayload.outline?.summary || "",
+      title: job.input.chapterTitle.slice(0, 160),
+      description: (basePayload.outline?.summary || "").slice(0, 2000),
       order: existingChapterCount + 1,
       classId,
       subjectId,
@@ -160,11 +163,11 @@ export async function publishReviewedAiJob(params: {
     const safeHtml = sanitizeAiHtmlOutput(noteDraft.htmlContent);
     const createdNote = await Note.create({
       organizationId: orgId,
-      title: noteDraft.title,
-      description: noteDraft.description || "",
+      title: (noteDraft.title || job.input.chapterTitle).trim().slice(0, 180),
+      description: (noteDraft.description || "").trim().slice(0, 2000),
       type: NOTE_TYPES.HTML,
       htmlContent: safeHtml,
-      ...(noteDraft.thumbnail ? { thumbnail: noteDraft.thumbnail } : {}),
+      ...(noteDraft.thumbnail ? { thumbnail: noteDraft.thumbnail.slice(0, 500) } : {}),
       classId,
       subjectId,
       chapterId: targetChapterId,
@@ -181,19 +184,24 @@ export async function publishReviewedAiJob(params: {
 
   const createdQuestionIds: mongoose.Types.ObjectId[] = [];
   for (const q of questionDrafts) {
-    const validOptionIds = new Set(q.options.map((o) => o.id));
-    const cleanCorrect = q.correctAnswers.filter((a) => validOptionIds.has(a));
+    const cleanOptions = (q.options || [])
+      .map((o) => ({ id: String(o.id).trim(), text: String(o.text).trim() }))
+      .filter((o) => o.id.length > 0 && o.text.length > 0);
+    if (cleanOptions.length < 2) continue;
+
+    const validOptionIds = new Set(cleanOptions.map((o) => o.id));
+    const cleanCorrect = (q.correctAnswers || []).filter((a) => validOptionIds.has(a));
     const doc = await Question.create({
       organizationId: orgId,
-      questionText: q.questionText,
-      ...(q.questionImage ? { questionImage: q.questionImage } : {}),
+      questionText: q.questionText.trim().slice(0, 4000),
+      ...(q.questionImage ? { questionImage: q.questionImage.slice(0, 500) } : {}),
       type: q.type,
-      options: q.options,
+      options: cleanOptions,
       correctAnswers:
-        cleanCorrect.length > 0 ? cleanCorrect : [q.options[0].id],
-      marks: q.marks || 1,
-      negativeMarks: q.negativeMarks || 0,
-      explanation: q.explanation || "",
+        cleanCorrect.length > 0 ? cleanCorrect : [cleanOptions[0].id],
+      marks: Math.max(0.25, Number(q.marks) || 1),
+      negativeMarks: Math.max(0, Number(q.negativeMarks) || 0),
+      explanation: (q.explanation || "").trim().slice(0, 3000),
       difficulty: q.difficulty || "MEDIUM",
       classId,
       subjectId,
@@ -213,28 +221,36 @@ export async function publishReviewedAiJob(params: {
       0,
       Math.min(job.input.testQuestionCount, createdQuestionIds.length)
     );
-    const totalMarksSum = questionDrafts
-      .slice(0, subsetIds.length)
-      .reduce((acc, q) => acc + (q.marks || 1), 0);
-    const passingMarks = Math.max(
-      1,
+    const totalMarksSum = Math.max(
+      0,
+      questionDrafts
+        .slice(0, subsetIds.length)
+        .reduce((acc, q) => acc + Math.max(0.25, Number(q.marks) || 1), 0)
+    );
+    const rawPassing = Math.max(
+      0,
       Math.round((totalMarksSum * (testDraft.passingPercentage || 40)) / 100)
     );
+    const passingMarks = Math.min(totalMarksSum, rawPassing);
 
     const createdTest = await Test.create({
       organizationId: orgId,
-      title: testDraft.title,
-      description: testDraft.description || "",
+      title: (testDraft.title || `${job.input.chapterTitle} Test`).trim().slice(0, 180),
+      description: (testDraft.description || "").trim().slice(0, 2000),
       instructions:
-        testDraft.instructions ||
-        "Review carefully before starting. AI-generated draft assessment.",
+        (
+          testDraft.instructions ||
+          "Review carefully before starting. AI-generated draft assessment."
+        )
+          .trim()
+          .slice(0, 4000),
       classId,
       subjectId,
       chapterIds: [targetChapterId],
       questionIds: subsetIds,
       totalMarks: totalMarksSum,
       passingMarks,
-      durationMinutes: testDraft.durationMinutes || 20,
+      durationMinutes: Math.min(360, Math.max(1, Math.round(testDraft.durationMinutes || 20))),
       startDate: now,
       endDate: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000),
       maxAttempts: 2,
@@ -263,13 +279,13 @@ export async function publishReviewedAiJob(params: {
     if (!/^[a-zA-Z0-9_-]{11}$/.test(v.youtubeVideoId)) continue;
     const vidDoc = await Video.create({
       organizationId: orgId,
-      title: v.title,
-      description: v.description || "",
+      title: v.title.trim().slice(0, 180),
+      description: (v.description || "").trim().slice(0, 2000),
       youtubeUrl: v.youtubeUrl,
       youtubeVideoId: v.youtubeVideoId,
-      ...(v.thumbnail ? { thumbnail: v.thumbnail } : {}),
+      ...(v.thumbnail ? { thumbnail: v.thumbnail.slice(0, 500) } : {}),
       sequence: existingVidCount + idx + 1,
-      ...(v.duration ? { duration: v.duration } : {}),
+      ...(v.duration ? { duration: v.duration.slice(0, 20) } : {}),
       classId,
       subjectId,
       chapterId: targetChapterId,

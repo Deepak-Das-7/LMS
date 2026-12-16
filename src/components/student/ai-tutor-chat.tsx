@@ -42,7 +42,7 @@ export interface TutorChapterOption {
 }
 
 export interface TutorCitationItem {
-  sourceType: "NOTE" | "QUESTION";
+  sourceType: "NOTE" | "QUESTION" | "WEB" | "VIDEO";
   sourceId: string;
   title: string;
   href: string;
@@ -107,6 +107,7 @@ export function AiTutorChat({
     defaultChapterId || initialSessions[0]?.chapterId || ""
   );
   const [hintOnly, setHintOnly] = useState(false);
+  const [includeWeb, setIncludeWeb] = useState(true);
   const [prompt, setPrompt] = useState(defaultPrompt);
   const [sending, setSending] = useState(false);
   const [providerLabel, setProviderLabel] = useState<string>("");
@@ -246,6 +247,7 @@ export function AiTutorChat({
           subjectId: subjectId || undefined,
           chapterId: chapterId || undefined,
           hintOnly,
+          includeWeb,
         }),
       });
       const payload = await res.json();
@@ -407,6 +409,17 @@ export function AiTutorChat({
 
         <Card className="flex flex-col">
           <CardHeader className="p-3 md:p-4 border-b border-border grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 items-center">
+            {classList.length === 0 && portalRole === "TEACHER" && (
+              <div className="col-span-full rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span>No classes or subjects exist in this workspace yet.</span>
+                <Link
+                  href="/teacher/ai-studio"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Setup Classes &amp; Syllabus in AI Content Studio →
+                </Link>
+              </div>
+            )}
             {classList.length > 0 && (
               <select
                 value={classId}
@@ -458,15 +471,25 @@ export function AiTutorChat({
               ))}
             </select>
 
-            <label className="inline-flex items-center gap-2 rounded-lg border border-input px-2.5 h-9 text-xs cursor-pointer">
-              <input
-                type="checkbox"
-                checked={hintOnly}
-                onChange={(e) => setHintOnly(e.target.checked)}
-              />
-              <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
-              <span>Hint-Only Doubt Coach</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex items-center gap-1.5 rounded-lg border border-input px-2.5 h-9 text-xs cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={hintOnly}
+                  onChange={(e) => setHintOnly(e.target.checked)}
+                />
+                <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
+                <span>Hint Coach</span>
+              </label>
+              <label className="inline-flex items-center gap-1.5 rounded-lg border border-input px-2.5 h-9 text-xs cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeWeb}
+                  onChange={(e) => setIncludeWeb(e.target.checked)}
+                />
+                <span>Web Search</span>
+              </label>
+            </div>
           </CardHeader>
 
           <CardContent className="p-3 md:p-5 flex-1 flex flex-col gap-4">
@@ -532,18 +555,39 @@ export function AiTutorChat({
                           Read Aloud (Experimental)
                         </button>
 
-                        {msg.citations?.map((cit) => (
-                          <Link
-                            key={`${cit.sourceType}-${cit.sourceId}`}
-                            href={cit.href}
-                            className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:border-primary/50 hover:text-foreground transition"
-                            title={cit.snippet}
-                          >
-                            <BookOpen className="h-3 w-3 text-primary" />
-                            <span className="max-w-[180px] truncate">{cit.title}</span>
-                            <ExternalLink className="h-2.5 w-2.5" />
-                          </Link>
-                        ))}
+                        {msg.citations?.map((cit) => {
+                          const isExternal = cit.href.startsWith("http");
+                          if (isExternal) {
+                            return (
+                              <a
+                                key={`${cit.sourceType}-${cit.sourceId}`}
+                                href={cit.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:border-primary/50 hover:text-foreground transition"
+                                title={cit.snippet}
+                              >
+                                <Badge variant="outline" className="text-[9px] py-0 px-1">
+                                  {cit.sourceType}
+                                </Badge>
+                                <span className="max-w-[180px] truncate">{cit.title}</span>
+                                <ExternalLink className="h-2.5 w-2.5" />
+                              </a>
+                            );
+                          }
+                          return (
+                            <Link
+                              key={`${cit.sourceType}-${cit.sourceId}`}
+                              href={cit.href}
+                              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:border-primary/50 hover:text-foreground transition"
+                              title={cit.snippet}
+                            >
+                              <BookOpen className="h-3 w-3 text-primary" />
+                              <span className="max-w-[180px] truncate">{cit.title}</span>
+                              <ExternalLink className="h-2.5 w-2.5" />
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

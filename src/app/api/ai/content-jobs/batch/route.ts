@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { connectDB } from "@/lib/db/connect";
+import { ensureModelsRegistered } from "@/models";
 import { AIContentJob } from "@/models/AIContentJob";
 import { ClassModel } from "@/models/Class";
 import { Subject } from "@/models/Subject";
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
     }
 
     await connectDB();
+    ensureModelsRegistered();
 
     const [cls, sub] = await Promise.all([
       ClassModel.findOne({

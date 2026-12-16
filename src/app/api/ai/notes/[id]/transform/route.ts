@@ -54,9 +54,37 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     if (!aiRouter.hasAnyLlmConfigured()) {
-      return fail(
-        "Configure at least one free-tier LLM key (GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY) to use AI Simplify / Translate.",
-        503
+      const sentences = plainSource
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 25)
+        .slice(0, 10);
+
+      const fallbackHtml = sanitizeAiHtmlOutput(
+        `<h3>${
+          parsed.mode === "TRANSLATE"
+            ? `Study Key Takeaways (${note.title})`
+            : parsed.readingLevel === "REVISION"
+              ? `1-Minute Revision Digest: ${note.title}`
+              : `Quick Simple Breakdown: ${note.title}`
+        }</h3>
+        <p><em>Prepared deterministically from your note content (configure a free Gemini/Groq API key in <code>.env.local</code> for full natural translation &amp; ELI5 rewrites).</em></p>
+        <ul>${sentences.map((s) => `<li>${s}</li>`).join("")}</ul>`
+      );
+
+      return ok(
+        {
+          mode: parsed.mode,
+          label:
+            parsed.mode === "TRANSLATE"
+              ? `Key Takeaways Digest (${parsed.targetLanguage} requires LLM key)`
+              : `Quick Revision Digest (${parsed.readingLevel})`,
+          aiGenerated: true,
+          provider: "local-digest",
+          model: "extractive",
+          htmlContent: fallbackHtml,
+        },
+        "Prepared study note digest"
       );
     }
 

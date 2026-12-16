@@ -8,6 +8,7 @@ export const aiTutorPromptSchema = z.object({
   subjectId: z.string().optional().or(z.literal("")),
   chapterId: z.string().optional().or(z.literal("")),
   hintOnly: z.boolean().optional().default(false),
+  includeWeb: z.boolean().optional().default(true),
 });
 
 export const createFlashcardSchema = z.object({

@@ -189,7 +189,7 @@ AiContentJobSchema.index(
   {
     unique: true,
     partialFilterExpression: {
-      idempotencyKey: { $exists: true, $type: "string", $ne: "" },
+      idempotencyKey: { $type: "string" },
     },
   }
 );

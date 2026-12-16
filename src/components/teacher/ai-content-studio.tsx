@@ -5,16 +5,19 @@ import Link from "next/link";
 import {
   AlertTriangle,
   BookOpen,
+  Building2,
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
   FileText,
   Globe,
+  GraduationCap,
   HelpCircle,
   Image as ImageIcon,
   Layers,
   Loader2,
   Play,
+  Plus,
   RefreshCw,
   ShieldAlert,
   Sparkles,
@@ -38,12 +41,14 @@ import { cn } from "@/lib/utils/cn";
 export interface StudioClassOption {
   _id: string;
   name: string;
+  status?: string;
 }
 
 export interface StudioSubjectOption {
   _id: string;
   name: string;
   classId: string;
+  status?: string;
 }
 
 export interface StudioChapterOption {
@@ -182,6 +187,8 @@ export function AiContentStudio({
   classes,
   subjects,
   chapters,
+  organizationName = "Workspace",
+  organizationSlug = "",
   initialJobs,
   initialQuota,
   initialClassId = "",
@@ -193,6 +200,8 @@ export function AiContentStudio({
   classes: StudioClassOption[];
   subjects: StudioSubjectOption[];
   chapters: StudioChapterOption[];
+  organizationName?: string;
+  organizationSlug?: string;
   initialJobs: StudioJobItem[];
   initialQuota: AiQuotaSnapshot;
   initialClassId?: string;
@@ -201,6 +210,18 @@ export function AiContentStudio({
   initialBoard?: string;
   initialMode?: "BATCH_SYLLABUS" | "CONTENT_STUDIO" | "LESSON_PLANNER";
 }) {
+  const [classList, setClassList] = useState<StudioClassOption[]>(classes);
+  const [subjectList, setSubjectList] = useState<StudioSubjectOption[]>(subjects);
+  const [chapterList, setChapterList] = useState<StudioChapterOption[]>(chapters);
+  const [showQuickSetup, setShowQuickSetup] = useState(classes.length === 0);
+  const [bootstrapping, setBootstrapping] = useState(false);
+  const [showAddClass, setShowAddClass] = useState(false);
+  const [newClassName, setNewClassName] = useState("");
+  const [creatingClass, setCreatingClass] = useState(false);
+  const [showAddSubject, setShowAddSubject] = useState(false);
+  const [newSubjectName, setNewSubjectName] = useState("");
+  const [creatingSubject, setCreatingSubject] = useState(false);
+
   const [jobs, setJobs] = useState<StudioJobItem[]>(initialJobs);
   const [quota, setQuota] = useState<AiQuotaSnapshot>(initialQuota);
   const [activeJobId, setActiveJobId] = useState<string>(initialJobs[0]?._id || "");
@@ -265,9 +286,17 @@ export function AiContentStudio({
   const [lessonLoading, setLessonLoading] = useState(false);
   const [lessonPlan, setLessonPlan] = useState<LessonPlanResult | null>(null);
 
+  const effectiveClassId =
+    classId && classList.some((c) => c._id === classId)
+      ? classId
+      : classList[0]?._id || "";
+
   const visibleSubjects = useMemo(
-    () => subjects.filter((s) => !classId || s.classId === classId),
-    [classId, subjects]
+    () =>
+      effectiveClassId
+        ? subjectList.filter((s) => s.classId === effectiveClassId)
+        : subjectList,
+    [effectiveClassId, subjectList]
   );
   const effectiveSubjectId =
     subjectId && visibleSubjects.some((s) => s._id === subjectId)
@@ -275,8 +304,8 @@ export function AiContentStudio({
       : visibleSubjects[0]?._id || "";
 
   const visibleChapters = useMemo(
-    () => chapters.filter((c) => c.subjectId === effectiveSubjectId),
-    [chapters, effectiveSubjectId]
+    () => chapterList.filter((c) => c.subjectId === effectiveSubjectId),
+    [chapterList, effectiveSubjectId]
   );
 
   const activeJob = useMemo(
@@ -345,9 +374,205 @@ export function AiContentStudio({
     }
   }
 
+  async function refreshAcademicCatalog() {
+    try {
+      const [clsRes, subRes, chRes] = await Promise.all([
+        fetch("/api/classes?limit=100"),
+        fetch("/api/subjects?limit=300"),
+        fetch("/api/chapters?limit=1500"),
+      ]);
+      const [clsJson, subJson, chJson] = await Promise.all([
+        clsRes.json(),
+        subRes.json(),
+        chRes.json(),
+      ]);
+      if (clsRes.ok && clsJson.success && Array.isArray(clsJson.data)) {
+        setClassList(
+          clsJson.data.map((c: { _id: string; name: string; status?: string }) => ({
+            _id: c._id,
+            name: c.name,
+            status: c.status,
+          }))
+        );
+      }
+      if (subRes.ok && subJson.success && Array.isArray(subJson.data)) {
+        setSubjectList(
+          subJson.data.map(
+            (s: {
+              _id: string;
+              name: string;
+              classId: string | { _id?: string };
+              status?: string;
+            }) => ({
+              _id: s._id,
+              name: s.name,
+              classId:
+                typeof s.classId === "string"
+                  ? s.classId
+                  : s.classId?._id || "",
+              status: s.status,
+            })
+          )
+        );
+      }
+      if (chRes.ok && chJson.success && Array.isArray(chJson.data)) {
+        setChapterList(
+          chJson.data.map(
+            (ch: {
+              _id: string;
+              title: string;
+              subjectId: string | { _id?: string };
+            }) => ({
+              _id: ch._id,
+              title: ch.title,
+              subjectId:
+                typeof ch.subjectId === "string"
+                  ? ch.subjectId
+                  : ch.subjectId?._id || "",
+            })
+          )
+        );
+      }
+    } catch {
+      // Ignore background catalog refresh errors
+    }
+  }
+
+  async function handleBootstrapCurriculum(
+    bundle: "ALL_1_12" | "FOUNDATION_6_10" | "BOARD_9_12" | "SINGLE_CLASS",
+    targetClassId?: string
+  ) {
+    setBootstrapping(true);
+    try {
+      const res = await fetch("/api/ai/bootstrap-curriculum", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bundle,
+          classId: targetClassId || undefined,
+          board,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not setup standard classes and subjects");
+        return;
+      }
+      if (Array.isArray(payload.data?.classes)) {
+        setClassList(payload.data.classes);
+      }
+      if (Array.isArray(payload.data?.subjects)) {
+        setSubjectList(payload.data.subjects);
+      }
+      if (payload.data?.selectedClassId) {
+        setClassId(payload.data.selectedClassId);
+        setSubjectId("");
+        setChapterId("");
+      }
+      setShowQuickSetup(false);
+      toast.success(payload.message || "Classes and subjects are ready!");
+    } finally {
+      setBootstrapping(false);
+    }
+  }
+
+  async function handleQuickCreateClass() {
+    const trimmed = newClassName.trim();
+    if (trimmed.length < 2) {
+      toast.error("Enter a class name (at least 2 characters)");
+      return;
+    }
+    setCreatingClass(true);
+    try {
+      const res = await fetch("/api/classes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmed,
+          description: `${board} curriculum workspace for ${trimmed}`,
+          status: "ACTIVE",
+          order: classList.length + 1,
+          aiTutorEnabled: true,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not create class");
+        return;
+      }
+      const created = payload.data as { _id: string; name: string; status?: string };
+      setClassList((prev) => [
+        ...prev,
+        { _id: created._id, name: created.name, status: created.status || "ACTIVE" },
+      ]);
+      setClassId(created._id);
+      setSubjectId("");
+      setChapterId("");
+      setNewClassName("");
+      setShowAddClass(false);
+      setShowQuickSetup(false);
+      toast.success(`Class "${created.name}" added! Now add a subject or click Auto-Add Core Subjects.`);
+    } finally {
+      setCreatingClass(false);
+    }
+  }
+
+  async function handleQuickCreateSubject() {
+    const trimmed = newSubjectName.trim();
+    if (!effectiveClassId) {
+      toast.error("Create or select a Class first");
+      return;
+    }
+    if (trimmed.length < 2) {
+      toast.error("Enter a subject name (at least 2 characters)");
+      return;
+    }
+    setCreatingSubject(true);
+    try {
+      const res = await fetch("/api/subjects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmed,
+          classId: effectiveClassId,
+          description: `${trimmed} (${board}) syllabus and study materials.`,
+          status: "ACTIVE",
+          order: visibleSubjects.length + 1,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not create subject");
+        return;
+      }
+      const created = payload.data as {
+        _id: string;
+        name: string;
+        classId?: string;
+        status?: string;
+      };
+      setSubjectList((prev) => [
+        ...prev,
+        {
+          _id: created._id,
+          name: created.name,
+          classId: effectiveClassId,
+          status: created.status || "ACTIVE",
+        },
+      ]);
+      setSubjectId(created._id);
+      setChapterId("");
+      setNewSubjectName("");
+      setShowAddSubject(false);
+      toast.success(`Subject "${created.name}" created and selected!`);
+    } finally {
+      setCreatingSubject(false);
+    }
+  }
+
   async function handleDiscoverSyllabus() {
-    if (!classId || !effectiveSubjectId) {
-      toast.error("Select a Class and Subject first");
+    if (!effectiveClassId || !effectiveSubjectId) {
+      toast.error("Create or select a Class and Subject first");
       return;
     }
     setDiscovering(true);
@@ -356,7 +581,7 @@ export function AiContentStudio({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          classId,
+          classId: effectiveClassId,
           subjectId: effectiveSubjectId,
           board,
           language,
@@ -416,7 +641,7 @@ export function AiContentStudio({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          classId,
+          classId: effectiveClassId,
           subjectId: effectiveSubjectId,
           board,
           language,
@@ -479,7 +704,7 @@ export function AiContentStudio({
       } else {
         toast.success(payload.message);
       }
-      await refreshJobsAndQuota();
+      await Promise.all([refreshJobsAndQuota(), refreshAcademicCatalog()]);
     } finally {
       setBatchPublishing(false);
     }
@@ -491,7 +716,7 @@ export function AiContentStudio({
       chapterTitle.trim() ||
       visibleChapters.find((c) => c._id === chapterId)?.title ||
       "";
-    if (!classId || !effectiveSubjectId || resolvedTitle.length < 2) {
+    if (!effectiveClassId || !effectiveSubjectId || resolvedTitle.length < 2) {
       toast.error("Select a Class, Subject, and Chapter / Topic title");
       return;
     }
@@ -507,7 +732,7 @@ export function AiContentStudio({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          classId,
+          classId: effectiveClassId,
           subjectId: effectiveSubjectId,
           chapterId: chapterId || undefined,
           chapterTitle: resolvedTitle,
@@ -553,6 +778,19 @@ export function AiContentStudio({
     }
   }
 
+  async function handleRetryJob(jobId: string) {
+    const res = await fetch(`/api/ai/content-jobs/${jobId}/retry`, {
+      method: "POST",
+    });
+    const payload = await res.json();
+    if (res.ok && payload.success) {
+      toast.success("AI job re-queued!");
+      void refreshJobsAndQuota();
+    } else {
+      toast.error(payload.message || "Could not re-queue job");
+    }
+  }
+
   async function handlePublishJob() {
     if (!activeJob || activeJob.status !== "DONE") return;
     setPublishing(true);
@@ -588,7 +826,7 @@ export function AiContentStudio({
         return;
       }
       toast.success(payload.message || "Saved to LMS!");
-      void refreshJobsAndQuota();
+      void Promise.all([refreshJobsAndQuota(), refreshAcademicCatalog()]);
     } finally {
       setPublishing(false);
     }
@@ -596,7 +834,7 @@ export function AiContentStudio({
 
   async function handleGenerateLessonPlan(e: React.FormEvent) {
     e.preventDefault();
-    if (!classId || !effectiveSubjectId || lessonTopic.trim().length < 2) {
+    if (!effectiveClassId || !effectiveSubjectId || lessonTopic.trim().length < 2) {
       toast.error("Select Class, Subject, and Topic");
       return;
     }
@@ -606,7 +844,7 @@ export function AiContentStudio({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          classId,
+          classId: effectiveClassId,
           subjectId: effectiveSubjectId,
           topic: lessonTopic.trim(),
           durationMinutes: Number(lessonDuration) || 40,
@@ -645,6 +883,12 @@ export function AiContentStudio({
               <Badge variant="outline" className="text-[11px]">
                 CBSE · NCERT · JCERT · ICSE · State Boards
               </Badge>
+              <Badge variant="outline" className="gap-1 text-[11px]">
+                <Building2 className="h-3 w-3 text-primary" />
+                {organizationName}
+                {organizationSlug ? ` (${organizationSlug})` : ""} · {classList.length} Classes ·{" "}
+                {subjectList.length} Subjects · {chapterList.length} Chapters
+              </Badge>
             </div>
             <h1 className="text-lg md:text-2xl font-bold tracking-tight">
               AI Content Studio &amp; Auto-Syllabus Setup
@@ -655,6 +899,15 @@ export function AiContentStudio({
           </div>
 
           <div className="flex flex-wrap gap-2 shrink-0">
+            <Button
+              type="button"
+              size="sm"
+              variant={showQuickSetup ? "secondary" : "outline"}
+              onClick={() => setShowQuickSetup((v) => !v)}
+            >
+              <GraduationCap className="h-4 w-4" />
+              {classList.length === 0 ? "Setup Classes (Required)" : "Setup Classes / Subjects"}
+            </Button>
             <Button
               type="button"
               size="sm"
@@ -697,6 +950,11 @@ export function AiContentStudio({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          {quota.providers.every((p) => !p.configured) && (
+            <Badge variant="success">
+              Zero-Key Web Mode Active (Wikipedia + YouTube + Pollinations)
+            </Badge>
+          )}
           {quota.providers.map((p) => (
             <Badge
               key={p.provider}
@@ -710,14 +968,14 @@ export function AiContentStudio({
             >
               {p.provider.toUpperCase()}:{" "}
               {!p.configured
-                ? "Unconfigured"
+                ? "Add Key (Optional)"
                 : p.circuitState === "OPEN"
                   ? "Cooldown"
                   : "Ready"}
             </Badge>
           ))}
           <Badge variant="outline">YouTube: Keyless oEmbed + API v3</Badge>
-          <Badge variant="outline">Web Research: Wikipedia + DDG + Grounding</Badge>
+          <Badge variant="outline">Web Research: Wikipedia + DDG + OpenLibrary</Badge>
           <div className="ml-auto flex items-center gap-2 min-w-[140px]">
             <Progress value={quotaPct} className="h-1.5 w-24" />
             <Button
@@ -733,6 +991,178 @@ export function AiContentStudio({
           </div>
         </div>
       </div>
+
+      {/* ===================================================================== */}
+      {/* QUICK ACADEMIC SETUP WIZARD (for new/empty orgs or 1-click boost)     */}
+      {/* ===================================================================== */}
+      {(showQuickSetup || classList.length === 0) && (
+        <Card className="border-primary/35 bg-primary/5">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 text-primary" />
+                {classList.length === 0
+                  ? `No Classes Found in "${organizationName}" — Setup Your Curriculum in 1 Click`
+                  : `Quick Add Classes & Core Board Subjects (${organizationName})`}
+              </span>
+              {classList.length > 0 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 text-xs"
+                  onClick={() => setShowQuickSetup(false)}
+                >
+                  Close
+                </Button>
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-xs">
+            <p className="text-muted-foreground">
+              Choose a starter preset to automatically create classes and standard NCERT/CBSE/JCERT core subjects inside{" "}
+              <strong>{organizationName}</strong>, or add your own custom class below.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                size="sm"
+                disabled={bootstrapping}
+                onClick={() => void handleBootstrapCurriculum("BOARD_9_12")}
+              >
+                {bootstrapping ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                Setup Classes 9–12 + Core Subjects
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={bootstrapping}
+                onClick={() => void handleBootstrapCurriculum("FOUNDATION_6_10")}
+              >
+                Setup Classes 6–10 + Core Subjects
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={bootstrapping}
+                onClick={() => void handleBootstrapCurriculum("ALL_1_12")}
+              >
+                Setup All Classes 1–12 Full School
+              </Button>
+            </div>
+
+            <div className="pt-2 border-t border-border/60 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+              <Input
+                value={newClassName}
+                onChange={(e) => setNewClassName(e.target.value)}
+                placeholder="Or type a custom class name (e.g. Class 10, JEE Batch, Grade 8)..."
+                className="h-9 max-w-md"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                disabled={creatingClass || newClassName.trim().length < 2}
+                onClick={() => void handleQuickCreateClass()}
+              >
+                {creatingClass ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Plus className="h-3.5 w-3.5" />
+                )}
+                Add Custom Class
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* ===================================================================== */}
+      {/* INLINE QUICK-ADD CLASS / SUBJECT BAR (accessible from any dropdown)   */}
+      {/* ===================================================================== */}
+      {(showAddClass || showAddSubject) && (
+        <Card className="border-border bg-muted/30">
+          <CardContent className="p-3 flex flex-col md:flex-row flex-wrap gap-3 items-stretch md:items-center text-xs">
+            {showAddClass && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Label className="shrink-0">New Class:</Label>
+                <Input
+                  value={newClassName}
+                  onChange={(e) => setNewClassName(e.target.value)}
+                  placeholder="e.g. Class 10"
+                  className="h-8 w-44"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  className="h-8"
+                  disabled={creatingClass || newClassName.trim().length < 2}
+                  onClick={() => void handleQuickCreateClass()}
+                >
+                  {creatingClass ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Create"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-8"
+                  onClick={() => setShowAddClass(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            )}
+
+            {showAddSubject && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Label className="shrink-0">
+                  New Subject in{" "}
+                  <strong>
+                    {classList.find((c) => c._id === effectiveClassId)?.name || "Class"}
+                  </strong>
+                  :
+                </Label>
+                <Input
+                  value={newSubjectName}
+                  onChange={(e) => setNewSubjectName(e.target.value)}
+                  placeholder="e.g. Science, Mathematics"
+                  className="h-8 w-48"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  className="h-8"
+                  disabled={creatingSubject || !effectiveClassId || newSubjectName.trim().length < 2}
+                  onClick={() => void handleQuickCreateSubject()}
+                >
+                  {creatingSubject ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Create"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-8"
+                  disabled={bootstrapping || !effectiveClassId}
+                  onClick={() => void handleBootstrapCurriculum("SINGLE_CLASS", effectiveClassId)}
+                >
+                  Auto-Add Core Subjects
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-8"
+                  onClick={() => setShowAddSubject(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* ===================================================================== */}
       {/* MODE 1: AUTO-SYLLABUS BATCH SETUP (1-Click Internet Syllabus Import) */}
@@ -766,9 +1196,18 @@ export function AiContentStudio({
                 </div>
 
                 <div className="space-y-1">
-                  <Label>Class</Label>
+                  <div className="flex items-center justify-between gap-1">
+                    <Label>Class</Label>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddClass((v) => !v)}
+                      className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> New
+                    </button>
+                  </div>
                   <select
-                    value={classId}
+                    value={effectiveClassId}
                     onChange={(e) => {
                       setClassId(e.target.value);
                       setSubjectId("");
@@ -776,16 +1215,31 @@ export function AiContentStudio({
                     }}
                     className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
                   >
-                    {classes.map((c) => (
-                      <option key={c._id} value={c._id}>
-                        {c.name}
-                      </option>
-                    ))}
+                    {classList.length === 0 ? (
+                      <option value="">-- No classes yet (click Setup above) --</option>
+                    ) : (
+                      classList.map((c) => (
+                        <option key={c._id} value={c._id}>
+                          {c.name}
+                          {c.status && c.status !== "ACTIVE" ? ` (${c.status})` : ""}
+                        </option>
+                      ))
+                    )}
                   </select>
                 </div>
 
                 <div className="space-y-1">
-                  <Label>Subject</Label>
+                  <div className="flex items-center justify-between gap-1">
+                    <Label>Subject</Label>
+                    <button
+                      type="button"
+                      disabled={!effectiveClassId}
+                      onClick={() => setShowAddSubject((v) => !v)}
+                      className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 disabled:opacity-40 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> New
+                    </button>
+                  </div>
                   <select
                     value={effectiveSubjectId}
                     onChange={(e) => {
@@ -794,11 +1248,16 @@ export function AiContentStudio({
                     }}
                     className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
                   >
-                    {visibleSubjects.map((s) => (
-                      <option key={s._id} value={s._id}>
-                        {s.name}
-                      </option>
-                    ))}
+                    {visibleSubjects.length === 0 ? (
+                      <option value="">-- No subjects in this class --</option>
+                    ) : (
+                      visibleSubjects.map((s) => (
+                        <option key={s._id} value={s._id}>
+                          {s.name}
+                          {s.status && s.status !== "ACTIVE" ? ` (${s.status})` : ""}
+                        </option>
+                      ))
+                    )}
                   </select>
                 </div>
 
@@ -813,7 +1272,7 @@ export function AiContentStudio({
 
                 <Button
                   type="button"
-                  disabled={discovering || !classId || !effectiveSubjectId}
+                  disabled={discovering || !effectiveClassId || !effectiveSubjectId}
                   onClick={() => void handleDiscoverSyllabus()}
                 >
                   {discovering ? (
@@ -826,6 +1285,37 @@ export function AiContentStudio({
                   )}
                 </Button>
               </div>
+
+              {effectiveClassId && visibleSubjects.length === 0 && (
+                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span>
+                    Selected class has <strong>0 subjects</strong>. Add core board subjects in 1 click or create one manually.
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      className="h-7 text-xs"
+                      disabled={bootstrapping}
+                      onClick={() => void handleBootstrapCurriculum("SINGLE_CLASS", effectiveClassId)}
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      Auto-Add Core Subjects
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="h-7 text-xs"
+                      onClick={() => setShowAddSubject(true)}
+                    >
+                      <Plus className="h-3 w-3" />
+                      Add Subject
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               {discoveredChapters.length > 0 && (
                 <div className="space-y-3 border-t border-border pt-3">
@@ -1123,34 +1613,63 @@ export function AiContentStudio({
             <CardContent>
               <form onSubmit={handleGenerateLessonPlan} className="space-y-3">
                 <div className="space-y-1">
-                  <Label>Class</Label>
+                  <div className="flex items-center justify-between gap-1">
+                    <Label>Class</Label>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddClass((v) => !v)}
+                      className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> New
+                    </button>
+                  </div>
                   <select
-                    value={classId}
+                    value={effectiveClassId}
                     onChange={(e) => {
                       setClassId(e.target.value);
                       setSubjectId("");
                     }}
                     className="w-full h-9 rounded-lg border border-input bg-background px-2.5 text-sm"
                   >
-                    {classes.map((c) => (
-                      <option key={c._id} value={c._id}>
-                        {c.name}
-                      </option>
-                    ))}
+                    {classList.length === 0 ? (
+                      <option value="">-- No classes yet --</option>
+                    ) : (
+                      classList.map((c) => (
+                        <option key={c._id} value={c._id}>
+                          {c.name}
+                          {c.status && c.status !== "ACTIVE" ? ` (${c.status})` : ""}
+                        </option>
+                      ))
+                    )}
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Subject</Label>
+                  <div className="flex items-center justify-between gap-1">
+                    <Label>Subject</Label>
+                    <button
+                      type="button"
+                      disabled={!effectiveClassId}
+                      onClick={() => setShowAddSubject((v) => !v)}
+                      className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 disabled:opacity-40 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> New
+                    </button>
+                  </div>
                   <select
                     value={effectiveSubjectId}
                     onChange={(e) => setSubjectId(e.target.value)}
                     className="w-full h-9 rounded-lg border border-input bg-background px-2.5 text-sm"
                   >
-                    {visibleSubjects.map((s) => (
-                      <option key={s._id} value={s._id}>
-                        {s.name}
-                      </option>
-                    ))}
+                    {visibleSubjects.length === 0 ? (
+                      <option value="">-- No subjects in this class --</option>
+                    ) : (
+                      visibleSubjects.map((s) => (
+                        <option key={s._id} value={s._id}>
+                          {s.name}
+                          {s.status && s.status !== "ACTIVE" ? ` (${s.status})` : ""}
+                        </option>
+                      ))
+                    )}
                   </select>
                 </div>
                 <div className="space-y-1">
@@ -1286,9 +1805,18 @@ export function AiContentStudio({
                 <form onSubmit={handleStartGeneration} className="space-y-3">
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <Label>Class</Label>
+                      <div className="flex items-center justify-between gap-1">
+                        <Label>Class</Label>
+                        <button
+                          type="button"
+                          onClick={() => setShowAddClass((v) => !v)}
+                          className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3" /> New
+                        </button>
+                      </div>
                       <select
-                        value={classId}
+                        value={effectiveClassId}
                         onChange={(e) => {
                           setClassId(e.target.value);
                           setSubjectId("");
@@ -1296,15 +1824,30 @@ export function AiContentStudio({
                         }}
                         className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs"
                       >
-                        {classes.map((c) => (
-                          <option key={c._id} value={c._id}>
-                            {c.name}
-                          </option>
-                        ))}
+                        {classList.length === 0 ? (
+                          <option value="">-- No classes yet --</option>
+                        ) : (
+                          classList.map((c) => (
+                            <option key={c._id} value={c._id}>
+                              {c.name}
+                              {c.status && c.status !== "ACTIVE" ? ` (${c.status})` : ""}
+                            </option>
+                          ))
+                        )}
                       </select>
                     </div>
                     <div className="space-y-1">
-                      <Label>Subject</Label>
+                      <div className="flex items-center justify-between gap-1">
+                        <Label>Subject</Label>
+                        <button
+                          type="button"
+                          disabled={!effectiveClassId}
+                          onClick={() => setShowAddSubject((v) => !v)}
+                          className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-0.5 disabled:opacity-40 cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3" /> New
+                        </button>
+                      </div>
                       <select
                         value={effectiveSubjectId}
                         onChange={(e) => {
@@ -1313,11 +1856,16 @@ export function AiContentStudio({
                         }}
                         className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs"
                       >
-                        {visibleSubjects.map((s) => (
-                          <option key={s._id} value={s._id}>
-                            {s.name}
-                          </option>
-                        ))}
+                        {visibleSubjects.length === 0 ? (
+                          <option value="">-- No subjects yet --</option>
+                        ) : (
+                          visibleSubjects.map((s) => (
+                            <option key={s._id} value={s._id}>
+                              {s.name}
+                              {s.status && s.status !== "ACTIVE" ? ` (${s.status})` : ""}
+                            </option>
+                          ))
+                        )}
                       </select>
                     </div>
                   </div>
@@ -1574,17 +2122,32 @@ export function AiContentStudio({
                       </p>
                     </div>
 
-                    {(activeJob.status === "QUEUED" || activeJob.status === "RUNNING") && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="destructive"
-                        onClick={() => void handleCancelJob(activeJob._id)}
-                      >
-                        <XCircle className="h-4 w-4" />
-                        Cancel Job
-                      </Button>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {(activeJob.status === "FAILED" ||
+                        activeJob.status === "CANCELLED" ||
+                        activeJob.status === "QUEUED") && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => void handleRetryJob(activeJob._id)}
+                        >
+                          <RefreshCw className="h-4 w-4" />
+                          Retry / Run
+                        </Button>
+                      )}
+                      {(activeJob.status === "QUEUED" || activeJob.status === "RUNNING") && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => void handleCancelJob(activeJob._id)}
+                        >
+                          <XCircle className="h-4 w-4" />
+                          Cancel Job
+                        </Button>
+                      )}
+                    </div>
                   </div>
 
                   {activeJob.status === "FAILED" && activeJob.error && (
