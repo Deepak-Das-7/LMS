@@ -11,6 +11,8 @@ export interface IAiAuditLog extends Omit<Document, "model"> {
     | "CONTENT_JOB_FAIL"
     | "CONTENT_JOB_CANCEL"
     | "CONTENT_JOB_PUBLISH"
+    | "SYLLABUS_DISCOVER"
+    | "BATCH_JOB_CREATE"
     | "AI_TUTOR_QUERY"
     | "AI_TUTOR_REFUSAL"
     | "AI_QUIZ_GENERATE"

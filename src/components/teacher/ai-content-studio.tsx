@@ -7,9 +7,12 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  ExternalLink,
   FileText,
+  Globe,
   HelpCircle,
   Image as ImageIcon,
+  Layers,
   Loader2,
   Play,
   RefreshCw,
@@ -70,6 +73,13 @@ interface GeneratedVideoDraft {
   duration?: string;
 }
 
+interface WebSourceRef {
+  title: string;
+  url: string;
+  snippet: string;
+  provider: string;
+}
+
 interface StudioJobItem {
   _id: string;
   status: "QUEUED" | "RUNNING" | "DONE" | "FAILED" | "CANCELLED";
@@ -120,12 +130,24 @@ interface StudioJobItem {
     videos?: GeneratedVideoDraft[];
     suggestedVideoQueries?: string[];
     images?: Array<{ label: string; prompt: string; url: string }>;
+    webSources?: WebSourceRef[];
   };
   publishedArtifacts?: {
     chapterId?: string;
     noteId?: string;
     testId?: string;
   };
+}
+
+interface DiscoveredChapterItem {
+  order: number;
+  title: string;
+  description: string;
+  keyTopics: string[];
+  alreadyExists: boolean;
+  existingChapterId?: string;
+  noteCount: number;
+  videoCount: number;
 }
 
 interface LessonPlanResult {
@@ -144,29 +166,58 @@ interface LessonPlanResult {
   model?: string;
 }
 
+const BOARD_PRESETS = [
+  "CBSE / NCERT",
+  "NCERT Official",
+  "JCERT (Jharkhand)",
+  "ICSE / CISCE",
+  "Bihar Board (BSEB)",
+  "UP Board (UPMSP)",
+  "Maharashtra SSC / HSC",
+  "RBSE (Rajasthan)",
+  "State Board",
+];
+
 export function AiContentStudio({
   classes,
   subjects,
   chapters,
   initialJobs,
   initialQuota,
+  initialClassId = "",
+  initialSubjectId = "",
+  initialChapterId = "",
+  initialBoard = "",
+  initialMode = "BATCH_SYLLABUS",
 }: {
   classes: StudioClassOption[];
   subjects: StudioSubjectOption[];
   chapters: StudioChapterOption[];
   initialJobs: StudioJobItem[];
   initialQuota: AiQuotaSnapshot;
+  initialClassId?: string;
+  initialSubjectId?: string;
+  initialChapterId?: string;
+  initialBoard?: string;
+  initialMode?: "BATCH_SYLLABUS" | "CONTENT_STUDIO" | "LESSON_PLANNER";
 }) {
   const [jobs, setJobs] = useState<StudioJobItem[]>(initialJobs);
   const [quota, setQuota] = useState<AiQuotaSnapshot>(initialQuota);
   const [activeJobId, setActiveJobId] = useState<string>(initialJobs[0]?._id || "");
 
-  // Wizard inputs
-  const [classId, setClassId] = useState(classes[0]?._id || "");
-  const [subjectId, setSubjectId] = useState("");
-  const [chapterId, setChapterId] = useState("");
-  const [chapterTitle, setChapterTitle] = useState("");
-  const [board, setBoard] = useState("CBSE / NCERT");
+  const [studioMode, setStudioMode] = useState<
+    "BATCH_SYLLABUS" | "CONTENT_STUDIO" | "LESSON_PLANNER"
+  >(initialMode);
+
+  // Shared context inputs
+  const [classId, setClassId] = useState(initialClassId || classes[0]?._id || "");
+  const [subjectId, setSubjectId] = useState(initialSubjectId);
+  const [chapterId, setChapterId] = useState(initialChapterId);
+  const matchedInitialChapter = chapters.find((c) => c._id === initialChapterId);
+  const [chapterTitle, setChapterTitle] = useState(
+    matchedInitialChapter?.title || ""
+  );
+  const [board, setBoard] = useState(initialBoard || "CBSE / NCERT");
   const [language, setLanguage] = useState("English");
   const [difficulty, setDifficulty] = useState<"EASY" | "MEDIUM" | "HARD" | "MIXED">("MIXED");
   const [notesLength, setNotesLength] = useState<"SHORT" | "MEDIUM" | "DETAILED">("MEDIUM");
@@ -178,7 +229,18 @@ export function AiContentStudio({
   const [generateDiagrams, setGenerateDiagrams] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Editable preview payload state
+  // Auto-Syllabus Discovery Batch state
+  const [discovering, setDiscovering] = useState(false);
+  const [discoveredChapters, setDiscoveredChapters] = useState<DiscoveredChapterItem[]>([]);
+  const [discoveredSummary, setDiscoveredSummary] = useState("");
+  const [discoveredSources, setDiscoveredSources] = useState<WebSourceRef[]>([]);
+  const [selectedOrders, setSelectedOrders] = useState<number[]>([]);
+  const [batchQueueing, setBatchQueueing] = useState(false);
+  const [batchPublishing, setBatchPublishing] = useState(false);
+  const [batchOverwrite, setBatchOverwrite] = useState(false);
+  const [batchPublishLive, setBatchPublishLive] = useState(false);
+
+  // Editable single-job preview payload state
   const [editNoteTitle, setEditNoteTitle] = useState("");
   const [editNoteDesc, setEditNoteDesc] = useState("");
   const [editNoteHtml, setEditNoteHtml] = useState("");
@@ -195,9 +257,10 @@ export function AiContentStudio({
   const [publishing, setPublishing] = useState(false);
 
   // Lesson Planner secondary workspace
-  const [studioMode, setStudioMode] = useState<"CONTENT_STUDIO" | "LESSON_PLANNER">("CONTENT_STUDIO");
   const [lessonDuration, setLessonDuration] = useState("40");
-  const [teachingStyle, setTeachingStyle] = useState<"INTERACTIVE" | "LECTURE" | "LAB_ACTIVITY">("INTERACTIVE");
+  const [teachingStyle, setTeachingStyle] = useState<
+    "INTERACTIVE" | "LECTURE" | "LAB_ACTIVITY"
+  >("INTERACTIVE");
   const [lessonTopic, setLessonTopic] = useState("");
   const [lessonLoading, setLessonLoading] = useState(false);
   const [lessonPlan, setLessonPlan] = useState<LessonPlanResult | null>(null);
@@ -221,6 +284,19 @@ export function AiContentStudio({
     [jobs, activeJobId]
   );
 
+  const hasRunningJobs = useMemo(
+    () => jobs.some((j) => j.status === "QUEUED" || j.status === "RUNNING"),
+    [jobs]
+  );
+
+  const readyUnpublishedJobs = useMemo(
+    () =>
+      jobs.filter(
+        (j) => j.status === "DONE" && !j.publishedArtifacts?.noteId
+      ),
+    [jobs]
+  );
+
   function loadJobIntoEditor(job: StudioJobItem | null) {
     if (!job?.generatedPayload) return;
     const p = job.generatedPayload;
@@ -239,7 +315,6 @@ export function AiContentStudio({
     setPublishImmediately(false);
   }
 
-  // Sync editor state when activeJob completes or switches cleanly via timeout microtask
   useEffect(() => {
     if (!activeJob?.generatedPayload) return;
     const t = setTimeout(() => {
@@ -248,43 +323,165 @@ export function AiContentStudio({
     return () => clearTimeout(t);
   }, [activeJobId, activeJob?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Background polling while active job is QUEUED or RUNNING
+  // Live background refresh whenever any job (single or batch) is active
   useEffect(() => {
-    if (!activeJob || (activeJob.status !== "QUEUED" && activeJob.status !== "RUNNING")) {
+    if (!hasRunningJobs) return;
+    const interval = setInterval(() => {
+      void refreshJobsAndQuota();
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [hasRunningJobs]);
+
+  async function refreshJobsAndQuota() {
+    try {
+      const res = await fetch("/api/ai/content-jobs");
+      const payload = await res.json();
+      if (res.ok && payload.success && payload.data) {
+        setJobs(payload.data.jobs || []);
+        if (payload.data.quota) setQuota(payload.data.quota);
+      }
+    } catch {
+      // Ignore transient poll errors
+    }
+  }
+
+  async function handleDiscoverSyllabus() {
+    if (!classId || !effectiveSubjectId) {
+      toast.error("Select a Class and Subject first");
+      return;
+    }
+    setDiscovering(true);
+    try {
+      const res = await fetch("/api/ai/syllabus-discover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          classId,
+          subjectId: effectiveSubjectId,
+          board,
+          language,
+          maxChapters: 18,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not discover syllabus chapters");
+        return;
+      }
+
+      const list = (payload.data?.chapters || []) as DiscoveredChapterItem[];
+      setDiscoveredChapters(list);
+      setDiscoveredSummary(payload.data?.subjectSummary || "");
+      setDiscoveredSources(payload.data?.webSources || []);
+      // Auto-preselect first up to 5 missing chapters for effortless batch launch
+      const missingOrders = list
+        .filter((c) => !c.alreadyExists || (c.noteCount === 0 && c.videoCount === 0))
+        .slice(0, 5)
+        .map((c) => c.order);
+      setSelectedOrders(missingOrders);
+      toast.success(
+        `Fetched ${list.length} official ${board} chapters (${missingOrders.length} pre-selected)`
+      );
+      void refreshJobsAndQuota();
+    } finally {
+      setDiscovering(false);
+    }
+  }
+
+  function toggleOrderSelection(orderNum: number) {
+    setSelectedOrders((prev) => {
+      if (prev.includes(orderNum)) {
+        return prev.filter((o) => o !== orderNum);
+      }
+      if (prev.length >= 10) {
+        toast.error("Maximum 10 chapters can be queued per batch run");
+        return prev;
+      }
+      return [...prev, orderNum];
+    });
+  }
+
+  async function handleBatchQueueSelected() {
+    const selected = discoveredChapters.filter((c) =>
+      selectedOrders.includes(c.order)
+    );
+    if (selected.length === 0) {
+      toast.error("Select at least one chapter to generate");
       return;
     }
 
-    const interval = setInterval(async () => {
-      try {
-        const res = await fetch(`/api/ai/content-jobs/${activeJob._id}`);
-        const payload = await res.json();
-        if (res.ok && payload.success && payload.data) {
-          const updated = payload.data as StudioJobItem;
-          setJobs((prev) =>
-            prev.map((j) => (j._id === updated._id ? updated : j))
-          );
-          if (updated.status === "DONE") {
-            toast.success("AI Content draft is ready for review!");
-            void refreshJobsAndQuota();
-          } else if (updated.status === "FAILED") {
-            toast.error(updated.error || "AI Content job failed");
-            void refreshJobsAndQuota();
-          }
-        }
-      } catch {
-        // Ignore transient poll errors
+    setBatchQueueing(true);
+    try {
+      const res = await fetch("/api/ai/content-jobs/batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          classId,
+          subjectId: effectiveSubjectId,
+          board,
+          language,
+          difficulty,
+          notesLength,
+          mcqCount: Number(mcqCount),
+          tfCount: Number(tfCount),
+          multiSelectCount: Number(multiSelectCount),
+          testQuestionCount: Number(testQuestionCount),
+          includeVideos,
+          generateDiagrams,
+          autoCreateMissingChapters: true,
+          chapters: selected.map((c) => ({
+            title: c.title,
+            description: c.description,
+            existingChapterId: c.existingChapterId || undefined,
+            order: c.order,
+          })),
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Could not queue chapter batch");
+        return;
       }
-    }, 2500);
+      toast.success(
+        payload.message || "Batch queued! Progress updates live below."
+      );
+      await refreshJobsAndQuota();
+      if (payload.data?.jobs?.[0]?._id) {
+        setActiveJobId(payload.data.jobs[0]._id);
+      }
+    } finally {
+      setBatchQueueing(false);
+    }
+  }
 
-    return () => clearInterval(interval);
-  }, [activeJob]);
-
-  async function refreshJobsAndQuota() {
-    const res = await fetch("/api/ai/content-jobs");
-    const payload = await res.json();
-    if (res.ok && payload.success && payload.data) {
-      setJobs(payload.data.jobs || []);
-      if (payload.data.quota) setQuota(payload.data.quota);
+  async function handleBatchSaveAllReady() {
+    if (readyUnpublishedJobs.length === 0) return;
+    setBatchPublishing(true);
+    try {
+      const res = await fetch("/api/ai/content-jobs/batch-publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jobIds: readyUnpublishedJobs.slice(0, 15).map((j) => j._id),
+          overwriteExisting: batchOverwrite,
+          publishImmediately: batchPublishLive,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.success) {
+        toast.error(payload.message || "Batch publish failed");
+        return;
+      }
+      const savedCount = payload.data?.published?.length || 0;
+      const skippedCount = payload.data?.skipped?.length || 0;
+      if (skippedCount > 0 && savedCount === 0) {
+        toast.error(payload.data?.skipped?.[0]?.reason || "Could not save drafts");
+      } else {
+        toast.success(payload.message);
+      }
+      await refreshJobsAndQuota();
+    } finally {
+      setBatchPublishing(false);
     }
   }
 
@@ -334,7 +531,7 @@ export function AiContentStudio({
         return;
       }
       const created = payload.data as StudioJobItem;
-      toast.success("Job queued cleanly! Watching background progress...");
+      toast.success("Job queued cleanly! Researching web & YouTube in background...");
       setJobs((prev) => [created, ...prev.filter((j) => j._id !== created._id)]);
       setActiveJobId(created._id);
       void refreshJobsAndQuota();
@@ -436,28 +633,37 @@ export function AiContentStudio({
 
   return (
     <div className="space-y-4 md:space-y-6">
-      {/* Header Banner + Review Gate Warning */}
+      {/* Header Banner + Mode Switcher + Quota & Review Warning */}
       <div className="rounded-xl md:rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 via-accent/35 to-card p-3.5 md:p-5 space-y-3">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary" className="gap-1">
-                <Wand2 className="h-3.5 w-3.5 text-primary" />
-                Multi-Provider Free-Tier AI Studio
+                <Globe className="h-3.5 w-3.5 text-primary" />
+                Web-Researched Automated Curriculum Engine
               </Badge>
               <Badge variant="outline" className="text-[11px]">
-                Review Before Publish Required
+                CBSE · NCERT · JCERT · ICSE · State Boards
               </Badge>
             </div>
             <h1 className="text-lg md:text-2xl font-bold tracking-tight">
-              AI Content Studio &amp; Lesson Planner
+              AI Content Studio &amp; Auto-Syllabus Setup
             </h1>
             <p className="text-xs md:text-sm text-muted-foreground">
-              Generate structured chapter notes, question banks, draft assessments, and verified YouTube video links asynchronously with automatic free-tier fallback.
+              Fetch official chapters from the internet, generate web-grounded notes &amp; questions, attach real YouTube lectures, and save reviewed drafts with zero manual effort.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button
+              type="button"
+              size="sm"
+              variant={studioMode === "BATCH_SYLLABUS" ? "default" : "outline"}
+              onClick={() => setStudioMode("BATCH_SYLLABUS")}
+            >
+              <Layers className="h-4 w-4" />
+              Auto-Syllabus Batch
+            </Button>
             <Button
               type="button"
               size="sm"
@@ -465,7 +671,7 @@ export function AiContentStudio({
               onClick={() => setStudioMode("CONTENT_STUDIO")}
             >
               <Sparkles className="h-4 w-4" />
-              Chapter Studio
+              Single Chapter &amp; Preview
             </Button>
             <Button
               type="button"
@@ -479,14 +685,13 @@ export function AiContentStudio({
           </div>
         </div>
 
-        {/* Review Banner + Quota & Provider Health */}
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="flex items-center gap-2 font-medium text-amber-900 dark:text-amber-200">
             <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0" />
-            All AI-generated items are tagged <code className="px-1 rounded bg-background/60">aiGenerated=true</code> and saved as drafts (<code className="px-1 rounded bg-background/60">isPublished=false</code> / <code className="px-1 rounded bg-background/60">DRAFT</code>) for your review.
+            All AI-generated drafts are tagged <code className="px-1 rounded bg-background/60">aiGenerated=true</code> and remain unpublished drafts until approved.
           </span>
           <span className="text-muted-foreground">
-            Daily Org Quota: <strong>{quota.totalRequests}/{quota.requestLimit}</strong> req ·{" "}
+            Daily Quota: <strong>{quota.totalRequests}/{quota.requestLimit}</strong> req ·{" "}
             <strong>{quota.totalTokens.toLocaleString()}</strong> tokens
           </span>
         </div>
@@ -502,7 +707,6 @@ export function AiContentStudio({
                     ? "destructive"
                     : "success"
               }
-              className="gap-1"
             >
               {p.provider.toUpperCase()}:{" "}
               {!p.configured
@@ -510,15 +714,10 @@ export function AiContentStudio({
                 : p.circuitState === "OPEN"
                   ? "Cooldown"
                   : "Ready"}
-              {quota.byProvider[p.provider]?.requests
-                ? ` (${quota.byProvider[p.provider].requests} req)`
-                : ""}
             </Badge>
           ))}
-          <Badge variant="outline">Image: {quota.imageProvider}</Badge>
-          <Badge variant="outline">
-            YouTube API: {quota.youtubeConfigured ? "Ready" : "Query Fallback"}
-          </Badge>
+          <Badge variant="outline">YouTube: Keyless oEmbed + API v3</Badge>
+          <Badge variant="outline">Web Research: Wikipedia + DDG + Grounding</Badge>
           <div className="ml-auto flex items-center gap-2 min-w-[140px]">
             <Progress value={quotaPct} className="h-1.5 w-24" />
             <Button
@@ -535,7 +734,387 @@ export function AiContentStudio({
         </div>
       </div>
 
-      {studioMode === "LESSON_PLANNER" ? (
+      {/* ===================================================================== */}
+      {/* MODE 1: AUTO-SYLLABUS BATCH SETUP (1-Click Internet Syllabus Import) */}
+      {/* ===================================================================== */}
+      {studioMode === "BATCH_SYLLABUS" && (
+        <div className="space-y-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base flex items-center gap-2">
+                <Globe className="h-4 w-4 text-primary" />
+                Step 1 — Fetch Official Board Syllabus Chapters Automatically
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                <div className="space-y-1">
+                  <Label>Education Board</Label>
+                  <select
+                    value={BOARD_PRESETS.includes(board) ? board : "CUSTOM"}
+                    onChange={(e) => {
+                      if (e.target.value !== "CUSTOM") setBoard(e.target.value);
+                    }}
+                    className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
+                  >
+                    {BOARD_PRESETS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <Label>Class</Label>
+                  <select
+                    value={classId}
+                    onChange={(e) => {
+                      setClassId(e.target.value);
+                      setSubjectId("");
+                      setDiscoveredChapters([]);
+                    }}
+                    className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
+                  >
+                    {classes.map((c) => (
+                      <option key={c._id} value={c._id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <Label>Subject</Label>
+                  <select
+                    value={effectiveSubjectId}
+                    onChange={(e) => {
+                      setSubjectId(e.target.value);
+                      setDiscoveredChapters([]);
+                    }}
+                    className="w-full h-9 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
+                  >
+                    {visibleSubjects.map((s) => (
+                      <option key={s._id} value={s._id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <Label>Medium / Language</Label>
+                  <Input
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    placeholder="English / Hindi"
+                  />
+                </div>
+
+                <Button
+                  type="button"
+                  disabled={discovering || !classId || !effectiveSubjectId}
+                  onClick={() => void handleDiscoverSyllabus()}
+                >
+                  {discovering ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      <Globe className="h-4 w-4" />
+                      Fetch Official Syllabus
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              {discoveredChapters.length > 0 && (
+                <div className="space-y-3 border-t border-border pt-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-semibold">
+                        Step 2 — Select Chapters to Auto-Generate ({selectedOrders.length} selected, max 10)
+                      </p>
+                      {discoveredSummary && (
+                        <p className="text-xs text-muted-foreground">{discoveredSummary}</p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          setSelectedOrders(
+                            discoveredChapters
+                              .filter((c) => !c.alreadyExists)
+                              .slice(0, 10)
+                              .map((c) => c.order)
+                          )
+                        }
+                      >
+                        Select Missing Chapters
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          setSelectedOrders(
+                            discoveredChapters.slice(0, 10).map((c) => c.order)
+                          )
+                        }
+                      >
+                        Select First 10
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setSelectedOrders([])}
+                      >
+                        Clear
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+                    {discoveredChapters.map((ch) => {
+                      const picked = selectedOrders.includes(ch.order);
+                      return (
+                        <div
+                          key={`${ch.order}-${ch.title}`}
+                          onClick={() => toggleOrderSelection(ch.order)}
+                          className={cn(
+                            "rounded-xl border p-3 text-xs cursor-pointer transition space-y-1.5",
+                            picked
+                              ? "border-primary bg-primary/5 ring-1 ring-primary/30"
+                              : "border-border hover:border-primary/40"
+                          )}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2 font-semibold">
+                              <input
+                                type="checkbox"
+                                checked={picked}
+                                onChange={() => {}}
+                                className="rounded border-input"
+                              />
+                              <span>
+                                Ch {ch.order}: {ch.title}
+                              </span>
+                            </div>
+                            <Badge
+                              variant={ch.alreadyExists ? "secondary" : "success"}
+                              className="text-[10px] shrink-0"
+                            >
+                              {ch.alreadyExists
+                                ? `In LMS (${ch.noteCount}N/${ch.videoCount}V)`
+                                : "New"}
+                            </Badge>
+                          </div>
+                          <p className="text-muted-foreground line-clamp-2">
+                            {ch.description}
+                          </p>
+                          <div className="flex flex-wrap gap-1">
+                            {ch.keyTopics.slice(0, 3).map((kt, i) => (
+                              <Badge key={i} variant="outline" className="text-[10px] py-0">
+                                {kt}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {discoveredSources.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <span className="font-semibold">Web References:</span>
+                      {discoveredSources.slice(0, 4).map((s, idx) => (
+                        <a
+                          key={idx}
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 hover:border-primary hover:text-foreground"
+                        >
+                          <span className="max-w-[160px] truncate">{s.title}</span>
+                          <ExternalLink className="h-2.5 w-2.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3">
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <select
+                        value={notesLength}
+                        onChange={(e) =>
+                          setNotesLength(
+                            e.target.value as "SHORT" | "MEDIUM" | "DETAILED"
+                          )
+                        }
+                        aria-label="Batch notes length"
+                        className="h-8 rounded-md border border-input bg-background px-2"
+                      >
+                        <option value="SHORT">Notes: Concise</option>
+                        <option value="MEDIUM">Notes: Standard</option>
+                        <option value="DETAILED">Notes: Comprehensive</option>
+                      </select>
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={includeVideos}
+                          onChange={(e) => setIncludeVideos(e.target.checked)}
+                        />
+                        <span>Auto-Attach Real YouTube Lectures</span>
+                      </label>
+                    </div>
+                    <Button
+                      type="button"
+                      disabled={batchQueueing || selectedOrders.length === 0}
+                      onClick={() => void handleBatchQueueSelected()}
+                    >
+                      {batchQueueing ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <>
+                          <Wand2 className="h-4 w-4" />
+                          Auto-Build {selectedOrders.length} Chapter(s) in Background
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Batch Job Queue + 1-Click Save All Ready Drafts */}
+          <Card>
+            <CardHeader className="pb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle className="text-base">
+                  Step 3 — Background Queue &amp; One-Click Review Approval ({jobs.length} Jobs)
+                </CardTitle>
+                <p className="text-xs text-muted-foreground">
+                  Click any finished chapter to edit Notes/Questions/Videos inline, or approve all completed drafts in one batch.
+                </p>
+              </div>
+              {readyUnpublishedJobs.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={batchOverwrite}
+                      onChange={(e) => setBatchOverwrite(e.target.checked)}
+                    />
+                    <span>Append/Replace existing</span>
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={batchPublishLive}
+                      onChange={(e) => setBatchPublishLive(e.target.checked)}
+                    />
+                    <span>Publish live</span>
+                  </label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={batchPublishing}
+                    onClick={() => void handleBatchSaveAllReady()}
+                  >
+                    {batchPublishing ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <>
+                        <CheckCircle2 className="h-4 w-4" />
+                        Save All Ready ({readyUnpublishedJobs.length})
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {jobs.length === 0 ? (
+                <p className="col-span-full text-xs text-muted-foreground text-center py-6">
+                  Fetch official chapters above to populate your curriculum automatically!
+                </p>
+              ) : (
+                jobs.map((job) => (
+                  <div
+                    key={job._id}
+                    className="rounded-xl border border-border p-3 space-y-2 text-xs flex flex-col justify-between"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-semibold line-clamp-1">
+                          {job.input.chapterTitle}
+                        </span>
+                        <Badge
+                          variant={
+                            job.status === "DONE"
+                              ? "success"
+                              : job.status === "FAILED" || job.status === "CANCELLED"
+                                ? "destructive"
+                                : "warning"
+                          }
+                          className="text-[10px] shrink-0"
+                        >
+                          {job.status}
+                        </Badge>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground">
+                        {job.input.board} · {job.step} ({job.progress}%)
+                      </p>
+                      {(job.status === "QUEUED" || job.status === "RUNNING") && (
+                        <Progress value={job.progress} className="h-1.5" />
+                      )}
+                      {job.generatedPayload && (
+                        <p className="text-[11px] text-muted-foreground">
+                          {job.generatedPayload.questions?.length || 0} Qs ·{" "}
+                          {job.generatedPayload.videos?.length || 0} YouTube Videos ·{" "}
+                          {job.generatedPayload.webSources?.length || 0} Sources
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      {job.publishedArtifacts?.noteId ? (
+                        <Badge variant="secondary" className="text-[10px]">
+                          Saved to LMS
+                        </Badge>
+                      ) : (
+                        <span className="text-[11px] text-muted-foreground">
+                          {job.status === "DONE" ? "Pending review" : ""}
+                        </span>
+                      )}
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-xs"
+                        onClick={() => {
+                          setActiveJobId(job._id);
+                          setStudioMode("CONTENT_STUDIO");
+                        }}
+                      >
+                        Inspect / Edit
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* ===================================================================== */}
+      {/* MODE 3: TEACHER LESSON PLANNER                                        */}
+      {/* ===================================================================== */}
+      {studioMode === "LESSON_PLANNER" && (
         <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-4">
           <Card className="h-fit">
             <CardHeader className="pb-2">
@@ -688,15 +1267,19 @@ export function AiContentStudio({
             </CardContent>
           </Card>
         </div>
-      ) : (
+      )}
+
+      {/* ===================================================================== */}
+      {/* MODE 2: SINGLE CHAPTER STUDIO + 6-TAB INLINE REVIEW & EDIT            */}
+      {/* ===================================================================== */}
+      {studioMode === "CONTENT_STUDIO" && (
         <div className="grid grid-cols-1 xl:grid-cols-[380px_minmax(0,1fr)] gap-4">
-          {/* Left Column: Wizard + Recent Jobs */}
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-primary" />
-                  Chapter Generation Wizard
+                  Single Chapter Generator
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -746,7 +1329,7 @@ export function AiContentStudio({
                       onChange={(e) => {
                         setChapterId(e.target.value);
                         const match = visibleChapters.find((c) => c._id === e.target.value);
-                        if (match && !chapterTitle.trim()) {
+                        if (match) {
                           setChapterTitle(match.title);
                         }
                       }}
@@ -773,7 +1356,7 @@ export function AiContentStudio({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <Label>Board</Label>
+                      <Label>Board (CBSE/NCERT/JCERT...)</Label>
                       <Input value={board} onChange={(e) => setBoard(e.target.value)} />
                     </div>
                     <div className="space-y-1">
@@ -813,7 +1396,7 @@ export function AiContentStudio({
                       >
                         <option value="SHORT">Short Summary</option>
                         <option value="MEDIUM">Standard</option>
-                        <option value="DETAILED">Detailed NCERT</option>
+                        <option value="DETAILED">Detailed Board</option>
                       </select>
                     </div>
                   </div>
@@ -868,7 +1451,7 @@ export function AiContentStudio({
                         checked={includeVideos}
                         onChange={(e) => setIncludeVideos(e.target.checked)}
                       />
-                      <span>Attach curated YouTube video suggestions</span>
+                      <span>Attach real YouTube video links automatically</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
@@ -878,9 +1461,6 @@ export function AiContentStudio({
                       />
                       <span>Opt-in: Generate diagrams via Pollinations (free tier)</span>
                     </label>
-                    <p className="text-[11px] text-muted-foreground">
-                      AI Video generation is disabled by default; YouTube search + query fallback runs automatically.
-                    </p>
                   </div>
 
                   <Button type="submit" className="w-full" disabled={submitting}>
@@ -889,7 +1469,7 @@ export function AiContentStudio({
                     ) : (
                       <>
                         <Play className="h-4 w-4" />
-                        Generate Background Draft
+                        Research Internet &amp; Generate Draft
                       </>
                     )}
                   </Button>
@@ -953,17 +1533,16 @@ export function AiContentStudio({
             </Card>
           </div>
 
-          {/* Right Column: Job Status + 5-Tab Inline Review & Publish */}
           <Card>
             <CardContent className="p-4 md:p-6 space-y-4">
               {!activeJob ? (
                 <div className="py-16 text-center text-sm text-muted-foreground space-y-2">
                   <Wand2 className="h-8 w-8 text-primary/60 mx-auto" />
                   <p className="font-medium text-foreground">
-                    Launch a Chapter Draft or Select a Job
+                    Launch a Chapter Draft or Switch to Auto-Syllabus Batch
                   </p>
                   <p className="text-xs max-w-md mx-auto">
-                    Background jobs execute Outline → Notes HTML → Questions → Test Blueprint → YouTube Videos → Optional Diagrams, pausing cleanly for your review before saving.
+                    Pipeline researches Wikipedia, DuckDuckGo, and grounded board sources → builds Outline, Notes HTML, Questions, Draft Test, and real verified YouTube links.
                   </p>
                 </div>
               ) : (
@@ -1022,11 +1601,14 @@ export function AiContentStudio({
                     <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
                       <span className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        Saved &amp; marked reviewed! Visit Notes or Tests managers to release or fine-tune.
+                        Saved &amp; marked reviewed!
                       </span>
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline" asChild>
                           <Link href="/teacher/notes">Open Notes</Link>
+                        </Button>
+                        <Button size="sm" variant="outline" asChild>
+                          <Link href="/teacher/videos">Open Videos</Link>
                         </Button>
                         <Button size="sm" variant="outline" asChild>
                           <Link href="/teacher/tests">Open Tests</Link>
@@ -1054,13 +1636,16 @@ export function AiContentStudio({
                           <VideoIcon className="h-3.5 w-3.5" />
                           Videos ({editVideos.length})
                         </TabsTrigger>
+                        <TabsTrigger value="sources" className="gap-1.5">
+                          <Globe className="h-3.5 w-3.5" />
+                          Sources ({activeJob.generatedPayload.webSources?.length || 0})
+                        </TabsTrigger>
                         <TabsTrigger value="images" className="gap-1.5">
                           <ImageIcon className="h-3.5 w-3.5" />
                           Images ({activeJob.generatedPayload.images?.length || 0})
                         </TabsTrigger>
                       </TabsList>
 
-                      {/* NOTES TAB */}
                       <TabsContent value="notes" className="space-y-3">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div className="space-y-1">
@@ -1098,7 +1683,6 @@ export function AiContentStudio({
                         </div>
                       </TabsContent>
 
-                      {/* QUESTIONS TAB */}
                       <TabsContent value="questions" className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
                         {editQuestions.map((q, qIdx) => (
                           <div
@@ -1173,7 +1757,6 @@ export function AiContentStudio({
                         ))}
                       </TabsContent>
 
-                      {/* TEST TAB */}
                       <TabsContent value="test" className="space-y-3">
                         <div className="space-y-1">
                           <Label>Draft Assessment Title</Label>
@@ -1218,15 +1801,14 @@ export function AiContentStudio({
                         </div>
                       </TabsContent>
 
-                      {/* VIDEOS TAB */}
                       <TabsContent value="videos" className="space-y-3">
                         {editVideos.length === 0 ? (
                           <div className="rounded-xl border border-border bg-muted/30 p-4 space-y-2 text-xs">
                             <p className="font-semibold">
-                              No direct YouTube Data API results cached (key missing or quota paused)
+                              No direct YouTube links matched yet
                             </p>
                             <p className="text-muted-foreground">
-                              Recommended manual YouTube search queries generated for this chapter:
+                              Search queries generated for manual YouTube attachment:
                             </p>
                             <ul className="list-disc pl-5 space-y-1">
                               {(activeJob.generatedPayload.suggestedVideoQueries || []).map(
@@ -1241,36 +1823,84 @@ export function AiContentStudio({
                             {editVideos.map((v, i) => (
                               <div
                                 key={v.youtubeVideoId}
-                                className="rounded-xl border border-border p-3 space-y-2 text-xs"
+                                className="rounded-xl border border-border overflow-hidden text-xs space-y-2"
                               >
-                                <div className="flex items-start justify-between gap-2">
-                                  <span className="font-semibold line-clamp-2">
-                                    {v.title}
-                                  </span>
-                                  <Button
-                                    type="button"
-                                    size="icon"
-                                    variant="ghost"
-                                    className="h-6 w-6 text-destructive shrink-0"
-                                    onClick={() =>
-                                      setEditVideos((prev) =>
-                                        prev.filter((_, idx) => idx !== i)
-                                      )
-                                    }
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                  </Button>
+                                <div className="aspect-video w-full bg-black">
+                                  <iframe
+                                    src={`https://www.youtube.com/embed/${v.youtubeVideoId}`}
+                                    title={v.title}
+                                    className="h-full w-full"
+                                    allowFullScreen
+                                  />
                                 </div>
-                                <p className="text-[11px] text-muted-foreground">
-                                  YouTube ID: <code>{v.youtubeVideoId}</code>
-                                </p>
+                                <div className="p-2.5 space-y-1.5">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <span className="font-semibold line-clamp-2">
+                                      {v.title}
+                                    </span>
+                                    <Button
+                                      type="button"
+                                      size="icon"
+                                      variant="ghost"
+                                      className="h-6 w-6 text-destructive shrink-0"
+                                      onClick={() =>
+                                        setEditVideos((prev) =>
+                                          prev.filter((_, idx) => idx !== i)
+                                        )
+                                      }
+                                    >
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                    </Button>
+                                  </div>
+                                  <a
+                                    href={v.youtubeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+                                  >
+                                    {v.youtubeUrl}
+                                    <ExternalLink className="h-2.5 w-2.5" />
+                                  </a>
+                                </div>
                               </div>
                             ))}
                           </div>
                         )}
                       </TabsContent>
 
-                      {/* IMAGES TAB */}
+                      <TabsContent value="sources" className="space-y-2.5">
+                        {!activeJob.generatedPayload.webSources?.length ? (
+                          <p className="text-xs text-muted-foreground py-6 text-center">
+                            No external internet excerpts logged for this run.
+                          </p>
+                        ) : (
+                          activeJob.generatedPayload.webSources.map((src, idx) => (
+                            <div
+                              key={idx}
+                              className="rounded-xl border border-border p-3 space-y-1 text-xs"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <a
+                                  href={src.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-semibold text-primary hover:underline inline-flex items-center gap-1"
+                                >
+                                  {src.title}
+                                  <ExternalLink className="h-3 w-3" />
+                                </a>
+                                <Badge variant="outline" className="text-[10px]">
+                                  {src.provider}
+                                </Badge>
+                              </div>
+                              <p className="text-muted-foreground line-clamp-3">
+                                {src.snippet}
+                              </p>
+                            </div>
+                          ))
+                        )}
+                      </TabsContent>
+
                       <TabsContent value="images" className="space-y-3">
                         {!activeJob.generatedPayload.images?.length ? (
                           <p className="text-xs text-muted-foreground py-6 text-center">

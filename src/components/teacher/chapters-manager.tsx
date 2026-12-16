@@ -14,6 +14,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -290,15 +291,35 @@ export function ChaptersManager({
             Create chapters inside subjects, control publishing, and reorder sequence.
           </p>
         </div>
-        <Button
-          onClick={openCreate}
-          disabled={subjects.length === 0}
-          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
-        >
-          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          <span className="md:hidden">Add</span>
-          <span className="hidden md:inline">Add Chapter</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button
+            variant="outline"
+            asChild
+            className="shrink-0 max-md:h-9 max-md:px-2.5 max-md:text-xs"
+            title="Auto-discover board chapters & build content with AI"
+          >
+            <Link
+              href={`/teacher/ai-studio?mode=batch${
+                classFilter ? `&classId=${encodeURIComponent(classFilter)}` : ""
+              }${
+                subjectFilter ? `&subjectId=${encodeURIComponent(subjectFilter)}` : ""
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
+              <span className="md:hidden">AI Fill</span>
+              <span className="hidden md:inline">AI Auto-Syllabus</span>
+            </Link>
+          </Button>
+          <Button
+            onClick={openCreate}
+            disabled={subjects.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Add</span>
+            <span className="hidden md:inline">Add Chapter</span>
+          </Button>
+        </div>
       </div>
 
       <Card>

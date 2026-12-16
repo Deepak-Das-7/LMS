@@ -162,3 +162,44 @@ export const aiTtsSchema = z.object({
   text: z.string().trim().min(2).max(1800),
   voice: z.string().trim().max(80).optional(),
 });
+
+export const syllabusDiscoverSchema = z.object({
+  classId: z.string().min(1, "Class is required"),
+  subjectId: z.string().min(1, "Subject is required"),
+  board: z.string().trim().min(2).max(80).default("CBSE / NCERT"),
+  language: z.string().trim().min(2).max(40).default("English"),
+  maxChapters: z.coerce.number().int().min(3).max(24).optional().default(16),
+});
+
+export const batchContentJobsSchema = z.object({
+  classId: z.string().min(1, "Class is required"),
+  subjectId: z.string().min(1, "Subject is required"),
+  board: z.string().trim().min(2).max(80).default("CBSE / NCERT"),
+  language: z.string().trim().min(2).max(40).default("English"),
+  difficulty: z.enum(["EASY", "MEDIUM", "HARD", "MIXED"]).default("MIXED"),
+  notesLength: z.enum(["SHORT", "MEDIUM", "DETAILED"]).default("MEDIUM"),
+  mcqCount: z.coerce.number().int().min(0).max(15).default(6),
+  tfCount: z.coerce.number().int().min(0).max(8).default(2),
+  multiSelectCount: z.coerce.number().int().min(0).max(8).default(2),
+  testQuestionCount: z.coerce.number().int().min(1).max(25).default(10),
+  includeVideos: z.boolean().default(true),
+  generateDiagrams: z.boolean().default(false),
+  autoCreateMissingChapters: z.boolean().optional().default(true),
+  chapters: z
+    .array(
+      z.object({
+        title: z.string().trim().min(2).max(180),
+        description: z.string().trim().max(1500).optional().default(""),
+        existingChapterId: z.string().optional().or(z.literal("")),
+        order: z.coerce.number().int().min(1).optional(),
+      })
+    )
+    .min(1, "Select at least 1 chapter")
+    .max(10, "Maximum 10 chapters per background batch"),
+});
+
+export const batchPublishJobsSchema = z.object({
+  jobIds: z.array(z.string().min(1)).min(1).max(15),
+  overwriteExisting: z.boolean().optional().default(false),
+  publishImmediately: z.boolean().optional().default(false),
+});

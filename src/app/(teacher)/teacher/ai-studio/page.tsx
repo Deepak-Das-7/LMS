@@ -17,8 +17,19 @@ export const metadata = {
   title: "AI Content Studio",
 };
 
-export default async function TeacherAiStudioPage() {
+export default async function TeacherAiStudioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    classId?: string;
+    subjectId?: string;
+    chapterId?: string;
+    board?: string;
+    mode?: string;
+  }>;
+}) {
   const user = await requirePageRole(STAFF_ROLES);
+  const params = await searchParams;
   await connectDB();
 
   const [classDocs, subjectDocs, chapterDocs, jobDocs, quota] = await Promise.all([
@@ -45,7 +56,7 @@ export default async function TeacherAiStudioPage() {
       .populate("input.subjectId", "name")
       .populate("input.chapterId", "title")
       .sort({ createdAt: -1 })
-      .limit(15)
+      .limit(20)
       .lean(),
     getOrgQuotaSnapshot(user.organizationId),
   ]);
@@ -78,6 +89,15 @@ export default async function TeacherAiStudioPage() {
     )
   );
 
+  const initialMode =
+    params.mode === "batch"
+      ? "BATCH_SYLLABUS"
+      : params.mode === "lesson"
+        ? "LESSON_PLANNER"
+        : params.chapterId
+          ? "CONTENT_STUDIO"
+          : "BATCH_SYLLABUS";
+
   return (
     <AiContentStudio
       classes={classes}
@@ -85,6 +105,11 @@ export default async function TeacherAiStudioPage() {
       chapters={chapters}
       initialJobs={initialJobs}
       initialQuota={quota}
+      initialClassId={params.classId || ""}
+      initialSubjectId={params.subjectId || ""}
+      initialChapterId={params.chapterId || ""}
+      initialBoard={params.board || ""}
+      initialMode={initialMode}
     />
   );
 }

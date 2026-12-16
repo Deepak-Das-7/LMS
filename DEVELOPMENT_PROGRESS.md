@@ -69,8 +69,8 @@ src/
                         # ai-tutor, flashcards, study-planner, practice, live-quiz, tests, results, progress, notifications, profile, settings
     (teacher)/teacher/  # dashboard, notifications, students, students/[studentId], classes, subjects,
                         # chapters, notes, videos, books, questions, tests, live-quiz, ai-studio, ai-tutor, results, analytics, profile, settings
-    api/                # REST & SSE endpoints (ai/content-jobs, ai/quiz-generator, ai/notes/[id]/transform,
-                        # ai/study-planner, ai/lesson-planner, ai/test-insights, ai/tts, ai/stt,
+    api/                # REST & SSE endpoints (ai/content-jobs (+ /batch, /batch-publish), ai/syllabus-discover, ai/quiz-generator,
+                        # ai/notes/[id]/transform, ai/study-planner, ai/lesson-planner, ai/test-insights, ai/tts, ai/stt,
                         # ai-tutor, analytics/teacher, attempts, auth, bookmarks, books, chapters, classes,
                         # contact, enrollments (+ /self), flashcards (+ /generate, /[id]/review),
                         # live-quiz (+ /[code]/stream), notes (+ /[id]/annotations), notifications,
@@ -91,7 +91,7 @@ src/
     teacher/            # ai-content-studio (+ Lesson Planner), analytics-v2 dashboard (+ AI Test Insights), CRUD managers, CSV export, announcements, student actions, results, org settings
     test/               # timer, question palette, autosaved attempt runner, result review
   lib/
-    ai/                 # router.ts (multi-provider fallback, circuit breaker, concurrency cap, quota, cache, audit), guardrails.ts, types.ts, providers/ (llm, image, tts, youtube)
+    ai/                 # router.ts (multi-provider fallback, circuit breaker, concurrency cap, quota, cache, audit), guardrails.ts, types.ts, providers/ (llm, image, tts, web-research, youtube)
     db/                 # connect.ts
     auth/               # auth.ts, rbac.ts
     tenant/             # resolve-org.ts
@@ -99,7 +99,7 @@ src/
     storage/            # Cloudinary (images) & Filebase S3 (PDFs) storage adapters
     utils/              # api-response, cn, csv, pagination, rate-limit, sanitize, slug, youtube
   models/               # 22 Mongoose schemas + model barrel index (`ensureModelsRegistered`)
-  services/             # domain services (adaptive-practice, ai-content-studio, analytics, live-quiz, organization, spaced-repetition, test-engine, tutor-rag)
+  services/             # domain services (adaptive-practice, ai-content-publish, ai-content-studio, ai-syllabus-discover, analytics, live-quiz, organization, spaced-repetition, test-engine, tutor-rag)
   scripts/              # seed.ts, seed_class1..12.ts, data/class1..12/, lib/pdf-builder.ts, lib/seed-runner.ts
   types/                # TypeScript & NextAuth module augmentations
   constants/            # roles, enums, cookies/headers
@@ -151,3 +151,7 @@ src/
   - **Provider Router (`src/lib/ai/`)**: Multi-provider zero-card router (`AI_PROVIDERS=gemini,groq,openrouter`) exposing `generateText`, `generateJSON` (with Zod validation + 1 repair retry), `embed` (Gemini `text-embedding-004`), `image` (Pollinations primary + optional Hugging Face ZeroGPU fallback), `tts` (`msedge-tts` primary + optional HeyGen Voice fallback), `stt` (Groq Whisper / Gemini multimodal), per-provider concurrency cap (`AI_CONCURRENCY_CAP=2`), exponential backoff, circuit breakers, persistent `AICache`, fail-closed daily `AIQuotaUsage`, PII scrubbing, delimiter anti-injection guardrails, and `AIAuditLog`.
   - **AI Content Studio**: Background `AIContentJob` (`next/server` `after()`) executing 6 isolated steps (Outline JSON -> Sanitized Notes HTML -> Questions Array -> Draft Test -> Cached YouTube Data API Videos / fallback queries -> Opt-in Pollinations Diagrams), `/api/ai/content-jobs/**` (create/list/detail/cancel/publish), and `/teacher/ai-studio` 5-tab inline preview & draft review workflow (`aiGenerated=true`, `reviewedBy`).
   - **AI Teacher/Tutor & 5+ AI Pedagogy Features**: Per-class `Class.aiTutorEnabled` toggle, cosine-similarity RAG over `Note.embedding` & `Question` (`IN_PROGRESS` test lock forcing step-by-step Socratic hints), experimental Edge TTS read-aloud, `/teacher/ai-tutor`, `/student/study-planner`, AI Quiz Generator (`/api/ai/quiz-generator`), AI Flashcard distillation (`/api/flashcards/generate`), AI Simplify/Translate (`/api/ai/notes/[id]/transform`), AI Lesson Planner (`/api/ai/lesson-planner`), and AI Test Insights (`/api/ai/test-insights`).
+  - **Internet Curriculum Research, Keyless YouTube & Batch Syllabus Auto-Pilot (2026-12-16)**:
+    - Added free internet curriculum research (`src/lib/ai/providers/web-research.ts` combining Wikipedia API, DuckDuckGo Instant Answer, and optional Gemini Google Search Grounding cached for 7 days in `AICache`), storing clickable `webSources` links inside generated jobs and notes.
+    - Upgraded YouTube discovery (`src/lib/ai/providers/youtube.ts`) with a keyless YouTube search + official YouTube `oEmbed` verifier fallback so real, embeddable educational lectures attach automatically alongside live embedded previews even without `YOUTUBE_API_KEY`.
+    - Built official syllabus auto-discovery (`POST /api/ai/syllabus-discover`, `src/services/ai-syllabus-discover.ts`) supporting CBSE, NCERT, JCERT, ICSE, BSEB, UPMSP, RBSE & State Boards, plus sequential batch background generation (`POST /api/ai/content-jobs/batch`), shared atomic-order 1-click batch approval (`POST /api/ai/content-jobs/batch-publish`, `src/services/ai-content-publish.ts`), contextual 1-click AI shortcuts across Chapters, Notes, Videos, Questions, Tests managers, and student Chapter Hub quick AI Tutor/Practice buttons.

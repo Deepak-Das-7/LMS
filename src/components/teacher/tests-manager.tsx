@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Calendar,
   ChevronRight,
@@ -12,6 +13,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -472,6 +474,19 @@ export function TestsManager({
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild className="max-md:h-9 max-md:px-2.5 max-md:text-xs">
+            <Link
+              href={`/teacher/ai-studio?mode=batch${
+                classFilter ? `&classId=${encodeURIComponent(classFilter)}` : ""
+              }${
+                subjectFilter ? `&subjectId=${encodeURIComponent(subjectFilter)}` : ""
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="hidden md:inline">AI Build Test</span>
+              <span className="md:hidden">AI</span>
+            </Link>
+          </Button>
           <DesktopViewToggle value={viewMode} onChange={setViewMode} />
           <Button
             onClick={openCreate}

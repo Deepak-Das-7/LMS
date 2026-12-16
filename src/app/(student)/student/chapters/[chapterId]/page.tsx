@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  Bot,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
@@ -10,6 +11,7 @@ import {
   FileText,
   Layers,
   PlayCircle,
+  Sparkles,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -152,6 +154,24 @@ export default async function StudentChapterDetailPage(props: {
                 {chapter.description}
               </p>
             ) : null}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Button variant="outline" size="sm" asChild>
+                <Link
+                  href={`/student/ai-tutor?subjectId=${encodeURIComponent(
+                    sub._id.toString()
+                  )}&chapterId=${encodeURIComponent(chapterId)}`}
+                >
+                  <Bot className="h-3.5 w-3.5 text-primary" />
+                  Ask AI Tutor
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link href="/student/practice">
+                  <Sparkles className="h-3.5 w-3.5 text-primary" />
+                  Practice Quiz
+                </Link>
+              </Button>
+            </div>
           </div>
 
           {totalItems > 0 ? (

@@ -8,7 +8,11 @@ import {
   aiRouter,
   recordAiAuditLog,
 } from "@/lib/ai/router";
-import { sanitizeAiHtmlOutput } from "@/lib/ai/guardrails";
+import {
+  sanitizeAiHtmlOutput,
+  wrapDelimitedContext,
+} from "@/lib/ai/guardrails";
+import { researchCurriculumFromWeb } from "@/lib/ai/providers/web-research";
 import { searchEducationalYouTubeVideos } from "@/lib/ai/providers/youtube";
 import type { AiInvocationContext } from "@/lib/ai/types";
 
@@ -85,11 +89,12 @@ function accumulateUsage(
 
 /**
  * Executes a background AIContentJob step-by-step:
- * 1) Chapter outline JSON
+ * 0) Free Internet Web Research (Wikipedia, DuckDuckGo, Gemini Search Grounding)
+ * 1) Chapter outline JSON grounded in web sources
  * 2) Theory/Notes sanitized HTML
  * 3) Question bank drafts (MCQ / TRUE_FALSE / MULTI_SELECT)
  * 4) Practice/Mock Test configuration
- * 5) Cached YouTube educational video search (or fallback search queries)
+ * 5) Real YouTube lecture links (Data API v3 or keyless YouTube + oEmbed verification)
  * 6) Optional Pollinations diagram generation (only when opt-in)
  */
 export async function runAiContentJob(jobId: string): Promise<void> {
@@ -151,9 +156,34 @@ export async function runAiContentJob(jobId: string): Promise<void> {
   let lastModel = "";
 
   try {
+    // ------------------------------------------------------------------
+    // STEP 0: Free Internet Research Grounding (Wikipedia + DDG + Gemini Web)
+    // ------------------------------------------------------------------
     job.status = "RUNNING";
+    job.step = "WEB_RESEARCH";
+    job.progress = 8;
+    await job.save();
+
+    const web = await researchCurriculumFromWeb({
+      board: job.input.board,
+      className,
+      subjectName,
+      topic: job.input.chapterTitle,
+      language: job.input.language,
+    });
+    payload.webSources = web.sources;
+
+    const delimitedWebBlock = web.combinedContext
+      ? `\n\nGrounded Internet Reference Materials:\n${wrapDelimitedContext(
+          "internet_curriculum_sources",
+          web.combinedContext
+        )}`
+      : "";
+
+    if (await isJobCancelled(jobId)) return;
     job.step = "OUTLINE";
-    job.progress = 10;
+    job.progress = 18;
+    job.generatedPayload = { ...payload };
     await job.save();
 
     // ------------------------------------------------------------------
@@ -161,27 +191,27 @@ export async function runAiContentJob(jobId: string): Promise<void> {
     // ------------------------------------------------------------------
     const outlineRes = await aiRouter.generateJSON(ctx, {
       systemPrompt:
-        "You are an expert CBSE/NCERT curriculum designer. Output strictly valid JSON matching the requested schema.",
+        "You are an expert CBSE/NCERT/JCERT/Indian School Board curriculum designer. Ground the outline cleanly in the internet reference sources inside <lms_context>. Output strictly valid JSON.",
       prompt: `Create a structured chapter outline for:
+- Board: ${job.input.board}
 - Class: ${className}
 - Subject: ${subjectName}
 - Chapter / Topic: ${job.input.chapterTitle}
-- Board: ${job.input.board}
 - Language: ${job.input.language}
-- Difficulty: ${job.input.difficulty}
+- Difficulty: ${job.input.difficulty}${delimitedWebBlock}
 
-Return JSON with keys:
+Return JSON:
 {
   "chapterTitle": string,
   "summary": string,
   "learningObjectives": string[] (3-6 clear objectives),
   "sections": [{ "heading": string, "keyPoints": string[] }],
-  "suggestedVideoQueries": string[] (2-3 educational YouTube search strings),
+  "suggestedVideoQueries": string[] (2-3 educational YouTube search strings like "${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle} full chapter"),
   "diagramPrompts": [{ "label": string, "prompt": string }] (1-2 educational schematic prompts)
 }`,
       schema: OutlineSchema,
       temperature: 0.25,
-      maxTokens: 1600,
+      maxTokens: 1700,
     });
 
     accumulateUsage(usage, outlineRes.usage);
@@ -195,11 +225,11 @@ Return JSON with keys:
     };
     payload.suggestedVideoQueries = outlineRes.data.suggestedVideoQueries?.length
       ? outlineRes.data.suggestedVideoQueries
-      : [`${className} ${subjectName} ${job.input.chapterTitle} lecture`];
+      : [`${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle}`];
 
     if (await isJobCancelled(jobId)) return;
     job.step = "NOTES";
-    job.progress = 30;
+    job.progress = 38;
     job.provider = lastProvider;
     job.set("model", lastModel);
     job.tokenUsage = { ...usage };
@@ -207,24 +237,24 @@ Return JSON with keys:
     await job.save();
 
     // ------------------------------------------------------------------
-    // STEP 2: Theory & Study Notes (Sanitized HTML)
+    // STEP 2: Theory & Study Notes (Web-Researched Sanitized HTML)
     // ------------------------------------------------------------------
     const lengthGuidance =
       job.input.notesLength === "SHORT"
-        ? "concise revision notes (~400-600 words)"
+        ? "concise revision notes (~450-650 words)"
         : job.input.notesLength === "DETAILED"
-          ? "comprehensive textbook-grade chapter notes with solved examples, formulas, and comparison tables (~1200-1800 words)"
-          : "well-structured study notes with definitions, formulas, and worked examples (~700-1000 words)";
+          ? "comprehensive textbook-grade chapter notes with derivations, solved examples, formulas, comparison tables, and NCERT/board practice highlights (~1300-1900 words)"
+          : "well-structured student-friendly study notes with definitions, key formulas/rules, and solved examples (~800-1100 words)";
 
     const notesRes = await aiRouter.generateJSON(ctx, {
       systemPrompt:
-        "You are an expert textbook author writing student-ready HTML study notes. Use semantic HTML (<h2>, <h3>, <p>, <ul>, <li>, <table>, <strong>, <blockquote>). Never use <script>, <style>, or <iframe>. Return JSON only.",
+        "You are an expert Indian board textbook author writing student-ready HTML study notes from retrieved internet sources and syllabus requirements. Use semantic HTML (<h2>, <h3>, <p>, <ul>, <li>, <table>, <strong>, <blockquote>). Never output <script>, <style>, or <iframe>. Return JSON only.",
       prompt: `Write ${lengthGuidance} in ${job.input.language} for:
-- Class: ${className}, Subject: ${subjectName}, Chapter: ${job.input.chapterTitle} (${job.input.board})
+- Board: ${job.input.board}, Class: ${className}, Subject: ${subjectName}, Chapter: ${job.input.chapterTitle}
 - Target Difficulty: ${job.input.difficulty}
-- Approved Outline: ${JSON.stringify(payload.outline)}
+- Approved Outline: ${JSON.stringify(payload.outline)}${delimitedWebBlock}
 
-Include learning objectives, conceptual explanations, formulas/rules, at least 2 worked examples, common mistakes, and key exam takeaways.
+Structure clearly with: Learning Objectives, Core Concepts & Definitions, Important Formulas / Rules, At least 2 Step-by-Step Solved Examples, Quick Comparison Table or Summary Points, and Common Board Exam Mistakes to Avoid.
 
 Return JSON:
 {
@@ -234,21 +264,34 @@ Return JSON:
 }`,
       schema: NotesOutputSchema,
       temperature: 0.3,
-      maxTokens: 3200,
+      maxTokens: 3400,
     });
 
     accumulateUsage(usage, notesRes.usage);
     lastProvider = notesRes.provider;
     lastModel = notesRes.model;
+
+    let finalHtml = sanitizeAiHtmlOutput(notesRes.data.htmlContent);
+    if (web.sources.length > 0 && !finalHtml.includes("Verified Reference Sources")) {
+      const refsHtml = `<hr /><h3>Verified Reference Sources</h3><ul>${web.sources
+        .slice(0, 4)
+        .map(
+          (s) =>
+            `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a></li>`
+        )
+        .join("")}</ul>`;
+      finalHtml = sanitizeAiHtmlOutput(`${finalHtml}\n${refsHtml}`);
+    }
+
     payload.note = {
       title: notesRes.data.title,
       description: notesRes.data.description,
-      htmlContent: sanitizeAiHtmlOutput(notesRes.data.htmlContent),
+      htmlContent: finalHtml,
     };
 
     if (await isJobCancelled(jobId)) return;
     job.step = "QUESTIONS";
-    job.progress = 55;
+    job.progress = 60;
     job.tokenUsage = { ...usage };
     job.generatedPayload = { ...payload };
     await job.save();
@@ -263,8 +306,8 @@ Return JSON:
 
     const qRes = await aiRouter.generateJSON(ctx, {
       systemPrompt:
-        "You create rigorous educational assessment questions with accurate answers and clear step-by-step explanations. Return strict JSON only.",
-      prompt: `Generate exactly ${totalRequestedQs} curriculum questions in ${job.input.language} for ${className} ${subjectName} — "${job.input.chapterTitle}" (${job.input.board}).
+        "You create rigorous Indian board assessment questions (CBSE/NCERT/JCERT aligned) with accurate answers and clear step-by-step explanations. Return strict JSON only.",
+      prompt: `Generate exactly ${totalRequestedQs} curriculum questions in ${job.input.language} for ${job.input.board} ${className} ${subjectName} — "${job.input.chapterTitle}".
 Counts breakdown:
 - MCQ: ${job.input.mcqCount} (4 options with ids "a","b","c","d"; 1 item in correctAnswers)
 - TRUE_FALSE: ${job.input.tfCount} (2 options with ids "true" ("True") and "false" ("False"); 1 item in correctAnswers)
@@ -297,7 +340,6 @@ Return JSON:
     lastProvider = qRes.provider;
     lastModel = qRes.model;
 
-    // Normalize options/correctAnswers consistency cleanly
     payload.questions = qRes.data.questions.map((q) => {
       const validIds = new Set(q.options.map((o) => o.id));
       const cleanAnswers = q.correctAnswers.filter((ans) => validIds.has(ans));
@@ -310,7 +352,7 @@ Return JSON:
 
     if (await isJobCancelled(jobId)) return;
     job.step = "TEST";
-    job.progress = 72;
+    job.progress = 74;
     job.tokenUsage = { ...usage };
     job.generatedPayload = { ...payload };
     await job.save();
@@ -326,7 +368,7 @@ Return JSON:
     const testRes = await aiRouter.generateJSON(ctx, {
       systemPrompt:
         "You prepare assessment test metadata for teachers. Return strict JSON only.",
-      prompt: `Generate test metadata for ${className} ${subjectName} — ${job.input.chapterTitle} covering ${actualTestQCount} questions in ${job.input.language}.
+      prompt: `Generate test metadata for ${job.input.board} ${className} ${subjectName} — ${job.input.chapterTitle} covering ${actualTestQCount} questions in ${job.input.language}.
 Return JSON:
 {
   "title": string,
@@ -345,18 +387,18 @@ Return JSON:
 
     if (await isJobCancelled(jobId)) return;
     job.step = "VIDEOS";
-    job.progress = 85;
+    job.progress = 88;
     job.tokenUsage = { ...usage };
     job.generatedPayload = { ...payload };
     await job.save();
 
     // ------------------------------------------------------------------
-    // STEP 5: Cached YouTube Video Search (graceful fallback to queries)
+    // STEP 5: Real YouTube Videos (API v3 OR Free Keyless YouTube + oEmbed Verification)
     // ------------------------------------------------------------------
     if (job.input.includeVideos) {
       const yt = await searchEducationalYouTubeVideos({
         queries: payload.suggestedVideoQueries || [
-          `${className} ${subjectName} ${job.input.chapterTitle}`,
+          `${job.input.board} ${className} ${subjectName} ${job.input.chapterTitle}`,
         ],
         maxResults: 3,
       });
@@ -373,13 +415,13 @@ Return JSON:
     // ------------------------------------------------------------------
     if (job.input.generateDiagrams) {
       job.step = "IMAGES";
-      job.progress = 94;
+      job.progress = 95;
       await job.save();
 
       const diagramSpecs = outlineRes.data.diagramPrompts?.slice(0, 2) || [
         {
           label: "Chapter Concept Diagram",
-          prompt: `${className} ${subjectName} ${job.input.chapterTitle} visual concept illustration`,
+          prompt: `${className} ${subjectName} ${job.input.chapterTitle} educational concept illustration`,
         },
       ];
 
@@ -422,7 +464,7 @@ Return JSON:
       tokensUsed: usage.totalTokens,
       latencyMs: Date.now() - startTime,
       success: true,
-      detail: `Generated ${payload.questions?.length || 0} questions, notes draft, and test blueprint`,
+      detail: `Researched ${web.sources.length} web sources; generated ${payload.questions?.length || 0} Qs and ${payload.videos?.length || 0} verified YouTube videos`,
     });
   } catch (err) {
     const message =
@@ -445,5 +487,13 @@ Return JSON:
       success: false,
       detail: message,
     });
+  }
+}
+
+/** Processes a queued batch of AIContentJobs sequentially with polite pacing for free tiers. */
+export async function runBatchAiContentJobs(jobIds: string[]): Promise<void> {
+  for (const jobId of jobIds) {
+    await runAiContentJob(jobId);
+    await new Promise((r) => setTimeout(r, 800));
   }
 }

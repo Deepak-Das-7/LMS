@@ -74,6 +74,12 @@ export interface IAiGeneratedPayload {
   videos?: IAiGeneratedVideoDraft[];
   suggestedVideoQueries?: string[];
   images?: Array<{ label: string; prompt: string; url: string }>;
+  webSources?: Array<{
+    title: string;
+    url: string;
+    snippet: string;
+    provider: string;
+  }>;
 }
 
 export interface IAiContentJob extends Omit<Document, "model"> {

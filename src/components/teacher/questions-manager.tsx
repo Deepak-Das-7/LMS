@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   ChevronRight,
@@ -10,6 +11,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -405,15 +407,30 @@ export function QuestionsManager({
             Create MCQs, True/False, and Multiple Select questions organized by subject and chapter.
           </p>
         </div>
-        <Button
-          onClick={openCreate}
-          disabled={subjects.length === 0}
-          className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
-        >
-          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          <span className="md:hidden">Add</span>
-          <span className="hidden md:inline">Add Question</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild className="max-md:h-9 max-md:px-2.5 max-md:text-xs">
+            <Link
+              href={`/teacher/ai-studio?mode=batch${
+                classFilter ? `&classId=${encodeURIComponent(classFilter)}` : ""
+              }${
+                subjectFilter ? `&subjectId=${encodeURIComponent(subjectFilter)}` : ""
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="hidden md:inline">AI Generate Qs</span>
+              <span className="md:hidden">AI</span>
+            </Link>
+          </Button>
+          <Button
+            onClick={openCreate}
+            disabled={subjects.length === 0}
+            className="shrink-0 max-md:h-9 max-md:px-3 max-md:text-xs"
+          >
+            <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">Add</span>
+            <span className="hidden md:inline">Add Question</span>
+          </Button>
+        </div>
       </div>
 
       <Card>
