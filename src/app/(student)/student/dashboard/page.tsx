@@ -226,7 +226,7 @@ export default async function StudentDashboardPage() {
             </Badge>
           ) : null}
           <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1 flex items-center gap-2 truncate">
-            <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
+            <GraduationCap className="h-4 w-4 md:h-5 md:w-5 text-blue-500 shrink-0" aria-hidden="true" />
             <span className="truncate">
               <LocalizedText id="welcomeBackName" vars={{ name: user.name }} />
             </span>
@@ -238,27 +238,27 @@ export default async function StudentDashboardPage() {
         <div className="grid grid-cols-3 md:flex gap-1.5 md:gap-2 shrink-0">
           <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/subjects">
-              <BookOpen className="h-3.5 w-3.5 md:hidden" />
+              <BookOpen className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="navSubjects" /></span>
               <span className="hidden md:inline"><LocalizedText id="navMySubjects" /></span>
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/progress">
-              <TrendingUp className="h-3.5 w-3.5 md:hidden" />
+              <TrendingUp className="h-3.5 w-3.5 md:h-4 md:w-4 text-sky-500" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="studentProgressShort" /></span>
               <span className="hidden md:inline"><LocalizedText id="navLearningProgress" /></span>
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild className="hidden md:inline-flex md:h-10 md:px-4 md:text-sm">
             <Link href="/student/practice">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <Sparkles className="h-4 w-4 text-amber-500" aria-hidden="true" />
               <LocalizedText id="navPracticeLab" />
             </Link>
           </Button>
           <Button size="sm" asChild className="md:h-10 md:px-4 md:text-sm">
             <Link href="/student/tests">
-              <ClipboardCheck className="h-3.5 w-3.5 md:hidden" />
+              <ClipboardCheck className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="studentTestsShort" /></span>
               <span className="hidden md:inline"><LocalizedText id="studentAttemptTests" /></span>
             </Link>
@@ -445,7 +445,7 @@ export default async function StudentDashboardPage() {
           <CardHeader className="pb-2 md:pb-3">
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="flex items-center gap-1.5">
-                <TrendingUp className="h-4 w-4 text-primary md:hidden" />
+                <TrendingUp className="h-4 w-4 text-blue-500" aria-hidden="true" />
                 <LocalizedText id="studentOverallProgress" />
               </CardTitle>
               <Badge variant="secondary">
@@ -465,7 +465,7 @@ export default async function StudentDashboardPage() {
               />
             </p>
             <div className="grid grid-cols-2 gap-2 md:gap-3 pt-1 md:pt-2 text-xs">
-              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
+              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] md:text-xs text-muted-foreground">
                     <LocalizedText id="progressNotesLabel" />
@@ -474,9 +474,9 @@ export default async function StudentDashboardPage() {
                     {completedPublishedNotesCount}/{totalNotesCount}
                   </p>
                 </div>
-                <FileText className="h-4 w-4 text-primary md:hidden" />
+                <FileText className="h-4 w-4 md:h-5 md:w-5 text-sky-500 shrink-0" aria-hidden="true" />
               </div>
-              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between md:block">
+              <div className="rounded-xl md:rounded-2xl bg-muted/50 p-2.5 md:p-3.5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] md:text-xs text-muted-foreground">
                     <LocalizedText id="progressVideosLabel" />
@@ -485,7 +485,7 @@ export default async function StudentDashboardPage() {
                     {completedPublishedVideosCount}/{totalVideosCount}
                   </p>
                 </div>
-                <PlayCircle className="h-4 w-4 text-violet-500 md:hidden" />
+                <PlayCircle className="h-4 w-4 md:h-5 md:w-5 text-rose-500 shrink-0" aria-hidden="true" />
               </div>
             </div>
           </CardContent>
@@ -515,7 +515,7 @@ export default async function StudentDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-primary" />
+              <FileText className="h-4 w-4 text-sky-500" aria-hidden="true" />
               <LocalizedText id="studentRecentNotesTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
@@ -592,7 +592,7 @@ export default async function StudentDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <PlayCircle className="h-4 w-4 text-primary" />
+              <PlayCircle className="h-4 w-4 text-rose-500" aria-hidden="true" />
               <LocalizedText id="studentRecentLecturesTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
@@ -671,7 +671,7 @@ export default async function StudentDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <ClipboardCheck className="h-4 w-4 text-primary" />
+              <ClipboardCheck className="h-4 w-4 text-amber-500" aria-hidden="true" />
               <LocalizedText id="studentUpcomingActiveTests" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
@@ -747,7 +747,7 @@ export default async function StudentDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-primary" />
+              <Award className="h-4 w-4 text-emerald-500" aria-hidden="true" />
               <LocalizedText id="studentRecentResultsTitle" />
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>

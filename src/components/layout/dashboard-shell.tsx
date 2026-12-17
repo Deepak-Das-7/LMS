@@ -93,6 +93,33 @@ const iconMap: Record<string, LucideIcon> = {
   Wand2,
 };
 
+const iconToneMap: Record<string, string> = {
+  LayoutDashboard: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
+  Bell: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+  Newspaper: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
+  Users: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
+  GraduationCap: "bg-violet-500/15 text-violet-600 dark:text-violet-400",
+  BookOpen: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+  Layers: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+  FileText: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
+  PlayCircle: "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+  Library: "bg-teal-500/15 text-teal-600 dark:text-teal-400",
+  Bookmark: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+  Bot: "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400",
+  Brain: "bg-pink-500/15 text-pink-600 dark:text-pink-400",
+  CalendarDays: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
+  Sparkles: "bg-orange-500/15 text-orange-600 dark:text-orange-400",
+  HelpCircle: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
+  ClipboardCheck: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+  Radio: "bg-red-500/15 text-red-600 dark:text-red-400",
+  BarChart3: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+  Activity: "bg-teal-500/15 text-teal-600 dark:text-teal-400",
+  TrendingUp: "bg-green-500/15 text-green-600 dark:text-green-400",
+  Wand2: "bg-purple-500/15 text-purple-600 dark:text-purple-400",
+  Settings: "bg-slate-500/15 text-slate-600 dark:text-slate-400",
+  User: "bg-slate-500/15 text-slate-600 dark:text-slate-400",
+};
+
 function resolveRouteMeta(
   pathname: string,
   navItems: NavItem[],
@@ -210,6 +237,8 @@ function SidebarNav({
           </p>
           {group.items.map((item) => {
             const Icon = iconMap[item.icon] || LayoutDashboard;
+            const toneClass =
+              iconToneMap[item.icon] || "bg-primary/12 text-primary";
             const active =
               pathname === item.href ||
               (item.href !== "/teacher/dashboard" &&
@@ -222,13 +251,20 @@ function SidebarNav({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 lg:gap-2.5 max-md:gap-2.5 rounded-lg px-3 max-md:px-2.5 py-2.5 lg:py-1.5 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
+                  "flex items-center gap-3 lg:gap-2.5 max-md:gap-2.5 rounded-lg px-2.5 max-md:px-2.5 py-2 lg:py-1.5 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <span
+                  className={cn(
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors",
+                    active ? "bg-white/15 text-primary-foreground" : toneClass
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
                 <span className="truncate">{tNav(item.title)}</span>
               </Link>
             );
@@ -630,7 +666,7 @@ export function DashboardShell({
               aria-label={tp("globalSearchTitle")}
               className="max-md:h-9 max-md:w-9 max-md:p-0 max-md:border-0 max-md:bg-transparent md:h-9 md:gap-2 md:px-3 md:text-xs md:text-muted-foreground"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4 text-sky-500" aria-hidden="true" />
               <span className="hidden md:inline">{tp("quickJumpPlaceholder")}</span>
               <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono">
                 ⌘K
@@ -640,7 +676,7 @@ export function DashboardShell({
             {notificationsHref ? (
               <Button variant="ghost" size="icon" asChild className="relative">
                 <Link href={notificationsHref} aria-label={tp("notificationsAria")}>
-                  <Bell className="h-4 w-4" />
+                  <Bell className="h-4 w-4 text-amber-500" aria-hidden="true" />
                   {unreadNotifications > 0 ? (
                     <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
                       {unreadNotifications > 9 ? "9+" : unreadNotifications}
@@ -850,6 +886,9 @@ export function DashboardShell({
                 combinedPaletteItems.map((item, idx) => {
                   const Icon =
                     (item.iconName && iconMap[item.iconName]) || Search;
+                  const toneClass =
+                    (item.iconName && iconToneMap[item.iconName]) ||
+                    "bg-primary/12 text-primary";
                   const highlighted = idx === clampedSearchIdx;
                   return (
                     <Link
@@ -865,7 +904,14 @@ export function DashboardShell({
                       )}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
-                        <Icon className="h-4 w-4 text-primary shrink-0" />
+                        <span
+                          className={cn(
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                            toneClass
+                          )}
+                        >
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
                         <span className="min-w-0">
                           <span className="block truncate">{item.title}</span>
                           <span className="block truncate text-[11px] font-normal text-muted-foreground">

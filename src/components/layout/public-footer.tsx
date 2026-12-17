@@ -1,7 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { GraduationCap, Mail, Phone } from "lucide-react";
+import {
+  BellRing,
+  BookOpen,
+  Compass,
+  Eye,
+  FileCheck2,
+  GraduationCap,
+  Info,
+  KeyRound,
+  Layers,
+  Lock,
+  LogIn,
+  Mail,
+  Newspaper,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  UserPlus,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { formatTelHref } from "@/lib/utils/contact-links";
 import { useUiLocale } from "@/components/common/locale-provider";
@@ -59,7 +77,8 @@ export function PublicFooter({
               </a>
             </div>
             <div className="pt-1 space-y-1.5 max-w-md">
-              <p className="text-xs font-semibold text-foreground">
+              <p className="text-xs font-semibold text-foreground inline-flex items-center gap-1.5">
+                <BellRing className="h-3.5 w-3.5 text-amber-500 shrink-0" aria-hidden="true" />
                 {tp("footerAlertsHeading")}
               </p>
               <NewsletterForm orgSlug={orgSlug} sourcePage="public-footer" />
@@ -67,32 +86,38 @@ export function PublicFooter({
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold inline-flex items-center gap-1.5">
+              <Compass className="h-3.5 w-3.5 text-sky-500 shrink-0" aria-hidden="true" />
               {tp("footerPlatform")}
             </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
-                <Link href="/courses" className="hover:text-foreground">
+                <Link href="/courses" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
                   {tp("footerBrowseCourses")}
                 </Link>
               </li>
               <li>
-                <Link href={blogHref} className="hover:text-foreground">
+                <Link href={blogHref} className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Newspaper className="h-3.5 w-3.5 text-violet-500 shrink-0" aria-hidden="true" />
                   {tp("footerArticlesNews")}
                 </Link>
               </li>
               <li>
-                <Link href={updatesHref} className="hover:text-foreground">
+                <Link href={updatesHref} className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" aria-hidden="true" />
                   {tp("footerSyllabusUpdates")}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-foreground">
+                <Link href="/about" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Info className="h-3.5 w-3.5 text-sky-500 shrink-0" aria-hidden="true" />
                   {tp("footerAboutLms")}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-foreground">
+                <Link href="/contact" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Mail className="h-3.5 w-3.5 text-rose-500 shrink-0" aria-hidden="true" />
                   {tp("footerContactSupport")}
                 </Link>
               </li>
@@ -100,22 +125,26 @@ export function PublicFooter({
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold inline-flex items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5 text-violet-500 shrink-0" aria-hidden="true" />
               {tp("footerPortals")}
             </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
-                <Link href="/login" className="hover:text-foreground">
+                <Link href="/login" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <LogIn className="h-3.5 w-3.5 text-blue-500 shrink-0" aria-hidden="true" />
                   {tp("footerPortalLogin")}
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="hover:text-foreground">
+                <Link href="/register" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <UserPlus className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
                   {tp("footerStudentReg")}
                 </Link>
               </li>
               <li>
-                <Link href="/forgot-password" className="hover:text-foreground">
+                <Link href="/forgot-password" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <KeyRound className="h-3.5 w-3.5 text-amber-500 shrink-0" aria-hidden="true" />
                   {tp("footerResetPw")}
                 </Link>
               </li>
@@ -123,22 +152,26 @@ export function PublicFooter({
           </div>
 
           <div>
-            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold">
+            <h4 className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
               {tp("footerLegalTrust")}
             </h4>
             <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
               <li>
-                <Link href="/privacy" className="hover:text-foreground">
+                <Link href="/privacy" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Lock className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
                   {tp("footerPrivacy")}
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-foreground">
+                <Link href="/terms" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <FileCheck2 className="h-3.5 w-3.5 text-blue-500 shrink-0" aria-hidden="true" />
                   {tp("footerTerms")}
                 </Link>
               </li>
               <li>
-                <Link href="/accessibility" className="hover:text-foreground">
+                <Link href="/accessibility" className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Eye className="h-3.5 w-3.5 text-violet-500 shrink-0" aria-hidden="true" />
                   {tp("footerAccessibility")}
                 </Link>
               </li>

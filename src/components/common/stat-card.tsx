@@ -10,7 +10,7 @@ interface StatCardProps {
   value: string | number;
   subtitle?: ReactNode;
   icon: LucideIcon;
-  tone?: "primary" | "emerald" | "amber" | "violet";
+  tone?: "primary" | "emerald" | "amber" | "violet" | "sky" | "rose" | "indigo" | "cyan";
   href?: string;
 }
 
@@ -19,6 +19,10 @@ const toneClasses: Record<NonNullable<StatCardProps["tone"]>, string> = {
   emerald: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
   amber: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
   violet: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
+  sky: "bg-sky-500/12 text-sky-600 dark:text-sky-400",
+  rose: "bg-rose-500/12 text-rose-600 dark:text-rose-400",
+  indigo: "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400",
+  cyan: "bg-cyan-500/12 text-cyan-600 dark:text-cyan-400",
 };
 
 export function StatCard({

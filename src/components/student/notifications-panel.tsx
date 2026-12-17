@@ -63,7 +63,7 @@ export function NotificationsPanel({
     <Card id="notifications">
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Bell className="h-4 w-4 text-primary" />
+          <Bell className="h-4 w-4 text-amber-500" aria-hidden="true" />
           <CardTitle>{tp("navNotifications")}</CardTitle>
           {unreadCount > 0 ? (
             <Badge variant="default">
@@ -79,7 +79,7 @@ export function NotificationsPanel({
               disabled={marking}
               onClick={() => void markAllRead()}
             >
-              <CheckCheck className="h-4 w-4" />
+              <CheckCheck className="h-4 w-4 text-emerald-500" aria-hidden="true" />
               <span className="hidden sm:inline">{tp("notifMarkAllRead")}</span>
             </Button>
             <Button variant="ghost" size="sm" asChild>

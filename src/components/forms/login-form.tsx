@@ -6,7 +6,17 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, GraduationCap, KeyRound, Loader2, LogIn, Mail, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  Building2,
+  GraduationCap,
+  KeyRound,
+  Loader2,
+  LogIn,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -168,7 +178,7 @@ export function LoginForm({
 
             <div className="space-y-1 md:space-y-2">
               <Label htmlFor="email" className="flex items-center gap-1.5 text-xs md:text-sm">
-                <Mail className="h-3.5 w-3.5 text-muted-foreground" />
+                <Mail className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
                 {tp("authEmailAddress")}
               </Label>
               <Input
@@ -189,7 +199,7 @@ export function LoginForm({
             <div className="space-y-1 md:space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor="password" className="flex items-center gap-1.5 text-xs md:text-sm">
-                  <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
+                  <KeyRound className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
                   {tp("authPassword")}
                 </Label>
                 <Link
@@ -247,7 +257,7 @@ export function LoginForm({
       <Card className="bg-muted/40 border-dashed">
         <CardContent className="p-2.5 md:p-4 space-y-2 md:space-y-2.5">
           <div className="flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
             {tp("authDemoTitle")}
           </div>
           <div className="grid grid-cols-2 gap-1.5 md:gap-2">
@@ -260,7 +270,10 @@ export function LoginForm({
                 fillDemo("teacher@edupulse.local", "Teacher@123", "apex-academy")
               }
             >
-              <span className="text-xs font-semibold">Apex Teacher</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                <GraduationCap className="h-3.5 w-3.5 text-indigo-500 shrink-0" aria-hidden="true" />
+                Apex Teacher
+              </span>
               <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 apex-academy · teacher@edupulse.local
               </span>
@@ -274,7 +287,10 @@ export function LoginForm({
                 fillDemo("student@edupulse.local", "Student@123", "apex-academy")
               }
             >
-              <span className="text-xs font-semibold">Apex Student</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                <BookOpen className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
+                Apex Student
+              </span>
               <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 apex-academy · student@edupulse.local
               </span>
@@ -288,7 +304,10 @@ export function LoginForm({
                 fillDemo("student@summit.local", "Student@123", "summit-institute")
               }
             >
-              <span className="text-xs font-semibold">Summit Student</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" aria-hidden="true" />
+                Summit Student
+              </span>
               <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 summit-institute · student@summit.local
               </span>
@@ -302,7 +321,10 @@ export function LoginForm({
                 fillDemo("superadmin@edupulse.local", "SuperAdmin@123", "")
               }
             >
-              <span className="text-xs font-semibold">Super Admin</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                <ShieldCheck className="h-3.5 w-3.5 text-violet-500 shrink-0" aria-hidden="true" />
+                Super Admin
+              </span>
               <span className="w-full truncate text-[10px] md:text-[11px] font-normal text-muted-foreground">
                 All orgs · superadmin@edupulse.local
               </span>

@@ -280,7 +280,7 @@ export default async function TeacherDashboardPage() {
       <div className="rounded-xl md:rounded-2xl border border-border bg-linear-to-r from-primary/10 via-accent/40 to-card p-3.5 md:p-6 flex flex-col gap-2.5 md:gap-4 md:flex-row md:items-center md:justify-between">
         <div className="space-y-0.5 md:space-y-1">
           <Badge variant="secondary" className="gap-1">
-            <Sparkles className="h-3 w-3 md:hidden" />
+            <Sparkles className="h-3 w-3 text-amber-500" aria-hidden="true" />
             <LocalizedText id="teacherControlCenter" />
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1">
@@ -293,21 +293,21 @@ export default async function TeacherDashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 md:flex md:flex-wrap md:gap-2 shrink-0">
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/classes">
-              <GraduationCap className="h-3.5 w-3.5 md:mr-1.5" />
+              <GraduationCap className="h-3.5 w-3.5 md:mr-1.5 text-violet-500" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="navClasses" /></span>
               <span className="hidden md:inline"><LocalizedText id="teacherManageClasses" /></span>
             </Link>
           </Button>
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/notes">
-              <FileText className="h-3.5 w-3.5 md:mr-1.5" />
+              <FileText className="h-3.5 w-3.5 md:mr-1.5 text-sky-500" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="navNotes" /></span>
               <span className="hidden md:inline"><LocalizedText id="teacherUploadNotes" /></span>
             </Link>
           </Button>
           <Button variant="outline" className="max-md:px-2 max-md:text-[11px]" asChild>
             <Link href="/teacher/notifications">
-              <Megaphone className="h-3.5 w-3.5 md:mr-1.5" />
+              <Megaphone className="h-3.5 w-3.5 md:mr-1.5 text-amber-500" aria-hidden="true" />
               <span className="md:hidden"><LocalizedText id="teacherAnnounceShort" /></span>
               <span className="hidden md:inline"><LocalizedText id="teacherPostAnnouncement" /></span>
             </Link>
@@ -527,7 +527,7 @@ export default async function TeacherDashboardPage() {
             />
           }
           icon={FileText}
-          tone="primary"
+          tone="sky"
           href="/teacher/notes"
         />
         <StatCard
@@ -540,7 +540,7 @@ export default async function TeacherDashboardPage() {
             />
           }
           icon={PlayCircle}
-          tone="violet"
+          tone="rose"
           href="/teacher/videos"
         />
         <StatCard
@@ -553,7 +553,7 @@ export default async function TeacherDashboardPage() {
             />
           }
           icon={Library}
-          tone="emerald"
+          tone="cyan"
           href="/teacher/books"
         />
         <StatCard
@@ -566,7 +566,7 @@ export default async function TeacherDashboardPage() {
             />
           }
           icon={ClipboardCheck}
-          tone="amber"
+          tone="indigo"
           href="/teacher/tests"
         />
       </div>
@@ -577,7 +577,7 @@ export default async function TeacherDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-primary shrink-0 md:hidden" />
+              <Users className="h-4 w-4 text-cyan-500 shrink-0" aria-hidden="true" />
               <span className="truncate"><LocalizedText id="teacherRecentRegistrations" /></span>
             </CardTitle>
             <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
@@ -667,7 +667,7 @@ export default async function TeacherDashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5">
-              <ClipboardCheck className="h-3.5 w-3.5 text-primary shrink-0 md:hidden" />
+              <ClipboardCheck className="h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
               <span className="truncate"><LocalizedText id="teacherRecentSubmissions" /></span>
             </CardTitle>
             <Button variant="ghost" size="sm" className="max-md:h-8 max-md:px-2 max-md:text-xs shrink-0" asChild>
