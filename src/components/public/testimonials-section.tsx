@@ -139,7 +139,7 @@ export function TestimonialsSection({
             return (
               <Card
                 key={`${item.name}-${idx}`}
-                className="flex flex-col justify-between transition-all hover:shadow-md hover:border-primary/30"
+                className="flex pt-2 flex-col justify-between transition-all hover:shadow-md hover:border-primary/30"
               >
                 <CardContent className="p-3 md:p-5 space-y-2.5 md:space-y-4">
                   <div className="flex items-start justify-between gap-2.5">

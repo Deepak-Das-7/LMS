@@ -3,9 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
+  BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  GraduationCap,
+  Layers,
   PlayCircle,
   Search,
 } from "lucide-react";
@@ -81,7 +84,7 @@ export function StudentVideosBrowser() {
         if (s.success) setSubjects(s.data);
         if (ch.success) setChapters(ch.data);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const fetchVideos = useCallback(async () => {
@@ -148,25 +151,25 @@ export function StudentVideosBrowser() {
 
   const visibleSubjects = classFilter
     ? subjects.filter((s) => {
-        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
-        return cid === classFilter;
-      })
+      const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+      return cid === classFilter;
+    })
     : subjects;
 
   const visibleChapters = chapterFilter
     ? chapters
     : subjectFilter
       ? chapters.filter((ch) => {
-          const sid =
-            typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
-          return sid === subjectFilter;
-        })
+        const sid =
+          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+        return sid === subjectFilter;
+      })
       : classFilter
         ? chapters.filter((ch) => {
-            const cid =
-              typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
-            return cid === classFilter;
-          })
+          const cid =
+            typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+          return cid === classFilter;
+        })
         : chapters;
 
   return (
@@ -181,10 +184,9 @@ export function StudentVideosBrowser() {
         </p>
       </div>
 
-      <Card>
-        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
-          <div className="relative col-span-2 md:col-span-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+      <Card className="min-w-0">
+        <CardContent className="md:p-4 grid grid-cols-2 gap-1.5 md:gap-3 md:grid-cols-4 min-w-0">
+          <div className="relative col-span-2 md:col-span-1 max-md:pt-2  min-w-0">
             <Input
               placeholder="Search lectures..."
               value={search}
@@ -192,57 +194,69 @@ export function StudentVideosBrowser() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-8 md:pl-9 h-9 md:h-10 w-full min-w-0 max-md:text-xs"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setSubjectFilter("");
-              setChapterFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={subjectFilter}
-            onChange={(e) => {
-              setSubjectFilter(e.target.value);
-              setChapterFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Subjects</option>
-            {visibleSubjects.map((s) => (
-              <option key={s._id} value={s._id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={chapterFilter}
-            onChange={(e) => {
-              setChapterFilter(e.target.value);
-              setPage(1);
-            }}
-            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Chapters</option>
-            {visibleChapters.map((ch) => (
-              <option key={ch._id} value={ch._id}>
-                {ch.title}
-              </option>
-            ))}
-          </select>
+
+          <div className="relative min-w-0">
+            <GraduationCap className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setChapterFilter("");
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <BookOpen className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setChapterFilter("");
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {visibleSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative col-span-2 md:col-span-1 min-w-0">
+            <Layers className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={chapterFilter}
+              onChange={(e) => {
+                setChapterFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Chapters</option>
+              {visibleChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+          </div>
         </CardContent>
       </Card>
 
@@ -495,6 +509,9 @@ export function StudentVideosBrowser() {
                       className="flex-1"
                       onClick={() => {
                         setSelectedVideo(v);
+                        document
+                          .getElementById("dashboard-main-scroll")
+                          ?.scrollTo({ top: 0, behavior: "smooth" });
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >

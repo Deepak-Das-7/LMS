@@ -356,7 +356,7 @@ export default async function StudentChapterDetailPage(props: {
               Chapter Practice Tests ({chapterTests.length})
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <CardContent className="grid min-w-0 gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {chapterTests.map((t) => {
               const availability = getTestAvailability(t);
               const tHref = `/student/tests/${t._id.toString()}`;
@@ -364,10 +364,10 @@ export default async function StudentChapterDetailPage(props: {
                 <Link
                   key={t._id.toString()}
                   href={tHref}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 hover:border-primary/40 transition group"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 hover:border-primary/40 transition group min-w-0"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                       <Badge
                         variant={
                           availability === "LIVE"
@@ -376,15 +376,16 @@ export default async function StudentChapterDetailPage(props: {
                               ? "warning"
                               : "secondary"
                         }
+                        className="shrink-0"
                       >
                         {availability}
                       </Badge>
-                      <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
+                      <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1 whitespace-nowrap">
+                        <Clock className="h-3 w-3 shrink-0" />
                         {t.durationMinutes}m · {t.totalMarks} marks
                       </span>
                     </div>
-                    <p className="truncate text-sm font-semibold">{t.title}</p>
+                    <p className="min-w-0 truncate text-sm font-semibold">{t.title}</p>
                   </div>
                   <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0" />
                 </Link>

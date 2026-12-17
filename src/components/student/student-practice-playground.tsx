@@ -8,11 +8,16 @@ import {
   Brain,
   CheckCircle2,
   Flame,
+  GraduationCap,
+  Hash,
   HelpCircle,
+  Layers,
   Lightbulb,
+  ListChecks,
   Loader2,
   Play,
   RotateCcw,
+  Signal,
   Sparkles,
   Target,
   TrendingUp,
@@ -640,8 +645,8 @@ export function StudentPracticePlayground({
                     {adaptiveFeedback.isCorrect
                       ? `Correct! +${adaptiveFeedback.xpAwarded} XP`
                       : `Correct answer: ${adaptiveFeedback.correctAnswers
-                          .map((id) => id.toUpperCase())
-                          .join(", ")}`}
+                        .map((id) => id.toUpperCase())
+                        .join(", ")}`}
                   </p>
                   <Badge variant="outline" className="text-[11px]">
                     Next Difficulty: {adaptiveFeedback.nextDifficulty}
@@ -843,8 +848,8 @@ export function StudentPracticePlayground({
                   {isCurrentCorrect
                     ? "Spot on! Great reasoning."
                     : `Correct answer: ${current.correctAnswers
-                        .map((id) => id.toUpperCase())
-                        .join(", ")}`}
+                      .map((id) => id.toUpperCase())
+                      .join(", ")}`}
                 </p>
                 {current.explanation ? (
                   <p className="text-xs md:text-sm text-muted-foreground">
@@ -1017,7 +1022,7 @@ export function StudentPracticePlayground({
       </div>
 
       {weakTopics.length > 0 && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
+        <Card className="border-amber-500/30 bg-amber-500/5 pt-1">
           <CardContent className="p-3 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-2.5">
               <TrendingUp className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
@@ -1053,92 +1058,110 @@ export function StudentPracticePlayground({
         </Card>
       )}
 
-      <Card>
-        <CardContent className="p-3 md:p-4 grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-3">
-          <select
-            value={classId}
-            onChange={(e) => {
-              setClassId(e.target.value);
-              setSubjectId("");
-              setChapterId("");
-            }}
-            aria-label="Class filter"
-            className="h-10 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
-          >
-            <option value="">All My Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={subjectId}
-            onChange={(e) => {
-              setSubjectId(e.target.value);
-              setChapterId("");
-            }}
-            aria-label="Subject filter"
-            className="h-10 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
-          >
-            <option value="">All Subjects</option>
-            {visibleSubjects.map((s) => (
-              <option key={s._id} value={s._id}>
-                {s.name} ({s.questionCount})
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={chapterId}
-            onChange={(e) => setChapterId(e.target.value)}
-            aria-label="Chapter filter"
-            className="h-10 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
-          >
-            <option value="">All Chapters</option>
-            {visibleChapters.map((ch) => (
-              <option key={ch._id} value={ch._id}>
-                {ch.title}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value)}
-            aria-label="Difficulty filter"
-            className="h-10 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
-          >
-            <option value="">Any Difficulty</option>
-            <option value="EASY">Easy</option>
-            <option value="MEDIUM">Medium</option>
-            <option value="HARD">Hard</option>
-          </select>
-
-          <div className="col-span-2 md:col-span-1 flex gap-2">
+      <Card className="min-w-0 pt-2">
+        <CardContent className="md:p-4 grid grid-cols-2 gap-1.5 md:gap-3 md:grid-cols-5 min-w-0">
+          <div className="relative min-w-0">
+            <GraduationCap className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
             <select
-              value={questionType}
-              onChange={(e) => setQuestionType(e.target.value)}
-              aria-label="Type filter"
-              className="flex-1 h-10 rounded-lg border border-input bg-background px-2.5 text-xs md:text-sm"
+              value={classId}
+              onChange={(e) => {
+                setClassId(e.target.value);
+                setSubjectId("");
+                setChapterId("");
+              }}
+              aria-label="Class filter"
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-2.5 text-xs md:text-sm"
             >
-              <option value="">Any Type</option>
-              <option value="MCQ">MCQ</option>
-              <option value="TRUE_FALSE">True/False</option>
-              <option value="MULTI_SELECT">Multi-Select</option>
+              <option value="">All My Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
             </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <BookOpen className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
             <select
-              value={limit}
-              onChange={(e) => setLimit(e.target.value)}
-              aria-label="Question count"
-              className="w-20 h-10 rounded-lg border border-input bg-background px-2 text-xs md:text-sm"
+              value={subjectId}
+              onChange={(e) => {
+                setSubjectId(e.target.value);
+                setChapterId("");
+              }}
+              aria-label="Subject filter"
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-2.5 text-xs md:text-sm"
             >
-              <option value="5">5 Qs</option>
-              <option value="10">10 Qs</option>
-              <option value="15">15 Qs</option>
-              <option value="20">20 Qs</option>
+              <option value="">All Subjects</option>
+              {visibleSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name} ({s.questionCount})
+                </option>
+              ))}
             </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <Layers className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={chapterId}
+              onChange={(e) => setChapterId(e.target.value)}
+              aria-label="Chapter filter"
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-2.5 text-xs md:text-sm"
+            >
+              <option value="">All Chapters</option>
+              {visibleChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <Signal className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={difficulty}
+              onChange={(e) => setDifficulty(e.target.value)}
+              aria-label="Difficulty filter"
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-2.5 text-xs md:text-sm"
+            >
+              <option value="">Any Difficulty</option>
+              <option value="EASY">Easy</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HARD">Hard</option>
+            </select>
+          </div>
+
+          <div className="col-span-2 md:col-span-1 flex gap-1.5 md:gap-2 min-w-0">
+            <div className="relative flex-1 min-w-0">
+              <ListChecks className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+              <select
+                value={questionType}
+                onChange={(e) => setQuestionType(e.target.value)}
+                aria-label="Type filter"
+                className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-2.5 text-xs md:text-sm"
+              >
+                <option value="">Any Type</option>
+                <option value="MCQ">MCQ</option>
+                <option value="TRUE_FALSE">True/False</option>
+                <option value="MULTI_SELECT">Multi-Select</option>
+              </select>
+            </div>
+            <div className="relative w-20 shrink-0">
+              <Hash className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              <select
+                value={limit}
+                onChange={(e) => setLimit(e.target.value)}
+                aria-label="Question count"
+                className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-6 pr-1.5 text-xs md:text-sm"
+              >
+                <option value="5">5 Qs</option>
+                <option value="10">10 Qs</option>
+                <option value="15">15 Qs</option>
+                <option value="20">20 Qs</option>
+              </select>
+            </div>
           </div>
         </CardContent>
       </Card>

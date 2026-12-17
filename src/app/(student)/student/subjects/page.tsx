@@ -152,7 +152,7 @@ export default async function StudentSubjectsPage(props: {
           }
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid min-w-0 gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {subjects.map((sub) => {
             const sid = sub._id.toString();
             const cls = sub.classId as unknown as { name?: string } | null;
@@ -168,12 +168,12 @@ export default async function StudentSubjectsPage(props: {
             const href = `/student/subjects/${sid}`;
 
             return (
-              <div key={sid}>
+              <div key={sid} className="min-w-0">
                 {/* Mobile Clickable Horizontal Media Card */}
                 <Link
                   href={href}
                   aria-label={`Open ${sub.name} (${cls?.name || "Class"}, ${chCount} chapters)`}
-                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0"
                 >
                   {sub.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -189,24 +189,24 @@ export default async function StudentSubjectsPage(props: {
                     </div>
                   )}
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-border px-1.5 py-0 text-[10px] font-medium text-foreground">
-                        <GraduationCap className="h-2.5 w-2.5 text-primary" />
+                    <div className="flex flex-wrap items-center gap-1 min-w-0">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-border px-1.5 py-0 text-[10px] font-medium text-foreground shrink-0">
+                        <GraduationCap className="h-2.5 w-2.5 text-primary shrink-0" />
                         {cls?.name || "Class"}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-1.5 py-0 text-[10px] font-medium text-secondary-foreground">
-                        <Layers className="h-2.5 w-2.5 text-primary" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-1.5 py-0 text-[10px] font-medium text-secondary-foreground shrink-0">
+                        <Layers className="h-2.5 w-2.5 text-primary shrink-0" />
                         {chCount} Ch
                       </span>
-                      <span className="text-[10px] font-semibold text-primary">
+                      <span className="text-[10px] font-semibold text-primary shrink-0">
                         {pct}%
                       </span>
                     </div>
-                    <p className="truncate text-sm font-semibold text-foreground">
+                    <p className="min-w-0 truncate text-sm font-semibold text-foreground">
                       {sub.name}
                     </p>
                     <Progress value={pct} className="h-1.5" />
-                    <p className="line-clamp-1 text-[11px] text-muted-foreground">
+                    <p className="min-w-0 line-clamp-1 text-[11px] text-muted-foreground">
                       {subNotes.length} notes · {subVideos.length} videos · {doneCount}/{totalCount} done
                     </p>
                   </div>

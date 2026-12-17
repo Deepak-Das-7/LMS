@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import {
   Activity,
@@ -177,10 +177,12 @@ function SidebarNav({
   navItems,
   pathname,
   onNavigate,
+  className,
 }: {
   navItems: NavItem[];
   pathname: string;
   onNavigate?: () => void;
+  className?: string;
 }) {
   const { tGroup, tNav } = useUiLocale();
   const groups: Array<{ name: string; items: NavItem[] }> = [];
@@ -195,9 +197,14 @@ function SidebarNav({
   }
 
   return (
-    <nav className="flex-1 space-y-5 max-md:space-y-3 overflow-y-auto px-3 max-md:px-2 py-4 max-md:py-2.5">
+    <nav
+      className={cn(
+        "flex-initial min-h-0 space-y-5 lg:space-y-3 max-md:space-y-3 overflow-y-auto overscroll-contain no-scrollbar px-3 max-md:px-2 py-4 lg:py-2.5 max-md:py-2.5",
+        className
+      )}
+    >
       {groups.map((group) => (
-        <div key={group.name} className="space-y-1 max-md:space-y-0.5">
+        <div key={group.name} className="space-y-1 lg:space-y-0.5 max-md:space-y-0.5">
           <p className="px-3 max-md:px-2 text-[11px] max-md:text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
             {tGroup(group.name)}
           </p>
@@ -215,7 +222,7 @@ function SidebarNav({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 max-md:gap-2.5 rounded-lg px-3 max-md:px-2.5 py-2.5 lg:py-2 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
+                  "flex items-center gap-3 lg:gap-2.5 max-md:gap-2.5 rounded-lg px-3 max-md:px-2.5 py-2.5 lg:py-1.5 max-md:min-h-10 max-md:py-1.5 text-sm max-md:text-[13px] font-medium transition-all",
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -244,6 +251,7 @@ export function DashboardShell({
   const router = useRouter();
   const { update } = useSession();
   const { tp, tNav, tGroup } = useUiLocale();
+  const mainRef = useRef<HTMLElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
@@ -268,6 +276,12 @@ export function DashboardShell({
   const [switchingOrg, setSwitchingOrg] = useState(false);
 
   const isSuperAdmin = user.role === "SUPER_ADMIN";
+
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTop = 0;
+    }
+  }, [pathname]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -386,24 +400,24 @@ export function DashboardShell({
     badge: string;
     iconName?: string;
   }> = [
-    ...quickFilteredItems.slice(0, 6).map((item) => ({
-      key: `nav-${item.href}`,
-      title: tNav(item.title),
-      subtitle: item.group ? tGroup(item.group) : tp("portalModule"),
-      href: item.href,
-      badge: tp("badgePage"),
-      iconName: item.icon,
-    })),
-    ...(quickQuery.trim().length >= 2
-      ? searchResults.map((hit) => ({
+      ...quickFilteredItems.slice(0, 6).map((item) => ({
+        key: `nav-${item.href}`,
+        title: tNav(item.title),
+        subtitle: item.group ? tGroup(item.group) : tp("portalModule"),
+        href: item.href,
+        badge: tp("badgePage"),
+        iconName: item.icon,
+      })),
+      ...(quickQuery.trim().length >= 2
+        ? searchResults.map((hit) => ({
           key: `hit-${hit.type}-${hit.id}`,
           title: hit.title,
           subtitle: hit.subtitle,
           href: hit.href,
           badge: hit.badge,
         }))
-      : []),
-  ];
+        : []),
+    ];
 
   const clampedSearchIdx =
     combinedPaletteItems.length > 0
@@ -411,10 +425,10 @@ export function DashboardShell({
       : 0;
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Desktop Sidebar */}
-      <aside className="print:hidden hidden lg:flex lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80 shrink-0">
-        <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
+    <div className="flex min-h-screen lg:h-dvh lg:overflow-hidden print:h-auto print:overflow-visible bg-background">
+      {/* Desktop Fixed Sidebar */}
+      <aside className="print:hidden hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:h-dvh lg:overflow-hidden lg:w-60 xl:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card/80">
+        <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             {user.organizationLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -446,7 +460,7 @@ export function DashboardShell({
         </div>
 
         {isSuperAdmin && orgOptions.length > 0 ? (
-          <div className="border-b border-border px-3 py-2.5">
+          <div className="shrink-0 border-b border-border px-3 py-2.5">
             <label className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               <Building2 className="h-3 w-3 text-primary" />
               {tp("activeWorkspace")}
@@ -468,7 +482,7 @@ export function DashboardShell({
 
         <SidebarNav navItems={navItems} pathname={pathname} />
 
-        <div className="border-t border-border p-3 space-y-2">
+        <div className="shrink-0 border-t border-border p-3 space-y-2">
           <div className="flex items-center gap-2.5 rounded-lg bg-muted/50 px-2.5 py-2">
             <Avatar src={user.image} name={user.name} className="h-8 w-8" />
             <div className="min-w-0 flex-1">
@@ -491,8 +505,8 @@ export function DashboardShell({
       </aside>
 
       {/* Main Column */}
-      <div className="flex flex-1 flex-col min-w-0">
-        <header className="print:hidden sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
+      <div className="flex flex-1 flex-col min-w-0 lg:pl-60 xl:pl-64 lg:h-dvh lg:min-h-0 lg:overflow-hidden print:pl-0 print:h-auto print:overflow-visible">
+        <header className="print:hidden shrink-0 sticky top-0 z-30 flex h-12 md:h-16 items-center justify-between gap-2 border-b border-border bg-card/90 px-2.5 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-1.5 md:gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -553,6 +567,7 @@ export function DashboardShell({
                   navItems={navItems}
                   pathname={pathname}
                   onNavigate={() => setMobileOpen(false)}
+                  className="flex-1"
                 />
                 <div className="border-t border-border p-3 space-y-2">
                   <div className="flex items-center gap-2.5 rounded-lg bg-muted/50 px-2.5 py-2">
@@ -684,8 +699,14 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 p-2.5 md:p-6 xl:p-7 mx-auto w-full max-w-[1480px]">
-          {children}
+        <main
+          ref={mainRef}
+          id="dashboard-main-scroll"
+          className="flex-1 min-w-0 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain subtle-scrollbar print:overflow-visible print:h-auto"
+        >
+          <div className="mx-auto w-full max-w-[1480px] p-2.5 md:p-6 xl:p-7">
+            {children}
+          </div>
         </main>
       </div>
 

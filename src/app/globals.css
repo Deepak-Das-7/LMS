@@ -23,6 +23,7 @@
   --input: rgba(15, 23, 42, 0.14);
   --ring: #2563eb;
   --radius: 1rem;
+  color-scheme: light;
 }
 
 .dark {
@@ -45,6 +46,7 @@
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.14);
   --ring: #3b82f6;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -395,6 +397,40 @@ body {
   }
 }
 
+/* Hidden scrollbar utility (keeps wheel, trackpad, touch & keyboard scrolling active) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sleek thin scrollbar for main desktop scroll pane */
+.subtle-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.subtle-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.subtle-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.subtle-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
 /* Print-Ready Study Notes & Revision Sheet Mode */
 @media print {
   @page {
@@ -424,6 +460,8 @@ body {
     margin: 0 !important;
     max-width: none !important;
     width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .lms-note-prose {
