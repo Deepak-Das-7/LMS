@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Activity, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, ChevronRight, ClipboardCheck, Clock, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, ChevronRight, CircleDot, ClipboardCheck, Clock, GraduationCap, Search } from "lucide-react";
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -109,10 +109,9 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
       </div>
 
       {tests.length > 0 ? (
-        <Card>
-          <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
-            <div className="relative col-span-2 lg:col-span-1">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+        <Card className="min-w-0">
+          <CardContent className="p-2 md:p-4 grid grid-cols-2 gap-1.5 md:gap-3 lg:grid-cols-4 min-w-0">
+            <div className="relative col-span-2 lg:col-span-1 max-md:pt-2 min-w-0">
               <Input
                 placeholder={`${tp("commonSearch")}...`}
                 value={search}
@@ -120,56 +119,65 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                className="pl-9"
+                className="pl-8 md:pl-9 h-9 md:h-10 w-full min-w-0 max-md:text-xs"
               />
             </div>
 
-            <select
-              value={classFilter}
-              onChange={(e) => {
-                setClassFilter(e.target.value);
-                setSubjectFilter("");
-                setPage(1);
-              }}
-              className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-            >
-              <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
-              {classOptions.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative min-w-0">
+              <GraduationCap className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+              <select
+                value={classFilter}
+                onChange={(e) => {
+                  setClassFilter(e.target.value);
+                  setSubjectFilter("");
+                  setPage(1);
+                }}
+                className="h-9 md:h-10 w-full min-w-0 rounded-xl border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+              >
+                <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
+                {classOptions.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <select
-              value={subjectFilter}
-              onChange={(e) => {
-                setSubjectFilter(e.target.value);
-                setPage(1);
-              }}
-              className="h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-            >
-              <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
-              {subjectOptions.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative min-w-0">
+              <BookOpen className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+              <select
+                value={subjectFilter}
+                onChange={(e) => {
+                  setSubjectFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="h-9 md:h-10 w-full min-w-0 rounded-xl border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+              >
+                <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
+                {subjectOptions.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <select
-              value={statusFilter}
-              onChange={(e) => {
-                setStatusFilter(e.target.value);
-                setPage(1);
-              }}
-              className="col-span-2 lg:col-span-1 h-10 rounded-xl border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-            >
-              <option value="">All Statuses</option>
-              <option value="LIVE">Live Now</option>
-              <option value="UPCOMING">Upcoming</option>
-              <option value="ENDED">Ended</option>
-            </select>
+            <div className="relative col-span-2 lg:col-span-1 min-w-0">
+              <CircleDot className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+              <select
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="h-9 md:h-10 w-full min-w-0 rounded-xl border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+              >
+                <option value="">All Statuses</option>
+                <option value="LIVE">Live Now</option>
+                <option value="UPCOMING">Upcoming</option>
+                <option value="ENDED">Ended</option>
+              </select>
+            </div>
           </CardContent>
         </Card>
       ) : null}
@@ -186,16 +194,16 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
         />
       ) : (
         <>
-          <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid min-w-0 gap-2 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((test) => {
               const href = `/student/tests/${test._id}`;
               return (
-                <div key={test._id}>
+                <div key={test._id} className="min-w-0">
                   {/* Mobile Clickable Horizontal Media Card */}
                   <Link
                     href={href}
                     aria-label={`${test.inProgress ? "Resume" : "Open"} test ${test.title}`}
-                    className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0"
                   >
                     <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                       <ClipboardCheck className="h-6 w-6" />
@@ -204,18 +212,17 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                       </span>
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1">
-                        <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium">
+                      <div className="flex flex-wrap items-center gap-1 min-w-0">
+                        <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium shrink-0">
                           {test.className}
                         </span>
                         <span
-                          className={`rounded-full px-1.5 py-0 text-[10px] font-medium ${
-                            test.availability === "LIVE"
-                              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                              : test.availability === "UPCOMING"
-                                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                                : "bg-secondary text-secondary-foreground"
-                          }`}
+                          className={`rounded-full px-1.5 py-0 text-[10px] font-medium shrink-0 ${test.availability === "LIVE"
+                            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                            : test.availability === "UPCOMING"
+                              ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                              : "bg-secondary text-secondary-foreground"
+                            }`}
                         >
                           {test.availability}
                         </span>
@@ -223,15 +230,15 @@ export function StudentTestsBrowser({ tests }: { tests: StudentTestItem[] }) {
                           {test.subjectName}
                         </span>
                       </div>
-                      <p className="truncate text-sm font-semibold text-foreground">
+                      <p className="min-w-0 truncate text-sm font-semibold text-foreground">
                         {test.title}
                       </p>
-                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
-                        <span className="inline-flex items-center gap-0.5">
-                          <Clock className="h-3 w-3" />
+                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground min-w-0 flex-wrap">
+                        <span className="inline-flex items-center gap-0.5 shrink-0">
+                          <Clock className="h-3 w-3 shrink-0" />
                           {test.durationMinutes}m · {test.totalMarks}m
                         </span>
-                        <span>
+                        <span className="truncate">
                           · {test.completedAttempts}/{test.maxAttempts} att
                           {test.inProgress ? " (Live)" : ""}
                         </span>

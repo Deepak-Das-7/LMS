@@ -186,7 +186,7 @@ export function StudentVideosBrowser() {
 
       <Card className="min-w-0">
         <CardContent className="md:p-4 grid grid-cols-2 gap-1.5 md:gap-3 md:grid-cols-4 min-w-0">
-          <div className="relative col-span-2 md:col-span-1 pt-2 md:pt-2 min-w-0">
+          <div className="relative col-span-2 md:col-span-1 max-md:pt-2  min-w-0">
             <Input
               placeholder="Search lectures..."
               value={search}

@@ -176,16 +176,15 @@ export function StudentNotesBrowser() {
 
       <Card className="min-w-0">
         <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5 min-w-0">
-          <div className="relative col-span-2 md:col-span-1 pt-2 min-w-0">
-            <Input
-              placeholder={`${tp("commonSearch")}...`}
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              className="pl-9 w-full min-w-0"
-            />
+          <div className="relative col-span-2 md:col-span-1 max-md:pt-2 min-w-0">            <Input
+            placeholder={`${tp("commonSearch")}...`}
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            className="pl-9 w-full min-w-0"
+          />
           </div>
 
           <div className="relative min-w-0">
