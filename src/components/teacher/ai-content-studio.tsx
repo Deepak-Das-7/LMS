@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
   AlertTriangle,
   BookOpen,
   Building2,
@@ -913,6 +914,7 @@ export function AiContentStudio({
               </Badge>
             </div>
             <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+              <Wand2 className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-fuchsia-500" aria-hidden="true" />
               AI Content Studio &amp; Auto-Syllabus Setup
             </h1>
             <p className="text-xs md:text-sm text-muted-foreground">
@@ -1552,6 +1554,7 @@ export function AiContentStudio({
             <CardHeader className="pb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <CardTitle className="text-base">
+                  <RefreshCw className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-cyan-500" aria-hidden="true" />
                   Step 3 — Background Queue &amp; One-Click Review Approval ({jobs.length} Jobs)
                 </CardTitle>
                 <p className="text-xs text-muted-foreground">
@@ -1675,7 +1678,10 @@ export function AiContentStudio({
         <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-4">
           <Card className="h-fit">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">Classroom Lesson Plan Wizard</CardTitle>
+              <CardTitle className="text-base">
+                <BookOpen className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-emerald-500" aria-hidden="true" />
+                Classroom Lesson Plan Wizard
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleGenerateLessonPlan} className="space-y-3">
@@ -2109,7 +2115,10 @@ export function AiContentStudio({
 
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm">Generation Jobs ({jobs.length})</CardTitle>
+                <CardTitle className="text-sm">
+                  <Activity className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-violet-500" aria-hidden="true" />
+                  Generation Jobs ({jobs.length})
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 max-h-[340px] overflow-y-auto">
                 {jobs.length === 0 ? (

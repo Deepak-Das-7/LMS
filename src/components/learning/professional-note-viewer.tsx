@@ -378,6 +378,7 @@ export function ProfessionalNoteViewer({
               ) : null}
             </div>
             <h1 className="text-lg md:text-3xl font-extrabold tracking-tight">
+              <FileText className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-sky-500" aria-hidden="true" />
               {note.title}
             </h1>
             {note.description ? (

@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  AlertTriangle,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ClipboardCheck,
   Clock,
   Flag,
+  List,
   Loader2,
   Send,
 } from "lucide-react";
@@ -220,7 +223,10 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
     return (
       <Card className="mx-auto max-w-lg">
         <CardHeader>
-          <CardTitle>Cannot Start Test</CardTitle>
+          <CardTitle>
+            <AlertTriangle className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-rose-500" aria-hidden="true" />
+            Cannot Start Test
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">{errorMsg}</p>
@@ -306,7 +312,10 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
       <Card>
         <CardContent className="p-2.5 md:p-4 flex flex-wrap items-center justify-between gap-2 md:gap-3">
           <div className="min-w-0">
-            <h1 className="text-sm md:text-lg font-bold truncate">{testTitle}</h1>
+            <h1 className="text-sm md:text-lg font-bold truncate">
+              <ClipboardCheck className="mr-1 inline-block h-3.5 w-3.5 align-[-0.15em] text-blue-500" aria-hidden="true" />
+              {testTitle}
+            </h1>
             <p className="text-[11px] md:text-xs text-muted-foreground">
               {answeredCount}/{questions.length} answered ·{" "}
               {savingStatus === "saving"
@@ -474,7 +483,10 @@ export function TestAttemptRunner({ testId }: { testId: string }) {
         {/* Question Palette */}
         <Card className="h-fit">
           <CardHeader className="pb-2 md:pb-3">
-            <CardTitle className="text-sm md:text-base">Question Palette</CardTitle>
+            <CardTitle className="text-sm md:text-base">
+              <List className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-indigo-500" aria-hidden="true" />
+              Question Palette
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2.5 md:space-y-4">
             <div className="grid grid-cols-6 md:grid-cols-5 gap-1.5 md:gap-2">

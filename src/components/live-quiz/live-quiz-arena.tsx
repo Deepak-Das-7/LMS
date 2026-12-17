@@ -313,7 +313,10 @@ export function LiveQuizArena({
                 {snapshot.participantCount} joined
               </Badge>
             </div>
-            <h1 className="text-lg md:text-2xl font-bold">{snapshot.title}</h1>
+            <h1 className="text-lg md:text-2xl font-bold">
+              <Flame className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-orange-500" aria-hidden="true" />
+              {snapshot.title}
+            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -614,6 +617,7 @@ export function LiveQuizArena({
             Real-Time SSE Classroom Arena
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+            <Trophy className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-amber-500" aria-hidden="true" />
             {mode === "HOST" ? "Host a Live Quiz Session" : "Join Live Quiz Arena"}
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">
