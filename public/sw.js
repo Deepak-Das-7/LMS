@@ -1,4 +1,4 @@
-const CACHE_NAME = "edupulse-lms-static-v1";
+const CACHE_NAME = "edupulse-lms-static-v2";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [OFFLINE_URL, "/icons/icon-192.png", "/icons/icon-512.png"];
 
@@ -34,6 +34,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return;
 
   // Never intercept or cache API calls, auth pages, or student/teacher dynamic portals
   if (

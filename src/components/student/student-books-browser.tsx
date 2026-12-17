@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronRight, Download, ExternalLink, Eye, Library, Lock, Search } from "lucide-react";
+import { BookOpen, ChevronRight, Download, ExternalLink, Eye, GraduationCap, Languages, Library, Lock, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +69,7 @@ export function StudentBooksBrowser() {
         if (c.success) setClasses(c.data);
         if (s.success) setSubjects(s.data);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const fetchBooks = useCallback(async () => {
@@ -104,9 +104,9 @@ export function StudentBooksBrowser() {
 
   const visibleSubjects = classFilter
     ? subjects.filter((s) => {
-        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
-        return cid === classFilter;
-      })
+      const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+      return cid === classFilter;
+    })
     : subjects;
 
   return (
@@ -121,10 +121,9 @@ export function StudentBooksBrowser() {
         </p>
       </div>
 
-      <Card>
-        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
-          <div className="relative col-span-2 md:col-span-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+      <Card className="min-w-0">
+        <CardContent className="md:p-4 grid grid-cols-2 gap-1.5 md:gap-3 md:grid-cols-4 min-w-0">
+          <div className="relative col-span-2 md:col-span-1 min-w-0 pt-2">
             <Input
               placeholder="Search title or author..."
               value={search}
@@ -132,53 +131,65 @@ export function StudentBooksBrowser() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-8 md:pl-9 h-9 md:h-10 w-full min-w-0 max-md:text-xs"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setSubjectFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Classes</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={subjectFilter}
-            onChange={(e) => {
-              setSubjectFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Subjects</option>
-            {visibleSubjects.map((s) => (
-              <option key={s._id} value={s._id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={languageFilter}
-            onChange={(e) => {
-              setLanguageFilter(e.target.value);
-              setPage(1);
-            }}
-            className="col-span-2 md:col-span-1 h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Languages</option>
-            <option value="English">English</option>
-            <option value="Hindi">Hindi</option>
-            <option value="Sanskrit">Sanskrit</option>
-          </select>
+
+          <div className="relative min-w-0">
+            <GraduationCap className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Classes</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <BookOpen className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Subjects</option>
+              {visibleSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative col-span-2 md:col-span-1 min-w-0">
+            <Languages className="pointer-events-none absolute left-2 md:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground shrink-0" />
+            <select
+              value={languageFilter}
+              onChange={(e) => {
+                setLanguageFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 md:h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-7 md:pl-8 pr-2 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Languages</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Sanskrit">Sanskrit</option>
+            </select>
+          </div>
         </CardContent>
       </Card>
 
@@ -196,7 +207,7 @@ export function StudentBooksBrowser() {
           description="Books published for your enrolled classes will appear here."
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid min-w-0 gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((book) => {
             const cName =
               typeof book.classId === "object" ? book.classId.name : "";
@@ -207,13 +218,13 @@ export function StudentBooksBrowser() {
             const canDownload = book.allowDownload && !book.isRestricted;
 
             return (
-              <div key={book._id}>
+              <div key={book._id} className="min-w-0">
                 {/* Mobile Clickable Horizontal Media Card */}
                 <button
                   type="button"
                   onClick={() => setActiveBook(book)}
                   aria-label={`Read book ${book.title} by ${book.author}`}
-                  className="md:hidden group w-full text-left flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  className="md:hidden group w-full min-w-0 text-left flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                 >
                   {book.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -228,8 +239,8 @@ export function StudentBooksBrowser() {
                     </div>
                   )}
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1">
-                      <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium">
+                    <div className="flex flex-wrap items-center gap-1 min-w-0">
+                      <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium shrink-0">
                         {cName}
                       </span>
                       {sName ? (
@@ -238,19 +249,19 @@ export function StudentBooksBrowser() {
                         </span>
                       ) : null}
                       {!canDownload ? (
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-400">
-                          <Lock className="h-2.5 w-2.5" />
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-400 shrink-0">
+                          <Lock className="h-2.5 w-2.5 shrink-0" />
                           View
                         </span>
                       ) : null}
                     </div>
-                    <p className="truncate text-sm font-semibold text-foreground">
+                    <p className="min-w-0 truncate text-sm font-semibold text-foreground">
                       {book.title}
                     </p>
-                    <p className="truncate text-[11px] text-muted-foreground">
+                    <p className="min-w-0 truncate text-[11px] text-muted-foreground">
                       By {book.author} · {book.language}
                     </p>
-                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                    <p className="min-w-0 line-clamp-1 text-xs text-muted-foreground">
                       {book.description || "Reference book PDF."}
                     </p>
                   </div>
@@ -361,9 +372,8 @@ export function StudentBooksBrowser() {
                 ) : null}
               </div>
               <iframe
-                src={`/api/books/${activeBook._id}/file#toolbar=${
-                  activeBook.allowDownload && !activeBook.isRestricted ? 1 : 0
-                }`}
+                src={`/api/books/${activeBook._id}/file#toolbar=${activeBook.allowDownload && !activeBook.isRestricted ? 1 : 0
+                  }`}
                 title={activeBook.title}
                 className="h-[60vh] md:h-[68vh] w-full rounded-lg border border-border"
               />

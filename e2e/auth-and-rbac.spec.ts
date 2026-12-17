@@ -164,6 +164,48 @@ test.describe("Authentication, RBAC route guards & portal sign-in", () => {
       .click();
     await expect(page.getByRole("link", { name: "Overview" }).first()).toBeVisible();
 
+    // Verify laptop sidebar & main content scroll independently inside fixed viewport height
+    const scrollIsolation = await page.evaluate(() => {
+      const aside = document.querySelector("aside");
+      const nav = aside?.querySelector("nav");
+      const main = document.getElementById("dashboard-main-scroll");
+      if (!aside || !nav || !main) return { ok: false, reason: "missing shell nodes" };
+
+      const viewportH = window.innerHeight;
+      const docScrollH = document.documentElement.scrollHeight;
+      const asideRect = aside.getBoundingClientRect();
+      const navStyle = getComputedStyle(nav).overflowY;
+      const mainStyle = getComputedStyle(main).overflowY;
+
+      nav.scrollTop = 80;
+      const navAfterNavScroll = nav.scrollTop;
+      const mainAfterNavScroll = main.scrollTop;
+
+      main.scrollTop = 120;
+      const navAfterMainScroll = nav.scrollTop;
+      const mainAfterMainScroll = main.scrollTop;
+
+      return {
+        ok:
+          docScrollH <= viewportH + 2 &&
+          asideRect.height <= viewportH + 2 &&
+          navStyle === "auto" &&
+          mainStyle === "auto" &&
+          (nav.scrollHeight <= nav.clientHeight || navAfterNavScroll > 0) &&
+          mainAfterNavScroll === 0 &&
+          (main.scrollHeight <= main.clientHeight || mainAfterMainScroll > 0) &&
+          navAfterMainScroll === navAfterNavScroll,
+        viewportH,
+        docScrollH,
+        asideH: asideRect.height,
+        navStyle,
+        mainStyle,
+        navAfterNavScroll,
+        mainAfterMainScroll,
+      };
+    });
+    expect(scrollIsolation.ok).toBe(true);
+
     // Sign out cleanly via user dropdown menu so browser context finishes unauthenticated
     await page.locator("header button").last().click();
     const signOutMenuItem = page.getByRole("menuitem", { name: /Sign out/i });

@@ -424,6 +424,8 @@ body {
     margin: 0 !important;
     max-width: none !important;
     width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .lms-note-prose {
