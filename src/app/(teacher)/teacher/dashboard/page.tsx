@@ -284,6 +284,7 @@ export default async function TeacherDashboardPage() {
             <LocalizedText id="teacherControlCenter" />
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight pt-0.5 md:pt-1">
+            <GraduationCap className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-violet-500 md:h-5 md:w-5" aria-hidden="true" />
             <LocalizedText id="welcomeBackName" vars={{ name: user.name }} />
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 md:line-clamp-none">

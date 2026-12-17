@@ -89,6 +89,7 @@ export function TeacherAnalyticsV2({
             </Badge>
           </div>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+            <BarChart3 className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-amber-500" aria-hidden="true" />
             Analytics 2.0 — Retention, Heatmaps &amp; Item Discrimination
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">
@@ -229,7 +230,10 @@ export function TeacherAnalyticsV2({
       {/* Per-Chapter Difficulty Heatmap */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base">Chapter Accuracy Heatmap</CardTitle>
+          <CardTitle className="text-base">
+            <Activity className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-cyan-500" aria-hidden="true" />
+            Chapter Accuracy Heatmap
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {data.chapterHeatmap.length === 0 ? (
@@ -285,6 +289,7 @@ export function TeacherAnalyticsV2({
         <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-base">
+              <BookOpen className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-violet-500" aria-hidden="true" />
               Test Item Analysis (Difficulty p &amp; Discrimination D)
             </CardTitle>
             <p className="text-xs text-muted-foreground">

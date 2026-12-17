@@ -160,6 +160,7 @@ export default async function CoursesPage(props: {
             ) : null}
             <h1 className="text-xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
               <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
+              <GraduationCap className="hidden md:inline-block h-5 w-5 text-emerald-500 shrink-0" aria-hidden="true" />
               <span className="truncate">
                 <LocalizedText id="coursesPageTitle" />
               </span>

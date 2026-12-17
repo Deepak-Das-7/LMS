@@ -267,6 +267,7 @@ export default async function HomePage() {
               </span>
             </Badge>
             <h1 className="text-2xl font-extrabold tracking-tight md:text-5xl lg:text-6xl leading-[1.12]">
+              <GraduationCap className="mr-2 inline-block h-6 w-6 align-[-0.12em] text-blue-500 md:h-8 md:w-8" aria-hidden="true" />
               <LocalizedText id="pubHeroTitleBefore" />
               <span className="bg-gradient-to-r from-primary to-blue-700 bg-clip-text text-transparent">
                 <LocalizedText id="pubHeroTitleHighlight" />

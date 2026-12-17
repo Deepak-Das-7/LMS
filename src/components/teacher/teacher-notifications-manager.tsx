@@ -175,6 +175,7 @@ export function TeacherNotificationsManager({
         <div className="min-w-0">
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
             <Megaphone className="h-5 w-5 text-primary shrink-0 md:hidden" />
+            <Megaphone className="hidden md:inline-block h-5 w-5 text-orange-500 shrink-0" aria-hidden="true" />
             Announcements &amp; Alerts
           </h1>
           <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">

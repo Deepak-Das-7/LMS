@@ -92,6 +92,7 @@ export default async function TermsOfServicePage() {
             Platform &amp; Workspace Terms
           </Badge>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+            <FileCheck2 className="mr-2 inline-block h-5 w-5 align-[-0.12em] text-violet-500" aria-hidden="true" />
             Terms of Service
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">

@@ -95,6 +95,7 @@ export default async function PrivacyPolicyPage() {
             Privacy &amp; Data Protection
           </Badge>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+            <Lock className="mr-2 inline-block h-5 w-5 align-[-0.12em] text-emerald-500" aria-hidden="true" />
             Privacy Policy
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">

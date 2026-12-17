@@ -431,6 +431,155 @@ body {
   background: rgba(148, 163, 184, 0.45);
 }
 
+/* App-wide Sonner toast styling */
+.lms-toaster[data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: color-mix(in srgb, var(--card) 96%, transparent);
+  --normal-border: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --normal-text: var(--foreground);
+  --success-bg: color-mix(in srgb, #10b981 9%, var(--card));
+  --success-border: color-mix(in srgb, #10b981 30%, var(--border));
+  --success-text: var(--foreground);
+  --info-bg: color-mix(in srgb, #0ea5e9 9%, var(--card));
+  --info-border: color-mix(in srgb, #0ea5e9 30%, var(--border));
+  --info-text: var(--foreground);
+  --warning-bg: color-mix(in srgb, #f59e0b 10%, var(--card));
+  --warning-border: color-mix(in srgb, #f59e0b 32%, var(--border));
+  --warning-text: var(--foreground);
+  --error-bg: color-mix(in srgb, #f43f5e 9%, var(--card));
+  --error-border: color-mix(in srgb, #f43f5e 30%, var(--border));
+  --error-text: var(--foreground);
+}
+
+.lms-toaster .lms-toast[data-styled="true"] {
+  position: relative;
+  overflow: hidden;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.875rem 2.875rem 0.875rem 1rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgb(15 23 42 / 14%), 0 3px 9px rgb(15 23 42 / 6%);
+}
+
+.lms-toaster .lms-toast[data-styled="true"]::before {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0;
+  width: 3px;
+  border-radius: 0 999px 999px 0;
+  background: var(--primary);
+  content: "";
+  pointer-events: none;
+}
+
+.lms-toaster .lms-toast[data-type="success"]::before {
+  background: #10b981;
+}
+
+.lms-toaster .lms-toast[data-type="info"]::before {
+  background: #0ea5e9;
+}
+
+.lms-toaster .lms-toast[data-type="warning"]::before {
+  background: #f59e0b;
+}
+
+.lms-toaster .lms-toast[data-type="error"]::before {
+  background: #f43f5e;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-icon] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-content] {
+  gap: 0.2rem;
+  padding-top: 0.05rem;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-title] {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.lms-toaster .lms-toast[data-rich-colors="true"][data-styled="true"] [data-description] {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.lms-toaster .lms-toast[data-styled="true"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ring) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-close-button] {
+  top: 0.625rem;
+  right: 0.625rem;
+  left: auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  transform: none;
+  border-color: transparent;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-close-button]:hover {
+  border-color: var(--border);
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-close-button]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-button] {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0.625rem;
+  background: var(--primary);
+  font-size: 0.75rem;
+}
+
+.lms-toaster .lms-toast[data-styled="true"] [data-cancel] {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0.625rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .lms-toaster[data-sonner-toaster][data-x-position="right"] {
+    right: auto;
+    left: 50%;
+    width: min(calc(100vw - 24px), 420px);
+    transform: translateX(-50%);
+  }
+
+  .lms-toaster[data-sonner-toaster] [data-sonner-toast] {
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .lms-toaster .lms-toast[data-styled="true"] {
+    min-height: 3.5rem;
+    padding: 0.75rem 2.625rem 0.75rem 0.875rem;
+  }
+}
+
 /* Print-Ready Study Notes & Revision Sheet Mode */
 @media print {
   @page {

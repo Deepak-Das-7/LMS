@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useUiLocale } from "@/components/common/locale-provider";
@@ -53,7 +54,10 @@ export function StudentProgressChart({ data }: { data: StudentScorePoint[] }) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-1.5 md:pb-2">
         <div className="min-w-0">
-          <CardTitle>{tp("studentChartTitle")}</CardTitle>
+          <CardTitle>
+            <TrendingUp className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-emerald-500" aria-hidden="true" />
+            {tp("studentChartTitle")}
+          </CardTitle>
           <p className="text-[11px] md:text-xs line-clamp-1 text-muted-foreground mt-0.5 md:mt-1">
             {tp("studentChartSubtitle")}
           </p>

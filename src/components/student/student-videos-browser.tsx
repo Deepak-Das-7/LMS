@@ -177,6 +177,7 @@ export function StudentVideosBrowser() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <PlayCircle className="h-5 w-5 md:hidden text-primary shrink-0" />
+          <PlayCircle className="hidden md:inline-block h-5 w-5 text-rose-500 shrink-0" aria-hidden="true" />
           Video Lectures
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">

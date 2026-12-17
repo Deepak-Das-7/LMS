@@ -285,6 +285,7 @@ export function ChaptersManager({
         <div className="min-w-0">
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-1.5 md:block">
             <Layers className="h-4 w-4 text-primary shrink-0 md:hidden" />
+            <Layers className="hidden md:inline-block h-4 w-4 text-sky-500 mr-1.5" aria-hidden="true" />
             <span>Chapter Management</span>
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground line-clamp-1 md:line-clamp-none">

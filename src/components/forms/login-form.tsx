@@ -124,6 +124,7 @@ export function LoginForm({
             <GraduationCap className="h-5 w-5 md:h-6 md:w-6" />
           </div>
           <CardTitle className="text-lg md:text-2xl">
+            <LogIn className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-blue-500" aria-hidden="true" />
             {tp("authSignInTitle")}
           </CardTitle>
           <CardDescription className="line-clamp-1 md:line-clamp-none">

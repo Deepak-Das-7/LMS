@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Clock, Loader2, Sparkles } from "lucide-react";
+import { CalendarDays, Clock, Loader2, Sparkles, Target } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -61,6 +61,7 @@ export function StudyPlannerView() {
             AI Study Planner
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+            <Target className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-emerald-500" aria-hidden="true" />
             Personalized 7-Day Study Roadmap
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">
@@ -111,7 +112,10 @@ export function StudyPlannerView() {
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base md:text-lg font-bold">{plan.headline}</h2>
+              <h2 className="text-base md:text-lg font-bold">
+                <Sparkles className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-amber-500" aria-hidden="true" />
+                {plan.headline}
+              </h2>
               <p className="text-xs md:text-sm text-muted-foreground">{plan.summary}</p>
             </div>
             {plan.provider && (
@@ -125,7 +129,10 @@ export function StudyPlannerView() {
             {plan.days.map((d, i) => (
               <Card key={i}>
                 <CardHeader className="p-3.5 pb-1.5 flex flex-row items-center justify-between gap-2">
-                  <CardTitle className="text-sm font-bold">{d.day}</CardTitle>
+                  <CardTitle className="text-sm font-bold">
+                    <CalendarDays className="mr-1 inline-block h-3.5 w-3.5 align-[-0.15em] text-cyan-500" aria-hidden="true" />
+                    {d.day}
+                  </CardTitle>
                   <Badge variant="outline" className="gap-1 text-[11px]">
                     <Clock className="h-3 w-3" />
                     {d.durationMinutes}m

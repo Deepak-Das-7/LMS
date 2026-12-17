@@ -212,6 +212,7 @@ export default async function OrganizationPortalPage(props: {
                     ) : null}
                   </div>
                   <h1 className="text-xl md:text-4xl font-extrabold tracking-tight">
+                    <BookOpen className="mr-2 inline-block h-5 w-5 align-[-0.12em] text-emerald-500 md:h-7 md:w-7" aria-hidden="true" />
                     {org.name} Learning Portal
                   </h1>
                   <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground max-w-2xl">

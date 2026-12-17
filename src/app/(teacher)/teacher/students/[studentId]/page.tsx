@@ -5,6 +5,7 @@ import {
   Hash,
   Mail,
   Phone,
+  UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -209,6 +210,7 @@ export default async function TeacherStudentDetailPage(props: {
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-base md:text-2xl font-bold truncate">
+                  <UserRound className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-cyan-500" aria-hidden="true" />
                   {student.name}
                 </h1>
                 <Badge

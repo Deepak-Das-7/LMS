@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Tag, User } from "lucide-react";
+import { ArrowLeft, Calendar, Newspaper, Tag, User } from "lucide-react";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -151,6 +151,7 @@ export default async function PublicBlogPostPage(props: {
           </div>
 
           <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+            <Newspaper className="mr-2 inline-block h-5 w-5 align-[-0.12em] text-violet-500" aria-hidden="true" />
             {post.title}
           </h1>
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">

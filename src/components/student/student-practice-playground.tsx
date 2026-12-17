@@ -903,6 +903,7 @@ export function StudentPracticePlayground({
             <div>
               <Badge variant="secondary">Practice Drill Complete</Badge>
               <h1 className="mt-2 text-2xl md:text-3xl font-bold">
+                <CheckCircle2 className="mr-1.5 inline-block h-5 w-5 align-[-0.12em] text-emerald-500" aria-hidden="true" />
                 {accuracy}% Accuracy
               </h1>
               <p className="text-xs md:text-sm text-muted-foreground mt-1">
@@ -967,6 +968,7 @@ export function StudentPracticePlayground({
             Self-Paced Practice Playground
           </Badge>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+            <BookOpen className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-emerald-500" aria-hidden="true" />
             Master Chapters with Unlimited Drills
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">

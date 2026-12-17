@@ -122,6 +122,7 @@ export default async function StudentClassDetailPage(props: {
           <div className="min-w-0">
             <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
               <GraduationCap className="h-5 w-5 md:hidden text-primary shrink-0" />
+              <GraduationCap className="hidden md:inline-block h-5 w-5 text-violet-500 shrink-0" aria-hidden="true" />
               {cls.name}
             </h1>
             {cls.description ? (

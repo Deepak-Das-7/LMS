@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock, HelpCircle, XCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  HelpCircle,
+  XCircle,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,7 +59,10 @@ export default async function StudentResultDetailPage(props: {
         </Button>
         <Card>
           <CardHeader>
-            <CardTitle>{test.title}</CardTitle>
+            <CardTitle>
+              <ClipboardCheck className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-blue-500" aria-hidden="true" />
+              {test.title}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
@@ -132,7 +142,10 @@ export default async function StudentResultDetailPage(props: {
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-2 md:items-center">
           <div className="min-w-0">
-            <CardTitle className="text-base md:text-2xl truncate">{test.title}</CardTitle>
+            <CardTitle className="text-base md:text-2xl truncate">
+              <ClipboardCheck className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-blue-500" aria-hidden="true" />
+              {test.title}
+            </CardTitle>
             <p className="text-xs md:text-sm text-muted-foreground">
               Attempt #{attempt.attemptNumber} · {attempt.status}
             </p>

@@ -107,6 +107,7 @@ export function StudentNotificationsInbox({
         <div>
           <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
             <Bell className="h-5 w-5 text-primary md:hidden" />
+            <Bell className="hidden md:inline-block h-5 w-5 text-amber-500" aria-hidden="true" />
             Notifications &amp; Announcements
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground">

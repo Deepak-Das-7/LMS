@@ -316,6 +316,7 @@ export function AiTutorChat({
               )}
             </div>
             <h1 className="text-lg md:text-2xl font-bold tracking-tight">
+              <BookOpen className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-sky-500" aria-hidden="true" />
               {portalRole === "TEACHER"
                 ? "AI Teacher Workbench & Class Tutor Controls"
                 : "Ask Anything from Your Enrolled Notes & Question Bank"}
