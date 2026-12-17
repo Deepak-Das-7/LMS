@@ -71,65 +71,79 @@ export default async function StudentResultsPage() {
               } | null;
               const visible = test?.showResultsImmediately !== false;
               return (
-                <Link
+                <div
                   key={a._id.toString()}
-                  href={`/student/results/${a._id.toString()}`}
-                  aria-label={`Review ${test?.title || "Test"} attempt #${a.attemptNumber}`}
-                  className="group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-xl border border-border/80 bg-card shadow-xs transition-all hover:border-primary/40 min-w-0"
                 >
-                  <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    {visible ? (
-                      <>
-                        {a.isPassed ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                        ) : (
-                          <XCircle className="h-4 w-4 text-destructive" />
-                        )}
-                        <span className="text-xs font-bold mt-0.5">
-                          {a.percentage.toFixed(0)}%
-                        </span>
-                      </>
-                    ) : (
-                      <Award className="h-5 w-5" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-mono text-muted-foreground">
-                        #{a.attemptNumber}
-                      </span>
+                  <Link
+                    href={`/student/results/${a._id.toString()}`}
+                    aria-label={`Review ${test?.title || "Test"} attempt #${a.attemptNumber}`}
+                    className="group flex items-center gap-3 rounded-xl p-2.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0"
+                  >
+                    <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 text-primary">
                       {visible ? (
-                        <Badge variant={a.isPassed ? "success" : "destructive"}>
-                          {a.isPassed ? "Passed" : "Failed"}
-                        </Badge>
+                        <>
+                          {a.isPassed ? (
+                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                          ) : (
+                            <XCircle className="h-4 w-4 text-destructive" />
+                          )}
+                          <span className="text-xs font-bold mt-0.5">
+                            {a.percentage.toFixed(0)}%
+                          </span>
+                        </>
                       ) : (
-                        <Badge variant="secondary">Submitted</Badge>
+                        <Award className="h-5 w-5" />
                       )}
                     </div>
-                    <p className="truncate text-sm font-semibold text-foreground">
-                      {test?.title || "Test"}
-                    </p>
-                    <p className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
-                      <span>
-                        {visible
-                          ? `${a.obtainedMarks}/${a.totalMarks} (${a.correctCount}✓ ${a.incorrectCount}✗)`
-                          : "Results pending"}
-                      </span>
-                      <span className="inline-flex items-center gap-0.5">
-                        <Clock className="h-3 w-3" />
-                        {Math.floor((a.timeTakenSeconds || 0) / 60)}m {(a.timeTakenSeconds || 0) % 60}s
-                      </span>
-                      {a.submittedAt ? (
-                        <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {format(new Date(a.submittedAt), "MMM d")}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[11px] font-mono text-muted-foreground">
+                          #{a.attemptNumber}
                         </span>
-                      ) : null}
-                    </p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
-                </Link>
-              );
+                        {visible ? (
+                          <Badge variant={a.isPassed ? "success" : "destructive"}>
+                            {a.isPassed ? "Passed" : "Failed"}
+                          </Badge>
+                        ) : (
+                          <Badge variant="secondary">Submitted</Badge>
+                        )}
+                      </div>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {test?.title || "Test"}
+                      </p>
+                      <p className="flex items-center gap-2 text-[11px] text-muted-foreground truncate">
+                        <span>
+                          {visible
+                            ? `${a.obtainedMarks}/${a.totalMarks} (${a.correctCount}✓ ${a.incorrectCount}✗)`
+                            : "Results pending"}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5">
+                          <Clock className="h-3 w-3" />
+                          {Math.floor((a.timeTakenSeconds || 0) / 60)}m {(a.timeTakenSeconds || 0) % 60}s
+                        </span>
+                        {a.submittedAt ? (
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {format(new Date(a.submittedAt), "MMM d")}
+                          </span>
+                        ) : null}
+                      </p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                  </Link>
+
+                  {visible && a.isPassed ? (
+                    <div className="px-2.5 pb-2.5">
+                      <Button variant="outline" size="sm" className="w-full" asChild>
+                        <a href={`/api/certificates?attemptId=${a._id.toString()}`}>
+                          <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          Certificate
+                        </a>
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>);
             })}
           </div>
 
