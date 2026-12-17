@@ -2,11 +2,14 @@ import mongoose from "mongoose";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
+  BarChart3,
   BookOpen,
   Bookmark,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
+  Clock,
   FileText,
   GraduationCap,
   Layers,
@@ -55,48 +58,56 @@ export const dynamic = "force-dynamic";
 const features = [
   {
     icon: GraduationCap,
+    iconBg: "bg-blue-500/15 text-blue-600 dark:text-blue-400 ring-blue-500/25",
     title: "Structured Classes & Chapters",
     description:
       "Organize learning cleanly from classes to subjects and sequenced chapters.",
   },
   {
     icon: FileText,
+    iconBg: "bg-sky-500/15 text-sky-600 dark:text-sky-400 ring-sky-500/25",
     title: "PDF & Interactive Notes",
     description:
       "Read PDFs right inside the portal, access rich HTML notes, and download permitted materials.",
   },
   {
     icon: PlayCircle,
+    iconBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 ring-rose-500/25",
     title: "Curated Video Lectures",
     description:
       "Watch chapter-wise YouTube playlists with completion tracking and progress metrics.",
   },
   {
     icon: BookOpen,
+    iconBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-emerald-500/25",
     title: "Digital Library & Books",
     description:
       "Browse subject textbooks and reference PDFs with built-in copyright access controls.",
   },
   {
     icon: ClipboardCheck,
+    iconBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-amber-500/25",
     title: "Timed Online Test Series",
     description:
       "Attempt MCQs, True/False, and multi-select exams with autosave, review marking, and server scoring.",
   },
   {
     icon: Sparkles,
+    iconBg: "bg-orange-500/15 text-orange-600 dark:text-orange-400 ring-orange-500/25",
     title: "Practice Quiz Playground",
     description:
       "Generate instant topic-wise practice drills by subject, chapter, and difficulty with explanations.",
   },
   {
     icon: Bookmark,
+    iconBg: "bg-violet-500/15 text-violet-600 dark:text-violet-400 ring-violet-500/25",
     title: "Focus Clock & Bookmarks",
     description:
       "Study with a built-in Pomodoro timer and save key notes, books, and lectures for quick revision.",
   },
   {
     icon: ShieldCheck,
+    iconBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-indigo-500/25",
     title: "Role-Based Access Control",
     description:
       "Dedicated Teacher and Student portals with server-enforced enrollment security.",
@@ -244,7 +255,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center space-y-3 md:space-y-6">
             <Badge variant="secondary" className="gap-1.5 px-2.5 md:px-3.5 py-0.5 md:py-1 text-[11px] md:text-xs max-w-full truncate">
-              <Sparkles className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary shrink-0" />
+              <Sparkles className="h-3 w-3 md:h-3.5 md:w-3.5 text-amber-500 shrink-0" aria-hidden="true" />
               <span className="truncate">
                 {activeOrgName ? (
                   <>
@@ -280,7 +291,7 @@ export default async function HomePage() {
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/courses">
-                  <GraduationCap className="h-4 w-4 md:hidden" />
+                  <GraduationCap className="h-4 w-4 text-emerald-500" aria-hidden="true" />
                   <span className="md:hidden">
                     <LocalizedText id="navClasses" />
                   </span>
@@ -291,7 +302,7 @@ export default async function HomePage() {
               </Button>
               <Button size="lg" variant="ghost" asChild>
                 <Link href="/login">
-                  <LogIn className="h-4 w-4 md:hidden" />
+                  <LogIn className="h-4 w-4 text-violet-500" aria-hidden="true" />
                   <span className="md:hidden">
                     <LocalizedText id="pubSignInShort" />
                   </span>
@@ -312,10 +323,34 @@ export default async function HomePage() {
           {/* Live Platform Metrics */}
           <div className="mx-auto mt-5 md:mt-12 grid max-w-3xl grid-cols-2 gap-2 md:gap-3 md:grid-cols-4">
             {[
-              { labelId: "pubStatActiveClasses", value: stats.classes, icon: GraduationCap },
-              { labelId: "navSubjects", value: stats.subjects, icon: BookOpen },
-              { labelId: "pubStatNotesLectures", value: stats.resources, icon: FileText },
-              { labelId: "pubStatPublishedTests", value: stats.tests, icon: ClipboardCheck },
+              {
+                labelId: "pubStatActiveClasses",
+                value: stats.classes,
+                icon: GraduationCap,
+                tone: "bg-blue-500/12 text-blue-600 dark:text-blue-400",
+                valColor: "text-blue-600 dark:text-blue-400",
+              },
+              {
+                labelId: "navSubjects",
+                value: stats.subjects,
+                icon: BookOpen,
+                tone: "bg-violet-500/12 text-violet-600 dark:text-violet-400",
+                valColor: "text-violet-600 dark:text-violet-400",
+              },
+              {
+                labelId: "pubStatNotesLectures",
+                value: stats.resources,
+                icon: FileText,
+                tone: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+                valColor: "text-emerald-600 dark:text-emerald-400",
+              },
+              {
+                labelId: "pubStatPublishedTests",
+                value: stats.tests,
+                icon: ClipboardCheck,
+                tone: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+                valColor: "text-amber-600 dark:text-amber-400",
+              },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -323,8 +358,10 @@ export default async function HomePage() {
                   key={item.labelId}
                   className="rounded-xl border border-border bg-card/80 px-2.5 py-2 md:px-4 md:py-3 text-center shadow-xs backdrop-blur-xs"
                 >
-                  <p className="text-lg md:text-2xl font-bold text-primary inline-flex items-center justify-center gap-1.5">
-                    <Icon className="h-4 w-4 md:hidden text-primary/80" />
+                  <p className={`text-lg md:text-2xl font-bold inline-flex items-center justify-center gap-1.5 ${item.valColor}`}>
+                    <span className={`inline-flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-lg ${item.tone}`}>
+                      <Icon className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
+                    </span>
                     {item.value}
                   </p>
                   <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 truncate">
@@ -358,19 +395,19 @@ export default async function HomePage() {
                 </p>
                 <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <Layers className="h-3.5 w-3.5 md:h-4 md:w-4 text-sky-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForTeachersBullet1" />
                     </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <FileText className="h-3.5 w-3.5 md:h-4 md:w-4 text-violet-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForTeachersBullet2" />
                     </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <BarChart3 className="h-3.5 w-3.5 md:h-4 md:w-4 text-amber-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForTeachersBullet3" />
                     </span>
@@ -396,19 +433,19 @@ export default async function HomePage() {
                 </p>
                 <ul className="space-y-1.5 md:space-y-2 text-foreground min-w-0">
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <BookOpen className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForStudentsBullet1" />
                     </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <Clock className="h-3.5 w-3.5 md:h-4 md:w-4 text-orange-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForStudentsBullet2" />
                     </span>
                   </li>
                   <li className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-500 shrink-0" />
+                    <Award className="h-3.5 w-3.5 md:h-4 md:w-4 text-rose-500 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate md:whitespace-normal">
                       <LocalizedText id="pubForStudentsBullet3" />
                     </span>
@@ -425,7 +462,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl xl:max-w-[1400px] px-3 md:px-6 lg:px-8">
           <div className="mb-4 md:mb-10 max-w-2xl">
             <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
-              <Sparkles className="h-4 w-4 md:hidden text-primary shrink-0" />
+              <Sparkles className="h-4 w-4 md:h-6 md:w-6 text-amber-500 shrink-0" aria-hidden="true" />
               <LocalizedText id="pubFeaturesHeading" />
             </h2>
             <p className="mt-1 md:mt-2 text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">
@@ -442,8 +479,8 @@ export default async function HomePage() {
                 >
                   {/* Mobile Horizontal Layout */}
                   <div className="flex items-center gap-3 p-2.5 md:hidden">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
-                      <Icon className="h-5 w-5" />
+                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ring-1 ${feat.iconBg}`}>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-sm font-semibold truncate">{feat.title}</h3>
@@ -455,8 +492,8 @@ export default async function HomePage() {
                   {/* Desktop Layout */}
                   <div className="hidden md:block">
                     <CardHeader>
-                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
-                        <Icon className="h-5 w-5" />
+                      <div className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl ring-1 ${feat.iconBg}`}>
+                        <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <CardTitle>{feat.title}</CardTitle>
                     </CardHeader>
@@ -479,7 +516,7 @@ export default async function HomePage() {
           <div className="mb-4 md:mb-8 flex flex-row items-end justify-between gap-2">
             <div className="min-w-0">
               <h2 className="text-lg font-bold tracking-tight md:text-3xl flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 md:hidden text-primary shrink-0" />
+                <GraduationCap className="h-4 w-4 md:h-6 md:w-6 text-violet-500 shrink-0" aria-hidden="true" />
                 <LocalizedText id="pubActiveClassesHeading" />
               </h2>
               <p className="mt-0.5 md:mt-1 text-xs md:text-base line-clamp-1 md:line-clamp-none text-muted-foreground">

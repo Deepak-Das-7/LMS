@@ -42,11 +42,11 @@ export function PublicNavbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "/", label: t.home, icon: Home },
-    { href: "/courses", label: t.courses, icon: BookOpen },
-    { href: "/blog", label: t.blog, icon: Newspaper },
-    { href: "/about", label: t.about, icon: Info },
-    { href: "/contact", label: t.contact, icon: Mail },
+    { href: "/", label: t.home, icon: Home, iconClass: "text-blue-500" },
+    { href: "/courses", label: t.courses, icon: BookOpen, iconClass: "text-emerald-500" },
+    { href: "/blog", label: t.blog, icon: Newspaper, iconClass: "text-violet-500" },
+    { href: "/about", label: t.about, icon: Info, iconClass: "text-sky-500" },
+    { href: "/contact", label: t.contact, icon: Mail, iconClass: "text-amber-500" },
   ];
   const [orgs, setOrgs] = useState<PublicOrgDirectoryItem[]>([]);
   const [selectedSlug, setSelectedSlug] = useState("");
@@ -161,21 +161,25 @@ export function PublicNavbar() {
           ) : null}
         </div>
 
-        <nav className="hidden md:flex items-center gap-6">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                pathname === item.href
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center gap-5 lg:gap-6">
+          {links.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary",
+                  pathname === item.href
+                    ? "text-primary"
+                    : "text-muted-foreground"
+                )}
+              >
+                <Icon className={cn("h-3.5 w-3.5 shrink-0", item.iconClass)} aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-2 shrink-0">
@@ -183,17 +187,22 @@ export function PublicNavbar() {
           <ThemeToggle />
           {session?.user ? (
             <Button asChild>
-              <Link href={dashboardHref}>{t.dashboard}</Link>
+              <Link href={dashboardHref}>
+                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                {t.dashboard}
+              </Link>
             </Button>
           ) : (
             <>
               <Button variant="ghost" asChild>
                 <Link href={selectedSlug ? `/login?org=${encodeURIComponent(selectedSlug)}` : "/login"}>
+                  <LogIn className="h-4 w-4 text-sky-500" aria-hidden="true" />
                   {t.login}
                 </Link>
               </Button>
               <Button asChild>
                 <Link href={selectedSlug ? `/register?org=${encodeURIComponent(selectedSlug)}` : "/register"}>
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
                   {t.register}
                 </Link>
               </Button>
@@ -256,7 +265,7 @@ export function PublicNavbar() {
                       : "text-muted-foreground hover:bg-secondary"
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <Icon className={cn("h-3.5 w-3.5 shrink-0", item.iconClass)} aria-hidden="true" />
                   {item.label}
                 </Link>
               );

@@ -3,11 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Award,
   BookOpen,
   ChevronDown,
   ChevronRight,
   ChevronUp,
   ClipboardCheck,
+  Compass,
   Eye,
   FileText,
   GraduationCap,
@@ -15,6 +17,7 @@ import {
   Library,
   PlayCircle,
   Search,
+  Smile,
   UserPlus,
   LogIn,
 } from "lucide-react";
@@ -164,6 +167,14 @@ export function PublicCoursesCatalog({
                 "9-10": tp("coursesBand910"),
                 "11-12": tp("coursesBand1112"),
               };
+              const bandIcons = {
+                ALL: { Icon: Layers, color: "text-blue-500" },
+                "1-5": { Icon: Smile, color: "text-emerald-500" },
+                "6-8": { Icon: Compass, color: "text-sky-500" },
+                "9-10": { Icon: BookOpen, color: "text-violet-500" },
+                "11-12": { Icon: Award, color: "text-amber-500" },
+              } as const;
+              const BandIcon = bandIcons[band.key].Icon;
               return (
                 <button
                   key={band.key}
@@ -171,13 +182,17 @@ export function PublicCoursesCatalog({
                   onClick={() => setGradeBand(band.key)}
                   aria-pressed={active}
                   className={cn(
-                    "inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium shrink-0 min-h-[38px] md:min-h-8 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap",
+                    "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium shrink-0 min-h-[38px] md:min-h-8 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap",
                     active
                       ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                       : "border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
                   )}
                 >
-                  {bandLabels[band.key] ?? band.label}
+                  <BandIcon
+                    className={cn("h-3.5 w-3.5 shrink-0", active ? "text-primary-foreground" : bandIcons[band.key].color)}
+                    aria-hidden="true"
+                  />
+                  <span>{bandLabels[band.key] ?? band.label}</span>
                 </button>
               );
             })}
@@ -320,15 +335,17 @@ export function PublicCoursesCatalog({
                     ) : null}
                     <CardHeader>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                          <GraduationCap className="h-5 w-5" />
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400">
+                          <GraduationCap className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <Badge variant="secondary">
+                          <Badge variant="secondary" className="gap-1">
+                            <BookOpen className="h-3 w-3 text-emerald-500" aria-hidden="true" />
                             {cls.subjects.length}{" "}
                             {cls.subjects.length === 1 ? "Subject" : "Subjects"}
                           </Badge>
-                          <Badge variant="outline">
+                          <Badge variant="outline" className="gap-1">
+                            <Layers className="h-3 w-3 text-sky-500" aria-hidden="true" />
                             {cls.chapterCount}{" "}
                             {cls.chapterCount === 1 ? "Chapter" : "Chapters"}
                           </Badge>
@@ -347,14 +364,14 @@ export function PublicCoursesCatalog({
                     <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-muted/40 p-2 text-center text-[11px]">
                       <div>
                         <p className="font-bold text-foreground flex items-center justify-center gap-1">
-                          <FileText className="h-3 w-3 text-primary" />
+                          <FileText className="h-3 w-3 text-sky-500" aria-hidden="true" />
                           {cls.noteCount}
                         </p>
                         <p className="text-muted-foreground">Notes</p>
                       </div>
                       <div>
                         <p className="font-bold text-foreground flex items-center justify-center gap-1">
-                          <PlayCircle className="h-3 w-3 text-violet-500" />
+                          <PlayCircle className="h-3 w-3 text-rose-500" aria-hidden="true" />
                           {cls.videoCount}
                         </p>
                         <p className="text-muted-foreground">Videos</p>
