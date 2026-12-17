@@ -386,24 +386,24 @@ export function DashboardShell({
     badge: string;
     iconName?: string;
   }> = [
-    ...quickFilteredItems.slice(0, 6).map((item) => ({
-      key: `nav-${item.href}`,
-      title: tNav(item.title),
-      subtitle: item.group ? tGroup(item.group) : tp("portalModule"),
-      href: item.href,
-      badge: tp("badgePage"),
-      iconName: item.icon,
-    })),
-    ...(quickQuery.trim().length >= 2
-      ? searchResults.map((hit) => ({
+      ...quickFilteredItems.slice(0, 6).map((item) => ({
+        key: `nav-${item.href}`,
+        title: tNav(item.title),
+        subtitle: item.group ? tGroup(item.group) : tp("portalModule"),
+        href: item.href,
+        badge: tp("badgePage"),
+        iconName: item.icon,
+      })),
+      ...(quickQuery.trim().length >= 2
+        ? searchResults.map((hit) => ({
           key: `hit-${hit.type}-${hit.id}`,
           title: hit.title,
           subtitle: hit.subtitle,
           href: hit.href,
           badge: hit.badge,
         }))
-      : []),
-  ];
+        : []),
+    ];
 
   const clampedSearchIdx =
     combinedPaletteItems.length > 0

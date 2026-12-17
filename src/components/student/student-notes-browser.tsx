@@ -4,11 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  BookOpen,
   CheckCircle2,
   ChevronRight,
   Download,
   Eye,
   FileText,
+  GraduationCap,
+  Layers,
   Search,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -89,7 +92,7 @@ export function StudentNotesBrowser() {
         if (s.success) setSubjects(s.data);
         if (ch.success) setChapters(ch.data);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const fetchNotes = useCallback(async () => {
@@ -141,22 +144,22 @@ export function StudentNotesBrowser() {
 
   const visibleSubjects = classFilter
     ? subjects.filter((s) => {
-        const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
-        return cid === classFilter;
-      })
+      const cid = typeof s.classId === "object" ? s.classId?._id : s.classId;
+      return cid === classFilter;
+    })
     : subjects;
 
   const visibleChapters = subjectFilter
     ? chapters.filter((ch) => {
-        const sid =
-          typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
-        return sid === subjectFilter;
-      })
+      const sid =
+        typeof ch.subjectId === "object" ? ch.subjectId?._id : ch.subjectId;
+      return sid === subjectFilter;
+    })
     : classFilter
       ? chapters.filter((ch) => {
-          const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
-          return cid === classFilter;
-        })
+        const cid = typeof ch.classId === "object" ? ch.classId?._id : ch.classId;
+        return cid === classFilter;
+      })
       : chapters;
 
   return (
@@ -171,10 +174,9 @@ export function StudentNotesBrowser() {
         </p>
       </div>
 
-      <Card>
-        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5">
-          <div className="relative col-span-2 md:col-span-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+      <Card className="min-w-0">
+        <CardContent className="p-2.5 md:p-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5 min-w-0">
+          <div className="relative col-span-2 md:col-span-1 pt-2 min-w-0">
             <Input
               placeholder={`${tp("commonSearch")}...`}
               value={search}
@@ -182,69 +184,85 @@ export function StudentNotesBrowser() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="pl-9"
+              className="pl-9 w-full min-w-0"
             />
           </div>
-          <select
-            value={classFilter}
-            onChange={(e) => {
-              setClassFilter(e.target.value);
-              setSubjectFilter("");
-              setChapterFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={subjectFilter}
-            onChange={(e) => {
-              setSubjectFilter(e.target.value);
-              setChapterFilter("");
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
-            {visibleSubjects.map((s) => (
-              <option key={s._id} value={s._id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={chapterFilter}
-            onChange={(e) => {
-              setChapterFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">{tp("revFilterAll")}</option>
-            {visibleChapters.map((ch) => (
-              <option key={ch._id} value={ch._id}>
-                {ch.title}
-              </option>
-            ))}
-          </select>
-          <select
-            value={typeFilter}
-            onChange={(e) => {
-              setTypeFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-10 rounded-lg border border-input bg-background px-2.5 md:px-3 text-xs md:text-sm"
-          >
-            <option value="">All Formats</option>
-            <option value="PDF">PDF Only</option>
-            <option value="HTML">HTML Notes</option>
-          </select>
+
+          <div className="relative min-w-0">
+            <GraduationCap className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground shrink-0" />
+            <select
+              value={classFilter}
+              onChange={(e) => {
+                setClassFilter(e.target.value);
+                setSubjectFilter("");
+                setChapterFilter("");
+                setPage(1);
+              }}
+              className="h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-8 pr-2.5 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">{`${tp("filterTypeAll")} ${tp("navClasses")}`}</option>
+              {classes.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <BookOpen className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground shrink-0" />
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                setSubjectFilter(e.target.value);
+                setChapterFilter("");
+                setPage(1);
+              }}
+              className="h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-8 pr-2.5 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">{`${tp("filterTypeAll")} ${tp("navSubjects")}`}</option>
+              {visibleSubjects.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <Layers className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground shrink-0" />
+            <select
+              value={chapterFilter}
+              onChange={(e) => {
+                setChapterFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-8 pr-2.5 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">{tp("revFilterAll")}</option>
+              {visibleChapters.map((ch) => (
+                <option key={ch._id} value={ch._id}>
+                  {ch.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative min-w-0">
+            <FileText className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground shrink-0" />
+            <select
+              value={typeFilter}
+              onChange={(e) => {
+                setTypeFilter(e.target.value);
+                setPage(1);
+              }}
+              className="h-10 w-full min-w-0 rounded-lg border border-input bg-background pl-8 pr-2.5 md:pr-3 text-xs md:text-sm"
+            >
+              <option value="">All Formats</option>
+              <option value="PDF">PDF Only</option>
+              <option value="HTML">HTML Notes</option>
+            </select>
+          </div>
         </CardContent>
       </Card>
 
@@ -262,7 +280,7 @@ export function StudentNotesBrowser() {
           description="Try clearing filters or wait for your teacher to publish notes for your enrolled classes."
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid min-w-0 gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((note) => {
             const sName =
               typeof note.subjectId === "object" ? note.subjectId?.name : "";
@@ -270,12 +288,12 @@ export function StudentNotesBrowser() {
               typeof note.chapterId === "object" ? note.chapterId?.title : "";
             const href = `/student/notes/${note._id}`;
             return (
-              <div key={note._id}>
+              <div key={note._id} className="min-w-0">
                 {/* Mobile Clickable Horizontal Media Card */}
                 <Link
                   href={href}
                   aria-label={`Read note ${note.title} (${sName || "Study Note"})`}
-                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="md:hidden group flex items-center gap-3 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all hover:border-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0"
                 >
                   {note.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -291,13 +309,13 @@ export function StudentNotesBrowser() {
                     </div>
                   )}
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1">
-                      <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium">
+                    <div className="flex flex-wrap items-center gap-1 min-w-0">
+                      <span className="rounded-full border border-border px-1.5 py-0 text-[10px] font-medium shrink-0">
                         {note.type}
                       </span>
                       {note.isCompleted ? (
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0 text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
-                          <CheckCircle2 className="h-2.5 w-2.5" />
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0 text-[10px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                          <CheckCircle2 className="h-2.5 w-2.5 shrink-0" />
                           Done
                         </span>
                       ) : null}
@@ -307,10 +325,10 @@ export function StudentNotesBrowser() {
                         </span>
                       ) : null}
                     </div>
-                    <p className="truncate text-sm font-semibold text-foreground">
+                    <p className="min-w-0 truncate text-sm font-semibold text-foreground">
                       {note.title}
                     </p>
-                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                    <p className="min-w-0 line-clamp-1 text-xs text-muted-foreground">
                       {chName || note.description || "Chapter study material."}
                     </p>
                   </div>

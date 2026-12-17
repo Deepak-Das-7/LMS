@@ -124,26 +124,28 @@ export function PublicCoursesCatalog({
   }
 
   return (
-    <div className="space-y-3 md:space-y-6">
+    <div className="min-w-0 space-y-3 md:space-y-6">
       <Card>
-        <CardContent className="p-2.5 md:p-4 space-y-2.5">
+        <CardContent className="p-2.5 md:p-4 space-y-2.5 min-w-0">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="absolute left-3 top-2.5 md:top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder={tp("coursesSearchPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-9 max-md:h-9"
+                className="pl-9 max-md:h-9 w-full"
               />
             </div>
-            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground shrink-0">
-              <span>
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground shrink-0 max-sm:flex-wrap max-sm:gap-1">
+              <span className="min-w-0">
                 Showing <strong className="text-foreground">{filtered.length}</strong> of{" "}
                 {classesData.length} classes
               </span>
               {!allowSelfRegistration ? (
-                <Badge variant="outline">Teacher-Managed Enrollment</Badge>
+                <Badge variant="outline" className="shrink-0">
+                  Teacher-Managed Enrollment
+                </Badge>
               ) : null}
             </div>
           </div>
@@ -151,7 +153,7 @@ export function PublicCoursesCatalog({
           <div
             role="group"
             aria-label="Filter courses by grade level"
-            className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-1 px-1"
           >
             {GRADE_BAND_OPTIONS.map((band) => {
               const active = gradeBand === band.key;
@@ -169,7 +171,7 @@ export function PublicCoursesCatalog({
                   onClick={() => setGradeBand(band.key)}
                   aria-pressed={active}
                   className={cn(
-                    "inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium shrink-0 min-h-[38px] md:min-h-8 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium shrink-0 min-h-[38px] md:min-h-8 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap",
                     active
                       ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                       : "border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -206,7 +208,7 @@ export function PublicCoursesCatalog({
           }
         />
       ) : (
-        <div className="grid gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid min-w-0 gap-2.5 md:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((cls) => {
             const href = getTargetHref(cls._id);
             const isExpanded = expandedId === cls._id;
@@ -215,18 +217,18 @@ export function PublicCoursesCatalog({
             const isHighlighted = initialPreviewCourseId === cls._id;
 
             return (
-              <div key={cls._id} id={`course-${cls._id}`}>
+              <div key={cls._id} id={`course-${cls._id}`} className="min-w-0">
                 {/* Mobile Clickable Horizontal Media-Object Card + Sibling Preview/Share Strip */}
                 <div
                   className={cn(
-                    "md:hidden rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all",
+                    "md:hidden min-w-0 rounded-xl border border-border/80 bg-card p-2.5 shadow-xs transition-all",
                     isHighlighted && "border-primary ring-2 ring-primary/20"
                   )}
                 >
                   <Link
                     href={href}
                     aria-label={`${cls.name} (${cls.subjects.length} subjects, ${cls.chapterCount} chapters)`}
-                    className="group flex items-center gap-3 rounded-lg active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex items-center gap-3 rounded-lg active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0"
                   >
                     {cls.thumbnail ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -245,29 +247,29 @@ export function PublicCoursesCatalog({
                     )}
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-1 flex-wrap">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
-                          <Layers className="h-2.5 w-2.5 text-primary" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground shrink-0">
+                          <Layers className="h-2.5 w-2.5 text-primary shrink-0" />
                           {cls.chapterCount} ch
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground">
-                          <FileText className="h-2.5 w-2.5 text-primary" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0 text-[10px] font-medium text-secondary-foreground shrink-0">
+                          <FileText className="h-2.5 w-2.5 text-primary shrink-0" />
                           {totalMaterials} items
                         </span>
                         {cls.testCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300 shrink-0">
                             {cls.testCount} tests
                           </span>
                         ) : null}
                       </div>
-                      <p className="truncate text-sm font-semibold text-foreground">
+                      <p className="min-w-0 truncate text-sm font-semibold text-foreground">
                         {cls.name}
                       </p>
-                      <p className="line-clamp-1 text-xs text-muted-foreground">
+                      <p className="min-w-0 line-clamp-1 text-xs text-muted-foreground">
                         {cls.description ||
                           "Includes chapter-wise study notes, lectures, and test series."}
                       </p>
                       {cls.subjects.length > 0 ? (
-                        <p className="truncate text-[11px] text-primary/90">
+                        <p className="min-w-0 truncate text-[11px] text-primary/90">
                           {cls.subjects.slice(0, 4).map((s) => s.name).join(" · ")}
                           {cls.subjects.length > 4 ? ` +${cls.subjects.length - 4}` : ""}
                         </p>
@@ -279,16 +281,16 @@ export function PublicCoursesCatalog({
                     />
                   </Link>
 
-                  <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between gap-1.5">
+                  <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between gap-1.5 min-w-0">
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
                       onClick={() => setPreviewCourseId(cls._id)}
-                      className="min-h-[44px] flex-1 gap-1.5 text-xs"
+                      className="min-h-[44px] flex-1 min-w-0 gap-1.5 text-xs"
                     >
                       <Eye className="h-3.5 w-3.5 text-primary shrink-0" />
-                      <span>{tp("coursesPreviewSample")}</span>
+                      <span className="truncate">{tp("coursesPreviewSample")}</span>
                     </Button>
                     <SocialShareBar
                       url={shareUrl}

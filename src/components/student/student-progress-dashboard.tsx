@@ -29,6 +29,7 @@ import { useUiLocale } from "@/components/common/locale-provider";
 import { type StudentScorePoint } from "@/components/dashboard/student-progress-chart";
 import type { RevisionConfidence } from "@/constants/roles";
 import { CONFIDENCE_META, CONFIDENCE_OPTIONS } from "@/lib/student/confidence";
+import { cn } from "@/lib/utils/cn";
 
 const LazyStudentProgressChart = dynamic(
   () =>
@@ -148,7 +149,7 @@ export function StudentProgressDashboard({
       <div className="grid grid-cols-2 gap-2 md:gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <div className="min-w-0 pt-2">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
                 {tp("progressNotesLabel")}
               </p>
@@ -161,7 +162,7 @@ export function StudentProgressDashboard({
         </Card>
         <Card>
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <div className="min-w-0 pt-2">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
                 {tp("progressVideosLabel")}
               </p>
@@ -174,7 +175,7 @@ export function StudentProgressDashboard({
         </Card>
         <Card>
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <div className="min-w-0 pt-2">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
                 {tp("progressBooksReady")}
               </p>
@@ -187,7 +188,7 @@ export function StudentProgressDashboard({
         </Card>
         <Card>
           <CardContent className="p-2.5 md:p-5 flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <div className="min-w-0 pt-2">
               <p className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground font-medium truncate">
                 {tp("progressAvgScore")}
               </p>
@@ -204,7 +205,7 @@ export function StudentProgressDashboard({
       </div>
 
       {recommendedSubject ? (
-        <Card className="border-primary/25 bg-primary/5">
+        <Card className="border-primary/25 bg-primary/5 pt-2">
           <CardContent className="p-3 md:p-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-2.5 min-w-0">
               <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
@@ -314,11 +315,12 @@ export function StudentProgressDashboard({
           return (
             <Card
               key={badgeItem.title}
-              className={
+              className={cn(
                 badgeItem.unlocked
                   ? "border-primary/30 bg-card"
-                  : "opacity-75 bg-muted/20"
-              }
+                  : "opacity-75 bg-muted/20",
+                "pt-2"
+              )}
             >
               <CardContent className="p-3 md:p-4 flex items-start gap-2.5 md:gap-3">
                 <div
@@ -358,11 +360,10 @@ export function StudentProgressDashboard({
             <button
               type="button"
               onClick={() => setConfidenceFilter("ALL")}
-              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
-                confidenceFilter === "ALL"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:text-foreground"
-              }`}
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${confidenceFilter === "ALL"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
             >
               {tp("revFilterAllTopics")}
             </button>
@@ -371,11 +372,10 @@ export function StudentProgressDashboard({
                 key={opt.value}
                 type="button"
                 onClick={() => setConfidenceFilter(opt.value)}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
-                  confidenceFilter === opt.value
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground"
-                }`}
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${confidenceFilter === opt.value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+                  }`}
               >
                 {tp(opt.labelKey)}
               </button>

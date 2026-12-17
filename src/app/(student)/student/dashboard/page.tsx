@@ -198,19 +198,19 @@ export default async function StudentDashboardPage() {
   );
   const nextStep = nextNote
     ? {
-        label: `Read Note: ${nextNote.title}`,
-        href: `/student/notes/${nextNote._id.toString()}`,
-      }
+      label: `Read Note: ${nextNote.title}`,
+      href: `/student/notes/${nextNote._id.toString()}`,
+    }
     : nextVideo
       ? {
-          label: `Watch Video: ${nextVideo.title}`,
-          href: `/student/videos?videoId=${nextVideo._id.toString()}`,
-        }
+        label: `Watch Video: ${nextVideo.title}`,
+        href: `/student/videos?videoId=${nextVideo._id.toString()}`,
+      }
       : upcomingTests[0]
         ? {
-            label: `Attempt Test: ${upcomingTests[0].title}`,
-            href: `/student/tests/${upcomingTests[0]._id.toString()}`,
-          }
+          label: `Attempt Test: ${upcomingTests[0].title}`,
+          href: `/student/tests/${upcomingTests[0]._id.toString()}`,
+        }
         : null;
 
   return (
