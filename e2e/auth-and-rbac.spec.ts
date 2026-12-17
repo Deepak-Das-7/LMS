@@ -175,6 +175,7 @@ test.describe("Authentication, RBAC route guards & portal sign-in", () => {
       const docScrollH = document.documentElement.scrollHeight;
       const asideRect = aside.getBoundingClientRect();
       const navStyle = getComputedStyle(nav).overflowY;
+      const navScrollbarWidth = getComputedStyle(nav).scrollbarWidth;
       const mainStyle = getComputedStyle(main).overflowY;
 
       nav.scrollTop = 80;
@@ -190,6 +191,7 @@ test.describe("Authentication, RBAC route guards & portal sign-in", () => {
           docScrollH <= viewportH + 2 &&
           asideRect.height <= viewportH + 2 &&
           navStyle === "auto" &&
+          navScrollbarWidth === "none" &&
           mainStyle === "auto" &&
           (nav.scrollHeight <= nav.clientHeight || navAfterNavScroll > 0) &&
           mainAfterNavScroll === 0 &&
@@ -199,6 +201,7 @@ test.describe("Authentication, RBAC route guards & portal sign-in", () => {
         docScrollH,
         asideH: asideRect.height,
         navStyle,
+        navScrollbarWidth,
         mainStyle,
         navAfterNavScroll,
         mainAfterMainScroll,

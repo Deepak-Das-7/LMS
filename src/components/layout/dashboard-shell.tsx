@@ -199,7 +199,7 @@ function SidebarNav({
   return (
     <nav
       className={cn(
-        "flex-initial min-h-0 space-y-5 lg:space-y-3 max-md:space-y-3 overflow-y-auto overscroll-contain px-3 max-md:px-2 py-4 lg:py-2.5 max-md:py-2.5",
+        "flex-initial min-h-0 space-y-5 lg:space-y-3 max-md:space-y-3 overflow-y-auto overscroll-contain no-scrollbar px-3 max-md:px-2 py-4 lg:py-2.5 max-md:py-2.5",
         className
       )}
     >
@@ -702,7 +702,7 @@ export function DashboardShell({
         <main
           ref={mainRef}
           id="dashboard-main-scroll"
-          className="flex-1 min-w-0 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain print:overflow-visible print:h-auto"
+          className="flex-1 min-w-0 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain subtle-scrollbar print:overflow-visible print:h-auto"
         >
           <div className="mx-auto w-full max-w-[1480px] p-2.5 md:p-6 xl:p-7">
             {children}
