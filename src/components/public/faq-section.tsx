@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 import { useUiLocale } from "@/components/common/locale-provider";
 import { JsonLd } from "@/components/public/json-ld";
 import { Badge } from "@/components/ui/badge";
@@ -70,6 +70,7 @@ export function FaqSection({
             {locale === "hi" ? "सहायता एवं त्वरित उत्तर" : "Help & Quick Answers"}
           </Badge>
           <h2 className="text-lg font-bold tracking-tight md:text-3xl">
+            <MessageCircle className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-cyan-500 md:h-5 md:w-5" aria-hidden="true" />
             {resolvedTitle}
           </h2>
           <p className="text-xs md:text-base line-clamp-2 md:line-clamp-none text-muted-foreground">

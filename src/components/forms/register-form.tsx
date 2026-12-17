@@ -192,6 +192,7 @@ export function RegisterForm({
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-lg md:text-2xl flex items-center justify-center gap-2">
           <GraduationCap className="h-5 w-5 text-primary md:hidden" />
+          <GraduationCap className="hidden md:inline-block h-5 w-5 text-violet-500" aria-hidden="true" />
           {tp("authRegTitle")}
         </CardTitle>
         <CardDescription className="line-clamp-1 md:line-clamp-none">

@@ -151,6 +151,7 @@ export default async function StudentSubjectDetailPage(props: {
             <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
               <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
                 <BookOpen className="h-4 w-4 md:hidden text-primary shrink-0" />
+                <BookOpen className="hidden md:inline-block h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
                 {subject.name}
               </h1>
               <Badge variant="outline">{cls.name}</Badge>

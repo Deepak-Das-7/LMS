@@ -56,6 +56,7 @@ export default function AboutPage() {
       <div className="space-y-2 md:space-y-4">
         <h1 className="text-2xl font-bold tracking-tight md:text-4xl flex items-center gap-2">
           <GraduationCap className="h-6 w-6 md:hidden text-primary shrink-0" />
+          <GraduationCap className="hidden md:inline-block h-6 w-6 text-violet-500 shrink-0" aria-hidden="true" />
           <LocalizedText id="aboutTitle" />
         </h1>
         <p className="text-sm md:text-lg line-clamp-3 md:line-clamp-none text-muted-foreground">

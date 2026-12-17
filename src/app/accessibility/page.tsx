@@ -81,6 +81,7 @@ export default async function AccessibilityStatementPage() {
             WCAG 2.2 AA Target · {orgDisplay}
           </Badge>
           <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
+            <MonitorSmartphone className="mr-2 inline-block h-5 w-5 align-[-0.12em] text-cyan-500" aria-hidden="true" />
             Accessibility Statement
           </h1>
           <p className="text-xs md:text-base text-muted-foreground leading-relaxed">

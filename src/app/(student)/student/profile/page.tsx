@@ -37,6 +37,7 @@ export default async function StudentProfilePage() {
       <div>
         <h1 className="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
           <UserIcon className="h-4 w-4 md:h-5 md:w-5 text-primary md:hidden" />
+          <UserIcon className="hidden md:inline-block h-5 w-5 text-cyan-500" aria-hidden="true" />
           <LocalizedText id="navProfileSettings" />
         </h1>
         <p className="text-xs md:text-sm line-clamp-1 md:line-clamp-none text-muted-foreground">
